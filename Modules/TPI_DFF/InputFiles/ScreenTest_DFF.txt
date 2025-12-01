@@ -1,0 +1,71 @@
+#####################################################
+##### DFF
+#####################################################
+
+START_SCREEN:SetBinDFF
+#RunOn 	: TestName : DataType 	: ParamType 	: Param1			: Operation 	: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC 	: Test1 	: -       	: FUNCTION   	: INT2STR(GLOBAL._UserVars.iBinValue) 	: -   		: - 		: -        	: -   	   : Test2  : 2
+EXEC 	: Test2    	: STRING   	: DFF	        : WFR.CURRENT.BIN			: SET		: CUSTOM    	: INT2STR	: 	   : 1      : 2
+END_SCREEN
+
+
+START_SCREEN:SetVMINDFF
+#RunOn 	: TestName : DataType 	: ParamType 	: Param1			: Operation 	: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC 	: Test0    	: DOUBLE   	: GSDS	        : U.D.VMIN_SCAN_GT_RENDER_EDC_1100			: >		: LITERAL    	: 0	: 	-   : Test1      : Test20
+EXEC 	: Test1    	: STRING 	: GSDS	        : U.S.DFFCHECK_CSESCRF4			: SET		: EXPRESSION    	: G.U.D.VMIN_SCAN_GT_RENDER_EDC_1100	: 	-   : Test20      : 2
+
+EXEC 	: Test20    : DOUBLE   	: GSDS	        : U.D.VMIN_SCAN_GT_RENDER_EDC_1550			: >		: LITERAL    	: 0	: 	-   : Test2      : Test3
+EXEC 	: Test2    	: STRING  	: GSDS	        : U.S.DFFCHECK_CSESCRF6			: SET		: EXPRESSION    	: G.U.D.VMIN_SCAN_GT_RENDER_EDC_1550	: 	 -  : Test3      : 2
+
+EXEC 	: Test3    	: DOUBLE   	: GSDS	        : U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1100			: >		: LITERAL    	: 0	: 	-   : Test4      : Test50
+EXEC 	: Test4    	: STRING   	: GSDS	        : U.S.DFFCHECK_CSEFNRF4			: SET		: EXPRESSION    	: G.U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1100	: 	-   : Test6      : 2
+
+EXEC 	: Test50    	: DOUBLE   	: GSDS	        : U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1100_80EU			: >		: LITERAL    	: 0	: 	-   : Test5      : Test6
+EXEC 	: Test5    	: STRING   	: GSDS	        : U.S.DFFCHECK_CSEFNRF4			: SET		: EXPRESSION    	: G.U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1100_80EU	: 	-   : Test6      : 2
+
+
+EXEC 	: Test6    	: DOUBLE 	: GSDS	        : U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1550			: >		: LITERAL    	: 0	: 	-   : Test7      : Test80
+EXEC 	: Test7    	: STRING 	: GSDS	        : U.S.DFFCHECK_CSEFNRF6			: SET		: EXPRESSION    	: G.U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1550	: 	-   : Test9      : 2
+
+EXEC 	: Test80    	: DOUBLE 	: GSDS	        : U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1550_80EU			: >		: LITERAL    	: 0	: 	-   : Test8      : Test9
+EXEC 	: Test8    	: STRING 	: GSDS	        : U.S.DFFCHECK_CSEFNRF6			: SET		: EXPRESSION    	: G.U.D.VMIN_FUNC_GT_RENDER_L3SBFT_EDC_1550_80EU	: 	-   : Test9      : 2
+
+EXEC 	: Test9    	: DOUBLE 	: GSDS	        : U.D.VMIN_FUNC_GT_MEDIA_L3SBFT_EDC_1100			: >		: LITERAL    	: 0	: 	-   : Test10      : Test110
+EXEC 	: Test10    : STRING 	: GSDS	        : U.S.DFFCHECK_CSEFNMF3			: SET		: EXPRESSION    	: G.U.D.VMIN_FUNC_GT_MEDIA_L3SBFT_EDC_1100: 	-   : Test120      : 2
+
+EXEC 	: Test110    	: DOUBLE 	: GSDS	        : U.D.VMIN_FUNC_GT_MEDIA_L3SBFT_EDC_1100_80EU			: >		: LITERAL    	: 0	: 	-   : Test11      : Test120
+EXEC 	: Test11    : STRING 	: GSDS	        : U.S.DFFCHECK_CSEFNMF3			: SET		: EXPRESSION    	: G.U.D.VMIN_FUNC_GT_MEDIA_L3SBFT_EDC_1100_80EU: 	-   : Test120      : 2
+
+EXEC 	: Test120    	: DOUBLE 	: GSDS	        : U.D.VMIN_ARR_GT_EDC_LSA_RENDER_1100			: >		: LITERAL    	: 0	: 	-   : Test12      : Test130
+EXEC 	: Test12    	: STRING 	: GSDS	        : U.S.DFFCHECK_CSEALRF4			: SET		: EXPRESSION    	: G.U.D.VMIN_ARR_GT_EDC_LSA_RENDER_1100	: 	-   : Test130      : 2
+
+EXEC 	: Test130    	: DOUBLE 	: GSDS	        : U.D.VMIN_ARR_GT_EDC_SSA_RENDER_1550			: >		: LITERAL    	: 0	: 	-   : Test13      : Test140
+EXEC 	: Test13   	: STRING 	: GSDS	        : U.S.DFFCHECK_CSEASRF6			: SET		: EXPRESSION    	: G.U.D.VMIN_ARR_GT_EDC_SSA_RENDER_1550: 	-   : Test140      : 2
+
+
+EXEC 	: Test140    	: DOUBLE 	: GSDS	        : U.D.VMIN_ARR_GT_EDC_LSA_RENDER_1550			: >		: LITERAL    	: 0	: 	-   : Test14      : Test150
+EXEC 	: Test14    	: STRING 	: GSDS	        : U.S.DFFCHECK_CSEALRF6			: SET		: EXPRESSION    	: G.U.D.VMIN_ARR_GT_EDC_LSA_RENDER_1550: 	-   : Test150      : 2
+
+
+EXEC 	: Test150    	: DOUBLE 	: GSDS	        : U.D.VMIN_ARR_GT_EDC_LSA_MEDIA_1100			: >		: LITERAL    	: 0	: 	-   : Test15      : Test160
+EXEC 	: Test15    : STRING 	: GSDS	        : U.S.DFFCHECK_CSEALMF3			: SET		: EXPRESSION    	: G.U.D.VMIN_ARR_GT_EDC_LSA_MEDIA_1100: 	-   : Test160      : 2
+
+EXEC 	: Test160    	: DOUBLE 	: GSDS	        : U.D.VMIN_SCAN_GT_MEDIA_EDC_1100			: >		: LITERAL    	: 0	: 	-   : Test16      : Test170
+EXEC 	: Test16    : STRING 	: GSDS	        : U.S.DFFCHECK_CSESCMF3			: SET		: EXPRESSION    	: G.U.D.VMIN_SCAN_GT_MEDIA_EDC_1100: 	-   : Test170      : 2
+
+EXEC 	: Test170    	: DOUBLE 	: GSDS	        : U.D.VMIN_POST_SCAN_GT_RENDER_CA2TF			: >		: LITERAL    	: 0	: 	-   : Test17      : Test180
+EXEC 	: Test17    : STRING 	: GSDS	        : U.S.DFFCHECK_CSESCRF1			: SET		: EXPRESSION    	: G.U.D.VMIN_POST_SCAN_GT_RENDER_CA2TF	: 	-   : Test180      : 2
+
+EXEC 	: Test180    	: DOUBLE 	: GSDS	        : U.D.VMIN_POST_SCAN_GT_MEDIA_CA2TF			: >		: LITERAL    	: 0	: 	-   : Test18      : Test190
+EXEC 	: Test18    : STRING 	: GSDS	        : U.S.DFFCHECK_CSESCMF1			: SET		: EXPRESSION    	: G.U.D.VMIN_POST_SCAN_GT_MEDIA_CA2TF	: 	-   : Test190      : 2
+
+
+EXEC 	: Test190    	: DOUBLE 	: GSDS	        : U.D.CA2TF_EDC_VMIN_VF2			: >		: LITERAL    	: 0	: 	-   : Test19      : Test200
+EXEC 	: Test19    : STRING 	: GSDS	        : U.S.DFFCHECK_CSESCDF2			: SET		: EXPRESSION    	: G.U.D.CA2TF_EDC_VMIN_VF2	: 	-   : Test200      : 2
+
+EXEC 	: Test200    	: DOUBLE 	: GSDS	        : U.D.CA2TF_EDC_VMIN_VF3			: >		: LITERAL    	: 0	: 	-   : Test21      : 2
+EXEC 	: Test21    : STRING 	: GSDS	        : U.S.DFFCHECK_CSESCDF3			: SET		: EXPRESSION    	: G.U.D.CA2TF_EDC_VMIN_VF3	: 	-   : 1      : 2
+
+END_SCREEN

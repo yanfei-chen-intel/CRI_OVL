@@ -1,0 +1,604 @@
++ BERTG12 MAIN PAT g*phy*fwenbringup_gen1_*:TAP rx_cdr_vco_config_r* 196 DATA TDI 1
++ BERTG12 MAIN PAT g*phy*fwenbringup_gen2_*:TAP rx_cdr_vco_config_r* 196 DATA TDI 1
+
+#Set mode[3:0] = h8 (lfsr7)
+#+ lfsr7 MAIN PAT g*H36*C*_BERT_LFSR*_phy* LFSR* 196 DATA TDI 0 0 0 1
+#+ lfsr7 MAIN PAT g*H3614*C*_predriver_LFSR*_phy* LFSR* 196 DATA TDI 0 0 0 1
+#Set mode[3:0] = h1 (lfsr31)
+#+ lfsr31 MAIN PAT g*H36*C*_BERT_LFSR*_phy0 LFSR* 196 DATA TDI 1 0 0 0
+#+ lfsr31 MAIN PAT g*H3614*C*_predriver_LFSR*_phy0 LFSR* 196 DATA TDI 1 0 0 0
+
+
+#128 Sigdet
++ THRES_2 MAIN PAT *fwenbringup_gen*_ssc_14p3 rx_cdr_vco_config_r1       5854 DATA TDI 0 1 0 1 0 1 0 1 0 1 0 0 0 0 0 0
++ THRES_DEFAULT MAIN PAT *fwenbringup_gen*_ssc_14p3 rx_cdr_vco_config_r1 5854 DATA TDI 1 0 0 1 0 1 0 1 0 1 0 0 0 0 0 0 
+
+#Half Swing Tx Eq
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 1 0 1 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 1 1 1 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 1 1 0 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 1 1 0 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
+#Full Swing Tx Eq
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 1 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 0 1 1 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 1 0 1 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 0 0 1 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 1
+#PCIE Swing Tx Eq
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 1 0 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
+#Quarter Swing Tx Eq
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 1 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 1 1 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 1 0 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen3_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
+
+#Half Swing Tx Eq
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 1 0 1 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 1 1 1 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 1 1 0 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 1 1 0 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
+#Full Swing Tx Eq
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 1 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 0 1 1 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 1 0 1 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 0 0 1 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 1
+#PCIE Swing Tx Eq
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 1 0 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
+#Quarter Swing Tx Eq
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 1 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 1 1 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 1 0 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen4_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
+
+
+
+#Squelch Entry (TERM_EN:6 = 0, LF_THRES[2:0])
+
+#Squelch Entry (TERM_EN:6 = 0, LF_THRES[2:0])
+#+ RXTHRS_Entry_1 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_IN_3_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113      DATA TDI 1 1 0 1 0 0 0 1 1 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_1 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113 DATA TDI 1 0 0 1 0 1 0 1 0 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_2 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_IN_3_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113      DATA TDI 1 1 0 1 0 0 0 1 1 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_2 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113 DATA TDI 0 1 0 1 0 1 0 1 0 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_3 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_IN_3_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113      DATA TDI 1 1 0 1 0 0 0 1 1 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_3 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113 DATA TDI 1 1 0 1 0 1 0 1 0 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_4 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_IN_3_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113      DATA TDI 1 1 0 1 0 0 0 1 1 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_4 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113 DATA TDI 0 0 1 1 0 1 0 1 0 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_5 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_IN_3_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113      DATA TDI 1 1 0 1 0 0 0 1 1 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_5 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113 DATA TDI 1 0 1 1 0 1 0 1 0 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_6 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_IN_3_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113      DATA TDI 1 1 0 1 0 0 0 1 1 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_6 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113 DATA TDI 0 1 1 1 0 1 0 1 0 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_7 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_IN_3_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113      DATA TDI 1 1 0 1 0 0 0 1 1 1 0 0 0 0 0 0
+#+ RXTHRS_Entry_7 MAIN PAT *sigdet_phy0_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_2_SNPS_PCIE_PHY*_TAP_CRSEL_DR 113 DATA TDI 1 1 1 1 0 1 0 1 0 1 0 0 0 0 0 0
+
++ RXTHRS_Exit_1 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 0 0 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_2 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 0 1 0 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_3 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 1 0 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_4 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 0 0 1 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_5 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 0 1 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_6 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 0 1 1 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_7 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 1 1 1 0 1 0 1 0 1 0 0 0 0 0 0
+
+
+
+#Half Swing Tx Eq
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 1 0 1 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 1 1 1 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 1 1 0 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 1 1 0 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
+#Full Swing Tx Eq
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 1 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 0 1 1 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 1 0 1 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 0 0 1 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 1
+#PCIE Swing Tx Eq
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 1 0 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
+#Quarter Swing Tx Eq
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 1 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 1 1 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 1 0 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen2_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
+
+
+
+#Half Swing Tx Eq
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 1 0 1 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ hs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 1 1 1 0 0 0
++ hs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 0 1 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 1 1 0 0 0
++ hs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 1 1 0 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ hs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 0 1 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ hs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
+#Full Swing Tx Eq
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 1 0 0 1 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 0 1 1 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 1 0 1 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ fs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 1 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 0 0 1 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ fs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ fs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 1 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 1 0
++ fs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ fs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 1
+#PCIE Swing Tx Eq
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 1 1 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 0 0 1 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 0 0 1 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 1 0 0
++ ps_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 1 0 1 0 0
++ ps_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 1 0 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 1 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 1 1 0 0
++ ps_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 1 1 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ ps_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 1 0
+#Quarter Swing Tx Eq
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p0 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p1 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p2 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p3 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 1 1 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p4 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p5 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p6 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 1 1 0 0 0 0
++ qs_p7 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 1 0 0 0 0
++ qs_p8 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 1 0 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 1 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 1 0 0 0
++ qs_p9 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_main* 205 DATA TDI 0 0 1 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 196 DATA TDI 0 0 0 0 0 0
++ qs_p10 MAIN PAT g*phy*_fwenbringup_gen1_* tx_eq_prepost* 203 DATA TDI 0 0 0 1 0 0
+
+
++ RXTHRS_Exit_1 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 0 0 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_2 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 0 1 0 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_3 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 1 0 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_4 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 0 0 1 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_5 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 0 1 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_6 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 0 1 1 1 0 1 0 1 0 1 0 0 0 0 0 0
++ RXTHRS_Exit_7 MAIN PAT *sigdet_phy*_lfps*_13p3 LANEX_DIG_ASIC_RX_OVRD_SIGDET_IN_4_DR 118 DATA TDI 1 1 1 1 0 1 0 1 0 1 0 0 0 0 0 0
+

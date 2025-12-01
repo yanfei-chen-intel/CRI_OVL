@@ -1,0 +1,84 @@
+Version 1.0;
+
+SpecificationSet mio_wterm_lvl_PARAMS_hmioExact_GDDR_1P25V (hmioExact,hmioMax,hmioMin) Inherits __main__::mio_wterm_lvl_PARAMS
+{
+	Voltage VCCGDDRIO_spec = 1.25V;
+	Voltage VCCGDDRP0_spec = 1.25V;
+	Voltage VCCGDDRP2_spec = 1.25V;
+	Voltage VCCGDDRP4_spec = 1.25V;
+}
+
+SpecificationSet measure_rxrterm_odt_vsim_dc_lvl_PARAMS (gddr_dc)
+{
+
+}
+
+SpecificationSet measure_txrterm_pu_vsim_dc_lvl_PARAMS (gddr_dc)
+{
+
+}
+
+SpecificationSet measure_txrterm_pd_vsim_dc_lvl_PARAMS (gddr_dc)
+{
+
+}
+
+
+TestConditionGroup mio_wterm_lvl_PARAMS_hmioExact_GDDR_1P25V_TCG
+{
+	SpecificationSet = mio_wterm_lvl_PARAMS_hmioExact_GDDR_1P25V;
+	Level = __main__::mio_wterm_lvl;
+}
+
+TestCondition mio_wterm_lvl_GDDR_1P25V_hmioExact
+{
+	TestConditionGroup  = mio_wterm_lvl_PARAMS_hmioExact_GDDR_1P25V_TCG;
+	Selector = hmioExact;
+}
+TestCondition mio_wterm_lvl_GDDR_1P25V_hmioMax
+{
+	TestConditionGroup  = mio_wterm_lvl_PARAMS_hmioExact_GDDR_1P25V_TCG;
+	Selector = hmioMax;
+}
+
+TestCondition mio_wterm_lvl_GDDR_1P25V_hmioMin
+{
+	TestConditionGroup  = mio_wterm_lvl_PARAMS_hmioExact_GDDR_1P25V_TCG;
+	Selector = hmioMin;
+}
+
+TestConditionGroup measure_rxrterm_odt_vsim_dc_lvl_TCG
+{
+	SpecificationSet = measure_rxrterm_odt_vsim_dc_lvl_PARAMS;
+	Level = MIO_GDDR::measure_rxrterm_odt_vsim_dc_lvl;
+}
+
+TestConditionGroup measure_txrterm_pu_vsim_dc_lvl_TCG
+{
+	SpecificationSet = measure_txrterm_pu_vsim_dc_lvl_PARAMS;
+	Level = MIO_GDDR::measure_txrterm_pu_vsim_dc_lvl;
+}
+
+TestConditionGroup measure_txrterm_pd_vsim_dc_lvl_TCG
+{
+	SpecificationSet = measure_txrterm_pd_vsim_dc_lvl_PARAMS;
+	Level = MIO_GDDR::measure_txrterm_pd_vsim_dc_lvl;
+}
+
+TestCondition measure_rxrterm_odt_vsim_dc_lvl
+{
+	TestConditionGroup  = measure_rxrterm_odt_vsim_dc_lvl_TCG;
+	Selector = gddr_dc;
+}
+
+TestCondition measure_txrterm_pu_vsim_dc_lvl
+{
+	TestConditionGroup  = measure_txrterm_pu_vsim_dc_lvl_TCG;
+	Selector = gddr_dc;
+}
+
+TestCondition measure_txrterm_pd_vsim_dc_lvl
+{
+	TestConditionGroup  = measure_txrterm_pd_vsim_dc_lvl_TCG;
+	Selector = gddr_dc;
+}

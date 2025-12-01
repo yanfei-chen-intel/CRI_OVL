@@ -1,0 +1,669 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SPEXContactResistance</name>
+    </assembly>
+    <members>
+        <member name="T:SPEXContactResistance.FailPinInfo">
+            <summary>
+            Object to store the values in shared storage.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.FailPinInfo.FailPinName">
+            <summary>
+            Gets or sets the FailPin Name.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.FailPinInfo.FailChannelNumber">
+            <summary>
+            Gets or sets the FailPinChannel Number. This is combine of pin slot number and channel number.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.FailPinInfo.InstanceName">
+            <summary>
+            Gets or sets the Instance Name.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.Json.FileHandler">
+            <summary>
+            Main file handler implementation.
+            For basic file IO operations.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.Json.FileHandler.SPEXContactResistance#Json#IFileHandler#TryGetFile(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:SPEXContactResistance.Json.FileHandler.SPEXContactResistance#Json#IFileHandler#ReadAll(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:SPEXContactResistance.Json.IFileHandler">
+            <summary>
+            File handling interfaces.
+            Usage of FileService is preferred.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.Json.IFileHandler.TryGetFile(System.String)">
+            <summary>
+                Returns a file from local or remote SysC (if SysC service is up will use it as
+                first option). This function accepts relative path (used "." as first character),
+                user vars (starting with '~') and full paths.
+            </summary>
+            <param name="path">Path to an existing local or remote file.</param>
+            <returns>If the file exists, and the path to local temporary copy of the file or the same input if the file was already local.</returns>
+        </member>
+        <member name="M:SPEXContactResistance.Json.IFileHandler.ReadAll(System.String)">
+            <summary>
+            Read all file contents and return it content as string.
+            </summary>
+            <param name="filePath">File full path.</param>
+            <returns>File content as string.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.Json.JsonSchemaValidator">
+            <summary>
+            Validates the Json file has the correct format.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.Json.JsonSchemaValidator.JsonFileExtension">
+            <summary>
+            Validates the Json file has the correct format.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.Json.JsonSchemaValidator.PathDelimiter">
+            <summary>
+            Validates the Json file has the correct format.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.Json.JsonSchemaValidator.ContactResistanceSchemaFilesName">
+            <summary>
+            Validates the Json file has the correct format.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.Json.JsonSchemaValidator.SchemaFilesEnvVarName">
+            <summary>
+            Validates the Json file has the correct format.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.Json.JsonSchemaValidator.#ctor(SPEXContactResistance.Json.IFileHandler)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.Json.JsonSchemaValidator"/> class.
+            </summary>
+            <param name="fileHandler">File handler to be set.</param>>
+        </member>
+        <member name="P:SPEXContactResistance.Json.JsonSchemaValidator.FileHandler">
+            <summary>
+            Gets or sets the File handler.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.JsonSchemaValidator.SchemaFilePath">
+            <summary>
+            Gets or sets the Schema file path for this TM.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.JsonSchemaValidator.ErrorList">
+            <summary>
+            Gets or sets the error list from the schema validation.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.Json.JsonSchemaValidator.ValidateFile(System.String)">
+            <summary>
+            Executes the validation for a file with the json schema.
+            Adds validation errors to a common list.
+            </summary>
+            <param name="configurationFilePath">The json file path.</param>
+        </member>
+        <member name="M:SPEXContactResistance.Json.JsonSchemaValidator.GetSchemaValidator(System.String)">
+            <summary>
+            Returns a schema validation instance from a json schema file.
+            </summary>
+            <param name="schemaFile">Full file path to load.</param>
+            <returns>Schema validator instance.</returns>
+        </member>
+        <member name="M:SPEXContactResistance.Json.JsonSchemaValidator.GetSchemaFileContent(System.String)">
+            <summary>
+            Returns the content of a json schema file from the filesystem.
+            </summary>
+            <param name="schemaFile">Full file path to load.</param>
+            <returns>Text content of the file.</returns>
+        </member>
+        <member name="M:SPEXContactResistance.Json.JsonSchemaValidator.GetErrorDetails">
+            <summary>
+            Gets all the validation errors detail as a string.
+            </summary>
+            <returns>All validation errors details.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.Json.SetupFileReader">
+            <summary>
+            ContactResistanceDB.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.Json.SetupFileReader.#ctor(SPEXContactResistance.Json.IFileHandler)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.Json.SetupFileReader"/> class.
+            </summary>
+            <param name="fileHandler">File handler to be set.</param>>
+        </member>
+        <member name="M:SPEXContactResistance.Json.SetupFileReader.GetXiuSetup(System.String,System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Parsing array resources input json file.
+            </summary>
+            <param name="xiuName">Array Name.</param>
+            <param name="jsonFilePath">json hry input file.</param>
+            <param name="sessionContext">This session context.</param>
+            <returns>Returns the XIU.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.Json.SetupJsonFileInput">
+            <summary>
+            SetupJsonFileInput.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.XIUs">
+            <summary>
+            Gets or sets XIUs.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.Json.SetupJsonFileInput.Xiu">
+            <summary>
+            Gets or sets XIU.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Name">
+            <summary>
+            Gets or sets Name.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pins">
+            <summary>
+            Gets or sets Pins.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.PinGroups">
+            <summary>
+            Gets or sets PinGroups.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin">
+            <summary>
+            Gets or sets Pins.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin.Channel">
+            <summary>
+            Gets or sets Channel.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin.Name">
+            <summary>
+            Gets or sets Name.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin.BaseReading">
+            <summary>
+            Gets or sets BaseReading.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin.ContactResistanceLimit">
+            <summary>
+            Gets or sets ContactResistanceLimit.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin.OpensMask">
+            <summary>
+            Gets or sets a value indicating whether this pin should be masked for the opens test.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin.ShortsMask">
+            <summary>
+            Gets or sets a value indicating whether this pin should be masked for the shorts test.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin.ContactResistanceMask">
+            <summary>
+            Gets or sets a value indicating whether this pin should be masked for the contact resistance test.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.PinGroup">
+            <summary>
+            Gets or sets PinGroup.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.PinGroup.Name">
+            <summary>
+            Gets or sets Name.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.PinGroup.OpensLimit">
+            <summary>
+            Gets or sets OpensLimit.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Json.SetupJsonFileInput.Xiu.PinGroup.ShortsLimit">
+            <summary>
+            Gets or sets ShortsLimit.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.PinCreationInfo">
+            <summary>
+            It contains all the information related to the pin group.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.PinCreationInfo.#ctor(Prime.PinService.IPin,SPEXContactResistance.Json.SetupJsonFileInput.Xiu.PinGroup,System.Double,System.Collections.Generic.IEnumerable{SPEXContactResistance.Json.SetupJsonFileInput.Xiu.Pin})">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.PinCreationInfo"/> class.
+            </summary>
+            <param name="servicePin">Service pin object (could also be type pin group).</param>
+            <param name="jsonPinGroup">Information of the pin group from the Json.</param>
+            <param name="forcedCurrent">The forced current in this pin group.</param>
+            <param name="pins">Setup information for each pin.</param>
+        </member>
+        <member name="P:SPEXContactResistance.PinCreationInfo.ServicePin">
+            <summary>
+            Gets of the service pin.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinCreationInfo.JsonPinGroup">
+            <summary>
+            Gets this pin group information.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinCreationInfo.ForcedCurrent">
+            <summary>
+            Gets the forced current.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinCreationInfo.JsonPins">
+            <summary>
+            Gets the base reading.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.PinCreationInfo.GetJsonPinInformation(Prime.PinService.IPin,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Gets the json information corresponding to the service pin.
+            </summary>
+            <param name="servicePin">Service pin.</param>
+            <param name="sessionContext">Session context.</param>
+            <returns>Returns the json pin.</returns>
+        </member>
+        <member name="M:SPEXContactResistance.PinCreationInfo.GetCurrentPinJsonInformation(Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Gets the json information corresponding to the service pin.
+            </summary>
+            <param name="sessionContext">Session context.</param>
+            <returns>Returns the json pin.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.PinGroupUnderTest">
+            <summary>
+            It contains all the information related to the pin group.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.PinGroupUnderTest.#ctor(SPEXContactResistance.PinCreationInfo,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.PinGroupUnderTest"/> class.
+            </summary>
+            <param name="pinsInfo">Contains information needed to create the pin group.</param>
+            <param name="sessionContext">Session context.</param>
+        </member>
+        <member name="P:SPEXContactResistance.PinGroupUnderTest.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinGroupUnderTest.Pins">
+            <summary>
+            Gets the name to pin object dictionary.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.PinUnderTest">
+            <summary>
+            It contains all the information related to the pin.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.PinUnderTest.#ctor(System.String,System.UInt64)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.PinUnderTest"/> class.
+            </summary>
+            <param name="pinName">Name of the pin.</param>
+            <param name="channel">The channel of the pin.</param>
+        </member>
+        <member name="M:SPEXContactResistance.PinUnderTest.#ctor(SPEXContactResistance.PinCreationInfo,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.PinUnderTest"/> class.
+            </summary>
+            <param name="pinInfo">Contains information needed to create the pin.</param>
+            <param name="sessionContext">Session context.</param>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.Name">
+            <summary>
+            Gets the name of the pin.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.Channel">
+            <summary>
+            Gets this pin group channel.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.ForcedCurrent">
+            <summary>
+            Gets or sets the forced current.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.BaseReading">
+            <summary>
+            Gets or sets the base reading.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.RawVoltage">
+            <summary>
+            Gets or sets the raw voltage obtained from the dc tests.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.ContactResistanceResult">
+            <summary>
+            Gets or sets the resistance results.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.TestTypeMasking">
+            <summary>
+            Gets or sets the test type to is masked dictionary.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.PinUnderTest.TestTypeLimits">
+            <summary>
+            Gets or sets the test type to limit dictionary.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.PinUnderTest.GetTestTypeLimit(SPEXContactResistance.TestType)">
+            <summary>
+            Gets the limit corresponding to the test type.
+            </summary>
+            <param name="type">Test type.</param>
+            <returns>The limit corresponding to the test type.</returns>
+        </member>
+        <member name="M:SPEXContactResistance.PinUnderTest.SetTestLimits(System.Double,System.Double,System.Double)">
+            <summary>
+            Sets the limits.
+            </summary>
+            <param name="shortsLimit">Shorts limit.</param>
+            <param name="opensLimit">Opens limit.</param>
+            <param name="contactResistanceLimit">Contact Resistance limit.</param>
+        </member>
+        <member name="M:SPEXContactResistance.PinUnderTest.SetTestMasks(System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            Gets the masks corresponding to the test type.
+            </summary>
+            <param name="shortsMask">Shorts limit.</param>
+            <param name="opensMask">Opens limit.</param>
+            <param name="contactResistanceMask">Contact Resistance limit.</param>
+        </member>
+        <member name="M:SPEXContactResistance.PinUnderTest.IsMasked(SPEXContactResistance.TestType)">
+            <summary>
+            Gets whether or not the pin is masked for that specific test type.
+            </summary>
+            <param name="type">Test type.</param>
+            <returns>Whether or not the pin is masked for that specific test type.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.SPEXContactResistance">
+            <summary>
+            Contact resistance test method.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.pinGroups">
+            <summary>
+            Contains a map with pin name to pin group object.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.individualPins">
+            <summary>
+            Contains a map with pin name to pin objects of pins to be tested individually without a pin group.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.contactResistanceTest">
+            <summary>
+            Instance of Contact Resistance test.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.contactResistanceTesttwopoint">
+            <summary>
+            Instance of Contact Resistance test for twopoint mode.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.opensTest">
+            <summary>
+            Instance of Opens test.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.opensTesttwopoint">
+            <summary>
+            Instance of Opens test for twopoint.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.shortsTest">
+            <summary>
+            Instance of Shorts test.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.shortsTesttwopoint">
+            <summary>
+            Instance of Shorts test.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.xiuName">
+            <summary>
+            Name of the current XIU.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.SPEXContactResistance.VIPR_MODE">
+            <summary>
+            Indicates the type of test.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.VIPR_MODE.ONEPOINT">
+            <summary>
+            Onepoint Mode.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.VIPR_MODE.TWOPOINT">
+            <summary>
+            Twopoint mode.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.SPEXContactResistance.VIPR_MODE.TWOPOINT_LOGGING">
+            <summary>
+            Twopoint mode.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.SPEXContactResistance.LevelsTc">
+            <summary>
+            Gets or sets the Name of the levels file.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.SPEXContactResistance.Prime#TestMethods#CommonParams#IApplyEndSequenceParameter#ApplyEndSequence">
+            <summary>
+            Gets or sets the ApplyEndSequence at the end of the test.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.SPEXContactResistance.SetupFilePath">
+            <summary>
+            Gets or sets the path of the Setup file.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.SPEXContactResistance.Mode">
+            <summary>
+            Gets or Sets if user wants to run in onepoint or twopoint mode. If TWOPOINT is set, copy of levels chosen with _TWOPOINT must be set in program (specifying second measure point).
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.SPEXContactResistance.FileHandler">
+            <summary>
+            Gets or sets the file handler.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.SPEXContactResistance.Verify">
+            <inheritdoc />
+        </member>
+        <member name="M:SPEXContactResistance.SPEXContactResistance.Execute">
+            <inheritdoc />
+        </member>
+        <member name="M:SPEXContactResistance.SPEXContactResistance.InitializeMembers">
+            <summary>
+            Initializes members.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.SPEXContactResistance.IsSchemaValidationEnabled">
+            <summary>
+            Returns if the schema validation should be processed for the configuration files handled by Aleph.
+            By default schema validation is disabled. But if IsSysCFileServiceUp = False (not a VPO or Production) the validation is enabled automatically.
+            This is to avoid the user to be aware of enabling the validation for local/eng runs or forget to set to False the parameter in a production TP to save init time.
+            </summary>
+            <returns>True is schema validation for configuration files should be executed.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.ContactResistanceTest">
+            <summary>
+            It is the Contact Resistance test and its outcome.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.ContactResistanceTest.#ctor(Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.ContactResistanceTest"/> class.
+            </summary>
+            <param name="sessionContext">The session context of this operation.</param>
+        </member>
+        <member name="M:SPEXContactResistance.ContactResistanceTest.ToNormalizedString(System.Double)">
+            <summary>
+            check for negative zero and normalize to positive zero.
+            </summary>
+            <param name="value">ContactResistanceResult double value.</param>
+            <returns>ContactResistanceResult string value.</returns>
+        </member>
+        <member name="M:SPEXContactResistance.ContactResistanceTest.PrintResultsToItuff">
+            <summary>
+            Print test results to ituff.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.ContactResistanceTest.DidTestFailed(SPEXContactResistance.PinUnderTest)">
+            <summary>
+            Checks if the test failed.
+            </summary>
+            <param name="pin"> Pin object to get the results from.</param>
+            <returns>Whether or not the test failed.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.OpensTest">
+            <summary>
+            It is the Opens test and its outcome.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.OpensTest.limitsBaseLimit">
+            <summary>
+            Constant to be compared against the limits.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.OpensTest.#ctor(Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.OpensTest"/> class.
+            </summary>
+            <param name="sessionContext">The session context of this operation.</param>
+        </member>
+        <member name="M:SPEXContactResistance.OpensTest.PrintResultsToItuff">
+            <summary>
+            Print test results to ituff.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.OpensTest.DidTestFailed(SPEXContactResistance.PinUnderTest)">
+            <summary>
+            Checks if the test failed.
+            </summary>
+            <param name="pin"> Pin object to get the results from.</param>
+            <returns>Whether or not the test failed.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.ShortsTest">
+            <summary>
+            It is the Shorts test and its outcome.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.ShortsTest.limitsBaseLimit">
+            <summary>
+            Constant to be compared against the limits.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.ShortsTest.#ctor(Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXContactResistance.ShortsTest"/> class.
+            </summary>
+            <param name="sessionContext">The session context of this operation.</param>
+        </member>
+        <member name="M:SPEXContactResistance.ShortsTest.PrintResultsToItuff">
+            <summary>
+            Print test results to ituff.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.ShortsTest.DidTestFailed(SPEXContactResistance.PinUnderTest)">
+            <summary>
+            Checks if the test failed.
+            </summary>
+            <param name="pin"> Pin object to get the results from.</param>
+            <returns>Whether or not the test failed.</returns>
+        </member>
+        <member name="T:SPEXContactResistance.TestType">
+            <summary>
+            Indicates the type of test.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.TestType.Opens">
+            <summary>
+            Test succedded.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.TestType.Shorts">
+            <summary>
+            Test failed.
+            </summary>
+        </member>
+        <member name="F:SPEXContactResistance.TestType.ContactResistance">
+            <summary>
+            The test outcome doesnt matter because it is masked.
+            </summary>
+        </member>
+        <member name="T:SPEXContactResistance.Test">
+            <summary>
+            It is the test and its outcome.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Test.TestType">
+            <summary>
+            Gets or sets the test type of the current test.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Test.FailedChannelsFormatted">
+            <summary>
+            Gets the list of all the failed pins.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Test.PassChannelsFormatted">
+            <summary>
+            Gets the list of passing pin objects.
+            </summary>
+        </member>
+        <member name="P:SPEXContactResistance.Test.FailedPinObjects">
+            <summary>
+            Gets the list of failed pin objects.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.Test.ProcessPinResult(SPEXContactResistance.PinUnderTest)">
+            <summary>
+            Reads the voltage and current values from the pin and sorts it according to the result.
+            </summary>
+            <param name="pin"> Pin object to get the results from.</param>
+            <returns>Whether the test passed or not.</returns>
+        </member>
+        <member name="M:SPEXContactResistance.Test.ClearPreviousResults">
+            <summary>
+            Clears the results of the previous tests.
+            </summary>
+        </member>
+        <member name="M:SPEXContactResistance.Test.DidTestFailed(SPEXContactResistance.PinUnderTest)">
+            <summary>
+            Checks if the test failed.
+            </summary>
+            <param name="pin"> Pin object to get the results from.</param>
+            <returns>Whether or not the test failed.</returns>
+        </member>
+    </members>
+</doc>

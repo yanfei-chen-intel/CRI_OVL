@@ -1,0 +1,110 @@
+
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "PCIE_GEN1_P0P1",
+      "TestConfig": [
+        [ "Set_GEN1_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN1_P0P1", "SET", "Literal", "10000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN2_P0P1",
+      "TestConfig": [
+        [ "Set_GEN2_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN2_P0P1", "SET", "Literal", "01000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN3_P0P1",
+      "TestConfig": [
+        [ "Set_GEN3_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN3_P0P1", "SET", "Literal", "00100", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN4_P0P1",
+      "TestConfig": [
+        [ "Set_GEN4_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN4_P0P1", "SET", "Literal", "00010", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN5_P0P1",
+      "TestConfig": [
+        [ "Set_GEN5_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN5_P0P1", "SET", "Literal", "00001", "1", "2" ]
+      ]
+    },
+
+    {
+      "TestName": "PCIE_GEN1_P2P3",
+      "TestConfig": [
+        [ "Set_GEN1_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN1_P2P3", "SET", "Literal", "10000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN2_P2P3",
+      "TestConfig": [
+        [ "Set_GEN2_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN2_P2P3", "SET", "Literal", "01000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN3_P2P3",
+      "TestConfig": [
+        [ "Set_GEN3_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN3_P2P3", "SET", "Literal", "00100", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN4_P2P3",
+      "TestConfig": [
+        [ "Set_GEN4_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN4_P2P3", "SET", "Literal", "00010", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_GEN5_P2P3",
+      "TestConfig": [
+        [ "Set_GEN5_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN5_P2P3", "SET", "Literal", "00001", "1", "2" ]
+      ]
+    },
+
+    {
+      "TestName": "PCIE_Combine",
+      "TestConfig": [
+        [ "Combine_P0P1_result1", "String", "SharedStorage", "U.S.PCIE_P0P1_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_GEN1_P0P1], [G.U.S.PCIE_GEN2_P0P1])", "Combine_P0P1_result2", "2" ],
+        [ "Combine_P0P1_result2", "String", "SharedStorage", "U.S.PCIE_P0P1_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_P0P1_result], [G.U.S.PCIE_GEN3_P0P1])", "Combine_P0P1_result3", "2" ],
+        [ "Combine_P0P1_result3", "String", "SharedStorage", "U.S.PCIE_P0P1_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_P0P1_result], [G.U.S.PCIE_GEN4_P0P1])", "Combine_P0P1_result4", "2" ],
+        [ "Combine_P0P1_result4", "String", "SharedStorage", "U.S.PCIE_ALL_P0P1", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_P0P1_result], [G.U.S.PCIE_GEN5_P0P1])", "Print_P0P1_result", "2" ],
+        [ "Print_P0P1_result", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PCIE_ALL_P0P1 --body_type strgval --body_data G.U.S.PCIE_ALL_P0P1')", "Combine_P2P3_result1", "2" ],
+		
+        [ "Combine_P2P3_result1", "String", "SharedStorage", "U.S.PCIE_P2P3_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_GEN1_P2P3], [G.U.S.PCIE_GEN2_P2P3])", "Combine_P2P3_result2", "2" ],
+        [ "Combine_P2P3_result2", "String", "SharedStorage", "U.S.PCIE_P2P3_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_P2P3_result], [G.U.S.PCIE_GEN3_P2P3])", "Combine_P2P3_result3", "2" ],
+        [ "Combine_P2P3_result3", "String", "SharedStorage", "U.S.PCIE_P2P3_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_P2P3_result], [G.U.S.PCIE_GEN4_P2P3])", "Combine_P2P3_result4", "2" ],
+        [ "Combine_P2P3_result4", "String", "SharedStorage", "U.S.PCIE_ALL_P2P3", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_P2P3_result], [G.U.S.PCIE_GEN5_P2P3])", "Print_P2P3_result", "2" ],
+		
+        [ "Print_P2P3_result", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PCIE_ALL_P2P3 --body_type strgval --body_data G.U.S.PCIE_ALL_P2P3')", "Check_PCIE_P0P1", "2" ],
+		
+        [ "Check_PCIE_P0P1", "String", "SharedStorage", "U.S.PCIE_ALL_P0P1", "==", "Literal", "00000", "Check_PCIE_P2P3", "SET_PCIE_1100" ],
+        [ "SET_PCIE_1100", "String", "SharedStorage", "U.S.PCIE_P0P1", "SET", "Literal", "1100", "Check_PCIE_P2P3", "2" ],
+        [ "Check_PCIE_P2P3", "String", "SharedStorage", "U.S.PCIE_ALL_P2P3", "==", "Literal", "00000", "Combine_PCIE", "SET_PCIE_0011" ],
+        [ "SET_PCIE_0011", "String", "SharedStorage", "U.S.PCIE_P2P3", "SET", "Literal", "0011", "Combine_PCIE", "2" ],
+        [ "Combine_PCIE", "String", "SharedStorage", "U.S.PCIE_SIO", "SET", "EXPRESSION", "OrBitWise([G.U.S.PCIE_P0P1], [G.U.S.PCIE_P2P3])", "Print_COMB_PCIE", "2" ],
+        [ "Print_COMB_PCIE", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _COMB_PCIE --body_type strgval --body_data G.U.S.PCIE_SIO')", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PCIE_INIT",
+      "TestConfig": [
+        [ "EXEC", "String", "SharedStorage", "U.S.PCIE_SIO", "SET", "Literal", "0000", "Reset_P0P1", "2" ],
+        [ "Reset_P0P1", "String", "SharedStorage", "U.S.PCIE_P0P1", "SET", "Literal", "0000", "Reset_P2P3", "2" ],
+        [ "Reset_P2P3", "String", "SharedStorage", "U.S.PCIE_P2P3", "SET", "Literal", "0000", "Reset_GEN1_P0P1", "2" ],
+        [ "Reset_GEN1_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN1_P0P1", "SET", "Literal", "00000", "Reset_GEN2_P0P1", "2" ],
+        [ "Reset_GEN2_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN2_P0P1", "SET", "Literal", "00000", "Reset_GEN3_P0P1", "2" ],
+        [ "Reset_GEN3_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN3_P0P1", "SET", "Literal", "00000", "Reset_GEN4_P0P1", "2" ],
+        [ "Reset_GEN4_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN4_P0P1", "SET", "Literal", "00000", "Reset_GEN5_P0P1", "2" ],
+        [ "Reset_GEN5_P0P1", "String", "SharedStorage", "U.S.PCIE_GEN5_P0P1", "SET", "Literal", "00000", "Reset_GEN1_P2P3", "2" ],
+        [ "Reset_GEN1_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN1_P2P3", "SET", "Literal", "00000", "Reset_GEN2_P2P3", "2" ],
+        [ "Reset_GEN2_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN2_P2P3", "SET", "Literal", "00000", "Reset_GEN3_P2P3", "2" ],
+        [ "Reset_GEN3_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN3_P2P3", "SET", "Literal", "00000", "Reset_GEN4_P2P3", "2" ],
+        [ "Reset_GEN4_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN4_P2P3", "SET", "Literal", "00000", "Reset_GEN5_P2P3", "2" ],
+        [ "Reset_GEN5_P2P3", "String", "SharedStorage", "U.S.PCIE_GEN5_P2P3", "SET", "Literal", "00000", "1", "2" ]
+      ]
+    }
+  ]
+}
+

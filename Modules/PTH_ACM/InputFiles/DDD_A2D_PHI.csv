@@ -1,0 +1,5 @@
+Pin,Field,Size,LowLimit,HighLimit,ExpectedData,Function,ItuffToken,ExitPort,ItuffDescriptor
+TDO,DDET0_DATOUT,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.D.DDET0_CAL --value=[DDET0_DATOUT] --sharedstoragesuffix=PWPHI --testnameelement=10),DDET0|DDET1|CALA2D_FINAL,2,DDDA2DPHI
+TDO,DDET1_DATOUT,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.D.DDET1_CAL --value=[DDET1_DATOUT] --sharedstoragesuffix=PWPHI --testnameelement=10),DDET0|DDET1|CALA2D_FINAL,2,DDDA2DPHI
+TDO,DDET0_CALA2D_DIV64,0,,,,CtvDecoderExpression(--token=G.U.D.CAL_A2D --expression=ToString(ToDouble([DDET0_DATOUT]/64))),,2,
+TDO,DDET0_CALA2D,0,,,,CtvDecoderWriteSharedStorage(--token=G.U.D.CAL_A2D --value=[DDET0_CALA2D_DIV64] --sharedstoragesuffix=PWPHI --testnameelement=10),DDET0|DDET1|CALA2D_FINAL,2,DDDA2DPHI

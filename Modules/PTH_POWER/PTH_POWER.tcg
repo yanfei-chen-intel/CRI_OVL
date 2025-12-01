@@ -1,0 +1,73 @@
+Version 1.0;
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70 (defaultExact,defaultExactSAMin,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = 0.7V;
+}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95 (defaultExact,defaultExactSAMin,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = 0.95V;
+}
+
+SpecificationSet pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::pth_lvl_PARAMS
+{
+	Voltage VCCGT_spec = 0.7V;
+    Voltage ddr_vterm = 0V;
+}
+
+SpecificationSet pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::pth_lvl_PARAMS
+{
+	Voltage VCCGT_spec = 0.95V;
+    Voltage ddr_vterm = 0V;
+}
+
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70;
+	Level = __main__::bf_lvl;
+}
+
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95;
+	Level = __main__::bf_lvl;
+}
+
+TestConditionGroup pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG
+{
+	SpecificationSet = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70;
+	Level = __main__::pth_lvl;
+}
+
+TestConditionGroup pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG
+{
+	SpecificationSet = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95;
+	Level = __main__::pth_lvl;
+}
+
+
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_0P70
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG;
+	Selector = defaultExact;
+}
+
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_0P95
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG;
+	Selector = defaultExact;
+}
+
+TestCondition pth_lvl_defaultExact_SHARED_VCCGT_0P70
+{
+	TestConditionGroup  = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG;
+	Selector = defaultExact;
+}
+
+TestCondition pth_lvl_defaultExact_SHARED_VCCGT_0P95
+{
+	TestConditionGroup  = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG;
+	Selector = defaultExact;
+}
+

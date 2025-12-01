@@ -1,0 +1,79 @@
+/*=======================================================================================================================================
+Exec tags , ParamA-type , ParamA-name , Operation , ParamB-type , ParamB-name , Pass result , Fail result 
+ParamA-type, ParamB-type supports String, Integer, Double, Literal (only Param-B type)
+ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (only ParamB-name) //operation supported <,>,<=,>=,==,!=,SET
+=======================================================================================================================================*/
+
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "ADD_DELTA", //KILL criteria (KIV)
+      "TestConfig": [
+        // Delta ACM, PLL, for AGR and NOM, check ACM = 1/4 PLL
+        [ "DELTA_PLL_SQSHCTLADDNOM", "Double", "SharedStorage", "DUT.DELTA_PLL_NOM_SQSHCTLADD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_PLL_CNT_NOM_SQSHCTLA1]-[G.U.I.PERF_PLL_CNT_NOM_SQSHCTLA2]))", "DELTA_ACM_SQSHCTLADDNOM", "2" ],
+        [ "DELTA_ACM_SQSHCTLADDNOM", "Double", "SharedStorage", "DUT.DELTA_ACM_NOM_SQSHCTLADD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_ACM_CNT_NOM_SQSHCTLA1]-[G.U.I.PERF_ACM_CNT_NOM_SQSHCTLA2]))]", "DELTA_PLL_SQSHCTLADDAGR", "2" ],
+        [ "DELTA_PLL_SQSHCTLADDAGR", "Double", "SharedStorage", "DUT.DELTA_PLL_AGR_SQSHCTLADD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_PLL_CNT_AGR_SQSHCTLA1]-[G.U.I.PERF_PLL_CNT_AGR_SQSHCTLA2]))", "DELTA_ACM_SQSHCTLADDAGR", "2" ],
+        [ "DELTA_ACM_SQSHCTLADDAGR", "Double", "SharedStorage", "DUT.DELTA_ACM_AGR_SQSHCTLADD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_ACM_CNT_AGR_SQSHCTLA1]-[G.U.I.PERF_ACM_CNT_AGR_SQSHCTLA2]))]", "PRINT_ITUFF", "2" ],
+
+        //print ituff
+        [ "PRINT_ITUFF", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.DELTA_ACM_NOM_SQSHCTLADD_ABS,|,G.U.D.DELTA_PLL_NOM_SQSHCTLADD_ABS,|,G.U.D.DELTA_ACM_AGR_SQSHCTLADD_ABS,|,G.U.D.DELTA_PLL_AGR_SQSHCTLADD_ABS --tname_suf  _ACMNOM|PLLNOM|ACMAGR|PLLAGR_ADD_DELTA_PERF_CNT')", "CNT_0_ADD_CHECK", "2" ],
+
+        // If CNT is 0 or less than 0
+        [ "CNT_0_ADD_CHECK", "Double", "SharedStorage", "DUT.DELTA_PLL_NOM_SQSHCTLADD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "CNT_0_ADD_CHECK1" ],
+		[ "CNT_0_ADD_CHECK1", "Double", "SharedStorage", "DUT.DELTA_ACM_NOM_SQSHCTLADD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "CNT_0_ADD_CHECK2" ],
+		[ "CNT_0_ADD_CHECK2", "Double", "SharedStorage", "DUT.DELTA_PLL_AGR_SQSHCTLADD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "CNT_0_ADD_CHECK3" ],
+		[ "CNT_0_ADD_CHECK3", "Double", "SharedStorage", "DUT.DELTA_ACM_AGR_SQSHCTLADD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "RATIO_NOM" ],
+
+        //print unexpected behaviour
+        [ "PRINT_ERROR", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data FAILED_RAW_DATA_ADD')", "0", "2" ],
+
+        //Ratio
+        [ "RATIO_NOM", "Double", "SharedStorage", "DUT.NOM_RATIO", "SET", "EXPRESSION", "[G.U.D.DELTA_PLL_NOM_SQSHCTLADD_ABS]/[G.U.D.DELTA_ACM_NOM_SQSHCTLADD_ABS]", "RATIO_AGR", "2" ],
+        [ "RATIO_AGR", "Double", "SharedStorage", "DUT.AGR_RATIO", "SET", "EXPRESSION", "[G.U.D.DELTA_PLL_AGR_SQSHCTLADD_ABS]/[G.U.D.DELTA_ACM_AGR_SQSHCTLADD_ABS]", "DELTA_ADDNOM_CHECK", "2" ],
+        
+        //Kill criteria +/- 6%
+        [ "DELTA_ADDNOM_CHECK", "Double", "SharedStorage", "DUT.NOM_RATIO", ">", "Literal", "3.89", "DELTA_ADDNOM_CHECK2", "0" ],
+        [ "DELTA_ADDNOM_CHECK2", "Double", "SharedStorage", "DUT.NOM_RATIO", "<", "Literal", "4.09", "DELTA_ADDAGR_CHECK", "0" ],
+        [ "DELTA_ADDAGR_CHECK", "Double", "SharedStorage", "DUT.AGR_RATIO", ">", "Literal", "3.92", "DELTA_ADDAGR_CHECK2", "0" ],
+        [ "DELTA_ADDAGR_CHECK2", "Double", "SharedStorage", "DUT.AGR_RATIO", "<", "Literal", "4.08", "PRINT_ITUFF2", "0" ],
+        
+        //print data to ituff
+        [ "PRINT_ITUFF2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.NOM_RATIO,|,G.U.D.AGR_RATIO --tname_suf  ADD_RATIO_NOM|AGR')", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DDD_DELTA", //KILL criteria (KIV)
+      "TestConfig": [
+        // Delta ACM, PLL, for AGR and NOM, check ACM = 1/4 PLL
+        [ "DELTA_PLL_SQSHCTLDDDNOM", "Double", "SharedStorage", "DUT.DELTA_PLL_NOM_SQSHCTLDDD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_PLL_CNT_NOM_SQSHCTLD1]-[G.U.I.PERF_PLL_CNT_NOM_SQSHCTLD2]))", "DELTA_ACM_SQSHCTLDDDNOM", "2" ],
+        [ "DELTA_ACM_SQSHCTLDDDNOM", "Double", "SharedStorage", "DUT.DELTA_ACM_NOM_SQSHCTLDDD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_ACM_CNT_NOM_SQSHCTLD1]-[G.U.I.PERF_ACM_CNT_NOM_SQSHCTLD2]))]", "DELTA_PLL_SQSHCTLDDDAGR", "2" ],
+        [ "DELTA_PLL_SQSHCTLDDDAGR", "Double", "SharedStorage", "DUT.DELTA_PLL_AGR_SQSHCTLDDD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_PLL_CNT_AGR_SQSHCTLD1]-[G.U.I.PERF_PLL_CNT_AGR_SQSHCTLD2]))", "DELTA_ACM_SQSHCTLDDDAGR", "2" ],
+        [ "DELTA_ACM_SQSHCTLDDDAGR", "Double", "SharedStorage", "DUT.DELTA_ACM_AGR_SQSHCTLDDD_ABS", "SET", "EXPRESSION", "ToDouble(Abs([G.U.I.PERF_ACM_CNT_AGR_SQSHCTLD1]-[G.U.I.PERF_ACM_CNT_AGR_SQSHCTLD2]))]", "PRINT_ITUFF", "2" ],
+
+        //print data to ituff
+        [ "PRINT_ITUFF", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.DELTA_ACM_NOM_SQSHCTLDDD_ABS,|,G.U.D.DELTA_PLL_NOM_SQSHCTLDDD_ABS,|,G.U.D.DELTA_ACM_AGR_SQSHCTLDDD_ABS,|,G.U.D.DELTA_PLL_AGR_SQSHCTLDDD_ABS --tname_suf  _ACMNOM|PLLNOM|ACMAGR|PLLAGR_DDD_DELTA_PERF_CNT')", "CNT_0_DDD_CHECK", "2" ],
+        // If CNT is 0 or less than 0
+        [ "CNT_0_DDD_CHECK", "Double", "SharedStorage", "DUT.DELTA_PLL_NOM_SQSHCTLDDD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "CNT_0_DDD_CHECK1" ],
+		[ "CNT_0_DDD_CHECK1", "Double", "SharedStorage", "DUT.DELTA_ACM_NOM_SQSHCTLDDD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "CNT_0_DDD_CHECK2" ],
+		[ "CNT_0_DDD_CHECK2", "Double", "SharedStorage", "DUT.DELTA_PLL_AGR_SQSHCTLDDD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "CNT_0_DDD_CHECK3" ],
+		[ "CNT_0_DDD_CHECK3", "Double", "SharedStorage", "DUT.DELTA_ACM_AGR_SQSHCTLDDD_ABS", "<=", "Literal", "0", "PRINT_ERROR", "RATIO_NOM" ],
+
+        //print unexpected behaviour
+        [ "PRINT_ERROR", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data FAILED_RAW_DATA_DDD')", "0", "2" ],
+
+        //Ratio
+        [ "RATIO_NOM", "Double", "SharedStorage", "DUT.NOM_RATIO", "SET", "EXPRESSION", "[G.U.D.DELTA_PLL_NOM_SQSHCTLDDD_ABS]/[G.U.D.DELTA_ACM_NOM_SQSHCTLDDD_ABS]", "RATIO_AGR", "2" ],
+        [ "RATIO_AGR", "Double", "SharedStorage", "DUT.AGR_RATIO", "SET", "EXPRESSION", "[G.U.D.DELTA_PLL_AGR_SQSHCTLDDD_ABS]/[G.U.D.DELTA_ACM_AGR_SQSHCTLDDD_ABS]", "DELTA_DDDNOM_CHECK", "2" ],
+        
+        //Kill criteria +/- 6%
+        [ "DELTA_DDDNOM_CHECK", "Double", "SharedStorage", "DUT.NOM_RATIO", ">", "Literal", "3.83", "DELTA_DDDNOM_CHECK2", "0" ],
+        [ "DELTA_DDDNOM_CHECK2", "Double", "SharedStorage", "DUT.NOM_RATIO", "<", "Literal", "4.14", "DELTA_DDDAGR_CHECK", "0" ],
+        [ "DELTA_DDDAGR_CHECK", "Double", "SharedStorage", "DUT.AGR_RATIO", ">", "Literal", "3.82", "DELTA_DDDAGR_CHECK2", "0" ],
+        [ "DELTA_DDDAGR_CHECK2", "Double", "SharedStorage", "DUT.AGR_RATIO", "<", "Literal", "4.17", "PRINT_ITUFF2", "0" ],
+
+        //print data to ituff
+        [ "PRINT_ITUFF2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.NOM_RATIO,|,G.U.D.AGR_RATIO --tname_suf  DDD_RATIO_NOM|AGR')", "1", "2" ]
+      ]
+    }
+  ]
+}

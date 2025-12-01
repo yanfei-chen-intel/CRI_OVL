@@ -1,0 +1,655 @@
+//Exec tags , ParamA-type , ParamA-name , Operation , ParamB-type , ParamB-name , Pass result , Fail result 
+//ParamA-type, ParamB-type supports String, Integer, Double, Literal (only Param-B type)
+//ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (only ParamB-name) //operation supported <,>,<=,>=,==,!=,SET
+
+{
+  "JsonScreenConfig": [
+    
+	{
+      "TestName": "Process_END_PHY_AGG",
+    "TestConfig": [
+      //Combine 18G
+      //[ "DSPHY_flow0", "String", "SharedStorage", "U.S.GDDR_IO_DSPHY0", "SET", "Literal", "100000", "DSPHY_flow1", "2" ],
+      [ "18GPHY_flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY0], [G.U.S.GDDR_IO_END_18G_CASPHY0])", "18GPHY_flow2", "2" ],
+      [ "18GPHY_flow2", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY0], [G.U.S.GDDR_IO_END_18G_CSPHY0])", "18GPHY_flow3", "2" ],
+      [ "18GPHY_flow3", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY1], [G.U.S.GDDR_IO_END_18G_CASPHY1])", "18GPHY_flow4", "2" ],
+      [ "18GPHY_flow4", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY1], [G.U.S.GDDR_IO_END_18G_CSPHY1])", "18GPHY_flow5", "2" ],
+      [ "18GPHY_flow5", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY2], [G.U.S.GDDR_IO_END_18G_CASPHY2])", "18GPHY_flow6", "2" ],
+      [ "18GPHY_flow6", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY2], [G.U.S.GDDR_IO_END_18G_CSPHY2])", "18GPHY_flow7", "2" ],
+      [ "18GPHY_flow7", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY3], [G.U.S.GDDR_IO_END_18G_CASPHY3])", "18GPHY_flow8", "2" ],
+      [ "18GPHY_flow8", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY3], [G.U.S.GDDR_IO_END_18G_CSPHY3])", "18GPHY_flow9", "2" ],
+      [ "18GPHY_flow9", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY4], [G.U.S.GDDR_IO_END_18G_CASPHY4])", "18GPHY_flow10", "2" ],
+      [ "18GPHY_flow10", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY4], [G.U.S.GDDR_IO_END_18G_CSPHY4])", "18GPHY_flow11", "2" ],
+      [ "18GPHY_flow11", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY5], [G.U.S.GDDR_IO_END_18G_CASPHY5])", "18GPHY_flow12", "2" ],
+      [ "18GPHY_flow12", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY5], [G.U.S.GDDR_IO_END_18G_CSPHY5])", "18GPHY_flow13", "2" ],
+      [ "18GPHY_flow13", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY6], [G.U.S.GDDR_IO_END_18G_CASPHY6])", "18GPHY_flow14", "2" ],
+      [ "18GPHY_flow14", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY6], [G.U.S.GDDR_IO_END_18G_CSPHY6])", "18GPHY_flow15", "2" ],
+      [ "18GPHY_flow15", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY7], [G.U.S.GDDR_IO_END_18G_CASPHY7])", "18GPHY_flow16", "2" ],
+      [ "18GPHY_flow16", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_DSPHY7], [G.U.S.GDDR_IO_END_18G_CSPHY7])", "18GPHY_flow17", "2" ],
+      
+	  [ "18GPHY_flow17", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY0", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY0", "18GPHY_flow18", "2" ],
+      [ "18GPHY_flow18", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY1", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY1", "18GPHY_flow19", "2" ],
+      [ "18GPHY_flow19", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY2", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY2", "18GPHY_flow20", "2" ],
+      [ "18GPHY_flow20", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY3", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY3", "18GPHY_flow21", "2" ],
+      [ "18GPHY_flow21", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY4", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY4", "18GPHY_flow22", "2" ],
+      [ "18GPHY_flow22", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY5", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY5", "18GPHY_flow23", "2" ],
+      [ "18GPHY_flow23", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY6", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY6", "18GPHY_flow24", "2" ],
+      [ "18GPHY_flow24", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_PHY7", "SET", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY7", "19GPHY_flow1", "2" ],
+
+      //Combine 19G
+      ///[ "CSPHY_flow0", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY0", "SET", "Literal", "100000", "CSPHY_flow1", "2" ],
+      [ "19GPHY_flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY0], [G.U.S.GDDR_IO_END_19G_CASPHY0])", "19GPHY_flow2", "2" ],
+      [ "19GPHY_flow2", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY0], [G.U.S.GDDR_IO_END_19G_CSPHY0])", "19GPHY_flow3", "2" ],
+      [ "19GPHY_flow3", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY1], [G.U.S.GDDR_IO_END_19G_CASPHY1])", "19GPHY_flow4", "2" ],
+      [ "19GPHY_flow4", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY1], [G.U.S.GDDR_IO_END_19G_CSPHY1])", "19GPHY_flow5", "2" ],
+      [ "19GPHY_flow5", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY2], [G.U.S.GDDR_IO_END_19G_CASPHY2])", "19GPHY_flow6", "2" ],
+      [ "19GPHY_flow6", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY2], [G.U.S.GDDR_IO_END_19G_CSPHY2])", "19GPHY_flow7", "2" ],
+      [ "19GPHY_flow7", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY3], [G.U.S.GDDR_IO_END_19G_CASPHY3])", "19GPHY_flow8", "2" ],
+      [ "19GPHY_flow8", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY3], [G.U.S.GDDR_IO_END_19G_CSPHY3])", "19GPHY_flow9", "2" ],
+      [ "19GPHY_flow9", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY4], [G.U.S.GDDR_IO_END_19G_CASPHY4])", "19GPHY_flow10", "2" ],
+      [ "19GPHY_flow10", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY4], [G.U.S.GDDR_IO_END_19G_CSPHY4])", "19GPHY_flow11", "2" ],
+      [ "19GPHY_flow11", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY5], [G.U.S.GDDR_IO_END_19G_CASPHY5])", "19GPHY_flow12", "2" ],
+      [ "19GPHY_flow12", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY5], [G.U.S.GDDR_IO_END_19G_CSPHY5])", "19GPHY_flow13", "2" ],
+      [ "19GPHY_flow13", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY6], [G.U.S.GDDR_IO_END_19G_CASPHY6])", "19GPHY_flow14", "2" ],
+      [ "19GPHY_flow14", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY6], [G.U.S.GDDR_IO_END_19G_CSPHY6])", "19GPHY_flow15", "2" ],
+      [ "19GPHY_flow15", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY7], [G.U.S.GDDR_IO_END_19G_CASPHY7])", "19GPHY_flow16", "2" ],
+      [ "19GPHY_flow16", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_19G_DSPHY7], [G.U.S.GDDR_IO_END_19G_CSPHY7])", "19GPHY_flow17", "2" ],
+      
+	  [ "19GPHY_flow17", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY0", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY0", "19GPHY_flow18", "2" ],
+      [ "19GPHY_flow18", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY1", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY1", "19GPHY_flow19", "2" ],
+      [ "19GPHY_flow19", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY2", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY2", "19GPHY_flow20", "2" ],
+      [ "19GPHY_flow20", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY3", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY3", "19GPHY_flow21", "2" ],
+      [ "19GPHY_flow21", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY4", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY4", "19GPHY_flow22", "2" ],
+      [ "19GPHY_flow22", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY5", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY5", "19GPHY_flow23", "2" ],
+      [ "19GPHY_flow23", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY6", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY6", "19GPHY_flow24", "2" ],
+      [ "19GPHY_flow24", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_PHY7", "SET", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY7", "14GPHY_flow1", "2" ],
+
+
+      //Combine 14G
+      ///[ "CSPHY_flow0", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY0", "SET", "Literal", "100000", "CSPHY_flow1", "2" ],
+      [ "14GPHY_flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY0], [G.U.S.GDDR_IO_END_14G_CASPHY0])", "14GPHY_flow2", "2" ],
+      [ "14GPHY_flow2", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY0], [G.U.S.GDDR_IO_END_14G_CSPHY0])", "14GPHY_flow3", "2" ],
+      [ "14GPHY_flow3", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY1], [G.U.S.GDDR_IO_END_14G_CASPHY1])", "14GPHY_flow4", "2" ],
+      [ "14GPHY_flow4", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY1], [G.U.S.GDDR_IO_END_14G_CSPHY1])", "14GPHY_flow5", "2" ],
+      [ "14GPHY_flow5", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY2], [G.U.S.GDDR_IO_END_14G_CASPHY2])", "14GPHY_flow6", "2" ],
+      [ "14GPHY_flow6", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY2], [G.U.S.GDDR_IO_END_14G_CSPHY2])", "14GPHY_flow7", "2" ],
+      [ "14GPHY_flow7", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY3], [G.U.S.GDDR_IO_END_14G_CASPHY3])", "14GPHY_flow8", "2" ],
+      [ "14GPHY_flow8", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY3], [G.U.S.GDDR_IO_END_14G_CSPHY3])", "14GPHY_flow9", "2" ],
+      [ "14GPHY_flow9", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY4], [G.U.S.GDDR_IO_END_14G_CASPHY4])", "14GPHY_flow10", "2" ],
+      [ "14GPHY_flow10", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY4], [G.U.S.GDDR_IO_END_14G_CSPHY4])", "14GPHY_flow11", "2" ],
+      [ "14GPHY_flow11", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY5], [G.U.S.GDDR_IO_END_14G_CASPHY5])", "14GPHY_flow12", "2" ],
+      [ "14GPHY_flow12", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY5], [G.U.S.GDDR_IO_END_14G_CSPHY5])", "14GPHY_flow13", "2" ],
+      [ "14GPHY_flow13", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY6], [G.U.S.GDDR_IO_END_14G_CASPHY6])", "14GPHY_flow14", "2" ],
+      [ "14GPHY_flow14", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY6], [G.U.S.GDDR_IO_END_14G_CSPHY6])", "14GPHY_flow15", "2" ],
+      [ "14GPHY_flow15", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY7], [G.U.S.GDDR_IO_END_14G_CASPHY7])", "14GPHY_flow16", "2" ],
+      [ "14GPHY_flow16", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_14G_DSPHY7], [G.U.S.GDDR_IO_END_14G_CSPHY7])", "14GPHY_flow17", "2" ],
+      
+	  [ "14GPHY_flow17", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY0", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY0", "14GPHY_flow18", "2" ],
+      [ "14GPHY_flow18", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY1", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY1", "14GPHY_flow19", "2" ],
+      [ "14GPHY_flow19", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY2", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY2", "14GPHY_flow20", "2" ],
+      [ "14GPHY_flow20", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY3", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY3", "14GPHY_flow21", "2" ],
+      [ "14GPHY_flow21", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY4", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY4", "14GPHY_flow22", "2" ],
+      [ "14GPHY_flow22", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY5", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY5", "14GPHY_flow23", "2" ],
+      [ "14GPHY_flow23", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY6", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY6", "14GPHY_flow24", "2" ],
+      [ "14GPHY_flow24", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_PHY7", "SET", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY7", "PHY0_combine_1", "2" ],
+
+      // Combine phy, remove frequency info
+      [ "PHY0_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY0], [G.U.S.GDDR_IO_END_19G_PHY0])", "PHY0_combine_2", "2" ],
+      [ "PHY0_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY0", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY0], [G.U.S.GDDR_IO_END_14G_PHY0])", "PHY1_combine_1", "2" ],
+
+      [ "PHY1_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY1], [G.U.S.GDDR_IO_END_19G_PHY1])", "PHY1_combine_2", "2" ],
+      [ "PHY1_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY1", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY1], [G.U.S.GDDR_IO_END_14G_PHY1])", "PHY2_combine_1", "2" ],
+
+      [ "PHY2_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY2], [G.U.S.GDDR_IO_END_19G_PHY2])", "PHY2_combine_2", "2" ],
+      [ "PHY2_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY2", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY2], [G.U.S.GDDR_IO_END_14G_PHY2])", "PHY3_combine_1", "2" ],
+
+      [ "PHY3_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY3], [G.U.S.GDDR_IO_END_19G_PHY3])", "PHY3_combine_2", "2" ],
+      [ "PHY3_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY3", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY3], [G.U.S.GDDR_IO_END_14G_PHY3])", "PHY4_combine_1", "2" ],
+
+      [ "PHY4_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY4], [G.U.S.GDDR_IO_END_19G_PHY4])", "PHY4_combine_2", "2" ],
+      [ "PHY4_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY4", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY4], [G.U.S.GDDR_IO_END_14G_PHY4])", "PHY5_combine_1", "2" ],
+
+      [ "PHY5_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY5], [G.U.S.GDDR_IO_END_19G_PHY5])", "PHY5_combine_2", "2" ],
+      [ "PHY5_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY5", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY5], [G.U.S.GDDR_IO_END_14G_PHY5])", "PHY6_combine_1", "2" ],
+
+      [ "PHY6_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY6], [G.U.S.GDDR_IO_END_19G_PHY6])", "PHY6_combine_2", "2" ],
+      [ "PHY6_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY6", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY6], [G.U.S.GDDR_IO_END_14G_PHY6])", "PHY7_combine_1", "2" ],
+
+      [ "PHY7_combine_1", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_18G_PHY7], [G.U.S.GDDR_IO_END_19G_PHY7])", "PHY7_combine_2", "2" ],
+      [ "PHY7_combine_2", "String", "SharedStorage", "U.S.GDDR_IO_END_PHY7", "SET", "EXPRESSION", "OrBitWise([G.U.S.GDDR_IO_END_PHY7], [G.U.S.GDDR_IO_END_14G_PHY7])", "Final_output_logic_1", "2" ],
+
+// final token concatenate; compare pllcheck 8-bit value to 00000000	
+      [ "Final_output_logic_1", "String", "SharedStorage", "U.S.GDDR_IO_END_CH", "SET", "EXPRESSION", "[G.U.S.GDDR_IO_END_PHY0] + [G.U.S.GDDR_IO_END_PHY1] + [G.U.S.GDDR_IO_END_PHY2] + [G.U.S.GDDR_IO_END_PHY3]+ [G.U.S.GDDR_IO_END_PHY4] + [G.U.S.GDDR_IO_END_PHY5]+ [G.U.S.GDDR_IO_END_PHY6] + [G.U.S.GDDR_IO_END_PHY7]", "PLLCHECK", "2" ],
+      [ "PLLCHECK", "String", "SharedStorage", "U.S.GDDR_IO_END_CH", "==", "Literal", "00000000", "1", "3" ]
+    ]
+    },
+	//PHY Update END flow 14G
+    {
+      "TestName": "END_14G_DSPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_DSPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_DSPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_DSPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_DSPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_DSPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_DSPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_DSPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CASPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_14G_CSPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    //PHY Update END flow 19G
+    {
+      "TestName": "END_19G_DSPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_DSPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_DSPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_DSPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_DSPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_DSPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_DSPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_DSPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CASPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_19G_CSPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+	
+    //Update 18G end PHY gsds
+    {
+      "TestName": "END_18G_DSPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_DSPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_DSPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_DSPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_DSPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_DSPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_DSPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_DSPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CASPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY0",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY1",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY2",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY3",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY4",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY4", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY5",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY5", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY6",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY6", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "END_18G_CSPHY7",
+      "TestConfig": [
+        [ "flow1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY7", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+
+    //
+    {
+      "TestName": "IO_END_CH_INIT",
+      "TestConfig": [
+        [ "EXEC", "String", "SharedStorage", "U.S.GDDR_IO_END_CH", "SET", "Literal", "0", "RESETDS18GPHY0", "2" ],
+        //INIT_END_18G_DSPHY0~7
+        [ "RESETDS18GPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY0", "SET", "Literal", "0", "RESETDS18GPHY1", "2" ],
+        [ "RESETDS18GPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY1", "SET", "Literal", "0", "RESETDS18GPHY2", "2" ],
+        [ "RESETDS18GPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY2", "SET", "Literal", "0", "RESETDS18GPHY3", "2" ],
+        [ "RESETDS18GPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY3", "SET", "Literal", "0", "RESETDS18GPHY4", "2" ],
+        [ "RESETDS18GPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY4", "SET", "Literal", "0", "RESETDS18GPHY5", "2" ],
+        [ "RESETDS18GPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY5", "SET", "Literal", "0", "RESETDS18GPHY6", "2" ],
+        [ "RESETDS18GPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY6", "SET", "Literal", "0", "RESETDS18GPHY7", "2" ],
+        [ "RESETDS18GPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_DSPHY7", "SET", "Literal", "0", "RESETCAS18GPHY0", "2" ],
+        //INIT_END_18G_CASPHY0~7
+        [ "RESETCAS18GPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY0", "SET", "Literal", "0", "RESETCAS18GPHY1", "2" ],
+        [ "RESETCAS18GPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY1", "SET", "Literal", "0", "RESETCAS18GPHY2", "2" ],
+        [ "RESETCAS18GPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY2", "SET", "Literal", "0", "RESETCAS18GPHY3", "2" ],
+        [ "RESETCAS18GPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY3", "SET", "Literal", "0", "RESETCAS18GPHY4", "2" ],
+        [ "RESETCAS18GPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY4", "SET", "Literal", "0", "RESETCAS18GPHY5", "2" ],
+        [ "RESETCAS18GPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY5", "SET", "Literal", "0", "RESETCAS18GPHY6", "2" ],
+        [ "RESETCAS18GPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY6", "SET", "Literal", "0", "RESETCAS18GPHY7", "2" ],
+        [ "RESETCAS18GPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CASPHY7", "SET", "Literal", "0", "RESETCS18GPHY0", "2" ],
+        //INIT_END_18G_CSPHY0~7
+        [ "RESETCS18GPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY0", "SET", "Literal", "0", "RESETCS18GPHY1", "2" ],
+        [ "RESETCS18GPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY1", "SET", "Literal", "0", "RESETCS18GPHY2", "2" ],
+        [ "RESETCS18GPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY2", "SET", "Literal", "0", "RESETCS18GPHY3", "2" ],
+        [ "RESETCS18GPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY3", "SET", "Literal", "0", "RESETCS18GPHY4", "2" ],
+        [ "RESETCS18GPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY4", "SET", "Literal", "0", "RESETCS18GPHY5", "2" ],
+        [ "RESETCS18GPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY5", "SET", "Literal", "0", "RESETCS18GPHY6", "2" ],
+        [ "RESETCS18GPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY6", "SET", "Literal", "0", "RESETCS18GPHY7", "2" ],
+        [ "RESETCS18GPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_18G_CSPHY7", "SET", "Literal", "0", "RESETDS19GPHY0", "2" ],
+        //INIT_END_19G_DSPHY0~7
+        [ "RESETDS19GPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY0", "SET", "Literal", "0", "RESETDS19GPHY1", "2" ],
+        [ "RESETDS19GPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY1", "SET", "Literal", "0", "RESETDS19GPHY2", "2" ],
+        [ "RESETDS19GPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY2", "SET", "Literal", "0", "RESETDS19GPHY3", "2" ],
+        [ "RESETDS19GPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY3", "SET", "Literal", "0", "RESETDS19GPHY4", "2" ],
+        [ "RESETDS19GPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY4", "SET", "Literal", "0", "RESETDS19GPHY5", "2" ],
+        [ "RESETDS19GPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY5", "SET", "Literal", "0", "RESETDS19GPHY6", "2" ],
+        [ "RESETDS19GPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY6", "SET", "Literal", "0", "RESETDS19GPHY7", "2" ],
+        [ "RESETDS19GPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_DSPHY7", "SET", "Literal", "0", "RESETCAS19GPHY0", "2" ],
+		
+        //INIT_END_19G_CASPHY0~7
+        [ "RESETCAS19GPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY0", "SET", "Literal", "0", "RESETCAS19GPHY1", "2" ],
+        [ "RESETCAS19GPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY1", "SET", "Literal", "0", "RESETCAS19GPHY2", "2" ],
+        [ "RESETCAS19GPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY2", "SET", "Literal", "0", "RESETCAS19GPHY3", "2" ],
+        [ "RESETCAS19GPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY3", "SET", "Literal", "0", "RESETCAS19GPHY4", "2" ],
+        [ "RESETCAS19GPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY4", "SET", "Literal", "0", "RESETCAS19GPHY5", "2" ],
+        [ "RESETCAS19GPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY5", "SET", "Literal", "0", "RESETCAS19GPHY6", "2" ],
+        [ "RESETCAS19GPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY6", "SET", "Literal", "0", "RESETCAS19GPHY7", "2" ],
+        [ "RESETCAS19GPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CASPHY7", "SET", "Literal", "0", "RESETCS19GPHY0", "2" ],
+		
+        //INIT_END_19G_CSPHY0~7
+        [ "RESETCS19GPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY0", "SET", "Literal", "0", "RESETCS19GPHY1", "2" ],
+        [ "RESETCS19GPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY1", "SET", "Literal", "0", "RESETCS19GPHY2", "2" ],
+        [ "RESETCS19GPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY2", "SET", "Literal", "0", "RESETCS19GPHY3", "2" ],
+        [ "RESETCS19GPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY3", "SET", "Literal", "0", "RESETCS19GPHY4", "2" ],
+        [ "RESETCS19GPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY4", "SET", "Literal", "0", "RESETCS19GPHY5", "2" ],
+        [ "RESETCS19GPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY5", "SET", "Literal", "0", "RESETCS19GPHY6", "2" ],
+        [ "RESETCS19GPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY6", "SET", "Literal", "0", "RESETCS19GPHY7", "2" ],
+        [ "RESETCS19GPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_19G_CSPHY7", "SET", "Literal", "0", "RESET14GDSPHY0", "2" ],
+		//init END_14G_DSPHY0~7
+        [ "RESET14GDSPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY0", "SET", "Literal", "0", "RESET14GDSPHY1", "2" ],
+        [ "RESET14GDSPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY1", "SET", "Literal", "0", "RESET14GDSPHY2", "2" ],
+        [ "RESET14GDSPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY2", "SET", "Literal", "0", "RESET14GDSPHY3", "2" ],
+        [ "RESET14GDSPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY3", "SET", "Literal", "0", "RESET14GDSPHY4", "2" ],
+        [ "RESET14GDSPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY4", "SET", "Literal", "0", "RESET14GDSPHY5", "2" ],
+        [ "RESET14GDSPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY5", "SET", "Literal", "0", "RESET14GDSPHY6", "2" ],
+        [ "RESET14GDSPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY6", "SET", "Literal", "0", "RESET14GDSPHY7", "2" ],
+        [ "RESET14GDSPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_DSPHY7", "SET", "Literal", "0", "RESET14GCASPHY0", "2" ],
+        //init END_14G_CASPHY0~7
+        [ "RESET14GCASPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY0", "SET", "Literal", "0", "RESET14GCASPHY1", "2" ],
+        [ "RESET14GCASPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY1", "SET", "Literal", "0", "RESET14GCASPHY2", "2" ],
+        [ "RESET14GCASPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY2", "SET", "Literal", "0", "RESET14GCASPHY3", "2" ],
+        [ "RESET14GCASPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY3", "SET", "Literal", "0", "RESET14GCASPHY4", "2" ],
+        [ "RESET14GCASPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY4", "SET", "Literal", "0", "RESET14GCASPHY5", "2" ],
+        [ "RESET14GCASPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY5", "SET", "Literal", "0", "RESET14GCASPHY6", "2" ],
+        [ "RESET14GCASPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY6", "SET", "Literal", "0", "RESET14GCASPHY7", "2" ],
+        [ "RESET14GCASPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CASPHY7", "SET", "Literal", "0", "RESET14GCSPHY0", "2" ],
+		
+        //init END_14G_CSPHY0~7
+        [ "RESET14GCSPHY0", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY0", "SET", "Literal", "0", "RESET14GCSPHY1", "2" ],
+        [ "RESET14GCSPHY1", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY1", "SET", "Literal", "0", "RESET14GCSPHY2", "2" ],
+        [ "RESET14GCSPHY2", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY2", "SET", "Literal", "0", "RESET14GCSPHY3", "2" ],
+        [ "RESET14GCSPHY3", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY3", "SET", "Literal", "0", "RESET14GCSPHY4", "2" ],
+        [ "RESET14GCSPHY4", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY4", "SET", "Literal", "0", "RESET14GCSPHY5", "2" ],
+        [ "RESET14GCSPHY5", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY5", "SET", "Literal", "0", "RESET14GCSPHY6", "2" ],
+        [ "RESET14GCSPHY6", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY6", "SET", "Literal", "0", "RESET14GCSPHY7", "2" ],
+        [ "RESET14GCSPHY7", "String", "SharedStorage", "U.S.GDDR_IO_END_14G_CSPHY7", "SET", "Literal", "0", "1", "2" ]
+      ]
+    }
+  ]
+}

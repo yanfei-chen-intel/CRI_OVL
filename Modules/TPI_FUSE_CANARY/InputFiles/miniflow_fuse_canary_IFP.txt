@@ -1,0 +1,65 @@
+################################################################################
+#   Filename: miniflow_fuse.txt
+#-------------------------------------------------------------------------------
+#    Purpose: Canary Fuse Read Mini Flow
+#-------------------------------------------------------------------------------
+# Created by: Ojha Nayani
+#       Date: 26-June-2020 Rev0
+
+################################################################################
+
+START_FUSE_BURN_FLOW : R_CANARY_I8 : miniflow_canary_burn_i8
+	
+	#-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	#TestName				: TestType		: PrimaryArg						: SecondaryArg								: OnTrue					: OnFalse
+	#-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	
+	##### Check if production, operation=6051 Otherwise skip canary fusing##### 
+    Check_Standing_Die		: CUSTOM		: intro_method_glb					: intro_method_val_sd						: 2							: CheckF5
+	CheckF5					: CUSTOM		: intro_method_glb					: intro_method_val_eng						: 2							: CheckF3
+    CheckF3         		: CUSTOM		: intro_method_glb					: intro_method_val_prod						: Check_Operation			: 2
+    Check_Operation			: CUSTOM		: operation_glb						: operation_val_prod						: Write_Canary				: 2	
+	
+	
+	#####Check Canary bits#####
+	Write_Canary			: MASK			: maskv_prog_f_pgm_canary_i8 		: *											: 1							: 7                                                                                         
+
+END_FUSE_BURN_FLOW
+
+#Port Definitions
+# 1 - Pass - Canary Programmed
+# 2 - Fail - Not Production or Operation not 6051 
+# 7 - Fail - Canary Programming Fail
+
+
+################################################################################
+################################################################################
+
+
+############### FUSE BURN PATTERN SETUP
+
+
+START_FUSE_BURN_PAT_SET:                  R_CANARY_I8:     FuseBurnPatternSetup_R_CANARY_I8      
+	#-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	#S. No.	: Pattern				: Fuse Group	: Fuse Data Label		: Enable_Label		: Offset	: Reverse String	: Pattern_Modify_Mode	: Pattern Operand/Pin
+	#-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    ALLOW_EMPTY_ENABLE_LABEL		: TRUE  
+	
+	LINE1	: *Fuse_JtagManual_TSMC_Canary_Prog*: * 	: Step_939_JTAG_MANUAL_WR_DATA_BIT0  : - : 0	: y:  PIN				:  0,1   
+
+
+END_FUSE_BURN_PAT_SET 
+
+###############################################################################################
+
+############### FUSE BURN PATTERN SETUP
+# OPEN - GAP SIZE, RATIO
+# To be revisited
+
+START_FUSE_BURN_BLOCKS_MOD
+
+	#Register:                								DATA_BLOCK_SIZE:              GAP_SIZE:                RATIO:      
+	
+	R_CANARY_I8:                   						1:                            423:                      1    				#change?
+	
+END_FUSE_BURN_BLOCKS_MOD  

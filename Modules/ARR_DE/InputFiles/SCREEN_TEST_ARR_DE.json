@@ -1,0 +1,36 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName":"ResetPacreGSDS",
+			"TestConfig": [
+		["Test01","String","SharedStorage","G.U.S.DE_ARR_SKU_GROUP","SET","LITERAL","POR","Test02","2" ],
+        ["Test02","String","SharedStorage","G.U.S.DE_ARR_VMIN_REPAIR","SET","LITERAL","FALSE","Test03","2" ],
+        ["Test03","String","SharedStorage","G.U.S.DE_ARR_DISABLED_EU","SET","LITERAL","NOEU","Test04","2" ],
+        ["Test04","String","SharedStorage","G.U.S.DE_ARR_FEID","SET","LITERAL","NOEID","Test05","2" ],
+        ["Test05","String","SharedStorage","G.U.S.DE_ARR_FRG","SET","LITERAL","NORG","Test06","2" ],
+        ["Test06","Double","SharedStorage","G.U.D.DE_ARR_VOLTAGE","SET","LITERAL","0.0","Test07","2" ],
+        ["Test07","String","SharedStorage","G.U.S.DE_ARR_REPAIR","SET","LITERAL","NOFUSE","1","2" ]
+			]
+		},
+		{
+			"TestName":"ResetMiscGSDS",
+			"TestConfig": [
+		["Test01","String","SharedStorage","G.U.S.DE_ARR_SKU_BEGIN","SET","LITERAL","NA","Test02","2" ],
+        ["Test02","String","SharedStorage","G.U.S.DE_ARR_SKU_PREHVQK","SET","LITERAL","NA","Test03","2" ],
+        ["Test03","String","SharedStorage","G.U.S.DE_ARR_SKU_POSTHVQK","SET","LITERAL","NA","Test04","2" ],
+        ["Test04","String","SharedStorage","G.U.S.DE_ARR_SKU_END","SET","LITERAL","NA","Test05","2" ],
+        ["Test05","Double","SharedStorage","G.U.D.VMIN_DE_ARR_FASTRASTER_FAIL_CHECK","SET","LITERAL","0.0","Test06","2" ],
+        ["Test06","String","SharedStorage","G.U.S.DE_REPAIR_DIRECT","SET","LITERAL","NA","Test07","2" ],
+        ["Test07","String","SharedStorage","G.U.S.DFF_SDER","SET","LITERAL","NA","1","2" ]
+			]
+		},
+		{
+			"TestName":"DFTVminCheckB4VminRepair",
+			"TestConfig": [
+        ["Test01","String","SharedStorage","G.U.S.DE_ARR_REPAIR_HARD_DEFECT","SET","SharedStorage","U.S.DE_ARR_REPAIR","Test02","3" ],
+        ["Test02","Double","SharedStorage","G.U.D.VMIN_DE_ARR_FASTRASTER_FAIL_CHECK","<","LITERAL","0.20","2","Test03" ],
+        ["Test03","Double","SharedStorage","G.U.D.VMIN_DE_ARR_FASTRASTER_FAIL_CHECK","<","LITERAL","0.67","1","2" ]
+			]
+		}
+	]
+}		

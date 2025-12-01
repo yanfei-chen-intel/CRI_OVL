@@ -1,0 +1,36 @@
+
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "HDMI_PREDR_1P65G",
+      "TestConfig": [
+        [ "Set_1P65G", "String", "SharedStorage", "U.S.HDMI_PREDR_1P65G", "SET", "Literal", "10", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "HDMI_PREDR_12G",
+      "TestConfig": [
+        [ "Set_12G", "String", "SharedStorage", "U.S.HDMI_PREDR_12G", "SET", "Literal", "01", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "HDMI_Combine",
+      "TestConfig": [
+        [ "Combine_PHY_result", "String", "SharedStorage", "U.S.HDMI_PHY_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.HDMI_PREDR_1P65G], [G.U.S.HDMI_PREDR_12G])", "Print_PHY_result", "2" ],
+        [ "Print_PHY_result", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _HDMI_PHY_result --body_type strgval --body_data G.U.S.HDMI_PHY_result')", "Check_HDMI_PHY", "2" ],
+        [ "Check_HDMI_PHY", "String", "SharedStorage", "U.S.HDMI_PHY_result", "==", "Literal", "00", "SET_HDMI_0", "SET_HDMI_1" ],
+        [ "SET_HDMI_0", "String", "SharedStorage", "U.S.HDMI_SIO", "SET", "Literal", "0", "Print_COMB_HDMI", "2" ],
+        [ "SET_HDMI_1", "String", "SharedStorage", "U.S.HDMI_SIO", "SET", "Literal", "1", "Print_COMB_HDMI", "2" ],
+        [ "Print_COMB_HDMI", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _COMB_HDMI --body_type strgval --body_data G.U.S.HDMI_SIO')", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "HDMI_INIT",
+      "TestConfig": [
+        [ "EXEC", "String", "SharedStorage", "U.S.HDMI_SIO", "SET", "Literal", "0", "Reset_1P65G", "2" ],
+        [ "Reset_1P65G", "String", "SharedStorage", "U.S.HDMI_PREDR_1P65G", "SET", "Literal", "00", "Reset_12G", "2" ],
+        [ "Reset_12G", "String", "SharedStorage", "U.S.HDMI_PREDR_12G", "SET", "Literal", "00", "1", "2" ]
+      ]
+    }
+  ]
+}

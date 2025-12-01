@@ -1,0 +1,10 @@
+Pin,Field,Size,LowLimit,HighLimit,ExpectedData,Function,ItuffToken,ExitPort,ItuffDescriptor
+TDO,DDET0_DATOUT_PLO,0,,,,CtvDecoderExpression(--token=G.U.D.DDET0_CAL_1P00_PWPLO --expression=ToString(ToDouble({G.U.D.DDET0_CAL_1P00_PWPLO}))),,2,
+TDO,DDET1_DATOUT_PLO,0,,,,CtvDecoderExpression(--token=G.U.D.DDET1_CAL_1P00_PWPLO --expression=ToString(ToDouble({G.U.D.DDET1_CAL_1P00_PWPLO}))),,2,
+TDO,DDET0_DATOUT,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.D.DDET0_CAL --value=[DDET0_DATOUT] --sharedstoragesuffix=PWPHI --testnameelement=10),DDET0|DDET1|CALA2D_2GHZ_PRD2,2,
+TDO,DDET1_DATOUT,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.D.DDET1_CAL --value=[DDET1_DATOUT] --sharedstoragesuffix=PWPHI --testnameelement=10),DDET0|DDET1|CALA2D_2GHZ_PRD2,2,
+TDO,RAW_DDET0_INTERPOL_PHI,0,,,,CtvDecoderExpression(--token=G.U.D.DDET0_CAL --expression=ToString(ToDouble((({G.U.D.DDET0_CAL_1P00_PWPHI}-[DDET0_DATOUT_PLO])/(1500-500))*(2000-500)+[DDET0_DATOUT_PLO]))),DDET0|DDET1|CALA2D_FINAL,2,DDDA2DPHIV4
+TDO,RAW_DDET1_INTERPOL_PHI,0,,,,CtvDecoderExpression(--token=G.U.D.DDET1_CAL --expression=ToString(ToDouble((({G.U.D.DDET1_CAL_1P00_PWPHI}-[DDET1_DATOUT_PLO])/(1500-500))*(2000-500)+[DDET1_DATOUT_PLO]))),DDET0|DDET1|CALA2D_FINAL,2,DDDA2DPHIV4
+TDO,DDET0_CALA2D_DIV64,0,,,,CtvDecoderExpression(--token=G.U.D.CAL_A2D --expression=ToString(ToDouble([DDET0_DATOUT]/64))),DDET0|DDET1|CALA2D_2GHZ_PRD2,2,
+TDO,DDET0_INTERPOL,0,,,,CtvDecoderExpression(--token=G.U.D.CAL_A2D --expression=ToString(ToDouble((({G.U.D.CAL_A2D}-{G.U.D.CAL_A2D_1P00_PWPLO})/(1500-500))*(2000-500)+{G.U.D.CAL_A2D_1P00_PWPLO}))),,2,
+TDO,DDET0_CALA2D,0,,,,CtvDecoderWriteSharedStorage(--token=G.U.D.CAL_A2D --value=[DDET0_INTERPOL] --sharedstoragesuffix=PWPHI --testnameelement=10),DDET0|DDET1|CALA2D_FINAL,2,DDDA2DPHIV4

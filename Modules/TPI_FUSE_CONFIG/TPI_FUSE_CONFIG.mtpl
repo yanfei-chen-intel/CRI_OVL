@@ -1,0 +1,174 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_FUSE_CONFIG;
+
+Import "TPI_FUSE_CONFIG.usrv";
+
+# Test Counter Definition
+
+Counters
+{
+	n31010000_fail_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF_0,
+	n31010001_fail_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF_0,
+	n31020004_fail_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF_0,
+	n31020005_fail_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF_0,
+	p31010011_pass_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF_1,
+	p31010013_pass_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF_1,
+	p31020001_pass_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF_1,
+	p31020003_pass_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF_1
+} # End of Test Counter Definition
+
+CSharpTest PrimePatConfigTestMethod FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF
+{
+	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "/FUSECFG_GPU_PatConfigSetpoints.json";
+	SetPoint = "FUSECFG_INIT_DF_ALL_CPU0";
+	RegEx = TPI_FUSE_CONFIG.HTD_PAT;
+}
+
+CSharpTest PrimePatConfigTestMethod FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF
+{
+	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "/FUSECFG_GPU_PatConfigSetpoints.json";
+	SetPoint = "FUSECFG_INIT_VF_ALL_CPU0";
+	RegEx = TPI_FUSE_CONFIG.HTD_PAT;
+}
+
+CSharpTest PrimePatConfigTestMethod FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF
+{
+	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "/FUSECFG_GPU_PatConfigSetpoints.json";
+	SetPoint = "FUSECFG_INIT_DF_ALL_CPU0";
+	RegEx = TPI_FUSE_CONFIG.HTD_PAT;
+	BypassPort = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF
+{
+	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "/FUSECFG_GPU_PatConfigSetpoints.json";
+	SetPoint = "FUSECFG_INIT_VF_ALL_CPU0";
+	RegEx = TPI_FUSE_CONFIG.HTD_PAT;
+	BypassPort = 1;
+}
+
+Flow TPI_FUSE_CONFIG_INIT @INIT
+{
+	FlowItem FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310069_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310035_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CONFIG::n31010000_fail_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF_0;
+			SetBin b31010000_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_CONFIG::p31010011_pass_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_DF_1;
+			GoTo FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF;
+		}
+	}
+	
+	FlowItem FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310070_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310036_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CONFIG::n31010001_fail_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF_0;
+			SetBin b31010001_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_CONFIG::p31010013_pass_FUSE_GT_FUSECONFIG_K_INIT_X_X_X_X_GPU_VF_1;
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_FUSE_CONFIG_START @START @SDTSTART
+{
+	FlowItem FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310075_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310041_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CONFIG::n31020004_fail_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF_0;
+			SetBin b31020004_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_CONFIG::p31020001_pass_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_DF_1;
+			GoTo FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF;
+		}
+	}
+	
+	FlowItem FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310076_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310042_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CONFIG::n31020005_fail_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF_0;
+			SetBin b31020005_fail_TPI_FUSE_CONFIG_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_CONFIG::p31020003_pass_FUSE_GT_FUSECONFIG_K_START_X_X_X_X_GPU_VF_1;
+			Return 1;
+		}
+	}
+}

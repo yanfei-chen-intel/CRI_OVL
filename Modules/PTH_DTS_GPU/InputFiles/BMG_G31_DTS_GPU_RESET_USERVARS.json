@@ -1,0 +1,32 @@
+/*=======================================================================================================================================
+Exec tags , ParamA-type , ParamA-name , Operation , ParamB-type , ParamB-name , Pass result , Fail result 
+ParamA-type, ParamB-type supports String, Integer, Double, Literal (only Param-B type)
+ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (only ParamB-name) //operation supported <,>,<=,>=,==,!=,SET
+=======================================================================================================================================*/
+
+/*############################################
+# 1. Upload VREFLDO Trim					
+# 2. Upload DFFCHECK for Thermal Diode   	
+# 3. Clear UserVar  						
+############################################*/
+
+/*################################################################
+# Set TDAU SOT VARIABLE to GSDS DFFCHECK format from DBL to STR Test1
+# Reinitialize the uservar to -99 for next unit testing Test2 & Test3       
+#################################################################*/
+
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "reset_uservar",
+      "TestConfig": [
+		[ "Test1", "Double", "UserVar", 		"PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C", 	"SET", "Literal", "-99", 										"Test2", 	"2" ],
+		[ "Test2", "Double", "UserVar", 		"PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA1_C", 	"SET", "Literal", "-99", 										"Test3", 	"2" ],
+		[ "Test3", "Double", "UserVar", 		"PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA2_C", 	"SET", "Literal", "-99", 										"Test4", 	"2" ],
+		[ "Test4", "Double", "UserVar", 		"PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA_C", 	"SET", "Literal", "-99", 										"Test5", 	"2" ],
+        [ "Test5", "Double", "UserVar", 		"PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA1_C", 	"SET", "Literal", "-99", 										"Test6", 	"2" ],
+        [ "Test6", "Double", "UserVar", 		"PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA2_C", 	"SET", "Literal", "-99", 										"1", 		"2" ]
+      ]
+    }
+  ]
+}

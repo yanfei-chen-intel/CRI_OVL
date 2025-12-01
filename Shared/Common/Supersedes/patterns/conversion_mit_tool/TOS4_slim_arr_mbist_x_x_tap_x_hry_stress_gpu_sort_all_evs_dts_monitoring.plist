@@ -1,0 +1,102 @@
+Version 6.0;
+# Plist ID : 27d042e75a1859da74bb2d8b86825eccd9bfc7b9
+# pcar_file: /p/pde/tvpv/bmg/plists/siowench/centralpat_centralcf/24Mar2025_070907/bmg_g31_gpu_evs_dts.pcar3
+# Array stress sort dts plist
+
+PList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list {
+    Pat d0219807B0223278F_Pw_Q0R2000_EQ0P0a0aC093N_Has_Q00Q0Xt_Lmenm1t0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_BMG_DTS_MAXCNT_all;
+} # End of BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list
+
+PList reset_bmg31_ph2_mbist_evs_dts_list {
+    Pat BMG_pre_B9999991_E_C3N_Lmo230Kdxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Marr_EQ0P_hdmt2_hvm_0;
+} # End of reset_bmg31_ph2_mbist_evs_dts_list
+
+PList reset_bmg31_ph2_pcie_mbist_evs_dts_list {
+    Pat BMG_pre_B9999991_E_C3N_Lmo230Kdxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Marr_EQ0P_hdmt2_hvm_0;
+} # End of reset_bmg31_ph2_pcie_mbist_evs_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_socp_ssa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    Pat g0209100B0210380F_9C_Q0R0900_EQ0P0a0aC093N_Has_Q00Q0Xt_Lmonm230K00_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_mb_socp_bp122__a_ssa_wr01_x_x_ret;
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_socp_ssa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_socp_ssa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_socp_lsa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    Pat g0209074B0212472F_CH_Q0R0900_EQ0P0a0aC093N_Has_Q00Q0Xt_Lmonm230K00_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_mb_socp_bp128__a_lsa_wr01_x_x_ret;
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_socp_lsa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_lsa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_socp_lsa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_lsa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_lsa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_socp_ssa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_pcie_mbist_evs_dts_list;
+    Pat g0208990B0210195F_EF_Q0R0900_EQ0P0a0aC093N_Has_Q00Q0Xt_Lmonm230K00_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_mb_socp_bp103__a_ssa_wr01_x_x_ret;
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_socp_ssa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_ssa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_pcie_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_socp_ssa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_ssa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_socp_lsa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_pcie_mbist_evs_dts_list;
+    Pat g0198801B0222804F_QJ_Q0R0900_EQ0P0a0aC093N_Has_Q00Q0Xt_Lmonm230K00_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_mb_trigger1_cltap;
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_socp_lsa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_lsa_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_pcie_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_socp_lsa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_lsa_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_pcie_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_lsa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_ssa_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_pcie_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_nonpcie_merged_socp_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    Pat g0209100B0210380F_9C_Q0R0900_EQ0P0a0aC093N_Has_Q00Q0Xt_Lmonm230K00_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_mb_socp_bp122__a_ssa_wr01_x_x_ret;
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_nonpcie_merged_socp_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_merged_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_nonpcie_merged_socp_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_merged_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_lsa_nonpcie_nobp66_socp_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    Pat g0209100B0210380F_9C_Q0R0900_EQ0P0a0aC093N_Has_Q00Q0Xt_Lmonm230K00_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_mb_socp_bp122__a_ssa_wr01_x_x_ret;
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_lsa_nonpcie_nobp66_socp_perbistportallsteps_dts_list
+
+PList arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_lsa_nonpcie_nobp66_merged_perbistportallsteps_dts_list {
+    PreExecRefPList reset_bmg31_ph2_mbist_evs_dts_list;
+    RefPList arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_lsa_nonpcie_nobp66_socp_perbistportallsteps_dts_list [SkipPrePListExec] [SkipPostPListExec];
+    PostExecRefPList BMG_DTS_MAXCNT_ALL_PH2_MBIST_EVS_list;
+} # End of arr_mbist_x_x_tap_x_hry_stress_all_evs_ssa_lsa_nonpcie_nobp66_merged_perbistportallsteps_dts_list

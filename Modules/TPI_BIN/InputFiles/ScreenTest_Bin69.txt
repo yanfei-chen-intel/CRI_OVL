@@ -1,0 +1,12 @@
+START_SCREEN:b69val
+
+#RunOn:TestName :DataType :ParamType :Param1                     :Operation       :ParamType       :Param2     :TmpStore    :OnTrue      :OnFalse
+
+####
+# Checks for b69 at beginning of BEGIN subflow and fails if die set to any other bin
+####
+
+EXEC: GetBin 	    :     -     : FUNCTION  	: GETCURRENTBINSET()		  :  -       :    -           : -     	 : - 	  	: CheckB69      : 2
+EXEC: CheckB69 		: INTEGER   : CUSTOM     	: BIN_TOS_HARD		          : ==       : LITERAL        : 69       : -      	: 1    	        : 2
+
+END_SCREEN

@@ -1,0 +1,199 @@
+##############################################################################################################################################
+### HDMT Location Set Standard   		  											###   
+### Owner: Quek, Joo Chin                 												###
+### Class Platform: HDMT                  												###
+### Sort Platform: CMT                    												###
+###                                       												###
+### Change Description	                  												###  
+### Revision 1: Standard (3/23/2016)	  												### 
+### Revision 2: Add in CH_BI_HVM (8/4/2016)	  	  										### 
+### Revision 3: Add in CH_ORM_HVM (10/18/2016)	  											### 
+### 		  : Add in CH_ORM_RV 		  	  	    									###
+### 	      : Add in CH_BI_RV 	        											###
+### 		  :	Add in QH_SQA_HVM, QH_SQA_RV   											###
+###			  :	Add in CC_EXT1_HVM, CC_EXT1_RV 										###
+### Revision 4: Add in CC_CSO_HVM, CC_CSO_RV (1/11/2017)										### 
+### Revision 5: Enabling SDX location (5/31/2017)											### 
+### Revision 6: Pairing with which socket file (8/3/2017)										### 
+### Revision 7: Add engineering fusing location 9993 (10/24/2017)									### 
+### 	      : Replace 129844 with 129869 as SDS Corr Location (11/16/2017)								### 
+### Revision 8: Add HOP Wafer Sort location 7180 (3/6/2018)										###
+### 	      : Remove FUSE_HVM from ALL_CLASS_HVM (3/6/2018)										### 
+### 	      : Remove FUSE_ENG from ALL_CLASS_ENG (3/6/2018)										###
+### 	      : Add ALL_HOP_HVM and ALL_HOP (3/6/2018)						    					### 
+### 	      : Add FUSE and ALL_HOP into ALL (3/6/2018)										### 	
+### Revision 9: Add HOP Wafer Sort location 7609/7610/7611 into ALL_HOP(3/29/2018)	 						###			
+###	          : Add HOP Wafer Sort location 7609/7610/7611 ALL_HOP_ENG (3/29/2018)      						###
+###	          : Add ALL_HOP_HVM into ALL_SORT_HVM (3/29/2018)      									###
+###	          : Add ALL_HOP_ENG into ALL_SORT_ENG (3/29/2018)        								###
+### Revision 10: Add BI stressed test locations 6731-6735 into BI_ST_HVM(6/28/2018)     						###			
+###	           : Add QA Hot Q&R test locations 6156/6159/6169 into QH_HVM(6/28/2018)    						###
+###	           : Add Fused unit class testing locations 6203/6204 into FH_ENG/FC_ENG(6/28/2018)      				###
+### Revision 11: Remove 6089 unused location (7/25/2018)		    	        						###
+### Revision 12: Add in RC Room RV 5165 location (10/23/2018)		    	        						###
+### 	       : Add in ALL_SDS_RV/ALL_SDT_RV location set (10/23/2018)		    	        					###
+### Revision 13: Add 5980 into QH_RV(4/9/2019) 												###	
+###            : Add FH_ENG/FC_ENG into CHOT/CCOLD/ALL_CLASS_ENG/RV/ALL_CLASS_RV (4/9/2019)						###
+### Revision 14: SDM Support (5/13/2020)		    	        									###
+##############################################################################################################################################
+#########################################################
+#           Class HDMT Testing Location Set             #
+#########################################################
+#Raw Class HVM Testing#
+#Raw Class Reject Validation Testing#
+#PBIC Class Hot HVM Testing#
+#PBIC Class Hot Reject Validation Testing#
+#PBIC Class Hot Engineering Testing#
+#QA Hot HVM Testing#
+#QA Hot Reject Validation Testing#
+#FC Class Cold HVM Testing#
+#FC Class Cold Reject Validation Testing#
+#FC Class Cold Engineering Testing#
+#QA Cold HVM Testing#
+#QA Cold Reject Validation Testing#
+#QA Room HVM Testing#
+#QA Room Reject Validation Testing#
+#Standalone HDMT Offline HVM Fusing#
+#Standalone HDMT Offline Engineering Fusing#
+#Standalone HDMT Burn In HVM Testing#
+#ADPM# 
+#DEMIX# 
+##Specialized Location Set##
+#########################################################
+#            Sort CMT Testing Location Set              #
+#########################################################
+#Sort Cold HVM Testing#
+#Sort Cold Correlation Testing#
+#Sort Cold QRE Testing#
+#Sort Cold Engineering Testing#
+#Sort Hot HVM Testing#
+#Sort Hot Correlation Testing#
+#########################################################
+#            SDS Testing Location Set              #
+#########################################################
+#########################################################
+#            SDT Testing Location Set              #
+#########################################################
+#############################################################################################
+#            HDMT on Prober (HOP) Wafer Sort Testing Location Set              #
+#############################################################################################
+#########################################################
+#            SDM Testing Location Set              #
+#########################################################
+#########################################################
+#      			Combo Section			#
+#########################################################
+###################
+#      CLASS	  #
+###################
+#By HVM/RV#
+#By Testing Condition + Temperature#
+#By Testing Condition#
+#By Temperature#
+#By Platform#
+#By Reject Validation#
+###################
+#      SORT	      #
+###################
+#By Temperature#
+#By Platform#
+Version 1.0;
+
+UserVars LocationSets
+{ 
+   Const String RCHOT = "[6163],[6167]";
+   Const String RCCOLD = "[6164]";
+   Const String RCROOM = "[6165],[6166]";
+   Const String RCRVHOT = "[5163]";
+   Const String RCRVCOLD = "[5164]";
+   Const String RCRVROOM = "[5166],[5167],[5165]";
+   Const String CH_UPS1_HVM = "[6262]";
+   Const String CH_UPS2_HVM = "[6267]";
+   Const String CH_BI_HVM = "[6262],[6263]";
+   Const String CH_ORM_HVM = "[6269],[6270]";
+   Const String CH_HVM = "[6262],[6263],[6264],[6265],[6266],[6267],[6268],[6269],[6270]";
+   Const String CH_UPS1_RV = "[5262]";
+   Const String CH_UPS2_RV = "[5267]";
+   Const String CH_BI_RV = "[5262],[5263]";
+   Const String CH_ORM_RV = "[5269],[5270]";
+   Const String CH_RV = "[5262],[5263],[5264],[5265],[5266],[5267],[5268],[5269],[5270]";
+   Const String FH_ENG = "[6203]";
+   Const String QH_SQA_HVM = "[6260]";
+   Const String QH_HVM = "[6208],[6242],[6245],[6257],[6260],[6156],[6159],[6169]";
+   Const String QH_SQA_RV = "[5260]";
+   Const String QH_RV = "[5208],[5242],[5245],[5257],[5260],[5980]";
+   Const String CC_EXT1_HVM = "[6214]";
+   Const String CC_CSO_HVM = "[6215],[6216],[6217]";
+   Const String CC_HVM = "[6212],[6213],[6214],[6215],[6216],[6217]";
+   Const String CC_EXT1_RV = "[5214]";
+   Const String CC_CSO_RV = "[5215],[5216],[5217]";
+   Const String CC_RV = "[5212],[5213],[5214],[5215],[5216],[5217]";
+   Const String FC_ENG = "[6204]";
+   Const String QC_HVM = "[6207],[6243],[6258]";
+   Const String QC_RV = "[5207],[5243],[5254],[5258]";
+   Const String QR_HVM = "[6244],[6259]";
+   Const String QR_RV = "[5244],[5255],[5259]";
+   Const String FUSE_HVM = "[6197]";
+   Const String FUSE_ENG = "[9993]";
+   Const String BI_HVM = "[6632]";
+   Const String ADPM = "[5207],[5208],[6207],[6208]";
+   Const String DEMIX = "[6289],[6299]";
+   Const String RC_S1 = "[6163],[6167],[5163],[5167]";
+   Const String RC_S2 = "[6164],[6165],[6166],[5164],[5165],[5166]";
+   Const String PBIC_DAB = "[6261],[6262],[6193],[6267],[6092],[5261],[5262],[5193],[5267],[5092]";
+   Const String PBIC_S2 = "[6263],[6264],[5263],[5264],[6203],[6265],[6266],[6268],[6269],[6270],[5265],[5266],[5268],[5269],[5270]";
+   Const String FIF_S1 = "[6197],[9993]";
+   Const String FC_S1 = "[6212],[6217],[6215],[6194],[6138],[5212],[5217],[5215],[5194],[5138]";
+   Const String FC_S2 = "[6213],[6214],[6216],[6218],[6219],[6220],[6134],[6135],[5213],[5214],[5216],[5218],[5219],[5220],[6204],[5134],[5135]";
+   Const String QA_S1 = "[6242],[6245],[6257],[6260],[6156],[6159],[6169],[5242],[5245],[5257],[5260],[5980]";
+   Const String QA_S2 = "[6243],[6258],[5243],[5258],[5254],[6244],[6259],[5244],[5259],[5255],[6254]";
+   Const String EQAM_S1 = "[6208],[5208]";
+   Const String CSM_S1 = "[6207],[5207]";
+   Const String SORTCOLDHVM = "[6051]";
+   Const String SORTCOLDCORR = "[6029],[6140]";
+   Const String SORTCOLDQRE = "[6196],[6198]";
+   Const String SORTCOLDENG = "[6160],[9050],[9051]";
+   Const String SORTHOTHVM = "[6751]";
+   Const String SORTHOTCORR = "[6739],[6740]";
+   Const String ALL_SDS = "[132110],[132310],[132311],[132312],[132313],[132314],[132315],[132316],[132317],[132318],[132320],[132321],[129869]";
+   Const String ALL_SDS_HVM = "[132110]";
+   Const String ALL_SDS_ENG = "[132310],[132311],[132312],[132313],[132314],[132315],[132316],[132317],[132318],[132320],[132321],[129869]";
+   Const String ALL_SDS_RV = "[132310],[132311],[132312],[132313],[132314],[132315],[132316],[132317],[132318],[132320],[132321],[129869]";
+   Const String ALL_SDT = "[132150],[132350],[132351],[132352],[132353],[132354],[132355],[132356],[132357],[132358],[132360],[132361],[119372]";
+   Const String ALL_SDT_HVM = "[132150]";
+   Const String ALL_SDT_ENG = "[132350],[132351],[132352],[132353],[132354],[132355],[132356],[132357],[132358],[132360],[132361],[119372]";
+   Const String ALL_SDT_RV = "[132350],[132351],[132352],[132353],[132354],[132355],[132356],[132357],[132358],[132360],[132361],[119372]";
+   Const String ALL_HOP = "[7180],[7609],[7610],[7611]";
+   Const String ALL_HOP_HVM = "[7180]";
+   Const String ALL_HOP_ENG = "[7609],[7610],[7611]";
+   Const String ALL_SDM = "[119325],[132322],[132323],[132324],[132325],[132326],[132327],[132328],[132329],[132330],[132331],[132332]";
+   Const String ALL_SDM_HVM = "[119325]";
+   Const String ALL_SDM_ENG = "[132322],[132323],[132324],[132325],[132326],[132327],[132328],[132329],[132330],[132331],[132332]";
+   Const String RC_HVM = LocationSets.RCHOT + "," + LocationSets.RCCOLD + "," + LocationSets.RCROOM;
+   Const String RC_RV = LocationSets.RCRVHOT + "," + LocationSets.RCRVCOLD + "," + LocationSets.RCRVROOM;
+   Const String CHOT = LocationSets.CH_HVM + "," + LocationSets.BI_HVM + "," + LocationSets.CH_RV + "," + LocationSets.FH_ENG;
+   Const String QHOT = LocationSets.QH_HVM + "," + LocationSets.QH_RV;
+   Const String CCOLD = LocationSets.CC_HVM + "," + LocationSets.CC_RV + "," + LocationSets.FC_ENG;
+   Const String QCOLD = LocationSets.QC_HVM + "," + LocationSets.QC_RV;
+   Const String QROOM = LocationSets.QR_HVM + "," + LocationSets.QR_RV;
+   Const String RC = LocationSets.RC_HVM + "," + LocationSets.RC_RV;
+   Const String CLASS = LocationSets.CHOT + "," + LocationSets.CCOLD;
+   Const String QA = LocationSets.QHOT + "," + LocationSets.QCOLD + "," + LocationSets.QROOM;
+   Const String FUSE = LocationSets.FUSE_HVM + "," + LocationSets.FUSE_ENG;
+   Const String HOT = LocationSets.RCHOT + "," + LocationSets.RCRVHOT + "," + LocationSets.CHOT + "," + LocationSets.QHOT;
+   Const String COLD = LocationSets.RCCOLD + "," + LocationSets.RCRVCOLD + "," + LocationSets.CCOLD + "," + LocationSets.QCOLD;
+   Const String ROOM = LocationSets.RCROOM + "," + LocationSets.RCRVROOM + "," + LocationSets.QROOM + "," + LocationSets.DEMIX;
+   Const String ALL_CLASS_HVM = LocationSets.RC_HVM + "," + LocationSets.CH_HVM + "," + LocationSets.BI_HVM + "," + LocationSets.QH_HVM + "," + LocationSets.CC_HVM + "," + LocationSets.QC_HVM + "," + LocationSets.DEMIX + "," + LocationSets.QR_HVM;
+   Const String ALL_CLASS_ENG = LocationSets.RC_RV + "," + LocationSets.CH_RV + "," + LocationSets.FH_ENG + "," + LocationSets.QH_RV + "," + LocationSets.CC_RV + "," + LocationSets.FC_ENG + "," + LocationSets.QC_RV + "," + LocationSets.QR_RV;
+   Const String ALL_CLASS = LocationSets.ALL_CLASS_HVM + "," + LocationSets.ALL_CLASS_ENG;
+   Const String RV = LocationSets.RC_RV + "," + LocationSets.CH_RV + "," + LocationSets.FH_ENG + "," + LocationSets.QH_RV + "," + LocationSets.CC_RV + "," + LocationSets.FC_ENG + "," + LocationSets.QC_RV + "," + LocationSets.QR_RV;
+   Const String ALL_CLASS_RV = LocationSets.RC_RV + "," + LocationSets.CH_RV + "," + LocationSets.FH_ENG + "," + LocationSets.CC_RV + "," + LocationSets.FC_ENG;
+   Const String ALL_QA_RV = LocationSets.QH_RV + "," + LocationSets.QC_RV + "," + LocationSets.QR_RV;
+   Const String COLDSORT = LocationSets.SORTCOLDHVM + "," + LocationSets.SORTCOLDCORR + "," + LocationSets.SORTCOLDQRE + "," + LocationSets.SORTCOLDENG;
+   Const String HOTSORT = LocationSets.SORTHOTHVM + "," + LocationSets.SORTHOTCORR;
+   Const String ALL_SORT_HVM = LocationSets.SORTCOLDHVM + "," + LocationSets.SORTHOTHVM + "," + LocationSets.SORTCOLDCORR + "," + LocationSets.SORTHOTCORR + "," + LocationSets.ALL_SDS_HVM + "," + LocationSets.ALL_HOP_HVM + "," + LocationSets.ALL_SDM_HVM;
+   Const String ALL_SORT_ENG = LocationSets.SORTCOLDQRE + "," + LocationSets.SORTCOLDENG + "," + LocationSets.ALL_SDS_ENG + "," + LocationSets.ALL_HOP_ENG + "," + LocationSets.ALL_SDM_ENG;
+   Const String ALL_SORT = LocationSets.ALL_SORT_HVM + "," + LocationSets.ALL_SORT_ENG;
+   Const String ALL = LocationSets.ALL_CLASS + "," + LocationSets.FUSE + "," + LocationSets.ALL_SORT + "," + LocationSets.ALL_SDT + "," + LocationSets.ALL_HOP;
+
+}

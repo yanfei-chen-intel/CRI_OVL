@@ -1,0 +1,34 @@
+START_FUSE_BURN_FLOW:      IFP0_INTELIFP_BURN:    bmg_intelifp_fuseburn_flow           
+        
+		DATALOG_FUSE_COMPOSITE:            BINARY   # BINARY / RLE
+
+        #TestName:                         TestType:                      PrimaryArg:                                   SecArg:                       OnTrue:                 OnFalse:                                                
+        #-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------                                                     
+        Check_Standing_Die				: CUSTOM		: 				intro_method_glb					: 			intro_method_val_sd1						: 4							: CheckF5
+		CheckF5							: CUSTOM		: 				intro_method_glb					: 			intro_method_val_eng					: 4							: CheckF3
+		CheckF3: 						  CUSTOM: 						intro_method_glb: 							    intro_method_val_prod: 				   ClearBurnData: 		   4   	# Check to see if ENG or PROD, PROD=Burn - ENG=Not Burn
+	    ClearBurnData:                    MASK:                            maskv_intelifp_clear_burn_data   :          *:                                      TestBurnSSpec:          dlgBurnMask                                             
+        dlgBurnMask:                      DATALOG:                         "FAIL_BURN_MASK_CLEAR":                       -:                                      2:                      3                                                       
+        TestBurnSSpec:                    MASK:                            maskv_intelifp_burn_test_data_row14:           csc_fuse/IFP_Row_Lock_14:               1:                      3   	#Based on Pawel's recommendation, similar to LBG   
+
+END_FUSE_BURN_FLOW   
+
+# Intel HVM IFP Fuseburn Pattern Setup
+#--------------------------------------------------------------------------
+#Oper                      Register:  		      MiniFlowSetpoint
+START_FUSE_BURN_PAT_SET:   IFP0_INTELIFP_BURN:    intelhvm_ifp_pattern_set              
+
+        #Oper                      Condition
+        ALLOW_EMPTY_ENABLE_LABEL:          TRUE                   
+
+        #PatternSetName:                   PatternName:                   FuseGroup:                                    FuseDataLabel:                EnableLabel:            Offset:                                                         Reverse:          PatternModifyMode:          PatternOperandPin:  
+        LINE1:                             *0094779*Fuse_IfpData_Prog_R*:      *:                                            FUSE_DATA_STREAM_WR:          -:                      0:                                                              y:                PIN:                        0,1         
+
+        #Oper                      
+
+END_FUSE_BURN_PAT_SET      
+
+START_FUSE_BURN_BLOCKS_MOD 
+        #Register:                         DATA_BLOCK_SIZE:               GAP_SIZE:                                     RATIO:                
+        IFP0_INTELIFP_BURN:                1:                            0:                                            1                     
+END_FUSE_BURN_BLOCKS_MOD

@@ -1,0 +1,313 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_FUSE_BIN26;
+
+Counters
+{
+	n31910000_fail_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_0,
+	n31910001_fail_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_2,
+	n31920000_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_0,
+	n31920003_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_3,
+	n31930000_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_0,
+	n31930002_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_2,
+	n31940000_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_0,
+	n31940002_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_3,
+	n31940003_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_2,
+	n31950000_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_0,
+	n31950002_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_2,
+	n31972250_fail_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_0,
+	n31982252_fail_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_2,
+	p31020000_pass_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_1,
+	p31030605_pass_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_1,
+	p31920001_pass_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_1,
+	p31920002_pass_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_2,
+	p31930001_pass_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_1,
+	p31940001_pass_FUSE_BIN26_RAP_K_BIN_X_X_X_X_1,
+	p31950001_pass_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_1
+} # End of Test Counter Definition
+
+CSharpTest PrimeScreenTestTestMethod FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS
+{
+	ScreenTestSet = "Validate_HVQK";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/Prime/TPI_FUSE.screentest.txt";
+}
+
+CSharpTest PVApplyLevels FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP
+{
+	LevelTc = "BASE::dps_setup_basic_allps"; # USER TODO: define value
+	EnableFlushSmartTc = "POWER_ON_AND_SETUP";
+}
+
+CSharpTest PrimeScreenTestTestMethod FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW
+{
+	ScreenTestSet = "Write_MiniFlow_Bin26";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/Prime/TPI_FUSE.screentest.txt";
+}
+
+CSharpTest PrimeFuseBurnMaskTestMethod FUSE_BIN26_WRITE_K_BIN_X_X_X_X
+{
+	ConfigName = "FuseBurnFlow";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/prime/TPI_FUSE.fuseBurnMask.json";
+	MaskNames = "Write_BIN26, Write_VADTL";
+	RegisterNames = "CPU0";
+	Patlist = "cpu_fuse_write_hvm_x_unbypass";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/prime/TPI_FUSE.fuseBurnVoltageFile.json";
+	SkipPatternExecute = "DISABLED";
+}
+
+CSharpTest PrimeFuseReadMaskTestMethod FUSE_BIN26_RAP_K_BIN_X_X_X_X
+{
+	ConfigName = "BIN26Read";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/prime/TPI_FUSE.fuseReadMask.json";
+	PassingMaskName = "mask_not_programmed_check";
+	FailingMaskName = "mask_virgin_die";
+	RegisterName = "CPU0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "cpu_fuse_read_hvm_x_unbypass";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ExecutionMode = "ExecutePattern";
+	FuseGroupToDatalog = "HVQK_BIN26,HVQK_VADTL";
+}
+
+CSharpTest PrimeScreenTestTestMethod FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW
+{
+	ScreenTestSet = "Bin26_RAP_Miniflow";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/Prime/TPI_FUSE.screentest.txt";
+}
+
+Flow TPI_FUSE_BIN26_BIN @BIN_SubFlow
+{
+	FlowItem FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310050_fail_TPI_FUSE_BIN26_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310017_fail_TPI_FUSE_BIN26_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31910000_fail_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_0;
+			SetBin b31910000_fail_TPI_FUSE_BIN26_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_BIN26::p31020000_pass_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_1;
+			GoTo FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31910001_fail_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_2;
+			SetBin b31910001_fail_TPI_FUSE_BIN26_FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310052_fail_TPI_FUSE_BIN26_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310018_fail_TPI_FUSE_BIN26_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31972250_fail_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_0;
+			SetBin b31972250_fail_TPI_FUSE_BIN26_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_BIN26::p31030605_pass_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_1;
+			GoTo FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31982252_fail_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_2;
+			SetBin b31982252_fail_TPI_FUSE_BIN26_FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310053_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310019_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31920000_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_0;
+			SetBin b31920000_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_BIN26::p31920001_pass_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_1;
+			GoTo FUSE_BIN26_WRITE_K_BIN_X_X_X_X;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_BIN26::p31920002_pass_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31920003_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_3;
+			SetBin b31920003_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_BIN26_WRITE_K_BIN_X_X_X_X FUSE_BIN26_WRITE_K_BIN_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310054_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310020_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31930000_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_0;
+			SetBin b31930000_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_BIN26::p31930001_pass_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_1;
+			GoTo FUSE_BIN26_RAP_K_BIN_X_X_X_X;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31930002_fail_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_2;
+			SetBin b31930002_fail_TPI_FUSE_BIN26_FUSE_BIN26_WRITE_K_BIN_X_X_X_X_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_BIN26_RAP_K_BIN_X_X_X_X FUSE_BIN26_RAP_K_BIN_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310055_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310021_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31940000_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_0;
+			SetBin b31940000_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_BIN26::p31940001_pass_FUSE_BIN26_RAP_K_BIN_X_X_X_X_1;
+			GoTo FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31940003_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_2;
+			SetBin b31940003_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31940002_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_3;
+			SetBin b31940002_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310056_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310022_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31950000_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_0;
+			SetBin b31950000_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_BIN26::p31950001_pass_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_BIN26::n31950002_fail_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_2;
+			SetBin b31950002_fail_TPI_FUSE_BIN26_FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW_2;
+			Return 0;
+		}
+	}
+}

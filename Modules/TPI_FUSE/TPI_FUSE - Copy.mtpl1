@@ -1,0 +1,938 @@
+# Module Revision: yanxixu - 12/24/21 09:56:31 AM
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_FUSE;
+
+Import OASIS_Screen_tt.xml;
+Import OASIS_NGFuseRead_tt.xml;
+Import OASIS_NGFuseBurn_tt.xml;
+Import OASIS_CmemDecode_tt.xml;
+Import OASIS_Auxiliary_tt.xml;
+Import ScreenTC.xml;
+Import AuxiliaryTC.xml;
+
+# Test Counter Definition
+
+Counters
+{
+	n31030000_fail_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_0,
+	n31030001_fail_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_2,
+	n31040000_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_0,
+	n31040001_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_7,
+	n31040002_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_8,
+	n31040003_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_9,
+	n31040004_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_10,
+	n31050000_fail_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_0,
+	n31050001_fail_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_2,
+	n31060000_fail_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_0,
+	n31060001_fail_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_2,
+	n31070000_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_0,
+	n31070001_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_7,
+	n31070002_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_8,
+	n31070003_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_9,
+	n31070004_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_10,
+	n31070005_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_11,
+	n31080000_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_0,
+	n31080001_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_7,
+	n31080002_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_8,
+	n31080003_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_9,
+	n31080004_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_10,
+	n31090000_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_0,
+	n31090001_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_2,
+	n31090002_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_7,
+	n31100000_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_0,
+	n31100001_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_2,
+	n31100019_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_8,
+	n31110020_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_9,
+	n31120000_fail_FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS_0,
+	n31120021_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_10,
+	n31130000_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_0,
+	n31130001_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_2,
+	n31130002_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_3,
+	n31130003_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_5,
+	n31130022_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_11,
+	n31220044_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_7,
+	n31230045_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_8,
+	n31240046_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_9,
+	n31250047_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_11,
+	n31480101_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_2,
+	n31900041_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_0,
+	n31900082_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_0,
+	n31900085_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_0,
+	n90310000_fail_FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT_0,
+	p99310002_pass_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_1,
+	p99310005_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_1,
+	p99310006_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_2,
+	p99310007_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_3,
+	p99310008_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_4,
+	p99310009_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_5,
+	p99310016_pass_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_1,
+	p99310028_pass_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_1,
+	p99310030_pass_FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS_1,
+	p99310031_pass_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_1,
+	p99310038_pass_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_1,
+	p99310042_pass_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_1,
+	p99310043_pass_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_2,
+	p99310084_pass_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_1,
+	p99310092_pass_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_2,
+	p99310102_pass_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_1,
+	p99310217_pass_FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT_1,
+	p99310503_pass_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_1,
+	p99310504_pass_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_2,
+	p99310509_pass_FUSE_ULT_RAP_K_FINAL_X_X_X_X_1,
+	p99310510_pass_FUSE_ULT_RAP_K_FINAL_X_X_X_X_5,
+	p99310523_pass_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_1
+} # End of Test Counter Definition
+
+Test iCNGFuseReadTest FUSE_INITIAL_READ_K_START_X_X_X_X
+{
+	fuse_custom_file = "./Modules/TPI_FUSE/InputFiles/custom_fuse.txt";
+	fuse_custom_setpoint = "MAIN";
+	fuse_def_file = "~FUSE_ROOT_DIR\\fusedef.txt";
+	fuse_flow_file = "./Modules/TPI_FUSE/InputFiles/miniflow_fuse.txt";
+	fuse_groups_to_datalog = "ULT";
+	fuse_mask_file = "./Modules/TPI_FUSE/InputFiles/mask_fuse.txt";
+	fuse_read_global = "FUSEUFGL.UFGL_Fuse_Read_String";
+	fuse_register_name = "CPU0";
+	fusemode = "EXECUTE_PATTERN";
+	level = "BASE::bf_lvl_defaultExact";
+	mini_flow_set = "miniflow_fuse_initial_read";
+	patlist = "cpu_fuse_read_hvm_x_unbypass";
+	postinstance = "CPD_DEBUG!PrintAllGSDS";
+	timings = "BASE::sdr1_timing_bclk_100";
+}
+
+Test iCNGFuseReadTest FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON
+{
+	fuse_custom_file = "./Modules/TPI_FUSE/InputFiles/custom_fuse.txt";
+	fuse_custom_setpoint = "YIELDMON";
+	fuse_def_file = "~FUSE_ROOT_DIR\\fusedef.txt";
+	fuse_flow_file = "./Modules/TPI_FUSE/InputFiles/miniflow_fuse.txt";
+	fuse_groups_to_datalog = "YIELDMON";
+	fuse_mask_file = "./Modules/TPI_FUSE/InputFiles/mask_fuse.txt";
+	fuse_read_global = "FUSEUFGL.UFGL_Fuse_Read_String";
+	fuse_register_name = "CPU0";
+	fusemode = "SKIP_PATTERN_EXECUTION_USE_PREVIOUS_READ_DATA";
+	level = "BASE::bf_lvl_defaultExact";
+	mini_flow_set = "miniflow_fuse_yieldmon_initial_read";
+	patlist = "cpu_fuse_read_hvm_x_unbypass";
+	postinstance = "CPD_DEBUG!PrintAllGSDS";
+	timings = "BASE::sdr1_timing_bclk_100";
+}
+
+Test iCNGFuseReadTest FUSE_ULT_RAP_K_FINAL_X_X_X_X
+{
+	fuse_custom_file = "./Modules/TPI_FUSE/InputFiles/custom_fuse.txt";
+	fuse_custom_setpoint = "MAIN";
+	fuse_def_file = "~FUSE_ROOT_DIR\\fusedef.txt";
+	fuse_flow_file = "./Modules/TPI_FUSE/InputFiles/miniflow_fuse.txt";
+	fuse_groups_to_datalog = "ULT";
+	fuse_mask_file = "./Modules/TPI_FUSE/InputFiles/mask_fuse.txt";
+	fuse_read_global = "FUSEUFGL.UFGL_Fuse_Read_String";
+	fuse_register_name = "CPU0";
+	fusemode = "EXECUTE_PATTERN";
+	level = "BASE::bf_lvl_defaultExact";
+	mini_flow_set = "miniflow_fuse_ult_stress_read_after_program";
+	patlist = "cpu_fuse_read_hvm_x_unbypass";
+	postinstance = "CPD_DEBUG!PrintAllGSDS";
+	timings = "BASE::sdr1_timing_bclk_100";
+}
+
+Test iCNGFuseBurnTest FUSE_ULT_WRITE_K_FINAL_X_X_X_X
+{
+	capture_result = "KEEP";
+	fuse_burn_pat_set = "FuseBurnPatternSetup";
+	fuse_custom_file = "./Modules/TPI_FUSE/InputFiles/custom_fuse.txt";
+	fuse_custom_setpoint = "MAIN";
+	fuse_def_file = "~FUSE_ROOT_DIR\\fusedef.txt";
+	fuse_flow_file = "./Modules/TPI_FUSE/InputFiles/miniflow_fuse.txt";
+	fuse_mask_file = "./Modules/TPI_FUSE/InputFiles/mask_fuse.txt";
+	fuse_register_name = "CPU0";
+	fuseburn_sim_mode = "DISABLED";
+	level = "BASE::bf_lvl_defaultExact";
+	mini_flow_set = "miniflow_fuse_ult_stress_mimcap_yieldmon_burn";
+	patlist = "cpu_fuse_write_hvm_x_unbypass";
+	preinstance = "HWI_UF!ForcePowerUpTestCondition";
+	timings = "BASE::sdr1_timing_bclk_100";
+	voltages_file = "./Modules/TPI_FUSE/InputFiles/BMG_FuseProg_VoltageControl_Sort.ngfbv.xml";
+}
+
+Test iCCmemDecodeTest FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS
+{
+	bypass_global = "1";
+	config_file = "./Modules/TPI_FUSE/InputFiles/UNITINFO_unit_info_to_gsds.xml";
+	config_set = "unit_info";
+	level = "BASE::bf_lvl_defaultExact";
+	patlist = "cpu_dfxagg_read_hvm_Status_Csr_unbypass";
+	timings = "BASE::sdr1_timing_bclk_100";
+}
+
+Test AuxiliaryTC FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT
+{
+	Expression = "1";
+	DataType = "String";
+	Storage = "SharedStorage";
+	ResultToken = "G.U.S.GOODDFFULT";
+	Datalog = "Enabled";
+}
+
+Test iCScreenTest FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE
+{
+	bypass_global = "1";
+	screen_custom_file = "./Modules/TPI_FUSE/InputFiles/UNITINFO_ScreenCustom.txt";
+	screen_custom_setpoint = "ALL";
+	screen_test_set = "STATUS_SET";
+	screen_tests_file = "./Modules/TPI_FUSE/InputFiles/UNITINFO_ScreenTest.txt";
+}
+
+Test iCNGFuseReadTest FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X
+{
+	fuse_custom_file = "./Modules/TPI_FUSE/InputFiles/custom_fuse.txt";
+	fuse_custom_setpoint = "YIELDMON";
+	fuse_def_file = "~FUSE_ROOT_DIR\\fusedef.txt";
+	fuse_flow_file = "./Modules/TPI_FUSE/InputFiles/miniflow_fuse.txt";
+	fuse_groups_to_datalog = "YIELDMON";
+	fuse_mask_file = "./Modules/TPI_FUSE/InputFiles/mask_fuse.txt";
+	fuse_read_global = "FUSEUFGL.UFGL_Fuse_Read_String";
+	fuse_register_name = "CPU0";
+	fusemode = "SKIP_PATTERN_EXECUTION_USE_PREVIOUS_READ_DATA";
+	level = "BASE::bf_lvl_defaultExact";
+	mini_flow_set = "miniflow_fuse_yieldmon_read_after_program";
+	patlist = "cpu_fuse_read_hvm_x_unbypass";
+	postinstance = "CPD_DEBUG!PrintAllGSDS";
+	timings = "BASE::sdr1_timing_bclk_100";
+}
+
+Test iCScreenTest CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD
+{
+	screen_custom_file = "./Modules/TPI_FUSE/InputFiles/custom_fuse.txt";
+	screen_custom_setpoint = "ALL";
+	screen_test_set = "PrintNonStandardToken";
+	screen_tests_file = "./Modules/TPI_FUSE/InputFiles/screentest_fuse.txt";
+}
+
+Test ScreenTC FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT
+{
+	ScreenTestName = "PrintHVQKCurrent";
+	ScreenTestsFile = "./Modules/TPI_FUSE/InputFiles/screentest_fuse.json";
+}
+
+Test ScreenTC FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD
+{
+	ScreenTestName = "SETDFFULTBAD";
+	ScreenTestsFile = "./Modules/TPI_FUSE/InputFiles/screentest_fuse.json";
+}
+
+Test ScreenTC FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD
+{
+	ScreenTestName = "SETDFFULTGOOD";
+	ScreenTestsFile = "./Modules/TPI_FUSE/InputFiles/screentest_fuse.json";
+}
+
+Test ScreenTC FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT
+{
+	ScreenTestName = "PerDieValuesInit";
+	ScreenTestsFile = "./Modules/TPI_FUSE/InputFiles/screentest_fuse.json";
+}
+
+Test ScreenTC FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK
+{
+	ScreenTestName = "PrintHVQKPrevious";
+	ScreenTestsFile = "./Modules/TPI_FUSE/InputFiles/screentest_fuse.json";
+}
+
+DUTFlow BABYSTEPS
+{
+	DUTFlowItem FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31120000_fail_FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS_0;
+			SetBin SoftBins.b31120000_fail_TPI_FUSE_FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310030_pass_FUSE_X_CMEM_K_START_X_X_X_X_TAP_STATUS_1;
+			GoTo FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE;
+		}		
+	}
+	
+	DUTFlowItem FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31130000_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_0;
+			SetBin SoftBins.b31130000_fail_TPI_FUSE_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310031_pass_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_1;
+			Return 1;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31130001_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_2;
+			SetBin SoftBins.b31130001_fail_TPI_FUSE_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_2;
+			Return 0;
+		}		
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31130002_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_3;
+			SetBin SoftBins.b31130002_fail_TPI_FUSE_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_3;
+			Return 0;
+		}		
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31130003_fail_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_5;
+			SetBin SoftBins.b31130003_fail_TPI_FUSE_FUSE_X_SCREEN_K_START_X_X_X_X_UNIT_INFO_DECODE_5;
+			Return 0;
+		}		
+	}
+}
+
+DUTFlow TPI_FUSE_FINAL
+{
+	DUTFlowItem CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31060000_fail_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_0;
+			SetBin SoftBins.b31060000_fail_TPI_FUSE_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310038_pass_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_1;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31060001_fail_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_2;
+			SetBin SoftBins.b31060001_fail_TPI_FUSE_CTRL_X_X_K_FINAL_X_X_X_X_PRINT_NONSTANDARD_2;
+			Return 0;
+		}		
+	}
+	
+	DUTFlowItem FUSE_ULT_RAP_K_FINAL_X_X_X_X FUSE_ULT_RAP_K_FINAL_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31070000_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_0;
+			SetBin SoftBins.b31070000_fail_TPI_FUSE_FUSE_ULT_RAP_K_FINAL_X_X_X_X_0;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310509_pass_FUSE_ULT_RAP_K_FINAL_X_X_X_X_1;
+			GoTo FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT;
+		}		
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT;
+		}		
+		Result 5
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310510_pass_FUSE_ULT_RAP_K_FINAL_X_X_X_X_5;
+			GoTo FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT;
+		}		
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31070001_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_7;
+			SetBin SoftBins.b31070001_fail_TPI_FUSE_FUSE_ULT_RAP_K_FINAL_X_X_X_X_7;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD;
+		}		
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31070002_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_8;
+			SetBin SoftBins.b31070002_fail_TPI_FUSE_FUSE_ULT_RAP_K_FINAL_X_X_X_X_8;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD;
+		}		
+		Result 9
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31070003_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_9;
+			SetBin SoftBins.b31070003_fail_TPI_FUSE_FUSE_ULT_RAP_K_FINAL_X_X_X_X_9;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD;
+		}		
+		Result 10
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31070004_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_10;
+			SetBin SoftBins.b31070004_fail_TPI_FUSE_FUSE_ULT_RAP_K_FINAL_X_X_X_X_10;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD;
+		}		
+		Result 11
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31070005_fail_FUSE_ULT_RAP_K_FINAL_X_X_X_X_11;
+			SetBin SoftBins.b31070005_fail_TPI_FUSE_FUSE_ULT_RAP_K_FINAL_X_X_X_X_11;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD;
+		}		
+	}
+	
+	DUTFlowItem FUSE_ULT_WRITE_K_FINAL_X_X_X_X FUSE_ULT_WRITE_K_FINAL_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31080000_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_0;
+			SetBin SoftBins.b31080000_fail_TPI_FUSE_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310503_pass_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_1;
+			GoTo FUSE_ULT_RAP_K_FINAL_X_X_X_X;
+		}		
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310504_pass_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_2;
+			GoTo FUSE_ULT_RAP_K_FINAL_X_X_X_X;
+		}		
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31080001_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_7;
+			SetBin SoftBins.b31080001_fail_TPI_FUSE_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_7;
+			Return 0;
+		}		
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31080002_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_8;
+			SetBin SoftBins.b31080002_fail_TPI_FUSE_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_8;
+			Return 0;
+		}		
+		Result 9
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31080003_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_9;
+			SetBin SoftBins.b31080003_fail_TPI_FUSE_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_9;
+			Return 0;
+		}		
+		Result 10
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31080004_fail_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_10;
+			SetBin SoftBins.b31080004_fail_TPI_FUSE_FUSE_ULT_WRITE_K_FINAL_X_X_X_X_10;
+			Return 0;
+		}		
+	}
+	
+	DUTFlowItem FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31090000_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_0;
+			SetBin SoftBins.b31090000_fail_TPI_FUSE_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310016_pass_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_1;
+			Return 1;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31090001_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_2;
+			SetBin SoftBins.b31090001_fail_TPI_FUSE_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_BAD_2;
+			Return 0;
+		}		
+	}
+	
+	DUTFlowItem FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31100000_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_0;
+			SetBin SoftBins.b31100000_fail_TPI_FUSE_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310523_pass_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_1;
+			Return 1;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31100001_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_2;
+			SetBin SoftBins.b31100001_fail_TPI_FUSE_FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD_2;
+			Return 0;
+		}		
+	}
+	
+	DUTFlowItem FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n90310000_fail_FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT_0;
+			SetBin SoftBins.b90310000_fail_TPI_FUSE_FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310217_pass_FUSE_X_SCREEN_K_FINAL_X_X_X_X_GOODDFFULT_1;
+			GoTo FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X;
+		}		
+	}
+	
+	DUTFlowItem FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31900085_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_0;
+			SetBin SoftBins.b31900085_fail_TPI_FUSE_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_0;
+			GoTo FUSE_ULT_WRITE_K_FINAL_X_X_X_X;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310102_pass_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_1;
+			GoTo FUSE_ULT_WRITE_K_FINAL_X_X_X_X;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31480101_fail_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_2;
+			SetBin SoftBins.b31480101_fail_TPI_FUSE_FUSE_X_CALC_K_FINAL_X_X_X_X_PRINT_HVQKCURRENT_2;
+			GoTo FUSE_ULT_WRITE_K_FINAL_X_X_X_X;
+		}		
+	}
+	
+	DUTFlowItem FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31900041_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_0;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310042_pass_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_1;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD;
+		}		
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310043_pass_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_2;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD;
+		}		
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31220044_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_7;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD;
+		}		
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31230045_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_8;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD;
+		}		
+		Result 9
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31240046_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_9;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD;
+		}		
+		Result 11
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31250047_fail_FUSE_YIELDMON_RAP_E_FINAL_X_X_X_X_11;
+			GoTo FUSE_X_CALC_K_FINAL_X_X_X_X_SET_ULT_DFFX_GOOD;
+		}		
+	}
+}
+
+DUTFlow TPI_FUSE_START
+{
+	DUTFlowItem FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31030000_fail_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_0;
+			SetBin SoftBins.b31030000_fail_TPI_FUSE_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310002_pass_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_1;
+			GoTo BABYSTEPS;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31030001_fail_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_2;
+			SetBin SoftBins.b31030001_fail_TPI_FUSE_FUSE_X_CALC_K_START_X_X_X_X_PERDIE_STATE_INIT_2;
+			Return 0;
+		}		
+	}
+	
+	DUTFlowItem FUSE_INITIAL_READ_K_START_X_X_X_X FUSE_INITIAL_READ_K_START_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31040000_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_0;
+			SetBin SoftBins.b31040000_fail_TPI_FUSE_FUSE_INITIAL_READ_K_START_X_X_X_X_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310005_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_1;
+			GoTo FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON;
+		}		
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310006_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_2;
+			GoTo FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON;
+		}		
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310007_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_3;
+			GoTo FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON;
+		}		
+		Result 4
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310008_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_4;
+			GoTo FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON;
+		}		
+		Result 5
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310009_pass_FUSE_INITIAL_READ_K_START_X_X_X_X_5;
+			GoTo FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON;
+		}		
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31040001_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_7;
+			SetBin SoftBins.b31040001_fail_TPI_FUSE_FUSE_INITIAL_READ_K_START_X_X_X_X_7;
+			Return 0;
+		}		
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31040002_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_8;
+			SetBin SoftBins.b31040002_fail_TPI_FUSE_FUSE_INITIAL_READ_K_START_X_X_X_X_8;
+			Return 0;
+		}		
+		Result 9
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31040003_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_9;
+			SetBin SoftBins.b31040003_fail_TPI_FUSE_FUSE_INITIAL_READ_K_START_X_X_X_X_9;
+			Return 0;
+		}		
+		Result 10
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31040004_fail_FUSE_INITIAL_READ_K_START_X_X_X_X_10;
+			SetBin SoftBins.b31040004_fail_TPI_FUSE_FUSE_INITIAL_READ_K_START_X_X_X_X_10;
+			Return 0;
+		}		
+	}
+	
+	DUTFlowItem FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31050000_fail_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_0;
+			SetBin SoftBins.b31050000_fail_TPI_FUSE_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_0;
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310028_pass_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_1;
+			Return 1;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31050001_fail_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_2;
+			SetBin SoftBins.b31050001_fail_TPI_FUSE_FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK_2;
+			Return 0;
+		}		
+	}
+	
+	DUTFlowItem BABYSTEPS BABYSTEPS
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo FUSE_INITIAL_READ_K_START_X_X_X_X;
+		}		
+	}
+	
+	DUTFlowItem FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b99010001_fail_FAIL_DPS_ALARM;
+			Return -2;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin SoftBins.b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+			Return -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31900082_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_0;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310084_pass_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_1;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE::p99310092_pass_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_2;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31090002_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_7;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31100019_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_8;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+		Result 9
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31110020_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_9;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+		Result 10
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31120021_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_10;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+		Result 11
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE::n31130022_fail_FUSE_INITIAL_READ_E_START_X_X_X_X_YIELDMON_11;
+			GoTo FUSE_X_CALC_K_START_X_X_X_X_PRINTHVQK;
+		}		
+	}
+}

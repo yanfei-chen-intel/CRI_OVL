@@ -1,0 +1,30 @@
+{
+    "instances": {
+			"FUN_AXFBIST_DEFAULT_FREQ": {
+				"instance": "FUN_AXFBIST::AXFBIST_X_SHMOO_E_DEDC_X_X_X_X",
+				"skip": "false",
+				"restore": "false",
+				"restore_patmods": "false",
+				"restore_plist": "false",
+				"stop_on_fail": "false",
+				"nested_loops": {
+					"levels": ["bf_lvl_defaultExact"],
+					"patlist": [ "bmg_gt_vccgt_f1_axfbist_per_inter_list_gpu_sort" ],
+					"freq": [ "0.4GHz", "0.6GHz", "1.1GHz", "1.5GHz" ]
+				},
+				"parameters": {
+					"LevelsTc": "${levels}",
+					"TimingsTc": "sdr1_timing_bclk_100",
+					"Patlist": "${patlist}",
+					"SetPointsPreInstance": "MGfun:gtmedia_ratio_update:${freq}",
+					"SetPointsPostInstance": "MGfun:gtmedia_ratio_update:0.4GHz",
+					"YAxisParam": "VCCGT_prog",
+					"YAxisRange": "0.5:0.01:50",
+					"YAxisParamType": "LevelsTestCondition",
+					"XAxisParam": "psbper_prog",
+					"XAxisRange": "6e-9:0.5e-9:12",
+					"XAxisParamType": "TimingTestCondition"
+				}
+			}
+    }
+}

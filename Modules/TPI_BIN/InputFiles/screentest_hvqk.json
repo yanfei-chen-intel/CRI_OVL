@@ -1,0 +1,61 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName":"PrintHVQKCurrent",
+			"TestConfig": [
+				["TestA","String","EXPRESSION","ExecCallback('PrintToItuff', '--tname_suf ISSTRESS --body_type strgval --body_data G.U.S.ISSTRESS')", "-","-","-","TestB","2"],
+				["TestB","String","EXPRESSION","ExecCallback('PrintToItuff', '--tname_suf ISVADTL --body_type strgval --body_data G.U.S.ISVADTL')", "-","-","-","TestC","2"],
+				["TestC","String","EXPRESSION","ExecCallback('PrintToItuff', '--tname_suf ISBIN26 --body_type strgval --body_data G.U.S.ISBIN26')", "-","-","-","TestD","2"],
+				["TestD","String","EXPRESSION","ExecCallback('PrintToItuff', '--tname_suf ISNONSTANDARD --body_type strgval --body_data G.U.S.ISNONSTANDARD')", "-","-","-","1","2"]
+			]
+		},
+		
+		{
+			"TestName":"BIN26_KILL",
+			"TestConfig": [
+				["CheckBin26", "String","SharedStorage", "DUT.WASBIN26", "==", "LITERAL", "1","GetBin","1" ],
+				["GetBin", "Integer","SharedStorage", "DUT.BIN_IB", "SET","EXPRESSION","ToInt32(GetCurrentHardBin())","CheckBin","3" ],
+				["CheckBin", "Integer","SharedStorage", "DUT.BIN_IB", "<=", "LITERAL", "6","SET2601","3" ],
+                ["SET2601", "Integer","SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "1","2","SET2602"  ],
+				["SET2602", "Integer","SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "2","3","SET2603"  ],
+                ["SET2603", "Integer","SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "3","4","SET2604"  ],
+                ["SET2604", "Integer","SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "4","5","SET2605"  ],
+                ["SET2605", "Integer","SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "5","6","SET2606"  ],
+				["SET2606", "Integer","SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "6","7","8"  ]			
+			]
+
+		},	
+
+
+		
+		{
+			"TestName":"PrintBinToItuff_GetBin",
+			"TestConfig": [
+				["GetBin", "Integer","EXPRESSION", "GETCURRENTBINSET()", ">", "LITERAL", "999","CopyValue1","3" ],
+				["CopyValue1", "Integer","SharedStorage", "DUT.BIN_IB", "SET", "LITERAL", "_UserVars.iBinValue","CopyValue2","3" ],
+				["CopyValue2", "String","SharedStorage", "DUT.BIN_Tester", "SET", "LITERAL", "BIN_TOS_SOFT","CheckBin","3" ],
+				["CheckBin", "Integer","SharedStorage", "DUT.BIN_IB", "<=", "LITERAL", "6","1","2" ],
+			
+			]
+
+		},
+
+		{
+			"TestName":"BIN26_FFREBIN",
+			"TestConfig": [
+				[ "CheckBin26", "String", "SharedStorage", "DUT.WASBIN26", "==", "LITERAL", "1", "GetBin", "1" ],
+				[ "GetBin", "Integer", "SharedStorage", "DUT.BIN_IB", "SET", "EXPRESSION", "ToInt32(GetCurrentHardBin())", "CheckBin", "0" ],
+				[ "CheckBin", "Integer", "SharedStorage", "DUT.BIN_IB", "<=", "LITERAL", "6", "1", "SET2619" ],
+				[ "SET2619", "Integer", "SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "19", "2", "SET2635" ],
+				[ "SET2635", "Integer", "SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "35", "3", "SET2628" ],
+				[ "SET2628", "Integer", "SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "28", "4", "SET2652" ],
+				[ "SET2652", "Integer", "SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "52", "5", "SET2630" ],
+				[ "SET2630", "Integer", "SharedStorage", "DUT.BIN_IB", "==", "LITERAL", "30", "6", "1" ]
+			]
+
+		}
+		
+
+	]
+}
+

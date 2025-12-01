@@ -1,0 +1,44 @@
+Version 1.0;
+
+SelectorRuleCollection  PTH_POWER_Rules
+{
+		SelectorRule POWER_X_PRIME_K_END_TAP_X_X_X_GPU_DICCKILL (Outcome1, Outcome2)
+	{
+		Outcome1 => contains(LocationSets.ALL_SDS,"[" + SCVars.SC_LOCN + "]");
+		Outcome2 => contains(LocationSets.ALL_SDT,"[" + SCVars.SC_LOCN + "]");
+	}
+
+	SelectorRule POWER_X_PRIME_K_BEGIN_X_X_X_X_SICCKILL (Outcome1, Outcome2)
+	{
+		Outcome1 => contains(LocationSets.ALL_SDS,"[" + SCVars.SC_LOCN + "]");
+		Outcome2 => contains(LocationSets.ALL_SDT,"[" + SCVars.SC_LOCN + "]");
+	}
+
+	SelectorRule POWER_X_PRIME_K_INIT_X_X_X_X_PATCONFIG (Outcome1, Outcome2)
+	{
+		Outcome1 => contains(LocationSets.ALL_SDT,"[" + SCVars.SC_LOCN + "]");
+		Outcome2;
+	}
+}
+UserVars PTH_POWER
+{
+	Double SICC_GPU_SA_PRETEMP = -999;
+	Double SICC_GPU_SA1_PRETEMP = -999;
+	Double SICC_GPU_SA2_PRETEMP = -999;
+	Double SICC_GPU_SA_POSTTEMP = -999;
+	Double SICC_GPU_SA1_POSTTEMP = -999;
+	Double SICC_GPU_SA2_POSTTEMP = -999;
+	Double DICC_GPU_SA_PRETEMP_0P70 = -999;
+	Double DICC_GPU_SA1_PRETEMP_0P70 = -999;
+	Double DICC_GPU_SA2_PRETEMP_0P70 = -999;
+	Double DICC_GPU_SA_POSTTEMP_0P70 = -999;
+	Double DICC_GPU_SA1_POSTTEMP_0P70 = -999;
+	Double DICC_GPU_SA2_POSTTEMP_0P70 = -999;
+	Double DICC_GPU_SA_PRETEMP_0P95 = -999;
+	Double DICC_GPU_SA1_PRETEMP_0P95 = -999;
+	Double DICC_GPU_SA2_PRETEMP_0P95 = -999;
+	Double DICC_GPU_SA_POSTTEMP_0P95 = -999;
+	Double DICC_GPU_SA1_POSTTEMP_0P95 = -999;
+	Double DICC_GPU_SA2_POSTTEMP_0P95 = -999;
+
+}

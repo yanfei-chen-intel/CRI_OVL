@@ -1,0 +1,187 @@
+Version 1.0;
+
+SpecificationSet vmeasurevox_setdc_lvl_PARAMS (isvm)
+{
+
+}
+
+SpecificationSet vmeasurevol_setdc_lvl_PARAMS (isvm)
+{
+
+}
+
+SpecificationSet bscan_vox_lvl_PARAMS_vol (tightExact,tightMax,tightMin) Inherits __main__::bscan_vox_lvl_PARAMS
+{
+	Double ddi_i2cvox_offset = -0.5,-0.545485,-0.437485;
+	Double dpvox_offset = -0.5,-0.545485,-0.437485;
+	Double gpio1p8_odvox_offset = -0.5,-0.545485,-0.437485;
+	Double gpio1p8_spivox_offset = -0.5,-0.545485,-0.437485;
+	Double spivox_offset = -0.5,-0.545485,-0.437485;
+	Double thermvox_offset = -0.5,-0.545485,-0.437485;
+	Double noabvox_offset = -0.2,-0.260485,-0.176485;
+	#Double gpio1p8_i3cvox_offset = -0.63,-0.675485,-0.567485;
+	Double gpio1p2_od_svidvox_offset = -0.35,-0.410485,-0.326485;
+	Double gpio1p2vox_offset = -0.3,-0.3302425,-0.2882425;
+	Double gpio1p2_od_tsmcvox_offset = -0.3,-0.3302425,-0.2882425;
+	Double sparevox_offset = -0.3,-0.3302425,-0.2882425;
+	Double strapvox_offset = -0.3,-0.3302425,-0.2882425;
+	#Current ioh_gpio1p8 = 0;
+	Current ioh_i2c = 0;
+	Current ioh_svid = 0;
+	#Current iol_gpio1p8 = 2mA;
+	Current iol_i2c = 5mA;
+	Current iol_svid = 4mA;
+}
+
+SpecificationSet bscan_vox_lvl_PARAMS_voh (tightExact,tightMax,tightMin) Inherits __main__::bscan_vox_lvl_PARAMS
+{
+	Double ddi_i2cvox_offset = 0,0,0;
+	Double gpio1p2_od_svidvox_offset = 0,0,0;
+	Double gpio1p8_odvox_offset = 0,0,0;
+	Double noabvox_offset = 0.2,0.260485,0.176485;
+	#Double gpio1p8_i3cvox_offset = 0.63,0.675485,0.567485;
+	Double dpvox_offset = 0.5,0.545485,0.437485;
+	Double gpio1p8_spivox_offset = 0.5,0.545485,0.437485;
+	Double spivox_offset = 0.5,0.545485,0.437485;
+	Double thermvox_offset = 0.5,0.545485,0.437485;
+	Double gpio1p2vox_offset = 0.3,0.3302425,0.2882425;
+	Double gpio1p2_od_tsmcvox_offset = 0.3,0.3302425,0.2882425;
+	Double sparevox_offset = 0.3,0.3302425,0.2882425;
+	Double strapvox_offset = 0.3,0.3302425,0.2882425;
+	#Current ioh_gpio1p8 = 0;
+	Current ioh_i2c = 0;
+	Current ioh_svid = 0;
+	#Current iol_gpio1p8 = 2mA;
+	Current iol_i2c = 5mA;
+	Current iol_svid = 4mA;
+}
+
+
+SpecificationSet bscan_vix_lvl_PARAMS_vix (tightExact,tightMax,tightMin) Inherits __main__::bscan_vix_lvl_PARAMS
+{
+	Double ddi_i2cvih_offset = -0.54,-0.567291,-0.502491;
+	Double ddi_i2cvil_offset = 0.54,0.567291,0.502491;
+	Double gpio1p8_odvih_offset = -0.54,-0.567291,-0.502491;
+	Double gpio1p8_odvil_offset = 0.54,0.567291,0.502491;
+	#Double gpio1p8_i3cvih_offset = -0.54,-0.567291,-0.502491;
+	#Double gpio1p8_i3cvil_offset = 0.54,0.567291,0.502491;
+	Double noabvih_offset = -0.36,-0.396291,-0.345891;
+	Double noabvil_offset = 0.36,0.396291,0.345891;
+	Double dpvih_offset = -0.63,-0.6618395,-0.5862395;
+	Double dpvil_offset = 0.63,0.6618395,0.5862395;
+	Double gpio1p8_spivih_offset = -0.63,-0.6618395,-0.5862395;
+	Double gpio1p8_spivil_offset = 0.63,0.6618395,0.5862395;
+	Double spivih_offset = -0.63,-0.6618395,-0.5862395;
+	Double spivil_offset = 0.63,0.6618395,0.5862395;
+	Double thermvih_offset = -0.63,-0.6618395,-0.5862395;
+	Double thermvil_offset = 0.63,0.6618395,0.5862395;
+	Double gpio1p2_od_svidvih_offset = -0.55,-0.63847,-0.52417;
+	Double gpio1p2_od_svidvil_offset = 0.45,0.45,0.45;
+	Double gpio1p2vih_offset = -0.42,-0.4623395,-0.4035395;
+	Double gpio1p2vil_offset = 0.42,0.4623395,0.4035395;
+	Double gpio1p2_od_tsmcvih_offset = -0.42,-0.4623395,-0.4035395;
+	Double gpio1p2_od_tsmcvil_offset = 0.42,0.4623395,0.4035395;
+	Double sparevih_offset = -0.42,-0.4623395,-0.4035395;
+	Double sparevil_offset = 0.42,0.4623395,0.4035395;
+	Double strapvih_offset = -0.42,-0.4623395,-0.4035395;
+	Double strapvil_offset = 0.42,0.4623395,0.4035395;
+}
+
+TestConditionGroup bscan_vix_lvl_PARAMS_vix_TCG #vix
+{
+	SpecificationSet = bscan_vix_lvl_PARAMS_vix;
+	Level = __main__::bscan_vix_lvl;
+}
+
+TestCondition bscan_vix_lvlExact
+{
+	TestConditionGroup = bscan_vix_lvl_PARAMS_vix_TCG;
+	Selector = tightExact;
+}
+
+TestCondition bscan_vix_lvlMax
+{
+	TestConditionGroup = bscan_vix_lvl_PARAMS_vix_TCG;
+	Selector = tightMax;
+}
+
+TestCondition bscan_vix_lvlMin
+{
+	TestConditionGroup = bscan_vix_lvl_PARAMS_vix_TCG;
+	Selector = tightMin;
+}
+
+TestConditionGroup bscan_vox_lvl_PARAMS_vol_TCG #vol
+{
+	SpecificationSet = bscan_vox_lvl_PARAMS_vol;
+	Level = __main__::bscan_vox_lvl;
+}
+
+TestCondition bscan_vox_lvl_volExact
+{
+	TestConditionGroup = bscan_vox_lvl_PARAMS_vol_TCG;
+	Selector = tightExact;
+}
+
+TestCondition bscan_vox_lvl_volMax
+{
+	TestConditionGroup = bscan_vox_lvl_PARAMS_vol_TCG;
+	Selector = tightMax;
+}
+
+TestCondition bscan_vox_lvl_volMin
+{
+	TestConditionGroup = bscan_vox_lvl_PARAMS_vol_TCG;
+	Selector = tightMin;
+}
+
+TestConditionGroup bscan_vox_lvl_PARAMS_voh_TCG #voh
+{
+	SpecificationSet = bscan_vox_lvl_PARAMS_voh;
+	Level = __main__::bscan_vox_lvl;
+}
+
+TestCondition bscan_vox_lvl_vohExact
+{
+	TestConditionGroup = bscan_vox_lvl_PARAMS_voh_TCG;
+	Selector = tightExact;
+}
+
+TestCondition bscan_vox_lvl_vohMax
+{
+	TestConditionGroup = bscan_vox_lvl_PARAMS_voh_TCG;
+	Selector = tightMax;
+}
+
+TestCondition bscan_vox_lvl_vohMin
+{
+	TestConditionGroup = bscan_vox_lvl_PARAMS_voh_TCG;
+	Selector = tightMin;
+}
+
+
+TestConditionGroup vmeasurevox_setdc_lvl_TCG #isvmvox
+{
+	SpecificationSet = vmeasurevox_setdc_lvl_PARAMS;
+	Level= SIO_VIXVOX::vmeasurevox_setdc_lvl;
+
+}
+
+TestCondition vmeasurevox_setdc_lvl_isvm 
+{
+	TestConditionGroup = vmeasurevox_setdc_lvl_TCG;
+	Selector = isvm;
+}
+
+TestConditionGroup vmeasurevol_setdc_lvl_TCG #isvmvol
+{
+	SpecificationSet = vmeasurevol_setdc_lvl_PARAMS;
+	Level= SIO_VIXVOX::vmeasurevol_setdc_lvl;
+
+}
+
+TestCondition vmeasurevol_setdc_lvl_isvm 
+{
+	TestConditionGroup = vmeasurevol_setdc_lvl_TCG;
+	Selector = isvm;
+}

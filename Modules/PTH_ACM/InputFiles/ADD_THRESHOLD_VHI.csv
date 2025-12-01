@@ -1,0 +1,13 @@
+Pin,Field,Size,LowLimit,HighLimit,ExpectedData,Function,ItuffToken,ExitPort,ItuffDescriptor
+TDO,THR_AGR_VHI1,8,117,179,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_AGR_VHI1 --value=[THR_AGR_VHI1]),THR_AGR_VHI,2,
+TDO,THR_NOM_VHI1,8,116,178,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_NOM_VHI1 --value=[THR_NOM_VHI1]),THR_NOM_VHI,2,
+TDO,THR_OSC_VHI1,8,114,176,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_OSC_VHI1 --value=[THR_OSC_VHI1]),THR_OSC_VHI,2,
+TDO,THR_AGR_VHI2,8,117,179,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_AGR_VHI2 --value=[THR_AGR_VHI2]),THR_AGR_VHI,2,
+TDO,THR_NOM_VHI2,8,116,178,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_NOM_VHI2 --value=[THR_NOM_VHI2]),THR_NOM_VHI,2,
+TDO,THR_OSC_VHI2,8,114,176,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_OSC_VHI2 --value=[THR_OSC_VHI2]),THR_OSC_VHI,2,
+TDO,THR_AGR_VHI3,8,117,179,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_AGR_VHI3 --value=[THR_AGR_VHI3]),THR_AGR_VHI,2,
+TDO,THR_NOM_VHI3,8,116,178,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_NOM_VHI3 --value=[THR_NOM_VHI3]),THR_NOM_VHI,2,
+TDO,THR_OSC_VHI3,8,114,176,,CtvDecoderWriteSharedStorage(--token=G.U.D.THR_OSC_VHI3 --value=[THR_OSC_VHI3]),THR_OSC_VHI,2,
+TDO,THR_AGR_AVG,0,,,,CtvDecoderExpression(--token=G.U.D.THR_AGR_TX_VHI --expression=ToString(ToDouble(({G.U.D.THR_AGR_VHI1}+{G.U.D.THR_AGR_VHI2}+{G.U.D.THR_AGR_VHI3})/3))),THR_AGR|NOM|OSC_AVG_VHI,2,ABITVHI
+TDO,THR_NOM_AVG,0,,,,CtvDecoderExpression(--token=G.U.D.THR_NOM_TX_VHI --expression=ToString(ToDouble(({G.U.D.THR_NOM_VHI1}+{G.U.D.THR_NOM_VHI2}+{G.U.D.THR_NOM_VHI3})/3))),THR_AGR|NOM|OSC_AVG_VHI,2,ABITVHI
+TDO,THR_OSC_AVG,0,,,,CtvDecoderExpression(--token=G.U.D.THR_OSC_TX_VHI --expression=ToString(ToDouble(({G.U.D.THR_OSC_VHI1}+{G.U.D.THR_OSC_VHI2}+{G.U.D.THR_OSC_VHI3})/3))),THR_AGR|NOM|OSC_AVG_VHI,2,ABITVHI

@@ -1,0 +1,213 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_ADTL;
+
+Import "TPI_ADTL.usrv";
+
+Counters
+{
+	n43010000_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_3,
+	n43010002_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_0,
+	n43010004_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_0,
+	n43010005_fail_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_0,
+	n43010006_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_2,
+	n43010007_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_4,
+	n43010008_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_5,
+	n43010012_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_0
+} # End of Test Counter Definition
+
+# eventually put in kill
+CSharpTest ADTL CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_PGM
+{
+	ConfigFile = TPRules.SDS_SDT("./Modules/TPI_ADTL/InputFiles/SDS_VminPrediction.json","./Modules/TPI_ADTL/InputFiles/SDT_VminPrediction.json");
+	Mode = "PREDICT";
+	LogLevel = "Enabled";
+	Resolution = 2;
+	BypassPort = 1;
+}
+
+CSharpTest PrimeSortVminPredictTestMethod CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN
+{
+	ConfigFile = TPRules.SDS_SDT("../../Modules/TPI_ADTL/InputFiles/SDS_VminPrediction_G31.json","../../Modules/TPI_ADTL/InputFiles/SDS_VminPrediction_G31.json");
+	# Mode = "PREDICT";
+	LogLevel = "Enabled";
+	# Resolution = 2;
+	BypassPort = -1;
+	DataLog = "ENABLED";
+}
+
+CSharpTest ADTL CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM
+{
+	BypassPort = 1;
+	ConfigFile = TPRules.SDS_SDT("../../Modules/TPI_ADTL/InputFiles/SDS_VminADTL_KILL.json","../../Modules/TPI_ADTL/InputFiles/SDS_VminADTL_KILL.json");
+	Mode = "KILL";
+	LogLevel = "Enabled";
+}
+
+CSharpTest PrimeSortAdtlTestMethod CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL
+{
+	BypassPort = -1;
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_ADTL/InputFiles/SDS_VminADTL_KILL.json";
+	# Mode = "KILL";
+	LogLevel = "Enabled";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK
+{
+	Expression = "[TPI_ADTL::TPI_ADTL.EXVF_ADTL_ENABLE]";
+	Storage = "UserVar";
+	ResultPort = "[R]=='0'?2:1";
+	BypassPort = -1;
+}
+
+Flow TPI_ADTL_START @START_SubFlow
+{
+	FlowItem CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99430001_fail_TPI_ADTL_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98430001_fail_TPI_ADTL_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010004_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_ADTL_EXVF @EXVF_SubFlow
+{
+	FlowItem CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99430003_fail_TPI_ADTL_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98430003_fail_TPI_ADTL_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010005_fail_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99430005_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98430005_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010002_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_0;
+			SetBin b43010002_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010006_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_2;
+			SetBin b43010006_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010000_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_3;
+			SetBin b43010000_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010007_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_4;
+			SetBin b43010007_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010008_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_5;
+			SetBin b43010008_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99430015_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98430015_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43010012_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_0;
+			##EDC## SetBin b43010012_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}

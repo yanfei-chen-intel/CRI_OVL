@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<hvqk_setup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="GEN_HVQK_tt.xsd">
+	<domain name="GT"/>
+	<instance name="SCAN_PARC_SAG_STUCKAT"/>
+	<voltage_start name="HVQKVars.S.STRESS_HIGHV"/>
+	<plist_exec_fail action="CONTINUE"/>
+	<voltage_step name="1.6" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+		<vforce>
+			<vbump>
+				<pin>VCCGT_HC</pin>
+				<pin>VCCSA_HC</pin>
+				<trigger trigger_item="HVQK_1600MV_GT_SA"/>
+			</vbump>
+		</vforce>
+	</voltage_step>
+	<voltage_step name="1.5" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+		<vforce>
+			<vbump>
+				<pin>VCCGT_HC</pin>
+				<pin>VCCSA_HC</pin>
+				<trigger trigger_item="HVQK_1500MV_GT_SA"/>
+			</vbump>
+		</vforce>
+	</voltage_step>
+	<voltage_step name="1.4" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+		<vforce>
+			<vbump>
+				<pin>VCCGT_HC</pin>
+				<pin>VCCSA_HC</pin>
+				<trigger trigger_item="HVQK_1400MV_GT_SA"/>
+			</vbump>
+		</vforce>
+	</voltage_step>
+	<voltage_step name="1.3" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+		<vforce>
+			<vbump>
+				<pin>VCCGT_HC</pin>
+				<pin>VCCSA_HC</pin>
+				<trigger trigger_item="HVQK_1300MV_GT_SA"/>
+			</vbump>
+		</vforce>
+	</voltage_step>
+	<voltage_step name="1.2" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+		<vforce>
+			<vbump>
+				<pin>VCCGT_HC</pin>
+				<pin>VCCSA_HC</pin>
+				<trigger trigger_item="HVQK_1200MV_GT_SA"/>
+			</vbump>
+		</vforce>
+	</voltage_step>
+	<voltage_step name="1.0" alarm_action="CONTINUE" plist_exe_failure_action="EXIT">
+		<vforce>
+			<vbump>
+				<pin>VCCGT_HC</pin>
+				<pin>VCCSA_HC</pin>
+				<trigger trigger_item="HVQK_GFX_NOM_GT"/>
+			</vbump>
+		</vforce>
+	</voltage_step>
+</hvqk_setup>

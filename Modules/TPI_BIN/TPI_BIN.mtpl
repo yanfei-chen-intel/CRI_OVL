@@ -1,0 +1,1983 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_BIN;
+
+Counters
+{
+	n26010000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_2,
+	n26010002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_2,
+	n26020000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_3,
+	n26020002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_3,
+	n26030000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_4,
+	n26030002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_4,
+	n26040000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_5,
+	n26040002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_5,
+	n26050000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_6,
+	n26050002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_6,
+	n26060000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_7,
+	n26060002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_7,
+	n26190006_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_2,
+	n26260000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_8,
+	n26260002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_8,
+	n26280000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_4,
+	n26300000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_6,
+	n26350000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_3,
+	n26520000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_5,
+	n49000002_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_5,
+	n49000003_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_5,
+	n49000004_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_0,
+	n49000005_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5,
+	n49000006_fail_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_0,
+	n49000007_fail_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_5,
+	n49000052_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_5,
+	n69010000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_4,
+	n69010002_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4,
+	n69010003_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_4,
+	n69010004_fail_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_4,
+	n69010051_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_4,
+	n69690000_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_1,
+	n69940000_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_2,
+	n69940011_fail_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_2,
+	n90490000_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_6,
+	n90490001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_0,
+	n90490002_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_6,
+	n90490003_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_0,
+	n90490004_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_6,
+	n90490050_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_0,
+	n90690000_fail_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_0,
+	n90940000_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_0,
+	n90940001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_2,
+	n90940002_fail_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_2,
+	n90940010_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0,
+	n90940011_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_2,
+	n90940160_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_0,
+	n90940162_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_2,
+	n90949402_fail_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_2,
+	n94000003_fail_CTRL_X_BINTRACE_K_END_X_X_X_X_STOP_0,
+	n94010007_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_0,
+	n94030029_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_2,
+	n94160000_fail_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_0,
+	n94160001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_0,
+	n94160002_fail_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_0,
+	n94180004_fail_CTRL_X_BINTRACE_K_END_X_X_X_X_START_0,
+	n94200010_fail_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START_0,
+	n94240110_fail_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START_0,
+	n94250000_fail_CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP_0,
+	n94252202_fail_CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP_0,
+	n94270000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_0,
+	n94270001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_0,
+	n94270002_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_3,
+	n94270003_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD_0,
+	n94270004_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD_0,
+	n94270005_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_0,
+	n94270006_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_0,
+	n94270007_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN_0,
+	n94270100_fail_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP_0,
+	n94280006_fail_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START_0,
+	n94292210_fail_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP_0,
+	n94330000_fail_CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP_0,
+	n94332206_fail_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP_0,
+	n94340002_fail_CTRL_X_BINTRACE_K_START_X_X_X_X_START_0,
+	n94340003_fail_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP_0,
+	n94340018_fail_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START_0,
+	n94900001_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_0,
+	n94900002_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_2,
+	n94900007_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_0,
+	n94900009_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_2,
+	n94900011_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_0,
+	n94900012_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_2,
+	n94900020_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_0,
+	n94900021_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_2,
+	n94900023_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_0,
+	n94900024_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_2,
+	n94900025_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_0,
+	n94900026_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_2,
+	n94900030_fail_CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP_0
+} # End of Test Counter Definition
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START
+{
+	BinTraceMode = "On";
+	BinTraceName = TPRules.SDS_SDT("BINTRACEBEGIN","BINTRACEBEGIN");
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_END_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_END_X_X_X_X_START
+{
+	BinTraceMode = "On";
+	BinTraceName = TPRules.SDS_SDT("BINTRACEEND","BINTRACEEND");
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START
+{
+	BinTraceMode = "On";
+	BinTraceName = "BINTRACEPOSTHVQK";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START
+{
+	BinTraceMode = "On";
+	BinTraceName = "BINTRACEPREHVQK";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START
+{
+	BinTraceMode = "On";
+	BinTraceName = TPRules.SDS_SDT("BINTRACESTRESS","BINTRACESTRESS");
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT
+{
+	BypassPort = 1;
+	ScreenTestSet = "BIN26_KILL";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT
+{
+	BypassPort = 1;
+	ScreenTestSet = "BIN26_KILL";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN
+{
+	TestConditionCategory = "LEVELS_POWER_DOWN";
+	TestConditionName = "pwrdn_lvl_cat0"; # USER TODO: define value
+}
+
+CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN
+{
+	TestConditionCategory = "LEVELS_POWER_DOWN";
+	TestConditionName = "pwrdn_lvl_cat0"; # USER TODO: define value
+}
+
+CSharpTest PrimeSortCheckBinTestMethod CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json";
+}
+
+# TODO: validate this TPRule config actually works
+CSharpTest PrimeSortSetBinTestMethod CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json";
+	ExpectedBinTraceCount = 3;
+}
+
+CSharpTest PrimeSortSetBinTestMethod CTRL_X_UB_K_BIN_X_X_X_X_SETBIN
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json";
+	ExpectedBinTraceCount = 3;
+}
+
+# NOTE:MTL G64 has this as a screen test SETNOREPAIR
+# Test iCAuxiliaryTest CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE
+# {
+# data_type = "STRING";
+# expression = "'0'";
+# result_var = "G.U.S.FullContent";
+# }
+CSharpTest AuxiliaryTC CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE
+{
+	Expression = "0"; # USER TODO: define value
+	DataType = "String";
+	Storage = "SharedStorage";
+	ResultToken = "G.U.S.FullContent";
+}
+
+CSharpTest PrimeSignalFileTestMethod CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP
+{
+	ProcessGenericSignalFilesPath = "I:/signal/1001/prod/bmg/SDS/process/";
+	ProductSpecificSignalFilesPath = "I:/signal/1001/prod/bmg/SDS/";
+	LogLevel = "Enabled";
+	BypassPort = -1;
+	PreInstance = "VerifyPrimeInstances(TPI_BIN::CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP)";
+}
+
+# Test iCScreenTest CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS
+# {
+# screen_custom_file = "./Modules/TPI_BIN/InputFiles/ScreenCustom_Generic.txt";
+# screen_custom_setpoint = "ALL";
+# screen_test_set = "InitializeBin17";
+# screen_tests_file = "./Modules/TPI_BIN/InputFiles/ScreenTest_InitializeBin17.txt";
+# bypass_global = "1";
+# }
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS
+{
+	BypassPort = 1;
+	ScreenTestSet = "InitializeBin17";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/ScreenTest_InitializeBin17.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD
+{
+	BypassPort = 1;
+	ScreenTestSet = "PrintHVQKCurrent";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD
+{
+	BypassPort = -1;
+	ScreenTestSet = "PrintHVQKCurrent";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD
+{
+	BypassPort = 1;
+	ScreenTestSet = "PrintHVQKCurrent";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD
+{
+	BypassPort = -1;
+	ScreenTestSet = "PrintHVQKCurrent";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26
+{
+	BypassPort = 1;
+	ScreenTestSet = "PrintHVQKCurrent";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26
+{
+	BypassPort = -1;
+	ScreenTestSet = "PrintHVQKCurrent";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+# Test iCScreenTest CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD
+# {
+# screen_custom_file = "./Modules/TPI_BIN/InputFiles/ScreenCustom_Generic.txt";
+# screen_custom_setpoint = "ALL";
+# screen_test_set = "PrintHVQKCurrent";
+# screen_tests_file = "./Modules/TPI_BIN/InputFiles/screentest_hvqk.txt";
+# }
+# Test iCScreenTest CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD
+# {
+# screen_custom_file = "./Modules/TPI_BIN/InputFiles/ScreenCustom_Generic.txt";
+# screen_custom_setpoint = "ALL";
+# screen_test_set = "PrintHVQKCurrent";
+# screen_tests_file = "./Modules/TPI_BIN/InputFiles/screentest_hvqk.txt";
+# }
+# Test iCScreenTest CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26
+# {
+# screen_custom_file = "./Modules/TPI_BIN/InputFiles/ScreenCustom_Generic.txt";
+# screen_custom_setpoint = "ALL";
+# screen_test_set = "PrintHVQKCurrent";
+# screen_tests_file = "./Modules/TPI_BIN/InputFiles/screentest_hvqk.txt";
+# }
+# sets hardbin to 69
+# Test iCScreenTest CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION
+# {
+# #bypass_global = TPRules.SDS_SDT("-1","1");
+# screen_custom_file = "./Modules/TPI_BIN/InputFiles/ScreenCustom_Generic.txt";
+# screen_custom_setpoint = "ALL";
+# screen_test_set = "b69val";
+# screen_tests_file = "./Modules/TPI_BIN/InputFiles/ScreenTest_Bin69.txt";
+# }
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION
+{
+	BypassPort = 1;
+	ScreenTestSet = "b69val";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/ScreenTest_Bin69.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS
+{
+	ScreenTestSet = "RESET_ALL_UB_TOKENS";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/TPI_BIN_SCREEN.json";
+}
+
+CSharpTest PrimeSortCheckBinTestMethod CTRL_X_UB_K_END_X_X_X_X_SKIPEND
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN
+{
+	BypassPort = 1;
+	ScreenTestSet = "PrintBinToItuff_GetBin";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD
+{
+	BypassPort = 1;
+	Expression = "G.U.S.BIN_Tester[0:7]"; # USER TODO: define value
+	DataType = "String";
+	Storage = "SharedStorage";
+	ResultToken = "G.U.S.BIN_FB";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD
+{
+	BypassPort = 1;
+	Expression = "G.U.S.BIN_Tester[0:7]"; # USER TODO: define value
+	DataType = "String";
+	Storage = "SharedStorage";
+	ResultToken = "G.U.S.BIN_FB";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN
+{
+	BypassPort = 1;
+	ScreenTestSet = "BIN26_FFREBIN";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/screentest_hvqk.json";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN
+{
+	BypassPort = 1;
+	Expression = "(_UserVars.I.iBinValue*100)+G.U.I.BIN_FB"; # USER TODO: define value
+	DataType = "Integer";
+	Storage = "SharedStorage";
+	ResultToken = "G.U.I.BIN_FB";
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN
+{
+	TestConditionCategory = "LEVELS_POWER_DOWN";
+	TestConditionName = "pwrdn_lvl_cat0"; # USER TODO: define value
+}
+
+# TODO: validate this TPRule config actually works
+CSharpTest PrimeSortSetBinTestMethod CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json";
+	ExpectedBinTraceCount = 4;
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_START_X_X_X_X_START
+{
+	BinTraceMode = "On";
+	BinTraceName = TPRules.SDS_SDT("BINTRACESTART","BINTRACESTART");
+}
+
+CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP
+{
+	BinTraceMode = "Off";
+}
+
+CSharpTest PrimeSortCheckpointTestMethod CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION
+{
+	BinTracesToCheck = "BINTRACESTART";
+}
+
+Flow TPI_BIN_BEGIN @BEGIN_SubFlow
+{
+	FlowItem CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940040_fail_TPI_BIN_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940040_fail_TPI_BIN_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90690000_fail_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_0;
+			SetBin b90690000_fail_TPI_BIN_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69940011_fail_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_2;
+			SetBin b69940011_fail_TPI_BIN_CTRL_X_UB_K_BEGIN_X_X_X_X_STARTVALIDATION_2;
+			Return 2;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940054_fail_TPI_BIN_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940054_fail_TPI_BIN_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940000_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_0;
+			SetBin b90940000_fail_TPI_BIN_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69940000_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_2;
+			SetBin b69940000_fail_TPI_BIN_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_2;
+			Return 2;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940055_fail_TPI_BIN_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940055_fail_TPI_BIN_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94340018_fail_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START_0;
+			SetBin b94340018_fail_TPI_BIN_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940056_fail_TPI_BIN_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940056_fail_TPI_BIN_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94010007_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_0;
+			SetBin b94010007_fail_TPI_BIN_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94030029_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_2;
+			SetBin b94030029_fail_TPI_BIN_CTRL_X_UF_K_BEGIN_X_X_X_X_INITBIN17GSDS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940026_fail_TPI_BIN_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940026_fail_TPI_BIN_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94340003_fail_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP_0;
+			SetBin b94340003_fail_TPI_BIN_CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START;
+		}
+	}
+}
+
+Flow TPI_BIN_END @END_SubFlow
+{
+	FlowItem CTRL_X_BINTRACE_K_END_X_X_X_X_STOP CTRL_X_BINTRACE_K_END_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940057_fail_TPI_BIN_CTRL_X_BINTRACE_K_END_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940057_fail_TPI_BIN_CTRL_X_BINTRACE_K_END_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94000003_fail_CTRL_X_BINTRACE_K_END_X_X_X_X_STOP_0;
+			SetBin b94000003_fail_TPI_BIN_CTRL_X_BINTRACE_K_END_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_END_X_X_X_X_SKIPEND;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_END_X_X_X_X_SKIPEND CTRL_X_UB_K_END_X_X_X_X_SKIPEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940060_fail_TPI_BIN_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940060_fail_TPI_BIN_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n49000004_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_0;
+			SetBin b49000004_fail_TPI_BIN_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			# IncrementCounters TPI_HVQK::p01060001_pass_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_1;
+			# SetBin b01060000_pass_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_1;
+			GoTo CTRL_X_BINTRACE_K_END_X_X_X_X_START;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			# IncrementCounters TPI_HVQK::p07100000_pass_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_2;
+			# SetBin b07100000_pass_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			# IncrementCounters TPI_HVQK::p26000001_pass_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_3;
+			# SetBin b26000000_pass_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69010002_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4;
+			SetBin b69010002_fail_TPI_BIN_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n49000005_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5;
+			SetBin b49000005_fail_TPI_BIN_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_END_X_X_X_X_START CTRL_X_BINTRACE_K_END_X_X_X_X_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940058_fail_TPI_BIN_CTRL_X_BINTRACE_K_END_X_X_X_X_START_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940058_fail_TPI_BIN_CTRL_X_BINTRACE_K_END_X_X_X_X_START_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94180004_fail_CTRL_X_BINTRACE_K_END_X_X_X_X_START_0;
+			SetBin b94180004_fail_TPI_BIN_CTRL_X_BINTRACE_K_END_X_X_X_X_START_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_BIN_BIN @FINAL_SubFlow
+{
+	FlowItem CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940059_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940059_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94160000_fail_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_0;
+			SetBin b94160000_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_0;
+			GoTo CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90949402_fail_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_2;
+			SetBin b90949402_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_PWRDWN_2;
+			GoTo CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940081_fail_TPI_BIN_CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940081_fail_TPI_BIN_CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94252202_fail_CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP_0;
+			SetBin b94252202_fail_TPI_BIN_CTRL_X_BINTRACE_K_BIN_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_BIN_X_X_X_X_SETBIN;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_BIN_X_X_X_X_SETBIN CTRL_X_UB_K_BIN_X_X_X_X_SETBIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940066_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940066_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90490050_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_0;
+			SetBin b90490050_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_0;
+			GoTo CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69010051_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_4;
+			SetBin b69010051_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_4;
+			GoTo CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n49000052_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_5;
+			SetBin b49000052_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_5;
+			GoTo CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90490000_fail_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_6;
+			SetBin b90490000_fail_TPI_BIN_CTRL_X_UB_K_BIN_X_X_X_X_SETBIN_6;
+			GoTo CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940067_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940067_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900023_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_0;
+			SetBin b94900023_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 0;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900024_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_2;
+			SetBin b94900024_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKBAD_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940068_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940068_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900020_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_0;
+			SetBin b94900020_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900021_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_2;
+			SetBin b94900021_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKGOOD_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940069_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940069_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_0;
+			SetBin b94270000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26010000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_2;
+			SetBin b26010000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26020000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_3;
+			SetBin b26020000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26030000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_4;
+			SetBin b26030000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26040000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_5;
+			SetBin b26040000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26050000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_6;
+			SetBin b26050000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_6;
+			Return 1;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26060000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_7;
+			SetBin b26060000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_7;
+			Return 1;
+		}
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26260000_fail_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_8;
+			SetBin b26260000_fail_TPI_BIN_CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT_8;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26 CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940070_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940070_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900025_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_0;
+			SetBin b94900025_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 2;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900026_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_2;
+			SetBin b94900026_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_2;
+			Return 0;
+		}
+	}
+}
+
+Flow TPI_BIN_FINAL @FINAL_SubFlow
+{
+	FlowItem CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940041_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940041_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94160002_fail_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_0;
+			SetBin b94160002_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_0;
+			GoTo CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940002_fail_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_2;
+			SetBin b90940002_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_2;
+			GoTo CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940046_fail_TPI_BIN_CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940046_fail_TPI_BIN_CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94250000_fail_CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP_0;
+			SetBin b94250000_fail_TPI_BIN_CTRL_X_BINTRACE_K_FINAL_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940048_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940048_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90490003_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_0;
+			SetBin b90490003_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_0;
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69010003_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_4;
+			SetBin b69010003_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_4;
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n49000003_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_5;
+			SetBin b49000003_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_5;
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90490004_fail_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_6;
+			SetBin b90490004_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_SETBIN_6;
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940051_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940051_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900001_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_0;
+			SetBin b94900001_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 0;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900002_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_2;
+			SetBin b94900002_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKBAD_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940053_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940053_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900007_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_0;
+			SetBin b94900007_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900009_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_2;
+			SetBin b94900009_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKGOOD_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940061_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940061_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270006_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_0;
+			SetBin b94270006_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26010002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_2;
+			SetBin b26010002_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26020002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_3;
+			SetBin b26020002_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26030002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_4;
+			SetBin b26030002_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26040002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_5;
+			SetBin b26040002_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26050002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_6;
+			SetBin b26050002_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_6;
+			Return 1;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26060002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_7;
+			SetBin b26060002_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_7;
+			Return 1;
+		}
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26260002_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_8;
+			SetBin b26260002_fail_TPI_BIN_CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT_8;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26 CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940062_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940062_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900011_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_0;
+			SetBin b94900011_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 2;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900012_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_2;
+			SetBin b94900012_fail_TPI_BIN_CTRL_X_UF_K_FINAL_X_X_X_X_PRINTHVQKIB26_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940063_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940063_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n49000006_fail_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_0;
+			SetBin b49000006_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_0;
+			Return 2;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			# IncrementCounters TPI_HVQK::p01060001_pass_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_1;
+			# SetBin SoftBins.b01060000_pass_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69010004_fail_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_4;
+			SetBin b69010004_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n49000007_fail_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_5;
+			SetBin b49000007_fail_TPI_BIN_CTRL_X_UB_K_FINAL_X_X_X_X_CHECKBIN_5;
+			Return 0;
+		}
+	}
+}
+
+Flow TPI_BIN_INIT @INIT
+{
+	FlowItem CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940071_fail_TPI_BIN_CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940071_fail_TPI_BIN_CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94900030_fail_CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_BIN_POSTHVQK @POSTHVQK_SubFlow
+{
+	FlowItem CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940072_fail_TPI_BIN_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940072_fail_TPI_BIN_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94292210_fail_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP_0;
+			SetBin b94292210_fail_TPI_BIN_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940073_fail_TPI_BIN_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940073_fail_TPI_BIN_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94200010_fail_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START_0;
+			SetBin b94200010_fail_TPI_BIN_CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_BIN_PREHVQK @PREHVQK_SubFlow
+{
+	FlowItem CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940074_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940074_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94332206_fail_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP_0;
+			SetBin b94332206_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940075_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940075_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94280006_fail_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START_0;
+			SetBin b94280006_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_START_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_BIN_START @START_SubFlow
+{
+	FlowItem CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940076_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940076_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940160_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_0;
+			SetBin b90940160_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69690000_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_1;
+			SetBin b69690000_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_1;
+			GoTo CTRL_X_BINTRACE_K_START_X_X_X_X_START;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940162_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_2;
+			SetBin b90940162_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940027_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940027_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940010_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0;
+			SetBin b90940010_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940011_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_2;
+			SetBin b90940011_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_START_X_X_X_X_START CTRL_X_BINTRACE_K_START_X_X_X_X_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940007_fail_TPI_BIN_CTRL_X_BINTRACE_K_START_X_X_X_X_START_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940007_fail_TPI_BIN_CTRL_X_BINTRACE_K_START_X_X_X_X_START_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94340002_fail_CTRL_X_BINTRACE_K_START_X_X_X_X_START_0;
+			SetBin b94340002_fail_TPI_BIN_CTRL_X_BINTRACE_K_START_X_X_X_X_START_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS;
+		}
+	}
+}
+
+Flow TPI_BIN_STRESS @STRESS_SubFlow
+{
+	FlowItem CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940078_fail_TPI_BIN_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940078_fail_TPI_BIN_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270100_fail_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP_0;
+			SetBin b94270100_fail_TPI_BIN_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940079_fail_TPI_BIN_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940079_fail_TPI_BIN_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94240110_fail_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START_0;
+			SetBin b94240110_fail_TPI_BIN_CTRL_X_BINTRACE_K_STRESS_X_X_X_X_START_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_BIN_FAILFLOW @FAILFLOW_SubFlow
+{
+	FlowItem CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940021_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940021_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94160001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_0;
+			SetBin b94160001_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_0;
+			GoTo CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_2;
+			SetBin b90940001_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_2;
+			GoTo CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP;
+		}
+	}
+	
+	FlowItem CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940005_fail_TPI_BIN_CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940005_fail_TPI_BIN_CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94330000_fail_CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP_0;
+			SetBin b94330000_fail_TPI_BIN_CTRL_X_BINTRACE_K_FAILFLOW_X_X_X_X_STOP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940082_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940082_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270005_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_0;
+			SetBin b94270005_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26190006_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_2;
+			SetBin b26190006_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26350000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_3;
+			SetBin b26350000_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26280000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_4;
+			SetBin b26280000_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26520000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_5;
+			SetBin b26520000_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n26300000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_6;
+			SetBin b26300000_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN_6;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940083_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940083_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_0;
+			SetBin b94270001_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270002_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_3;
+			SetBin b94270002_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_GET_BIN_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940084_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940084_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270003_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD_0;
+			SetBin b94270003_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_BAD_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940085_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940085_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270004_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD_0;
+			SetBin b94270004_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PARSE_BIN_GOOD_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940086_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940086_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n94270007_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN_0;
+			SetBin b94270007_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SET_FBIN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940091_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940091_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90490001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_0;
+			SetBin b90490001_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n69010000_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_4;
+			SetBin b69010000_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n49000002_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_5;
+			SetBin b49000002_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90490002_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_6;
+			SetBin b90490002_fail_TPI_BIN_CTRL_X_UB_K_FAILFLOW_X_X_X_X_SETBIN_6;
+			Return 1;
+		}
+	}
+}

@@ -1,0 +1,18 @@
+Version 1.0;
+
+UserVars SIO_LEAKAGE
+{
+	Double Ovrd_Voltage = 0.0;
+	#String DataFilePath = "I:\engineering\dev\acd\dnv_dev\skhoh\DG2_128\DC_Curve";
+	String DataFilePath = "";
+	String ENGR_DATA = "HVM";
+}
+
+SelectorRuleCollection Leakage_Rule
+{
+	SelectorRule Bypass_global (Execute, Bypass)
+	{
+		Execute => contains(LocationSets.CH_UPS1_HVM,"[" + SCVars.SC_LOCN + "]") && SCVars.SC_ENGID == "QC";
+		Bypass;
+	}
+}

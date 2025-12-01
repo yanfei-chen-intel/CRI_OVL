@@ -1,0 +1,1371 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan PTH_DTS_GPU;
+
+Import "PTH_DTS_GPU.usrv";
+Import "PTH_DTS_GPU.tcg";
+
+Counters
+{
+	n64000500_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_0,
+	n64000600_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_2,
+	n64001000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_0,
+	n64001100_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_2,
+	n64001200_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_3,
+	n64001300_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_4,
+	n64001400_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_5,
+	n64002500_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_0,
+	n64002600_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_0,
+	n64002700_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_2,
+	n64002800_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_3,
+	n64002900_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_4,
+	n64003000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_5,
+	n64003700_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_0,
+	n64003800_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_2,
+	n64003900_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_3,
+	n64004000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_4,
+	n64004100_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_5,
+	n64005600_fail_DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE_0,
+	n64005700_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG_0,
+	n64005701_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_0,
+	n64005800_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_0,
+	n64005801_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_2,
+	n64005900_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_2,
+	n64006000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_3,
+	n64006100_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_4,
+	n64006200_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_5,
+	n64640000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_5,
+	n64640001_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_5,
+	n64640004_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_0,
+	n64640005_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_2,
+	n64640006_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_5,
+	n64640007_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_5,
+	n64640010_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_0,
+	n64640011_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_2,
+	n64640012_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_3,
+	n64640013_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_4,
+	n64640014_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_5,
+	n64640020_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_0,
+	n64640021_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_2,
+	n64640022_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_3,
+	n64640023_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_4,
+	n64640024_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_0,
+	n64640025_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_2,
+	n64640026_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_3,
+	n64640027_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_4,
+	n64640052_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_0,
+	n64640075_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_2,
+	n64640076_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_3,
+	n64640077_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_4,
+	n64640078_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_5,
+	n64640081_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_0,
+	n64640082_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_2,
+	n64640083_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_3,
+	n64640084_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_4,
+	n64640085_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_0,
+	n64640086_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_2,
+	n64640087_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_3,
+	n64640088_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_4,
+	n64640089_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_0,
+	n64640090_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_2,
+	n64640091_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_3,
+	n64640092_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_0,
+	n64640093_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_2,
+	n64640094_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_3,
+	n64640095_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_4,
+	n64640121_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_0,
+	n64640122_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_2,
+	p64005702_pass_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_1,
+	p64100200_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_1,
+	p64100400_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_1,
+	p64100600_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_1,
+	p64100700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_1,
+	p64100800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_1,
+	p64100900_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_1,
+	p64101300_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_1,
+	p64101400_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_1,
+	p64101500_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_1,
+	p64101600_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_1,
+	p64101700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_1,
+	p64101800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_1,
+	p64101900_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_1,
+	p64102500_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_1,
+	p64102600_pass_DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE_1,
+	p64102700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG_1,
+	p64102800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_1,
+	p64103000_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_1,
+	n64640123_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_0,
+	p64102900_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_1,
+	n64640124_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_2,
+	n64005704_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_3,
+	n64005705_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_4,
+	n64000002_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_5
+}
+
+CSharpTest PowerSequenceHandler DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN
+{
+	ApplyPowerDown = "Always";
+	PowerDownTc = "BASE::eotpwrdn_lvl_cat0";
+}
+
+CSharpTest PrimeFunctionalTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK
+{
+	LevelsTc = "PTH_DTS_GPU::bf_lvl_defaultExact_SHARED_DTSTRIMGPU";
+	Patlist = "BMG31_DTS_TAPCHKD2_ALL_PH1A";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	# LevelsTc = "BASE::bf_lvl_defaultExact";
+}
+
+CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP
+{
+	LowerTolerance = "15";
+	PinNames = "TDIODE_SA, TDIODE_SA1, TDIODE_SA2";
+	UpperTolerance = "15";
+	MeasurementType = "TJ";
+	UserVarStoreNames = "PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C, PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA1_C, PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA2_C";
+}
+
+CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_TRIM_NonGT_xHot.csv";
+	Patlist = "BMG31_DTS_RAWCODE_NONGT_PH1A";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	LevelsTc = "PTH_DTS_GPU::bf_lvl_defaultExact_SHARED_DTSTRIMGPU";
+	CtvCapturePins = "TDO";
+}
+
+CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_TRIM_GT_xHot.csv";
+	Patlist = "BMG31_DTS_RAWCODE_GT_PH1A";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	# LevelsTc = "PTH_DTS_GPU::bf_lvl_defaultExact_SHARED_DTSTRIMGPU";
+	CtvCapturePins = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+}
+
+CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP
+{
+	BypassPort = -1;
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTSHIP_GPU_DTSTRIM_Cold_1S.json";
+	ScreenTestSet = "DTSTRIM_1S_TEMP";
+}
+
+CSharpTest PrimePatConfigTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_PatConfigSetpoints.json";
+	SetPoint = "DTSSLOPEOFFPATMOD";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP
+{
+	LowerTolerance = "15";
+	PinNames = "TDIODE_SA, TDIODE_SA1, TDIODE_SA2";
+	UpperTolerance = "15";
+	MeasurementType = "TJ";
+	UserVarStoreNames = "PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA1_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA2_C";
+	BypassPort = -1;
+}
+
+CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_POST_TRIM_NonGT_xHot.csv";
+	Patlist = "BMG31_DTS_POSTTRIM_NONGT_PH1A";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	LevelsTc = "PTH_DTS_GPU::bf_lvl_defaultExact_SHARED_DTSTRIMGPU";
+	CtvCapturePins = "TDO";
+	BypassPort = -1;
+}
+
+CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_POST_TRIM_GT_xHot.csv";
+	Patlist = "BMG31_DTS_POSTTRIM_GT_PH1A";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	# LevelsTc = "PTH_DTS_GPU::bf_lvl_defaultExact_SHARED_DTSTRIMGPU";
+	CtvCapturePins = "TDO";
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+}
+
+CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_DTSPOSTTRIM_xHot.json";
+	ScreenTestSet = "POSTTRIM_check_kill";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP
+{
+	LowerTolerance = "15";
+	PinNames = "TDIODE_SA, TDIODE_SA1, TDIODE_SA2";
+	UpperTolerance = "15";
+	MeasurementType = "TJ";
+	UserVarStoreNames = "PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA1_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA2_C";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_ACCURACY_KILL_xHot.json";
+	ScreenTestSet = "DTS_GPU_ACCURACY_KILL";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS
+{
+	BypassPort = -1;
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_RESET_USERVARS.json";
+	ScreenTestSet = "reset_uservar";
+}
+#define this cofig at TPI_BASE to cover init for ARR/SCN/FUNC per it init per alphabet.
+CSharpTest DTSBase DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_DTSBase_Config_Neg10C.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1); # TODO: Needs to be -1 for SDT Temporary bypass, need to add GSDS2DFF for SDS
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_DFF_GSDS_SDSSDT.json";
+	ScreenTestSet = "DTS_GPU_GSDS2DFF_DTSTRIM_SDS";
+}
+
+CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTSHIP_GPU_SLOPEOFFSET_CALC_1S.json";
+	ScreenTestSet = "DTS_GPU_1S_SLOPEOFFSET_CALC";
+	BypassPort = -1;
+}
+
+CSharpTest PrimePatConfigTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_PatConfigSetpoints.json";
+	SetPoint = "DTSSLOPEOFFFUSE";
+	#RegEx = "BMG_pre_B9999991_.*._Mpth_.*._hdmt2_.*._0_dts";
+	RegEx = "BMG_pre_.*9999991_.*._Mscn_.*._hdmt2_hvmtmunc.*|BMG_pre_.*9999991_.*(m210|j1y0)Gd1xa_.*_Mgt_.*_hvm_.*|BMG_pre_.*9999991_.*(m210|j1y0)Gd1xa_.*_Mgt_.*_hvm_.*|BMG_pre_.*(21|1y)(1|2).*Mgt.*hvmtmgt.*|BMG_pre_.*(21|1y)(1|2).*Mgt.*hvmtmgt.*|BMG_pre_.*(21|1y)(1|2).*Mgt.*hvmtmgt.*|BMG_pre_B9999991_.*._Mpth_.*._hdmt2_.*._0_dts";
+}
+
+CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/BMG_G31_DTS_GPU_MAXCNT_ALL.csv";
+	Patlist = "BMG31_DTS_MAXCNT_ALL_PH2";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	LevelsTc = "PTH_DTS_GPU::bf_lvl_defaultExact_SHARED_DTSTRIMGPU";
+	CtvCapturePins = "TDO";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR
+{
+	DtsConfiguration = "topdie_all_noctv";
+	EndVoltageLimits = "1.2V";
+	# LevelsTc = "PTH_DTS_GPU::bf_lvl_defaultExact_SHARED_DTSTRIMGPU";
+	Patlist = "BMG31_DTS_PLLKILL_DTSMON_PH2";
+	StartVoltages = "1.2V";
+	StepSize = 0.02;
+	TestMode = "Functional";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCC1P2DTS1_LC";
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+}
+
+Flow DTSTRIM_GPU
+{
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640001_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640001_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640020_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_0;
+			SetBin b64640020_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64100700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640021_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_2;
+			SetBin b64640021_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640022_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_3;
+			SetBin b64640022_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_3;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640023_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_4;
+			SetBin b64640023_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_4;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_5;
+			SetBin b64640000_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMNONGT_5;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640000_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640000_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640024_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_0;
+			SetBin b64640024_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64100800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640025_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_2;
+			SetBin b64640025_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP;
+		}		
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640026_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_3;
+			SetBin b64640026_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_3;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP;
+		}		
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640027_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_4;
+			SetBin b64640027_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_4;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640001_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_5;
+			SetBin b64640001_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT_5;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640002_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640002_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640004_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_0;
+			SetBin b64640004_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64100900_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640005_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_2;
+			SetBin b64640005_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP_2;
+			Return 1;
+		}
+	}
+}
+
+Flow DTS_GPU_SLOPEOFFSET
+{
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640006_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640006_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640052_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_0;
+			SetBin b64640052_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64103000_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640075_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_2;
+			SetBin b64640075_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640076_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_3;
+			SetBin b64640076_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640077_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_4;
+			SetBin b64640077_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640078_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_5;
+			SetBin b64640078_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_5;
+			Return 1;
+		}
+	}
+}
+
+Flow POST_DTSTRIM_GPU
+{
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640008_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640008_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640081_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_0;
+			SetBin b64640081_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64101500_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640082_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_2;
+			SetBin b64640082_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640083_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_3;
+			SetBin b64640083_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_3;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640084_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_4;
+			SetBin b64640084_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_4;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640006_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_5;
+			SetBin b64640080_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMNONGT_5;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640009_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640009_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640085_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_0;
+			SetBin b64640085_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64101600_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640086_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_2;
+			SetBin b64640086_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640087_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_3;
+			SetBin b64640087_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_3;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640088_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_4;
+			SetBin b64640088_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_4;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640007_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_5;
+			SetBin b64640079_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_5;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640010_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640010_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640089_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_0;
+			SetBin b64640089_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64101700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640090_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_2;
+			SetBin b64640090_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640091_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_3;
+			SetBin b64640091_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_3;
+			Return 1;
+		}
+	}
+}
+
+Flow DTS_ACCURACY_GPU
+{
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640011_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640011_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640092_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_0;
+			SetBin b64640092_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64101900_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640093_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_2;
+			SetBin b64640093_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640094_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_3;
+			SetBin b64640094_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640095_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_4;
+			SetBin b64640095_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_4;
+			Return 1;
+		}
+	}
+}
+
+Flow DTSMON
+{
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640016_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640016_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005700_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG_0;
+			SetBin b64640050_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG_0;
+			GoTo DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64102700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONFUSECONFIG_1;
+			GoTo DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640017_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640017_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005701_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_0;
+			SetBin b64640051_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64005702_pass_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005801_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_2;
+			SetBin b64640056_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005704_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_3;
+			SetBin b64640057_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_3;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005705_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_4;
+			SetBin b64640053_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_4;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64000002_fail_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_5;
+			SetBin b64640054_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_5;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640018_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640018_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005800_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_0;
+			SetBin b64640058_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64102800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005900_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_2;
+			SetBin b64640059_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64006000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_3;
+			SetBin b64640060_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64006100_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_4;
+			SetBin b64640061_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64006200_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_5;
+			SetBin b64640062_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSMONITOR_5;
+			Return 1;
+		}
+	}
+}
+
+Flow PTH_DTS_GPU_BEGIN @BEGIN @SDTBEGIN
+{
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640020_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640020_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64000500_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_0;
+			SetBin b64640030_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64100200_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64000600_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_2;
+			SetBin b64640032_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640022_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640022_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640010_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_0;
+			SetBin b64640010_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64100400_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640011_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_2;
+			SetBin b64640011_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640012_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_3;
+			SetBin b64640012_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_3;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640013_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_4;
+			SetBin b64640013_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_4;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640014_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_5;
+			SetBin b64640014_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_5;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640023_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640023_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64001000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_0;
+			SetBin b64640033_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_0;
+			GoTo DTSTRIM_GPU;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64100600_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_1;
+			GoTo DTSTRIM_GPU;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64001100_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_2;
+			SetBin b64640034_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_2;
+			GoTo DTSTRIM_GPU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64001200_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_3;
+			SetBin b64640035_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_3;
+			GoTo DTSTRIM_GPU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64001300_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_4;
+			SetBin b64640036_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_4;
+			GoTo DTSTRIM_GPU;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64001400_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_5;
+			SetBin b64640037_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PRETRIMTEMP_5;
+			GoTo DTSTRIM_GPU;
+		}
+	}
+	
+	FlowItem DTSTRIM_GPU DTSTRIM_GPU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DTS_GPU_SLOPEOFFSET;
+		}
+	}
+	
+	FlowItem DTS_GPU_SLOPEOFFSET DTS_GPU_SLOPEOFFSET
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640024_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640024_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64002500_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_0;
+			SetBin b64640064_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64101300_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_1;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640025_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640025_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64002600_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_0;
+			SetBin b64640038_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_0;
+			GoTo POST_DTSTRIM_GPU;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64101400_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_1;
+			GoTo POST_DTSTRIM_GPU;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64002700_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_2;
+			SetBin b64640039_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_2;
+			GoTo POST_DTSTRIM_GPU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64002800_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_3;
+			SetBin b64640040_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_3;
+			GoTo POST_DTSTRIM_GPU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64002900_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_4;
+			SetBin b64640041_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_4;
+			GoTo POST_DTSTRIM_GPU;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64003000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_5;
+			SetBin b64640042_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP_5;
+			GoTo POST_DTSTRIM_GPU;
+		}
+	}
+	
+	FlowItem POST_DTSTRIM_GPU POST_DTSTRIM_GPU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640026_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640026_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64003700_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_0;
+			SetBin b64640043_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_0;
+			GoTo DTS_ACCURACY_GPU;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64101800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_1;
+			GoTo DTS_ACCURACY_GPU;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64003800_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_2;
+			SetBin b64640044_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_2;
+			GoTo DTS_ACCURACY_GPU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64003900_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_3;
+			SetBin b64640045_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_3;
+			GoTo DTS_ACCURACY_GPU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64004000_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_4;
+			SetBin b64640046_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_4;
+			GoTo DTS_ACCURACY_GPU;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64004100_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_5;
+			SetBin b64640047_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMPOSTTEMP_5;
+			GoTo DTS_ACCURACY_GPU;
+		}
+	}
+	
+	FlowItem DTS_ACCURACY_GPU DTS_ACCURACY_GPU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF;
+		}
+	}
+
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640028_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640028_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640123_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_0;
+			SetBin b64640123_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_0;
+			GoTo DTSMON;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64102900_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_1;
+			GoTo DTSMON;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640124_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_2;
+			SetBin b64640124_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_GSDS2DFF_2;
+			GoTo DTSMON;
+		}
+	}
+	
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640027_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640027_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640121_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_0;
+			SetBin b64640121_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64102500_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640122_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_2;
+			SetBin b64640122_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem DTSMON DTSMON
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_RESETUSERVARS;
+		}
+	}
+}
+
+Flow PTH_DTS_GPU_INIT @INIT
+{
+	
+	FlowItem DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640030_fail_PTH_DTS_GPU_DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640030_fail_PTH_DTS_GPU_DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64005600_fail_DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64102600_pass_DTS_X_PRIME_E_INIT_TAP_X_X_X_GPU_DTSBASE_1;
+			Return 1;
+		}
+	}
+}

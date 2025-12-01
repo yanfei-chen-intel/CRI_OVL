@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<hvqk_setup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="GEN_HVQK_tt.xsd">
+  <domain name="SOC"/>
+  <instance name="CACHE_ALL"/>
+  <voltage_start name="HVQKVars.S.SOC_STRESS_HIGHV"/>
+  <plist_exec_fail action="CONTINUE"/>
+  <voltage_step name="1.6" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+    <vforce>
+      <vbump>
+        <pin>VCCSA_HC</pin>
+        <trigger trigger_item="HVQK_GFX_1600MV_SA"/>
+      </vbump>
+    </vforce>
+  </voltage_step>
+  <voltage_step name="1.5" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+    <vforce>
+      <vbump>
+        <pin>VCCSA_HC</pin>
+        <trigger trigger_item="HVQK_GFX_1500MV_SA"/>
+      </vbump>
+    </vforce>
+  </voltage_step>
+  <voltage_step name="1.4" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+    <vforce>
+      <vbump>
+        <pin>VCCSA_HC</pin>
+        <trigger trigger_item="HVQK_GFX_1400MV_SA"/>
+      </vbump>
+    </vforce>
+  </voltage_step>
+  <voltage_step name="1.3" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+    <vforce>
+      <vbump>
+        <pin>VCCSA_HC</pin>
+        <trigger trigger_item="HVQK_GFX_1300MV_SA"/>
+      </vbump>
+    </vforce>
+  </voltage_step>
+  <voltage_step name="1.2" alarm_action="CONTINUE" plist_exe_failure_action="CONTINUE">
+	<vforce>
+	 <vbump>
+       <pin>VCCSA_HC</pin>
+	   <trigger trigger_item="HVQK_GFX_1200MV_SA"/>
+	 </vbump>
+	</vforce>
+  </voltage_step>
+  <voltage_step name="1.0" alarm_action="CONTINUE" plist_exe_failure_action="EXIT">
+    <vforce>
+      <vbump>
+        <pin>VCCSA_HC</pin>
+        <trigger trigger_item="HVQK_NOM_SA"/>
+      </vbump>
+    </vforce>
+  </voltage_step>
+</hvqk_setup>

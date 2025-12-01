@@ -1,0 +1,319 @@
+Version 6.0;
+# Plist ID : eb191d62f11aecd896611157dd037bc4bbe1b107
+# pcar_file: /p/pde/tvpv/bmg/plists/mzali/centralpat_centralcf/12Mar2025_011900/drv_reset_bmg31_a0_GPU_pcar3_TAP_rev1.py
+# drv_reset_bmg31_gpu_tap.plist
+
+PList drv_siup_ph1a_stress_trigger_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llc1h00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0213537B0048806F_V6_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_TRIGGER0;
+    Pat g0213538B0048807F_Rp_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_TRIGGER1;
+    Pat g0213539B0048808F_Rp_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_TRIGGER2;
+} # End of drv_siup_ph1a_stress_trigger_list
+
+PList drv_siup_ph1a_trigger_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llc1h00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0213538B0048807F_Rp_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_TRIGGER1;
+} # End of drv_siup_ph1a_trigger_list
+
+PList drv_siup_pwrgood_trigger_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lla1p00dxxa_n0101xx_Xas_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0217089B0048807F_Rp_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_TRIGGER1;
+} # End of drv_siup_pwrgood_trigger_list
+
+PList drv_siup_list {
+    RefPList drv_siup_pwrgood_trigger_list;
+    RefPList drv_siup_ph1a_trigger_list [SkipPrePListExec];
+    RefPList drv_siup_ph1a_stress_trigger_list [SkipPrePListExec];
+} # End of drv_siup_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238663  : JobID: 154734 : Tuple: ['g0197383B0000010F_00_Q0H0200_XXXXXXXXX0000_Xas_Q00Q0Xt_Llanr1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_reset_bmg31_drv_pwrgood']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238665  : JobID: 154734 : Tuple: ['g0197379B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llcnr1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph1a']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238665  : JobID: 154734 : Tuple: ['g0197379B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llcnr1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph1a']
+
+PList drv_tap_unlock_phantom {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211716B0091208F_8w_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_QA_tapunlock;
+} # End of drv_tap_unlock_phantom
+
+PList drv_tap_unlock_check {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0215980B0091199F_8w_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_tap_unlock;
+} # End of drv_tap_unlock_check
+
+PList drv_a0debugstrap_check {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lla1p00dxxa_n0101xx_Xas_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0215982B0091224F_8F_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_a0_debug_strap;
+} # End of drv_a0debugstrap_check
+
+PList drv_cltap_check_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lla1p00dxxa_n0101xx_Xas_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0216361B0091223F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_tapreset;
+    Pat g0216206B0091219F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_bypass_rnd;
+    Pat g0216204B0091218F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_bypass_ones;
+    Pat g0216215B0091220F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_bypass_zeros;
+    Pat g0216195B0091216F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_bypass_clk;
+    Pat g0216201B0091217F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_bypass_dr_overshift;
+    Pat g0204367B0091222F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_idcode_dr_overshift;
+    Pat g0215983B0128351F_6I_Q0H4000_EQ0P0a0bC093N_Xas_Q00Q0Xt_Llanm1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_cltap_idcode;
+} # End of drv_cltap_check_list
+
+PList drv_reset_tap_list {
+    RefPList drv_cltap_check_list;
+    RefPList drv_a0debugstrap_check [SkipPrePListExec];
+    RefPList drv_tap_unlock_check [SkipPrePListExec];
+    RefPList drv_tap_unlock_phantom [SkipPrePListExec];
+} # End of drv_reset_tap_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238663  : JobID: 154734 : Tuple: ['g0197383B0000010F_00_Q0H0200_XXXXXXXXX0000_Xas_Q00Q0Xt_Llanr1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_reset_bmg31_drv_pwrgood']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238663  : JobID: 154734 : Tuple: ['g0197383B0000010F_00_Q0H0200_XXXXXXXXX0000_Xas_Q00Q0Xt_Llanr1p0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_reset_bmg31_drv_pwrgood']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238664  : JobID: 154734 : Tuple: ['g0197385B0000010F_00_Q0H0200_XXXXXXXXX0000_Vas_Q00Q0Xt_Llbnr1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_reset_bmg31_drv_tapunlock']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238664  : JobID: 154734 : Tuple: ['g0197385B0000010F_00_Q0H0200_XXXXXXXXX0000_Vas_Q00Q0Xt_Llbnr1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_reset_bmg31_drv_tapunlock']
+
+PList drv_reset_fuse_rw_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0213945B0091209F_NW_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_FUSE_RW_CHECK;
+} # End of drv_reset_fuse_rw_list
+
+PList drv_reset_fuse_list {
+    RefPList drv_reset_fuse_rw_list;
+} # End of drv_reset_fuse_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238664  : JobID: 154734 : Tuple: ['g0197385B0000010F_00_Q0H0200_XXXXXXXXX0000_Vas_Q00Q0Xt_Llbnr1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_reset_bmg31_drv_tapunlock']
+
+PList drv_reset_ph1a_pll_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llc1h00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0213533B0091225F_9K_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_filter_pll_check_192_25_lock;
+    Pat g0213534B0091226F_9K_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_genlock_pll_check_38p4_38p4_lock;
+    Pat g0213535B0091227F_9K_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_sa_pll_check_3200_38p4_lock;
+    Pat g0213536B0091228F_9K_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llcnm1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_npk_pll_check_800_38p4_lock;
+} # End of drv_reset_ph1a_pll_list
+
+PList drv_reset_ph1a_bootfsm_status_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211724B0091215F_U2_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_EARLY_BOOT_G1_FUSE_PULL;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211707B0091200F_U2_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_EARLY_BOOT_GRP2_FUSE_PULL;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211710B0091202F_U2_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_FILTER_PLL_LOCK;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211712B0091204F_U3_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_SAPLL_LOCK;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211715B0091207F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_WAKE_POWER_DELIVERY_AND_DTS;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211720B0091212F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_DEASSERT_PGCB_RESET;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211722B0091214F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_DISABLE_POWER_GATING;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211719B0091211F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_ASSERT_GATED_POWER_GOODS;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211713B0091205F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_SWITCH_SA_PMUX_TO_LOCAL_VCC;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211708B0091201F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_FCLK_UNGATE;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211721B0091213F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_DEASSERT_RESET;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211714B0091206F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_UCTL_PATCH_IN_FUSE;
+    Pat BMG_pre_B9999991_E_C3N_Llb1q00dxxa_n0101xx_Was_xxxx_aaabxxxxxxxxxxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211711B0091203F_U8_Q0H4000_EQ0P0a0bC093N_Was_Q00Q0Xt_Llbnm1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_BFSM_PRE_PCODE_WAKE;
+} # End of drv_reset_ph1a_bootfsm_status_list
+
+PList drv_reset_ph1a_list {
+    RefPList drv_reset_ph1a_bootfsm_status_list;
+    RefPList drv_reset_ph1a_pll_list [SkipPrePListExec];
+} # End of drv_reset_ph1a_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238664  : JobID: 154734 : Tuple: ['g0197385B0000010F_00_Q0H0200_XXXXXXXXX0000_Vas_Q00Q0Xt_Llbnr1q0000_dx0n0101xxxxxx_aaaabxxxxxxxxxxxxxx_xxxxx_reset_bmg31_drv_tapunlock']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238665  : JobID: 154734 : Tuple: ['g0197379B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llcnr1h0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph1a']
+
+PList drv_reset_ph2_pll_soc_afmpll_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lmp2500d1xa_n0101xx_Has_xxxx_aaabxe19adeebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0211376B0298829F_BO_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lmpnm250000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_fab_left_h_afm_pll_1500_100_lock;
+    Pat g0211727B0298833F_BN_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lmpnm250000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_fab_right_h_afm_pll_check_1500_100_lock;
+    Pat g0211726B0298834F_8x_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lmpnm250000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_fab_north_afm_pll_1500_100_lock;
+} # End of drv_reset_ph2_pll_soc_afmpll_list
+
+PList drv_reset_ph2_pll_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lld1i00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0213541B0177428F_BW_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_right_mem_pll_check_100_25_lock;
+    Pat g0213550B0219445F_BX_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_left_mem_pll_check_100_25_lock;
+    Pat g0213540B0094140F_BW_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_right_gddrcmi_pll_check_1250_100_lock;
+    Pat g0213551B0219446F_BX_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_left_gddrcmi_pll_check_1250_100_lock;
+} # End of drv_reset_ph2_pll_list
+
+PList drv_reset_ph2_pcodeless_check_list {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lld1i00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0213552B0044639F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SPI_PGCB_PG_ACK;
+    Pat g0213553B0047656F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SPI_SIDE_POK;
+    Pat g0213554B0047657F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SPI_FUSE_DOWNLOAD;
+    Pat g0213555B0047658F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SPI_PRIM_POK;
+    Pat g0213556B0047659F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIE_PGCB_PG_ACK;
+    Pat g0213557B0047660F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIE_SIDE_POK;
+    Pat g0213558B0047661F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIE_FUSE_DOWNLOAD;
+    Pat g0213559B0047662F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIE_PRIM_POK;
+    Pat g0213560B0047665F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_CSC_PGCB_PG_ACK;
+    Pat g0213562B0047666F_6e_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_CSC_SIDE_POK;
+    Pat g0213563B0047667F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_CSC_FUSE_DOWNLOAD;
+    Pat g0213576B0047668F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_CSC_PRIM_POK;
+    Pat g0213605B0047670F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_NPK_SIDE_POK;
+    Pat g0213620B0047671F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_NPK_PRIM_POK;
+    Pat g0213621B0047672F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_TRNG_SIDE_POK;
+    Pat g0213623B0047733F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_MEM_PGCB_PG_ACK;
+    Pat g0213624B0047734F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_MEM_SIDE_POK;
+    Pat g0213625B0047735F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SRFSM_MEM_SIDE_POK;
+    Pat g0213626B0047737F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SMT_PGCB_PG_ACK;
+    Pat g0213627B0047738F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SMT_SIDE_POK;
+    Pat g0213628B0047739F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SMT_FUSE_DOWNLOAD;
+    Pat g0213653B0047740F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_SMT_PRIM_POK;
+    Pat g0213684B0048067F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_OOBMSM_SIDE_POK;
+    Pat g0213686B0048068F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_OOBMSM_PRIM_POK;
+    Pat g0213689B0048069F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_OOBMSM_CFG_ACK;
+    Pat g0213690B0048070F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_AUDIO_SIDE_POK;
+    Pat g0213692B0048071F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lldnm1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_AUDIO_FUSE_DOWNLOAD;
+} # End of drv_reset_ph2_pcodeless_check_list
+
+PList drv_reset_ph2_list {
+    RefPList drv_reset_ph2_pcodeless_check_list;
+    RefPList drv_reset_ph2_pll_list [SkipPrePListExec];
+    RefPList drv_reset_ph2_pll_soc_afmpll_list [SkipPrePListExec];
+} # End of drv_reset_ph2_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238666  : JobID: 154734 : Tuple: ['g0197381B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Lldnr1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph2']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238666  : JobID: 154734 : Tuple: ['g0197381B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Lldnr1i0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph2']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-03-12 07:40:39.896789+00:00]  : Rundir: 1269727  : JobID: 157166 : Tuple: ['g0197409B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Lmpnr250000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_reset_bmg31_ph2_pll_soc']
+
+PList drv_reset_gt_full {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llg1l00d1xa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0215975B0070611F_9K_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llgnm1l0000_dx0n0101xxxxxx_aaaabxe19axxe1bxxxx_xxxxx_gt_media_pll_check_300_100_lock;
+} # End of drv_reset_gt_full
+
+PList drv_reset_gt_renderonly {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llh1m00d1xa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0215784B0043588F_9K_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llhnm1m0000_dx0n0101xxxxxx_aaaabxe19axxe1bxxxx_xxxxx_gt_pll_check_300_100_lock;
+} # End of drv_reset_gt_renderonly
+
+PList drv_reset_gt_list {
+    RefPList drv_reset_gt_renderonly;
+    RefPList drv_reset_gt_full [SkipPrePListExec];
+} # End of drv_reset_gt_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238668  : JobID: 154734 : Tuple: ['g0197389B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llhnr1m0000_dx0n0101xxxxxx_aaaabxe19axxe1bxxxx_xxxxx_reset_bmg31_drv_ph2_gt_render']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238669  : JobID: 154734 : Tuple: ['g0197386B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llgnr1l0000_dx0n0101xxxxxx_aaaabxe19axxe1bxxxx_xxxxx_reset_bmg31_drv_ph2_gt']
+
+PList drv_reset_de_disp_tcclk {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lle1j00dxxa_n0101xx_Has_xxxx_aaabxe19adeebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0214680B0070609F_7h_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llenm1j0000_dx0n0101xxxxxx_aaaabxe19adeexbxxxx_xxxxx_de_DISP1_MPLLB_LOCK;
+} # End of drv_reset_de_disp_tcclk
+
+PList drv_reset_de_pll {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lle1j00dxxa_n0101xx_Has_xxxx_aaabxe19adeebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0215758B0049344F_9A_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llenm1j0000_dx0n0101xxxxxx_aaaabxe19adeexbxxxx_xxxxx_de_pll_check_1305_38p4_lock;
+} # End of drv_reset_de_pll
+
+PList drv_reset_de_list {
+    RefPList drv_reset_de_pll;
+    RefPList drv_reset_de_disp_tcclk [SkipPrePListExec];
+} # End of drv_reset_de_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238671  : JobID: 154734 : Tuple: ['g0197382B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llenr1j0000_dx0n0101xxxxxx_aaaabxe19adeexbxxxx_xxxxx_reset_bmg31_drv_ph2_de']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238671  : JobID: 154734 : Tuple: ['g0197382B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llenr1j0000_dx0n0101xxxxxx_aaaabxe19adeexbxxxx_xxxxx_reset_bmg31_drv_ph2_de']
+
+PList drv_reset_gmd_pcodeless_check {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llf1k00d1xa_n0101xx_Has_xxxx_aaabxe19adeebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0213909B0048792F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_DISPPMA_FUSE_DOWNLOAD;
+    Pat g0213919B0048793F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_SGUNIT_FUSE_DOWNLOAD;
+    Pat g0213920B0048794F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_SGUNIT_PRIM_POK;
+    Pat g0213923B0048795F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_CGP_PMSB_SIDE_POK;
+    Pat g0213931B0048796F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_CGP_SIDE_POK;
+    Pat g0213940B0048797F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_CGP_PMSB_FUSE_DOWNLOAD;
+    Pat g0213946B0048798F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_GT_CONFIG_REQ;
+    Pat g0213952B0048799F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_CGP_MEDIA_PMSB_SIDE_POK;
+    Pat g0213957B0048800F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_CGP_MEDIA_SIDE_POK;
+    Pat g0213972B0048801F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_CGP_MEDIA_PMSB_FUSE_DOWNLOAD;
+    Pat g0213978B0048802F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_MEDIA_CONFIG_REQ;
+    Pat g0213988B0048803F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llfnm1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_GSC_CONFIG_REQ;
+} # End of drv_reset_gmd_pcodeless_check
+
+PList drv_reset_gmd_list {
+    RefPList drv_reset_gmd_pcodeless_check;
+} # End of drv_reset_gmd_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238673  : JobID: 154734 : Tuple: ['g0197384B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llfnr1k0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_reset_bmg31_drv_ph2_gmd']
+
+PList drv_reset_ph2uscan_phypll_disp {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llj1o00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0214418B0070632F_7h_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DISP0_MPLLA_RST;
+    Pat g0214348B0048838F_7h_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DISP1_MPLLA_RST;
+    Pat g0214358B0048839F_7h_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DISP2_MPLLA_RST;
+    Pat g0214378B0048840F_7h_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DISP3_MPLLA_RST;
+    Pat g0214416B0048841F_7h_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DISP4_MPLLA_RST;
+} # End of drv_reset_ph2uscan_phypll_disp
+
+PList drv_reset_ph2uscan_afmpll {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llj1o00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0217086B0094127F_BN_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_fab_right_h_afm_pll_check_1500_100_lock;
+    Pat g0217087B0219416F_BO_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_fab_left_h_afm_pll_1500_100_lock;
+    Pat g0217088B0219417F_8x_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_fab_north_afm_pll_1500_100_lock;
+} # End of drv_reset_ph2uscan_afmpll
+
+PList drv_reset_ph2uscan_afm {
+    PreExecPat BMG_pre_B9999991_E_C3N_Llj1o00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0217084B0048769F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Lljnm1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_AFM_SIDE_POK;
+} # End of drv_reset_ph2uscan_afm
+
+PList drv_reset_ph2mbist_phypll {
+    PreExecPat BMG_pre_B9999991_E_C3N_Lli1n00dxxa_n0101xx_Has_xxxx_aaabxe19axxebxxxx_Mhtd_EQ0P_hdmt2_flat_0;
+    Pat g0214062B0048809F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY0_MPLLB_RST;
+    Pat g0214063B0048815F_6J_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY0_MPLLB_STATE;
+    Pat g0214064B0048816F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY1_MPLLB_RST;
+    Pat g0214067B0048817F_6J_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY1_MPLLB_STATE;
+    Pat g0214167B0219463F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY2_MPLLB_RST;
+    Pat g0214172B0219464F_6J_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY2_MPLLB_STATE;
+    Pat g0214188B0219465F_6I_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY3_MPLLB_RST;
+    Pat g0214211B0219466F_6J_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_PCIEPHY3_MPLLB_STATE;
+    Pat g0214162B0083837F_BA_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR0_PHYPLL_LOCK;
+    Pat g0214127B0083832F_AS_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR1_PHYPLL_LOCK;
+    Pat g0214146B0083833F_B9_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR2_PHYPLL_LOCK;
+    Pat g0214159B0083834F_AQ_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR3_PHYPLL_LOCK;
+    Pat g0214160B0083835F_A4_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR4_PHYPLL_LOCK;
+    Pat g0214161B0083836F_A2_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR5_PHYPLL_LOCK;
+    Pat g0214256B0219467F_9B_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR6_PHYPLL_LOCK;
+    Pat g0214292B0219468F_9A_Q0H4000_EQ0P0a0bC093N_Has_Q00Q0Xt_Llinm1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_DDR7_PHYPLL_LOCK;
+} # End of drv_reset_ph2mbist_phypll
+
+PList drv_reset_phyreset_list {
+    RefPList drv_reset_ph2mbist_phypll;
+    RefPList drv_reset_ph2uscan_afm [SkipPrePListExec];
+    RefPList drv_reset_ph2uscan_afmpll [SkipPrePListExec];
+    RefPList drv_reset_ph2uscan_phypll_disp [SkipPrePListExec];
+} # End of drv_reset_phyreset_list
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238672  : JobID: 154734 : Tuple: ['g0197387B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Llinr1n0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph2_mbist']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238674  : JobID: 154734 : Tuple: ['g0197390B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Lljnr1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph2_uscan']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238674  : JobID: 154734 : Tuple: ['g0197390B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Lljnr1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph2_uscan']
+   # To see full amble history:  flash_search --prod <prod> amb --name <amble>
+   #  PREINFO: Creation Date     [2025-02-13 02:09:23.769960+00:00]  : Rundir: 1238674  : JobID: 154734 : Tuple: ['g0197390B0000010F_00_Q0H0200_XXXXXXXXX0000_Eas_Q00Q0Xt_Lljnr1o0000_dx0n0101xxxxxx_aaaabxe19axxexbxxxx_xxxxx_reset_bmg31_drv_ph2_uscan']
+
+PList drv_reset_bmg31_gmd_burnin {
+    Pat g0197391B0000010F_YR_Q0H0200_EQ0P0a0bC093N_Eas_Q00Q0Xt_Lmtnr1r0000_dx0n0101xxxxxx_aaaabxe19adee1bxxxx_xxxxx_reset_bmg31_gmd_burnin;
+} # End of drv_reset_bmg31_gmd_burnin
+
+PList drv_reset_ph2_pll153p6 {
+    Pat g0197404B0000010F_VU_Q0H0200_EQ0P0a0bC093N_Eas_Q00Q0Xt_Lmqnr240000_dx0n0201xxxxxx_abaabxe19axxexbxxxx_xxxxx_reset_bmg31_ph2_pll153p6;
+} # End of drv_reset_ph2_pll153p6
+
+PList drv_reset_ext_list {
+    RefPList drv_reset_ph2_pll153p6;
+    RefPList drv_reset_bmg31_gmd_burnin;
+} # End of drv_reset_ext_list

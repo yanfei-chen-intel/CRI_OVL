@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<setup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="FuseCoreTriggerVoltage.xsd">
+
+<voltages>
+
+	<voltage name="SNDC_VCCST_PreProgVoltage">
+		<Operand>1</Operand>
+		<PowerPin name="VCCSA_HC">G.U.D.Fuse_Voltage_VCCST_Prog_CPU0</PowerPin>
+	</voltage>	
+	
+	<voltage name="SNDC_VCCFPGMx_PreProg">
+		<Operand>2</Operand>
+		<PowerPin name="VCCSA_HC">G.U.D.Fuse_Voltage_VCCFPRGx_PreProg_CPU0</PowerPin>
+		<PowerPin name="VCC1P8TOPFUSEHVM_LC">G.U.D.Fuse_Voltage_VCCFPRGx_PreProg_CPU0</PowerPin>
+		<!--PowerPin name="VCCFPGM1">G.U.D.Fuse_Voltage_VCCFPRGx_PreProg_CPU0</PowerPin!-->
+	</voltage>
+
+	<voltage name="SNDC_VCCFPGMx_Prog_MOD0">
+		<Operand>10</Operand>
+		<PowerPin name="VCCSA_HC">G.U.D.Fuse_Voltage_VCCFPRGx_Prog_CPU0</PowerPin>
+		<PowerPin name="VCC1P8TOPFUSEHVM_LC">G.U.D.Fuse_Voltage_VCCFPRGx_Prog_0_CPU0</PowerPin>
+	</voltage>
+	
+	<!--voltage name="SNDC_VCCFPGMx_Prog_MOD1">
+		<Operand>11</Operand>
+		<PowerPin name="VCCSA">G.U.D.Fuse_Voltage_VCCFPRGx_Prog_CPU0</PowerPin>
+		<PowerPin name="VCCFPGM1">G.U.D.Fuse_Voltage_VCCFPRGx_Prog_1_CPU0</PowerPin>
+	</voltage !-->	
+
+	<voltage name="SNDC_VCCFPGMx_Nominal">
+		<Operand>3</Operand>
+		<PowerPin name="VCC1P8TOPFUSEHVM_LC">G.U.D.Fuse_Voltage_VCCFPRGx_Nominal_CPU0</PowerPin>
+		<!--PowerPin name="VCCFPGM1">G.U.D.Fuse_Voltage_VCCFPRGx_Nominal_CPU0</PowerPin!-->
+	</voltage>
+
+	<voltage name="SNDC_VCCST_Nominal">
+		<Operand>4</Operand>
+		<PowerPin name="VCCSA_HC">G.U.D.FUSE_VOLTAGE_VCCST_NOMINAL_CPU0</PowerPin>
+		<!--PowerPin name="all_vccst_fuse">1.1V</PowerPin-->
+	</voltage>
+
+</voltages>
+<activity_log>G.U.S.Fuse_BurnSNDCActivityLog</activity_log>
+</setup>

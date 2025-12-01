@@ -1,0 +1,39 @@
+Version 1.0;
+ 
+SpecificationSet sdr2_timing_PARAMS_tm4clk_unc_alt (glclk_38p4,tck_50,tm4clk_100,tm4clk_200,tm4tapclk_50,tmclk_100,tmclk_200) Inherits __main__::sdr2_timing_PARAMS
+{
+	Time tmall_clk_ec_offset = 0.00nS,0.00nS,4.00nS,1.50nS,4.00nS,0.00nS,0.00nS;
+	Time tmddr0_drv_offset = 0.00nS,0.00nS,9.00nS,4.00nS,9.00nS,0.00nS,0.00nS;
+	Time tmddr1_drv_offset = 0.00nS,0.00nS,9.00nS,4.50nS,9.00nS,0.00nS,0.00nS;
+	Time tmddr2_drv_offset = 0.00nS,0.00nS,9.00nS,4.00nS,9.00nS,0.00nS,0.00nS;
+	Time tmddr3_drv_offset = 0.00nS,0.00nS,9.00nS,4.50nS,9.00nS,0.00nS,0.00nS;
+	Time tmddr0_stb_offset = 0.00nS;
+	Time tmddr1_stb_offset = 0.00nS;
+	Time tmddr2_stb_offset = 0.00nS; 
+	Time tmddr3_stb_offset = 0.00nS; 
+}
+ 
+TestConditionGroup sdr2_timing_PARAMS_tm4clk_unc_alt_TCG
+{
+	SpecificationSet = sdr2_timing_PARAMS_tm4clk_unc_alt;
+	Timing = __main__::sdr2_timing;
+}
+ 
+ 
+TestCondition sdr2_timing_tm4clk_100_unc_alt
+{
+	TestConditionGroup  = sdr2_timing_PARAMS_tm4clk_unc_alt_TCG;
+	Selector = tm4clk_100;
+}
+ 
+TestCondition sdr2_timing_tm4clk_200_unc_alt
+{
+	TestConditionGroup  = sdr2_timing_PARAMS_tm4clk_unc_alt_TCG;
+	Selector = tm4clk_200;
+}
+ 
+TestCondition sdr2_timing_tm4tapclk_50_unc_alt
+{
+	TestConditionGroup  = sdr2_timing_PARAMS_tm4clk_unc_alt_TCG;
+	Selector = tm4tapclk_50;
+}

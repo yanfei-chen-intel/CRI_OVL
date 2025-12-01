@@ -1,0 +1,69 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName":"InitHVQKGSDS",
+			"TestConfig": [
+				[ "Test1", "String", "SharedStorage", "DUT.WASBIN26", "SET", "LITERAL", "0", "Test2", "1" ],
+				[ "Test2", "String", "SharedStorage", "DUT.WASVADTL", "SET", "LITERAL", "0", "Test3", "1" ],
+				[ "Test3", "String", "SharedStorage", "DUT.WASNONSTANDARD", "SET", "LITERAL", "0", "Test4", "1" ],
+				[ "Test4", "String", "SharedStorage", "DUT.WASSTRESS", "SET", "LITERAL", "0", "Test5", "1" ],
+				[ "Test5", "String", "SharedStorage", "DUT.ISBIN26", "SET", "LITERAL", "0", "Test6", "1" ],
+				[ "Test6", "String", "SharedStorage", "DUT.ISVADTL", "SET", "LITERAL", "0", "Test7", "1" ],
+				[ "Test7", "String", "SharedStorage", "DUT.ISSTRESS", "SET", "LITERAL", "0", "Test8", "1" ],
+				[ "Test8", "String", "SharedStorage", "DUT.SDTISSTRESS", "SET", "LITERAL", "0", "Test9", "1" ],
+				[ "Test9", "String", "SharedStorage", "DUT.SDTWASSTRESS", "SET", "LITERAL", "0", "Test10", "1" ],
+				[ "Test10", "String", "SharedStorage", "DUT.ISNONSTANDARD", "SET", "LITERAL", "0", "Test11", "1" ],
+				[ "Test11", "INTEGER", "SharedStorage", "U.I.COLDSTRESS_LOOP_CNTR", "SET", "LITERAL", "0", "Test12", "1" ],
+				[ "Test12", "INTEGER", "SharedStorage", "U.I.HOTSTRESS_LOOP_CNTR", "SET", "LITERAL", "0", "Test13", "1" ],
+				[ "Test13", "String", "SharedStorage", "DUT.WASULTPROG", "SET", "LITERAL", "0", "1", "1" ]
+			]
+		},
+		{
+			"TestName":"CheckWasStress",
+			"TestConfig": [
+				[ "CheckForceStress", "String", "UserVar", "EDCVars.HVQK_Skip_Stress", "==", "LITERAL", "0", "IDRSkipCheck", "2" ],
+				[ "IDRSkipCheck", "INTEGER", "UserVar", "EDCVars.IDRSKIPSTRESS", "==", "LITERAL", "0", "1", "LoopProtCheck" ],
+				[ "LoopProtCheck", "String", "SharedStorage", "DUT.LoopProtection", "==", "LITERAL", "0", "1", "2" ]
+		//["CheckIntraDie","String","SharedStorage","DUT.LoopProtection", "==","LITERAL","1","2","1"]
+		//["SetNonStandard","String","SharedStorage","DUT.ISNONSTANDARD", "==","LITERAL","1","1","1"],
+		//["CheckSD","String","UserVar","SCVars.SC_INTRO_METHOD", "==","LITERAL","SD","CheckwasStress","CheckF3"],
+		//["CheckF3","String","UserVar","SCVars.SC_INTRO_METHOD", "==","LITERAL","PROD","CheckwasStress","2"],
+		//["CheckwasStress","String","SharedStorage","DUT.WASSTRESS", "==","LITERAL","1","2","1"]	
+		]
+		},
+
+		{
+			"TestName":"CheckWasStressSDT",
+			"TestConfig": [
+		["CheckForceStress","String","UserVar","EDCVars.HVQK_Force_Stress_SDT", "==","LITERAL","1","CheckIntraDie","CheckSD"],
+		["CheckIntraDie","String","SharedStorage","DUT.LoopProtection", "==","LITERAL","1","2","SetNonStandard"],
+		["SetNonStandard","String","SharedStorage","DUT.ISNONSTANDARD", "==","LITERAL","1","1","1"],
+		["CheckSD","String","UserVar","SCVars.SC_INTRO_METHOD", "==","LITERAL","SD","CheckwasStress","CheckF3"],
+		["CheckF3","String","UserVar","SCVars.SC_INTRO_METHOD", "==","LITERAL","PROD","CheckwasStress","2"],
+		["CheckwasStress","String","SharedStorage","DUT.SDTWASSTRESS", "==","LITERAL","1","2","1"]		
+			]
+		},
+		
+		{
+			"TestName":"2WayWaferCB",
+			"TestConfig": [
+		["ChkBdOff",  "String", "UserVar","HVQKVars.CHECKERBOARD_OFF", "==",	"LITERAL"	,"1","1","TypeZero"],
+		["TypeZero", "Integer","EXPRESSION","( Abs([SCVars.SC_LOT_WAFER]) + Abs([SCVars.SC_WAFERX]) + Abs([SCVars.SC_WAFERY]) ) % 2", "==","LITERAL","0","SkipStress","TypeOne"],
+		["TypeOne",  "Integer","EXPRESSION","( Abs([SCVars.SC_LOT_WAFER]) + Abs([SCVars.SC_WAFERX]) + Abs([SCVars.SC_WAFERY]) ) % 2", "==","LITERAL","1","Stress","2"],
+		["SkipStress","String","SharedStorage", "DUT.DUMMY"	,"SET","EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data SKIP --tname_suf MODULUS2')","3","2"],
+		["Stress", "String","SharedStorage", "DUT.DUMMY"	,"SET","EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data STRESS --tname_suf MODULUS2')","1","2"]	
+			]
+		},
+		
+		{
+			"TestName":"2WayWaferCBROOM",
+			"TestConfig": [
+		["ChkBdOff",  "String", "UserVar","HVQKVars.CHECKERBOARD_OFF", "==",	"LITERAL"	,"1","1","TypeZero"],
+		["TypeZero", "Integer","EXPRESSION","( Abs([SCVars.SC_LOT_WAFER]) + Abs([SCVars.SC_WAFERX]) + Abs([SCVars.SC_WAFERY]) ) % 2", "==","LITERAL","1","SkipStress","TypeOne"],
+		["TypeOne",  "Integer","EXPRESSION","( Abs([SCVars.SC_LOT_WAFER]) + Abs([SCVars.SC_WAFERX]) + Abs([SCVars.SC_WAFERY]) ) % 2", "==","LITERAL","0","Stress","2"],
+		["SkipStress","String","SharedStorage", "DUT.DUMMY"	,"SET","EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data SKIP --tname_suf MODULUS2')","3","2"],
+		["Stress", "String","SharedStorage", "DUT.DUMMY"	,"SET","EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data STRESS --tname_suf MODULUS2')","1","2"]	
+			]
+		}
+	]
+}

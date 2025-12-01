@@ -1,0 +1,1855 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_SIUP;
+
+# Test Counter Definition
+
+Counters
+{
+	n88000000_fail_SIUP_HC_SHMOO_E_START_X_X_X_X_GT_NOMV_0,
+	n88000001_fail_SIUP_HC_SHMOO_E_START_X_X_X_X_GT_NOMV_2,
+	n88000020_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_0,
+	n88000021_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_2,
+	n88000023_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_0,
+	n88000024_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_2,
+	n88130000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_0,
+	n88130001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_2,
+	n88130003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_4,
+	n88130004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_5,
+	n88130005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_0,
+	n88130006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_2,
+	n88130007_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_3,
+	n88130009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_5,
+	n88140000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_0,
+	n88140001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_2,
+	n88140003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_4,
+	n88140004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_5,
+	n88140005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_0,
+	n88140007_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_3,
+	n88140008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_4,
+	n88140009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_5,
+	n88140010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_0,
+	n88140011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_2,
+	n88140013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_4,
+	n88140014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_5,
+	n88150000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_0,
+	n88150001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_2,
+	n88150003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_4,
+	n88150004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_5,
+	n88150005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_0,
+	n88150006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_2,
+	n88150008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_4,
+	n88150009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_5,
+	n88150010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_0,
+	n88150011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_2,
+	n88150013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_4,
+	n88150014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_5,
+	n88150015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_0,
+	n88150016_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_2,
+	n88150018_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_4,
+	n88150019_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_5,
+	n88160000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_0,
+	n88160001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_2,
+	n88160002_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_0,
+	n88160003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_4,
+	n88160004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_5,
+	n88160005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_0,
+	n88160006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_2,
+	n88160007_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_2,
+	n88160008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_4,
+	n88160009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_5,
+	n88160010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_0,
+	n88160011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_2,
+	n88160013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_4,
+	n88160014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_5,
+	n88160015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_0,
+	n88160016_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_2,
+	n88160017_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_3,
+	n88160019_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_5,
+	n88160020_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_0,
+	n88160021_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_2,
+	n88160022_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_0,
+	n88160023_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_2,
+	n88160024_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_0,
+	n88160025_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_2,
+	n88190051_fail_SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME_0,
+	n88500003_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_0,
+	n88500004_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_2,
+	n88500005_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_3,
+	n88500009_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_0,
+	n88500010_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_2,
+	n88500011_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_3,
+	n88520003_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_0,
+	n88520004_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_2,
+	n88520005_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_3,
+	n88520009_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_0,
+	n88520010_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_2,
+	n88520011_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_3,
+	n88990000_fail_SIUP_HC_SHMOO_E_START_X_X_X_X_GT_NOMV_3,
+	n88990001_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_3,
+	n88990002_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_3,
+	n88990003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_3,
+	n88990004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_3,
+	n88990005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_3,
+	n88990006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_3,
+	n88990007_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_3,
+	n88990008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_3,
+	n88990009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_3,
+	n88990010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_3,
+	n88990011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_3,
+	n88990012_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_2,
+	n88990013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_4,
+	n88990014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3,
+	n88990015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4,
+	n90880071_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_0,
+	n90880072_fail_SIUP_X_PWRDWN_E_START_X_X_X_X_0_0,
+	n90880073_fail_SIUP_X_PWRDWN_E_START_X_X_X_X_0_2,
+	n99990000_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_3,
+	n99990001_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1550MV_3,
+	n99990002_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_3,
+	n99990003_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_3,
+	p99880097_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_2,
+	p99880098_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1,
+	n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_0,
+	n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_2,
+	n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_3,
+	n90880094_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_0,
+	p90880095_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_1,
+	n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0,
+	p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1
+} # End of Test Counter Definition
+
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	Patlist = "drv_siup_pwrgood_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
+	ConfigSet = "SIUP_START_NOMV_PWRGOOD";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_PWRGD_850MV_START";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	Patlist = "drv_siup_ph1a_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
+	ConfigSet = "SIUP_START_NOMV_PH1A";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_PH1A_850MV_START";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_GTSA1P6"; # TODO: check PTM
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
+	ConfigSet = "SIUP_1600mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_GRSA_1600MV";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_GTSA1P5"; # TODO: check PTM
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
+	ConfigSet = "SIUP_1500mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_GTSA_1500MV";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # TODO: define. DG2 had sdr4_timing_refclk_100
+	TriggerMapName = "HVQK_SIUP_GTSA1P4"; # TODO: check PTM
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
+	ConfigSet = "SIUP_1400mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_GTSA_1400MV";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_GTSA1P3"; # TODO: check PTM
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
+	ConfigSet = "SIUP_1300mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_GTSA_1300MV";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	Patlist = "drv_siup_pwrgood_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
+	ConfigSet = "SIUP_SDTSTART_NOMV_PWRGOOD_SDT";
+	# SharedStoragePrefix = "SIUP_PWRGD_850MV_SDTSTART";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	Patlist = "drv_siup_ph1a_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
+	ConfigSet = "SIUP_NOMV_PH1A_SDT";
+	# SharedStoragePrefix = "SIUP_PH1A_850MV_SDTSTART";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	Patlist = "drv_siup_pwrgood_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
+	ConfigSet = "SIUP_SDTSTART_NOMV_PWRGOOD_SDT";
+	# SharedStoragePrefix = "SIUP_PWRGD_850MV_SDTEND";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	Patlist = "drv_siup_ph1a_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
+	ConfigSet = "SIUP_NOMV_PH1A_SDT";
+	# SharedStoragePrefix = "SIUP_PH1A_850MV_SDTEND";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimePinProfilerTestMethod CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START
+{
+	BypassPort = -1;
+	Tag = "GCDPROFILE";
+	Mode = "Start";
+	SamplingInterval = 4;
+	PinNames = "VCCGT_HC,VCCSA_HC";
+	PostInstance = "WriteSharedStorage(--token G.U.I.PROFILER_ENABLE --value 1)";
+}
+
+CSharpTest PrimePinProfilerTestMethod CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP
+{
+	BypassPort = -1;
+	Tag = "GCDPROFILE";
+	Mode = "Stop";
+	PostInstance = "WriteSharedStorage(--token G.U.I.PROFILER_ENABLE --value 0)";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME
+{
+	DataType = "String";
+	Expression = "[G.U.S.GT_SKU]";
+	Datalog = "Enabled";
+	ResultPort = "IsMatch([R],'.*GT0.*')?2:1";
+}
+
+CSharpTest AuxiliaryTC SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME
+{
+	DataType = "String";
+	Expression = "[HVQKVars.STRESS_HIGHV]";
+	ResultPort = "[R]=='1.6'?1:([R]=='1.5'?2:([R]=='1.4'?3:([R]=='1.3'?4:4)))";
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_1400MV_prealarm";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
+	ConfigSet = "SIUP_1400mv_PREALARM";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1400MV_GT_PREALARM";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_1500MV_meltalarm";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
+	ConfigSet = "SIUP_1500mv_PREALARM";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1500MV_GT_PREALARM";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_GTSA1P55";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
+	ConfigSet = "SIUP_1500mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_GTSA_1550MV";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_1550MV_meltalarm";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
+	ConfigSet = "SIUP_1600mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1550MV_GT_PREALARM";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_1500MV_SA1P2"; # TODO: check PTM
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
+	ConfigSet = "SIUP_1500mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1500MV_SA1P2";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # TODO: define. DG2 had sdr4_timing_refclk_100
+	TriggerMapName = "HVQK_SIUP_1400MV_SA1P2"; # TODO: check PTM
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
+	ConfigSet = "SIUP_1400mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1400MV_SA1P2";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_1300MV_SA1P2"; # TODO: check PTM
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
+	ConfigSet = "SIUP_1300mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1300MV_SA1P2";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_1550MV_SA1P2";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
+	ConfigSet = "SIUP_1600mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1550MV_SA1P2";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "HVQK_SIUP_1600MV_SA1P2";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
+	ConfigSet = "SIUP_1600mv";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_STRESS_1600MV_SA1P2";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+# # STRESS_SHMOO to screen out shinning bump or burn case
+CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::siup_shmoo_stress_gt1p4_vccgt_1p3"; # clamp is same as 52H, FDT is 0ms
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Patlist = "drv_siup_ph1a_trigger_list"; # it's SIUP_START ph1a plist, no vbump, only measure
+	XAxisParam = "VCCGT_prog";
+	XAxisRange = "1.3:0.025:4"; # search to 1.375v
+	XAxisParamType = "LevelsTestCondition";
+	RegionalKillLimits = "0,68"; # 6sigma  clamp = 73A
+
+}
+
+CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::siup_shmoo_stress_gt1p5_vccgt_1p4";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Patlist = "drv_siup_ph1a_trigger_list";
+	XAxisParam = "VCCGT_prog";
+	XAxisRange = "1.4:0.025:4"; # 1.4 to 1.475
+	XAxisParamType = "LevelsTestCondition";
+	RegionalKillLimits = "0,131";  #6sigma, measure result = 136A
+}
+
+CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Patlist = "drv_siup_ph1a_trigger_list";
+	XAxisParam = "VCCGT_prog";
+	XAxisRange = "1.1:0.025:4"; # 1.1 to 1.175
+	XAxisParamType = "LevelsTestCondition";
+	RegionalKillLimits = "0,184"; #6sigma, clamp 189A
+}
+
+CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::siup_shmoo_stress_gt1p6_vccgt_1p5";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Patlist = "drv_siup_ph1a_trigger_list"; 
+	XAxisParam = "VCCGT_prog";
+	XAxisRange = "1.5:0.025:4"; # 1.5 to 1.575
+	XAxisParamType = "LevelsTestCondition";
+	RegionalKillLimits = "0,243"; #6sigma, clamp 248A
+
+}
+
+CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Patlist = "drv_siup_ph1a_trigger_list";
+	XAxisParam = "VCCGT_prog";
+	XAxisRange = "1.2:0.025:4"; # 1.2 to 1.275
+	XAxisParamType = "LevelsTestCondition";
+	RegionalKillLimits = "0,247";
+}
+
+# ###################### END SDTSTRESS
+# # Begin START Flow
+Flow TPI_SIUP_START @START_SubFlow
+{
+	
+	FlowItem SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880013_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880013_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000020_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_0;
+			SetBin b88000020_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000021_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_2;
+			SetBin b88000021_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990001_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_3;
+			SetBin b88990001_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880014_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880014_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000023_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_0;
+			SetBin b88000023_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000024_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_2;
+			SetBin b88000024_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990002_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_3;
+			SetBin b88990002_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+}
+
+# ###################### Begin Stress
+Flow TPI_SIUP_STRESS @STRESS_SubFlow
+{
+
+	FlowItem CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880003_fail_TPI_SIUP_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880003_fail_TPI_SIUP_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n90880071_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_0;
+			SetBin b90880071_fail_TPI_SIUP_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIUP::p99880098_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1;
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIUP::p99880097_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_2;
+			Return 2;
+		}
+	}
+	FlowItem CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880026_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880026_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n90880094_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_0;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIUP::p90880095_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_1;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99881501_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98881502_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_0;
+			SetBin b88150010_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_2;
+			SetBin b88150011_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_3;
+			SetBin b88990003_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_4;
+			SetBin b88150013_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_5;
+			SetBin b88150014_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99881401_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98881401_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_0;
+			SetBin b88140010_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_2;
+			SetBin b88140011_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_3;
+			SetBin b88990004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_4;
+			SetBin b88140013_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_5;
+			SetBin b88140014_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99881301_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98881301_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_0;
+			SetBin b88130000_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_2;
+			SetBin b88130001_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_3;
+			SetBin b88990005_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_4;
+			SetBin b88130003_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_5;
+			SetBin b88130004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880008_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880008_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88190051_fail_SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME_0;
+			SetBin b88190051_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME;
+		}
+		Result 4
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99881600_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98881600_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_0;
+			SetBin b88160000_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_2;
+			SetBin b88160001_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_3;
+			SetBin b88990006_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_4;
+			SetBin b88160003_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_5;
+			SetBin b88160004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99881400_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98881400_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_0;
+			SetBin b88140000_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_2;
+			SetBin b88140001_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990007_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_3;
+			SetBin b88990007_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_4;
+			SetBin b88140003_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_5;
+			SetBin b88140004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880000_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98881501_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150000_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_0;
+			SetBin b88150000_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150001_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_2;
+			SetBin b88150001_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_3;
+			SetBin b88990008_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_4;
+			SetBin b88150003_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150004_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_5;
+			SetBin b88150004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880001_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880000_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_0;
+			SetBin b88160005_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_2;
+			SetBin b88160006_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_3;
+			SetBin b88990009_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_4;
+			SetBin b88160008_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_5;
+			SetBin b88160009_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880002_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880001_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_0;
+			SetBin b88150005_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_2;
+			SetBin b88150006_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_3;
+			SetBin b88990010_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_4;
+			SetBin b88150008_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_5;
+			SetBin b88150009_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880002_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_0;
+			SetBin b88150015_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150016_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_2;
+			SetBin b88150016_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_3;
+			SetBin b88990011_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150018_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_4;
+			SetBin b88150018_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88150019_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_5;
+			SetBin b88150019_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880005_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_0;
+			SetBin b88140005_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990012_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_2;
+			SetBin b88990012_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140007_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_3;
+			SetBin b88140007_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140008_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_4;
+			SetBin b88140008_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88140009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_5;
+			SetBin b88140009_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880006_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880005_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130005_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_0;
+			SetBin b88130005_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130006_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_2;
+			SetBin b88130006_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130007_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_3;
+			SetBin b88130007_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_4;
+			SetBin b88990013_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88130009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_5;
+			SetBin b88130009_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880007_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880006_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_0;
+			SetBin b88160010_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_2;
+			SetBin b88160011_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3;
+			SetBin b88990014_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_4;
+			SetBin b88160013_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_5;
+			SetBin b88160014_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880015_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880007_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_0;
+			SetBin b88160015_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160016_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_2;
+			SetBin b88160016_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160017_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_3;
+			SetBin b88160017_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4;
+			SetBin b88990015_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160019_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_5;
+			SetBin b88160019_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880017_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880017_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160002_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_0;
+			##EDC## SetBin b88160002_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_0;
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160007_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_2;
+			##EDC## SetBin b88160007_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_2;
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n99990000_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_3;
+			##EDC## SetBin b99990000_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_3;
+			GoTo SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM;
+		}
+	}
+	
+	# Result 4
+	# {
+	# Property PassFail = "Fail";
+	# ##EDC## SetBin b88160012_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+	# IncrementCounters TPI_SIUP::n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+	# Return 0;
+	# }
+	# Result 5
+	# {
+	# Property PassFail = "Fail";
+	# ##EDC## SetBin b88160018_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+	# IncrementCounters TPI_SIUP::n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+	# Return 0;
+	# }
+	FlowItem SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880018_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880018_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160020_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_0;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160021_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_2;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n99990001_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1550MV_3;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV;
+		}
+	}
+	
+	# Result 4
+	# {
+	# Property PassFail = "Fail";
+	# ##EDC## SetBin b88160012_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+	# IncrementCounters TPI_SIUP::n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+	# Return 0;
+	# }
+	# Result 5
+	# {
+	# Property PassFail = "Fail";
+	# ##EDC## SetBin b88160018_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+	# IncrementCounters TPI_SIUP::n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+	# Return 0;
+	# }
+	FlowItem SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880019_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880019_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160022_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_0;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160023_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_2;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n99990002_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_3;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV;
+		}
+	}
+	
+	# Result 4
+	# {
+	# Property PassFail = "Fail";
+	# ##EDC## SetBin b88160012_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+	# IncrementCounters TPI_SIUP::n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+	# Return 0;
+	# }
+	# Result 5
+	# {
+	# Property PassFail = "Fail";
+	# ##EDC## SetBin b88160018_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+	# IncrementCounters TPI_SIUP::n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+	# Return 0;
+	# }
+	FlowItem SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880020_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880020_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160024_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_0;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160025_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_2;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n99990003_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_3;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV;
+		}
+	}
+	FlowItem SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99880021_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98880016_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_0;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_2;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_3;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV;
+		}
+	}
+
+	FlowItem CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880027_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880027_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIUP::p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1;
+			Return 1;
+		}
+	}
+}
+
+# Result 4
+# {
+# Property PassFail = "Fail";
+# ##EDC## SetBin b88160012_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+# IncrementCounters TPI_SIUP::n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_4;
+# Return 0;
+# }
+# Result 5
+# {
+# Property PassFail = "Fail";
+# ##EDC## SetBin b88160018_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+# IncrementCounters TPI_SIUP::n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_5;
+# Return 0;
+# }
+# # END STRESS
+Flow TPI_SIUP_SDTSTART @SDTSTART_SubFlow
+{
+	FlowItem SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880009_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880009_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88500003_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_0;
+			SetBin b88500003_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88500004_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_2;
+			SetBin b88500004_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88500005_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_3;
+			SetBin b88500005_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880010_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880010_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88500009_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_0;
+			SetBin b88500009_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88500010_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_2;
+			SetBin b88500010_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88500011_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_3;
+			SetBin b88500011_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+}
+
+Flow TPI_SIUP_SDTEND @SDTEND_SubFlow
+{
+	FlowItem SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880011_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880011_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88520003_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_0;
+			SetBin b88520003_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88520004_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_2;
+			SetBin b88520004_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88520005_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_3;
+			SetBin b88520005_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880012_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880012_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88520009_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_0;
+			SetBin b88520009_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88520010_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_2;
+			SetBin b88520010_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88520011_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_3;
+			SetBin b88520011_fail_TPI_SIUP_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+}

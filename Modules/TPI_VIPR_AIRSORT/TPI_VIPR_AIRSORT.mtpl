@@ -1,0 +1,279 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_VIPR_AIRSORT;
+
+
+Counters
+{
+	n10100002_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_2,
+	n15150003_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_3,
+	n30000001_fail_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_4,
+	n30300002_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_4,
+	n90150001_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_0,
+	n90150003_fail_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_0,
+	n90150004_fail_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_2,
+	n90150005_fail_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_0,
+	n90150006_fail_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_2,
+	n90300005_fail_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_0,
+	n90300006_fail_VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT_0
+	# n15000001_fail_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_3,
+	# TODO add counters here
+} # End of Test Counter Definition
+
+CSharpTest PrimeElectricalZAlignmentTestMethod VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT
+{
+	LevelsTc = "BASE::vipr_lvl_pwrdown";
+	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR_AIRSORT/InputFiles/EZA_prime_G31.json";
+	LogLevel = "Enabled";
+	BypassPort = -1;
+}
+
+CSharpTest SPEXContactResistance VIPR_X_DC_K_START_X_X_X_X_AIRSORT
+{
+	LevelsTc = "BASE::vipr_spex_lvl_cat0";
+	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/VIPR_G31.json";
+	LogLevel = "Disabled";
+	Mode = "TWOPOINT_LOGGING";
+	BypassPort = 1;
+}
+
+CSharpTest SPEXContactResistance VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT
+{
+	LevelsTc = "BASE::vipr_spex_lvl_cat0";
+	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/VIPR_G31.json";
+	LogLevel = "Disabled";
+	Mode = "TWOPOINT_LOGGING";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN
+{
+	BypassPort = 1;
+	TestConditionName = "vipr_spex_pwrdn_lvl_cat0";
+	TestConditionCategory = "LEVELS_POWER_DOWN";
+}
+
+CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN
+{
+	BypassPort = 1;
+	TestConditionName = "vipr_spex_pwrdn_lvl_cat0";
+	TestConditionCategory = "LEVELS_POWER_DOWN";
+}
+
+# Test PrimeContactResistanceTestMethod VIPR_X_DC_K_START_X_X_X_X_AIRSORT
+# {
+# LevelsTc = "BASE::vipr_lvl_pwrdown";
+# SetupFilePath = "./Modules/TPI_VIPR_AIRSORT/InputFiles/VIPR.json";
+# BypassPort = 1;
+# }
+# Test PrimeContactResistanceTestMethod VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT
+# {
+# BypassPort = 1;
+# LevelsTc = "BASE::vipr_lvl_pwrdown";
+# SetupFilePath = "./Modules/TPI_VIPR_AIRSORT/InputFiles/VIPR.json"; # TODO: update the XIU name
+# }
+Flow TPI_VIPR_AIRSORT_DUTCHANGEFLOW @DUTCHANGEFLOW
+{
+	FlowItem VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99100001_fail_TPI_VIPR_AIRSORT_VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98100001_fail_TPI_VIPR_AIRSORT_VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n90300006_fail_VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT_0;
+			SetBin b90300006_fail_TPI_VIPR_AIRSORT_VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_AIRSORT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_VIPR_AIRSORT_START @START_SubFlow
+{
+	FlowItem VIPR_X_DC_K_START_X_X_X_X_AIRSORT VIPR_X_DC_K_START_X_X_X_X_AIRSORT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99100002_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98100002_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n90300005_fail_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_0;
+			SetBin b90300005_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			# IncrementCounters TPI_VIPR_AIRSORT::p06000000_pass_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_2;
+			# SetBin b6000000_pass_TPI_VIPR_AIRSORT_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_2;
+			GoTo CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n30000001_fail_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_4;
+			SetBin b30000001_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_START_X_X_X_X_AIRSORT_4;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150000_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150000_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n90150003_fail_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_0;
+			SetBin b90150003_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n90150004_fail_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_2;
+			SetBin b90150004_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_START_X_X_X_X_AIRSORT_PWRDWN_2;
+			Return 0;
+		}
+	}
+}
+
+Flow TPI_VIPR_AIRSORT_SDTSTART @SDTSTART_SubFlow
+{
+	FlowItem VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99100003_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98100003_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n90150001_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_0;
+			SetBin b90150001_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n10100002_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_2;
+			SetBin b10100002_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n15150003_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_3;
+			SetBin b15150003_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n30300002_fail_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_4;
+			SetBin b30300002_fail_TPI_VIPR_AIRSORT_VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_4;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150004_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150004_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n90150005_fail_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_0;
+			SetBin b90150005_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_VIPR_AIRSORT::n90150006_fail_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_2;
+			SetBin b90150006_fail_TPI_VIPR_AIRSORT_CTRL_X_DC_K_SDTSTART_X_X_X_X_AIRSORT_PWRDWN_2;
+			Return 0;
+		}
+	}
+}

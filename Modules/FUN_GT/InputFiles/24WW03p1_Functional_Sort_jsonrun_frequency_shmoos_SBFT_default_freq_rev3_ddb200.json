@@ -1,0 +1,30 @@
+{
+    "instances": {
+        "GT_RENDER_DDB200_DEFAULT_F2+_FREQ": {
+            "instance": "FUN_GT::L3SBFT_X_SHMOO_E_END_X_X_X_X_DDB100",
+            "skip": "false",
+            "restore": "false",
+            "restore_patmods": "false",
+            "restore_plist": "false",
+            "stop_on_fail": "false",
+			"nested_loops": {
+				"patlist": ["bmg_gt_vccgt_f1_sbft_ddb200_list_gpu_sort"],
+				"freq": ["1.2GHz","1.8GHz","2.0GHz","2.4GHz","2.6GHz","2.9GHz"]
+			},
+            "parameters": {
+				"LevelsTc": "FUN_GT::bf_lvl_PARAMS_defaultExact_DDR_VTERM_0",
+				"TimingsTc": "FUN_GT::sdr2_timing_OVERRIDE_tmclk_200",
+				"Patlist": "${patlist}",
+				"SetPointsPreInstance": "MGfun:gt_ratio_update:${freq},MGPre:pre_set:SET_MASK",
+				"SetPointsPostInstance": "MGfun:gt_ratio_update:0.4GHz,MGPre:pre_set:REVERT_MASK",
+				"YAxisParam": "VCCGT_prog",
+				"YAxisRange": "0.5:0.01:50",
+				"YAxisParamType": "LevelsTestCondition",
+				"XAxisParam": "psbper_prog",
+				"XAxisRange": "2e-9:0.5e-9:12",
+				"XAxisParamType": "TimingTestCondition",
+				"PreInstance": "SetAltInstanceName(${patlist}_${freq}_gtpll_shmoo)"
+            }
+        }
+    }
+}

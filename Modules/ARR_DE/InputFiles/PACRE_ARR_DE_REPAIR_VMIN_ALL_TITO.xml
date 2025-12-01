@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<setup type="GT" gen_version="10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="GEN_PacRe_tt.xsd">
+	<capture_setup>
+		<capture_location start_label="DE_START_RPT_Q_READ" stop_label="DE_STOP_RPT_Q_READ" domain="TOP" offset="0"/>
+	</capture_setup>
+	<packet_detect max_number_packets="100000">
+		<doa_pin start_label="DE_START_ATS_DONE" stop_label="DE_CRC_READ_DOA_STOP_0" offset="0">TDO</doa_pin>
+		<!-- Counters are unused in Serial Mode but required as dummy placeholders. Counters are used in Parallel Mode. -->
+		<counter type="asc" initial="01">
+			<pin>NOAB_15</pin> <!-- MSB -->
+			<pin>NOAB_14</pin> <!-- LSB -->
+		</counter>
+		<!-- Single-pin defined enables Serial Mode. Multipe pins defined enables Parallel Mode. -->
+		<packet_data>
+			<pin>TDO</pin>
+		</packet_data>
+	</packet_detect>
+	<config>
+		<repair_test_mode enabled="true" unrepairable_bit_packet_field="UNREPAIR" unrepairable_column_packet_field="COLUMN" />
+	</config>
+	<packet_id>
+		<!-- type: weak - filter out non-matching packets, strong - error on non-matching packets, none - do no filtering -->
+		<!-- Start is MSB. End is LSB. -->
+		<filter bits="42-41" type="weak" >
+			<packet type="CRTMREPAIR" value="2" /> <!-- VALUES ARE ALWAYS IN HEX -->
+		</filter>
+	</packet_id>
+	<packet_decode>
+		<!-- All fields are in hex. Bits can be specified as ranges or csv. -->
+		<!-- Start is MSB. End is LSB. -->
+		<packet type="CRTMREPAIR" packet_size="43">
+			<field name="ID"			bits="42-41" />	<!-- Opcode Packet ID -->
+			<field name="UNREPAIR"		bits="39" />	<!-- Unrepairable Bit --> 
+			<field name="ADDRESS"		bits="38-27" />	<!-- Failing Address 12-bits -->
+			<field name="COLUMN"		bits="26-19" />	<!-- Column 8-bits NOT USED -->
+			<field name="RepairNumber"	bits="18-15" />	<!-- Repair Number 4-bit -->
+			<field name="EID"			bits="14-2" />	<!-- EID 13-bit -->
+			<field name="PktValid"		bits="42" />	<!-- NOT USED (but required to be defined) -->
+		</packet>
+	</packet_decode>
+		<datalog_map packet_field="EID">
+		<datalog packet_field_value="0000" tname="LSA"/>
+		<datalog packet_field_value="0001" tname="LSA"/>
+		<datalog packet_field_value="0002" tname="LSA"/>
+		<datalog packet_field_value="0003" tname="LSA"/>
+		<datalog packet_field_value="0004" tname="SSA"/>
+		<datalog packet_field_value="0005" tname="SSA"/>
+		<datalog packet_field_value="0006" tname="LSA"/>
+		<datalog packet_field_value="0007" tname="SSA"/>
+		<datalog packet_field_value="0008" tname="SSA"/>
+		<datalog packet_field_value="0009" tname="SSA"/>
+		<datalog packet_field_value="000A" tname="SSA"/>
+		<datalog packet_field_value="000B" tname="LSA"/>
+		<datalog packet_field_value="000C" tname="SSA"/>
+		<datalog packet_field_value="000D" tname="SSA"/>
+		<datalog packet_field_value="000E" tname="LSA"/>
+		<datalog packet_field_value="000F" tname="LSA"/>
+		<datalog packet_field_value="0010" tname="LSA"/>
+		<datalog packet_field_value="0011" tname="LSA"/>
+		<datalog packet_field_value="0012" tname="LSA"/>
+		<datalog packet_field_value="0013" tname="LSA"/>
+		<datalog packet_field_value="0014" tname="LSA"/>
+		<datalog packet_field_value="0040" tname="SSA"/>
+		<datalog packet_field_value="0041" tname="LSA"/>
+		<datalog packet_field_value="0042" tname="LSA"/>
+		<datalog packet_field_value="0043" tname="LSA"/>
+		<datalog packet_field_value="0044" tname="LSA"/>
+		<datalog packet_field_value="0045" tname="LSA"/>
+		<datalog packet_field_value="0046" tname="LSA"/>
+		<datalog packet_field_value="0047" tname="LSA"/>
+		<datalog packet_field_value="0048" tname="SSA"/>
+		<datalog packet_field_value="0049" tname="SSA"/>
+		<datalog packet_field_value="004A" tname="SSA"/>
+		<datalog packet_field_value="004B" tname="LSA"/>
+		<datalog packet_field_value="004C" tname="LSA"/>
+		<datalog packet_field_value="004D" tname="LSA"/>
+		<datalog packet_field_value="004E" tname="LSA"/>
+		<datalog packet_field_value="004F" tname="LSA"/>
+		<datalog packet_field_value="0050" tname="SSA"/>
+		<datalog packet_field_value="0051" tname="LSA"/>
+		<datalog packet_field_value="0052" tname="LSA"/>
+		<datalog packet_field_value="0053" tname="LSA"/>
+		<datalog packet_field_value="0054" tname="LSA"/>
+		<datalog packet_field_value="0055" tname="LSA"/>
+		<datalog packet_field_value="0056" tname="LSA"/>
+		<datalog packet_field_value="0057" tname="LSA"/>
+		<datalog packet_field_value="0058" tname="SSA"/>
+		<datalog packet_field_value="0059" tname="SSA"/>
+		<datalog packet_field_value="005A" tname="SSA"/>
+		<datalog packet_field_value="005B" tname="LSA"/>
+		<datalog packet_field_value="005C" tname="LSA"/>
+		<datalog packet_field_value="005D" tname="LSA"/>
+		<datalog packet_field_value="005E" tname="LSA"/>
+		<datalog packet_field_value="005F" tname="LSA"/>
+		<datalog packet_field_value="0080" tname="LSA"/>
+		<datalog packet_field_value="0081" tname="LSA"/>
+		<datalog packet_field_value="0082" tname="LSA"/>
+		<datalog packet_field_value="0083" tname="LSA"/>
+		<datalog packet_field_value="0084" tname="LSA"/>
+		<datalog packet_field_value="0085" tname="LSA"/>
+		<datalog packet_field_value="0086" tname="LSA"/>
+		<datalog packet_field_value="0087" tname="LSA"/>
+		<datalog packet_field_value="0090" tname="LSA"/>
+		<datalog packet_field_value="0091" tname="LSA"/>
+		<datalog packet_field_value="0092" tname="LSA"/>
+		<datalog packet_field_value="0093" tname="LSA"/>
+		<datalog packet_field_value="0094" tname="LSA"/>
+		<datalog packet_field_value="0095" tname="LSA"/>
+		<datalog packet_field_value="0096" tname="LSA"/>
+		<datalog packet_field_value="0097" tname="LSA"/>
+		<datalog packet_field_value="00A8" tname="SSA"/>
+		<datalog packet_field_value="00A9" tname="LSA"/>
+		<datalog packet_field_value="00AA" tname="LSA"/>
+		<datalog packet_field_value="00AB" tname="LSA"/>
+		<datalog packet_field_value="00AC" tname="LSA"/>
+		<datalog packet_field_value="00AD" tname="LSA"/>
+		<datalog packet_field_value="00AE" tname="LSA"/>
+		<datalog packet_field_value="00AF" tname="LSA"/>
+		<datalog packet_field_value="00B8" tname="SSA"/>
+		<datalog packet_field_value="00B9" tname="LSA"/>
+		<datalog packet_field_value="00BA" tname="LSA"/>
+		<datalog packet_field_value="00BB" tname="LSA"/>
+		<datalog packet_field_value="00BC" tname="LSA"/>
+		<datalog packet_field_value="00BD" tname="LSA"/>
+		<datalog packet_field_value="00BE" tname="LSA"/>
+		<datalog packet_field_value="00BF" tname="LSA"/>
+		<datalog packet_field_value="00E0" tname="LSA"/>
+		<datalog packet_field_value="00E1" tname="LSA"/>
+		<datalog packet_field_value="00E2" tname="SSA"/>
+		<datalog packet_field_value="00E3" tname="SSA"/>
+		<datalog packet_field_value="00E4" tname="SSA"/>
+		<datalog packet_field_value="00F0" tname="LSA"/>
+		<datalog packet_field_value="00F1" tname="LSA"/>
+		<datalog packet_field_value="00F2" tname="SSA"/>
+		<datalog packet_field_value="00F3" tname="SSA"/>
+		<datalog packet_field_value="00F4" tname="SSA"/>
+	</datalog_map>
+	<variable name="RepairNumber" type="int" value="0"/>
+	<variable name="TheRealRepairNumber" type="int" value="0"/>
+	<variable name="RepValid" type="int" value="1"/>
+	<variable name="Unused" type="int" value="0"/>
+	<variable name="VminStart1" value="G.U.D.VMIN_DE_ARR_FASTRASTER_FAIL_CHECK"/>
+	<fuse name="G.U.S.DE_ARR_REPAIR" fuse_use_order="19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0" fuse_not_used="-" default_unprogrammed="x" />
+	<dff_data sort_socket_sku_key="G.U.S.DE_ARR_SKU_GROUP" />
+	<set name="DERepair" packet_type="CRTMREPAIR">
+		<execution_group name="SortSingleCornerExecution" voltage_variable="G.U.D.DE_ARR_VOLTAGE" voltage_param="VCCSA_spec" opportunistic_repair_variable="G.U.S.DE_ARR_VMIN_REPAIR">
+			<iteration voltage_start="{VminStart1}" voltage_stop="0.67" voltage_step_size="0.020" />
+		</execution_group>
+		<sku_groups sku_group_var="G.U.S.DE_ARR_SKU_GROUP" disabled_eu_var="G.U.S.DE_ARR_DISABLED_EU"  fall_through_sku_group="DE0">
+			<sku_group name="POR" recovery_groups="DISP" max_fail_eu="0" />
+		</sku_groups>
+		<recovery_groups fail_recovery_group_var="G.U.S.DE_ARR_FRG">
+			<recovery_group name="DISP">
+				<all_engines>0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000A,000B,000C,000D,000E,000F,0010,0011,0012,0013,0014,0040,0041,0042,0043,0044,0045,0046,0047,0048,0049,004A,004B,004C,004D,004E,004F,0050,0051,0052,0053,0054,0055,0056,0057,0058,0059,005A,005B,005C,005D,005E,005F,0080,0081,0082,0083,0084,0085,0086,0087,0090,0091,0092,0093,0094,0095,0096,0097,00A8,00A9,00AA,00AB,00AC,00AD,00AE,00AF,00B8,00B9,00BA,00BB,00BC,00BD,00BE,00BF,00E0,00E1,00E2,00E3,00E4,00F0,00F1,00F2,00F3,00F4</all_engines>
+			</recovery_group>
+		</recovery_groups>
+		<repairs map_engine_id_to_packet_field="EID" global_repair_limit="20" failing_engines_var="G.U.S.DE_ARR_FEID" range_filter="fail_engine">
+			<field engine_id="0000,0001,0002,0003,0006,000B,000E,000F,0010,0011,0012,0013,0014,0041,0042,0043,0044,0045,0046,0047,004B,004C,004D,004E,004F,0051,0052,0053,0054,0055,0056,0057,005B,005C,005D,005E,005F,0080,0081,0082,0083,0084,0085,0086,0087,0090,0091,0092,0093,0094,0095,0096,0097,00A9,00AA,00AB,00AC,00AD,00AE,00AF,00B9,00BA,00BB,00BC,00BD,00BE,00BF,00E0,00E1,00F0,00F1" array_type="LSA">
+				<repairs>
+					<repair type="Col" quantity="1">
+						<fuse_string_decode_values packet_decode_field_name="TheRealRepairNumber">
+							<value>0</value>
+						</fuse_string_decode_values>
+					</repair>
+				</repairs>
+				<!-- 1 Col Repair Per EID -->
+				<equation repair_type="Col" value="{TheRealRepairNumber}=0">
+					<condition packet_field="RepairNumber" range="0"/>
+				</equation>
+			</field>
+			<field engine_id="0004,0005,0007,0008,0009,000A,000C,000D,0040,0048,0049,004A,0050,0058,0059,005A,00A8,00B8,00E2,00E3,00E4,00F2,00F3,00F4" array_type="SSA">
+				<repairs>
+					<repair type="Col" quantity="1">
+						<fuse_string_decode_values packet_decode_field_name="TheRealRepairNumber">
+							<value>0</value>
+						</fuse_string_decode_values>
+					</repair>
+				</repairs>
+				<!-- 1 Col Repair Per EID -->
+				<equation repair_type="Col" value="{TheRealRepairNumber}=0">
+					<condition packet_field="RepairNumber" range="0"/>
+				</equation>
+			</field>
+		</repairs>
+		<repair_map>
+			<repair type="Row" fuse_block_size="32">
+				<equation>EID . Unused . ADDRESS . TheRealRepairNumber . RepValid</equation>
+				<field name="EID" fuse_bits="31-19" bits="0-12"/>
+				<field name="Unused" fuse_bits="18" bits="0"/>	
+				<field name="ADDRESS" fuse_bits="17-6" bits="0-11" />
+				<field name="TheRealRepairNumber" fuse_bits="5-1" bits="0-4" />
+				<field name="RepValid" fuse_bits="0" bits="0"/>
+			</repair>
+			<repair type="Col" fuse_block_size="32">
+				<equation>EID . Unused . ADDRESS . TheRealRepairNumber . RepValid</equation>
+				<field name="EID" fuse_bits="31-19" bits="0-12"/>
+				<field name="Unused" fuse_bits="18" bits="0"/>	
+				<field name="ADDRESS" fuse_bits="17-6" bits="0-11" />
+				<field name="TheRealRepairNumber" fuse_bits="5-1" bits="0-4" />
+				<field name="RepValid" fuse_bits="0" bits="0"/>
+			</repair>		
+		</repair_map>
+	</set>
+</setup>

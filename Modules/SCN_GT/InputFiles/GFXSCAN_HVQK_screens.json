@@ -1,0 +1,13 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName":"2WayWaferCB",
+			"TestConfig": [
+		["TypeZero", "Integer","EXPRESSION","( Abs([SCVars.SC_LOT_WAFER]) + Abs([SCVars.SC_WAFERX]) + Abs([SCVars.SC_WAFERY]) ) % 2", "==","LITERAL","0","1XRender","TypeOne"],
+		["TypeOne",  "Integer","EXPRESSION","( Abs([SCVars.SC_LOT_WAFER]) + Abs([SCVars.SC_WAFERX]) + Abs([SCVars.SC_WAFERY]) ) % 2", "==","LITERAL","1","3XRender","1"],
+		["1XRender","String","SharedStorage", "DUT.DUMMY"	,"SET","EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data 1XRender --tname_suf MODULUS2')","2","1"],
+		["3XRender", "String","SharedStorage", "DUT.DUMMY"	,"SET","EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data 3XRender --tname_suf MODULUS2')","1","1"]	
+			]
+		}
+	]
+}

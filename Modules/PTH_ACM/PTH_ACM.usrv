@@ -1,0 +1,79 @@
+Version 1.0;
+
+UserVars PTH_ACM
+{
+	#ADD
+	Double ABITS_VCAL_VLO = 550; #mV
+	Double ABITS_VCAL_VHI = 850; #mV
+	Double ACM_TCAL_LO = -10;
+	Double ACM_TCAL_HI = 110;
+	Double ADD_SHMOO = 0.9V;
+
+	#DDD
+	Double DDD_VCAL_VLO = 650;
+	Double DDD_VCAL_VMID = 750; #mV
+	Double DDD_VCAL_VHI = 850; #mV
+	Double VID = 0.9V; #vccgt default value #(KIV)
+	Double THD_STAB_SHMOO = 0.9V; #(KIV)
+	Double DDD_SHMOO = 0.9V; #(KIV)
+
+
+	Double VMINSRH = 0.9;
+	Double multiplier = 1000000000;
+	Double VMINSRHOSC = -999;
+
+	#Vpg Interpolation Definition
+	Integer DDD_PRDSEL_PLO = 0;
+	Integer DDD_PRDSEL_PHI = 3; 
+	Integer DDD_PRDSEL_VPG0 = 0; 
+	Integer DDD_PRDSEL_VPG1 = 1; 
+	Integer DDD_PRDSEL_VPG2 = 2; 
+	Integer DDD_PRDSEL_VPG3 = 3; 
+	Double F0_DEFAULT = 2.0; 
+	Double F1_DEFAULT = 1.0; #for Vlo
+	Double F5_DEFAULT = 2.6; #for Vhi
+	#Hot/Cold Settings
+	Double V0 = 240; #600mV/2.5
+	Double V1 = 260; #650mV/2.5
+	Double V2 = 300; #750mV/2.5
+	Double V3 = 340; #850mV/2.5
+	Double V4 = 380; #950mV/2.5
+	Double V5 = 420; #1050mV/2.5
+	String tim_gtr_freq_vf_2800 = "2.8"; #edc freq
+	String tim_gtr_freq_vf_2900 = "2.9"; #edc freq
+	String tim_gtr_freq_vf_3000 = "3.0"; #edc freq
+	String tim_gtr_freq_vf_3200 = "3.2"; #edc freq
+	String tim_gtr_freq_vf_1_400 = "0.4"; #edc freq
+	String tim_gtr_freq_vf_1 = "0.6001";
+	String tim_gtr_freq_vf_2 = "1.6";
+	String tim_gtr_freq_vf_3 = "2.0";
+	String tim_gtr_freq_vf_4 = "2.4";
+	String tim_gtr_freq_vf_5 = "2.9";
+	String tim_gtr_freq_vf_6_1 = "2.9";
+	String tim_gtr_freq_vf_6_2 = "2.8";
+	String tim_gtr_freq_vf_6_3 = "2.7";
+	String tim_gtr_freq_vf_6_4 = "2.6";
+	String tim_gtr_freq_vf_6_5 = "2.4";
+	String tim_gtm_freq_vf_1 = "0.6001";
+	String tim_gtm_freq_vf_2 = "1.1";
+	String tim_gtm_freq_vf_3 = "1.5";
+
+	#Vagr
+	String F1_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F1 --ss_suffix=F1_PTHAGRNOSQ)";
+	String F2_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F2 --ss_suffix=F2_PTHAGRNOSQ)";
+	String F3_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F3 --ss_suffix=F3_PTHAGRNOSQ)";
+	String F4_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F4 --ss_suffix=F4_PTHAGRNOSQ)";
+	String F5_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F5 --ss_suffix=F5_PTHAGRNOSQ)";
+	String F6_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F6_2600 --ss_suffix=F6_PTHAGRNOSQ)";
+	String F2900_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_2900 --ss_suffix=2900_PTHAGRNOSQ)";
+	String F3200_VAGRSRCHNOSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_3200 --ss_suffix=3200_PTHAGRNOSQ)";
+
+	String F1_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F1 --ss_suffix=F1_PTHAGRSQ)";
+	String F2_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F2 --ss_suffix=F2_PTHAGRSQ)";
+	String F3_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F3 --ss_suffix=F3_PTHAGRSQ)";
+	String F4_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F4 --ss_suffix=F4_PTHAGRSQ)";
+	String F5_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F5 --ss_suffix=F5_PTHAGRSQ)";
+	String F6_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_F6_2600 --ss_suffix=F6_PTHAGRSQ)";
+	String F2900_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_2900 --ss_suffix=2900_PTHAGRSQ)";
+	String F3200_VAGRSRCHSQ = "PGMVgateExecAll(--configname=VAGRSRCH --equationname=VAGR_3200 --ss_suffix=3200_PTHAGRSQ)";
+}

@@ -1,0 +1,404 @@
+# Module Revision: doon - 11/25/21 03:21:47 PM
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan PTH_DIODE_POST;
+
+Import "PTH_DIODE_POST.usrv";
+
+# Test Counter Definition
+
+Counters
+{
+	n97783000_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_0,
+	n97783200_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_2,
+	n97783300_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_3,
+	n97783400_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_4,
+	n97783500_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_5,
+	n97970009_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_0,
+	n97970010_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_2,
+	n97970011_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_0,
+	n97970012_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_2,
+	n97970014_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_3,
+	n97970019_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_4,
+	n97970020_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_5,
+	n97970021_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_0,
+	n97970023_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_2,
+	n97970024_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_3,
+	n97970025_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_4,
+	n97970026_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_5,
+	n97970112_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_0,
+	n97970113_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_2,
+	n97970114_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_3,
+	n97970115_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_4,
+	n97970116_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_5,
+	n97980001_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_0,
+	n97980003_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_2,
+	p97721100_pass_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_1,
+	p97731121_pass_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_1,
+	p97783100_pass_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_1,
+	p97783700_pass_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_1,
+	p97980002_pass_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_1,
+	p97980004_pass_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_1
+} # End of Test Counter Definition
+
+CSharpTest PrimeThermalSingleMeasurementTestMethod TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	LowerTolerance = "99";
+	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
+	UpperTolerance = "99";
+	MeasurementType = "TJ";
+	UserVarStoreNames = "PTH_DIODE_POST::PTH_DIODE.EOT_SA_POSTSTRESS,PTH_DIODE_POST::PTH_DIODE.EOT_SA1_POSTSTRESS,PTH_DIODE_POST::PTH_DIODE.EOT_SA2_POSTSTRESS";
+}
+
+CSharpTest PrimeThermalControlSetTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	ControlSet = TPRules.SDS_SDT("DESOAK","ROOM_MAIN_TEST");
+	UeiPinName = "UEISLAVE_100";
+}
+
+CSharpTest PrimeThermalEndOfTestTestMethod TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	LowerTolerance = TPRules.SDS_SDT("30","30");
+	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
+	UpperTolerance = TPRules.SDS_SDT("45","30");
+	PcsDatalogSelector = "10,11,12";
+}
+
+CSharpTest PrimeThermalRampTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	LowerTolerance = TPRules.SDS_SDT("5","5");
+	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
+	RampMode = "Soak";
+	SetPoints = SCVars.SC_TEMPERATURE;
+	Timeout = 30000;
+	UpperTolerance = TPRules.SDS_SDT("5","5");
+}
+
+CSharpTest PowerSequenceHandler TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	ApplyPowerDown = "Always";
+	PowerDownTc = "BASE::eotpwrdn_lvl_cat0";
+}
+
+CSharpTest PrimeThermalSingleMeasurementTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	IntegrityHighLimit = 200;
+	IntegrityLowLimit = 130;
+	LowerTolerance = TPRules.SDS_SDT("10","7");
+	MeasurementType = "SOT";
+	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
+	UpperTolerance = TPRules.SDS_SDT("10","7");
+	UserVarStoreNames = "PTH_DIODE_POST::PTH_DIODE.SOT_SA_POSTSTRESS,PTH_DIODE_POST::PTH_DIODE.SOT_SA1_POSTSTRESS,PTH_DIODE_POST::PTH_DIODE.SOT_SA2_POSTSTRESS";
+	ContinuousRead = "Enabled";
+	ContinuousReadSampleRate = 20;
+}
+
+Flow PTH_DIODE_POST_STRESS @STRESS
+{
+	FlowItem TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970036_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970036_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97783000_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_0;
+			##EDC## SetBin b97783000_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_0;
+			GoTo TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE_POST::p97783100_pass_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_1;
+			GoTo TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97783200_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_2;
+			##EDC## SetBin b97783200_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_2;
+			GoTo TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97783300_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_3;
+			##EDC## SetBin b97783300_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_3;
+			GoTo TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97783400_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_4;
+			##EDC## SetBin b97783400_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_4;
+			GoTo TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97783500_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_5;
+			##EDC## SetBin b97783500_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ_5;
+			GoTo TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT;
+		}
+	}
+	
+	FlowItem TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970037_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970037_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970009_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_0;
+			SetBin b97970009_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE_POST::p97721100_pass_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_1;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970010_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_2;
+			SetBin b97970010_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970038_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970038_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970112_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_0;
+			##EDC## SetBin b97970112_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_0;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE_POST::p97783700_pass_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_1;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970113_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_2;
+			##EDC## SetBin b97970113_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_2;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970114_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_3;
+			##EDC## SetBin b97970114_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_3;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970115_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_4;
+			##EDC## SetBin b97970115_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_4;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970116_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_5;
+			##EDC## SetBin b97970116_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_EOT_5;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK;
+		}
+	}
+	
+	FlowItem TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970039_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970039_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970011_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_0;
+			SetBin b97970011_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE_POST::p97731121_pass_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_1;
+			GoTo TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970012_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_2;
+			SetBin b97970012_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970014_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_3;
+			SetBin b97970014_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970019_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_4;
+			SetBin b97970019_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970020_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_5;
+			SetBin b97970020_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970040_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970040_fail_PTH_DIODE_POST_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97980001_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_0;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE_POST::p97980002_pass_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_1;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97980003_fail_TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN_2;
+			GoTo TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM;
+		}
+	}
+	
+	FlowItem TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970041_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970041_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970021_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_0;
+			SetBin b97970021_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE_POST::p97980004_pass_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970023_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_2;
+			SetBin b97970023_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970024_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_3;
+			SetBin b97970024_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970025_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_4;
+			SetBin b97970025_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE_POST::n97970026_fail_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_5;
+			SetBin b97970026_fail_PTH_DIODE_POST_TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM_5;
+			Return 0;
+		}
+	}
+}

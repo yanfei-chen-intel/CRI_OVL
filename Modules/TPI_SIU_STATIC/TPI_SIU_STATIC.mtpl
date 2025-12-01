@@ -1,0 +1,850 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_SIU_STATIC;
+
+
+# Test Counter Definition
+
+Counters
+{
+	n88000006_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_2,
+	n88000007_fail_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_0,
+	n88000009_fail_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_2,
+	n88000012_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_0,
+	n88190000_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_0,
+	n88190002_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_2,
+	n88190003_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV_0,
+	n88190004_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV_2,
+	n88190005_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_0,
+	n88190007_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_2,
+	n88190016_fail_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_0,
+	n88190017_fail_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_2,
+	n88190050_fail_SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT_0,
+	n88350000_fail_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_0,
+	n88350001_fail_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_2,
+	n88350002_fail_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_0,
+	n88350003_fail_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_2,
+	n88350010_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_0,
+	n88350012_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_2,
+	n88350013_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_0,
+	n88350015_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_2,
+	p88000005_pass_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_1,
+	p88000008_pass_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_1,
+	p88190001_pass_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_1,
+	p88190006_pass_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_1,
+	p88190026_pass_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_1,
+	p88350004_pass_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_1,
+	p88350008_pass_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_1,
+	p88350011_pass_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_1,
+	p88350014_pass_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_1
+} # End of Test Counter Definition
+
+# ###################### START
+CSharpTest PVSiupBase SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD
+{
+	BypassPort = 1;
+	MaskPins = "t_tap_all";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_pwrgd_assert_sort_cdie_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SharedStoragePrefix = "SIUP_LOWV_PWRGOOD";
+	AlarmPortRedirect = "ENABLED";
+	TriggerMapName = "VBUMPIMEAS_SIUP_LOWV_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_lowv_pwrgood.json";
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_PH3_SR_sort_cdie_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_650MV_TriggerMap";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_650MV_PH3";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_650mv_ph3.json";
+	MaskPins = "t_tap_all";
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_PH3_SR_sort_cdie_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_NOMV_TriggerMap";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_NOMV_PH3";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_nomv_ph3.json";
+	EnableFlushSmartTc = "Enabled";
+}
+
+# ###################### END
+CSharpTest PVSiupBase SIUP_X_ICC_E_END_TAP_X_X_X_1300MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1300_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1300mv_ph5.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_END_1300MV";
+	BypassPort = 1;
+}
+
+# ###################### STRESS
+CSharpTest iCAuxiliaryCSharpTest SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT
+{
+	data_type = "STRING";
+	expression = "HVQKVars.S.STRESS_HIGHV";
+	result_port = "[R]='1.4'|1^[R]='1.55'|2^3";
+	bypass_global = "-1";
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1300_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1300mv_ph5.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_STRESS_1300MV";
+	BypassPort = 1;
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1400_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1400mv_ph5.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_STRESS_1400MV";
+	BypassPort = 1;
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1550_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1550mv_ph5.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_STRESS_1550MV";
+	BypassPort = 1;
+}
+
+# ###################### SDTSTART
+CSharpTest PVSiupBase SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_pwrgd_assert_sort_cdie_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SharedStoragePrefix = "SDT_SIUP_LOWV_PWRGOOD";
+	AlarmPortRedirect = "ENABLED";
+	TriggerMapName = "VBUMPIMEAS_SIUP_LOWV_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_lowv_pwrgood-SDT.json";
+	BypassPort = 1;
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_PH3_SR_sort_cdie_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_650MV_TriggerMap";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SDT_SIUP_SDT_LOWV_PH3";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_650mv_ph3-SDT.json";
+	BypassPort = 1;
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_PH3_SR_sort_cdie_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_NOMV_TriggerMap";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SDT_SIUP_SDT_NOMV_PH3";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_nomv_ph3-SDT.json";
+	EnableFlushSmartTc = "Enabled";
+	BypassPort = 1;
+}
+
+# ###################### END SDTSTART
+# ###################### SDTEND
+CSharpTest PVSiupBase SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1300_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1300mv-ph5-SDT.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_SDTEND_1300MV";
+	BypassPort = 1;
+}
+
+# ###################### Start SDTSTRESS
+CSharpTest iCAuxiliaryCSharpTest SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT
+{
+	data_type = "STRING";
+	expression = "HVQKVars.S.SDTSTRESS_HIGHV";
+	result_port = "[R]='1.4'|1^[R]='1.55'|2^3";
+	bypass_global = "1";
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1300_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1300mv_ph5-SDT.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_SDTSTRESS_1300MV";
+	BypassPort = 1;
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1400_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1400mv_ph5-SDT.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_SDTSTRESS_1400MV";
+	BypassPort = 1;
+}
+
+CSharpTest PVSiupBase SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "tpi_siup_sicc_sort_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "VBUMPIMEAS_SIUP_V1550_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIU_STATIC/InputFiles/siup_1550mv-ph5-SDT.json";
+	AlarmPortRedirect = "ENABLED";
+	SharedStoragePrefix = "SIUP_SDTSTRESS_1550MV";
+	BypassPort = 1;
+}
+
+# ###################### END SDTSTRESS
+# # Begin START Flow
+Flow TPI_SIU_STATIC_START @START_SubFlow
+{
+	FlowItem SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880013_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880013_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88000007_fail_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_0;
+			SetBin b88000007_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88000008_pass_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_1;
+			GoTo SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88000009_fail_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_2;
+			SetBin b88000009_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_LOWV_PWRGOOD_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3 SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880014_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880014_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350000_fail_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_0;
+			SetBin b88350000_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88350004_pass_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_1;
+			GoTo SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350001_fail_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_2;
+			SetBin b88350001_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_650MV_PH3_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3 SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880015_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880015_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350002_fail_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_0;
+			SetBin b88350002_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88350008_pass_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350003_fail_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_2;
+			SetBin b88350003_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_START_TAP_X_X_X_NOM_PH3_2;
+			Return 0;
+		}
+	}
+}
+
+# ## End Start
+# # Begin END Flow
+Flow TPI_SIU_STATIC_END @END_SubFlow
+{
+	FlowItem SIUP_X_ICC_E_END_TAP_X_X_X_1300MV SIUP_X_ICC_E_END_TAP_X_X_X_1300MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880016_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_END_TAP_X_X_X_1300MV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880016_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_END_TAP_X_X_X_1300MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# IncrementCounters TPI_SIU_STATIC::n88190021_fail_SIUP_X_ICC_K_END_TAP_X_X_X_1300MV_0;
+			# SetBin b88190021_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_END_TAP_X_X_X_1300MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# IncrementCounters TPI_SIU_STATIC::p88190022_pass_SIUP_X_ICC_K_END_TAP_X_X_X_1300MV_1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# IncrementCounters TPI_SIU_STATIC::n88190013_fail_SIUP_X_ICC_K_END_TAP_X_X_X_1300MV_2;
+			# SetBin b88190013_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_END_TAP_X_X_X_1300MV_2;
+		}
+	}
+}
+
+# # End END Flow
+# ###################### Begin Stress
+Flow TPI_SIU_STATIC_STRESS @STRESS_SubFlow
+{
+	FlowItem SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880017_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880017_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190000_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_0;
+			GoTo SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT;
+			# SetBin b88190000_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_STRESS_TAP_X_X_X_1300MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88190001_pass_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_1;
+			GoTo SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190002_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1300MV_2;
+			GoTo SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT;
+			# SetBin b88190023_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_STRESS_TAP_X_X_X_1300MV_2;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880018_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880018_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190050_fail_SIUP_X_ICC_E_STRESS_X_X_X_X_VOLTAGE_SELECT_0;
+			GoTo SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV;
+			# SetBin b88190031_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880019_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880019_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190003_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV_0;
+			GoTo SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV;
+			# SetBin b88190002_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_STRESS_TAP_X_X_X_1400MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV;
+			# IncrementCounters TPI_SIU_STATIC::p88190004_pass_SIUP_X_ICC_K_STRESS_TAP_X_X_X_1400MV_1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190004_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1400MV_2;
+			GoTo SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV;
+			# SetBin b88190003_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_STRESS_TAP_X_X_X_1400MV_2;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880020_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880020_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190005_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_0;
+			Return 1;
+			# SetBin b88190025_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_STRESS_TAP_X_X_X_1550MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88190006_pass_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190007_fail_SIUP_X_ICC_E_STRESS_TAP_X_X_X_1550MV_2;
+			Return 1;
+			# SetBin b88190005_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_STRESS_TAP_X_X_X_1550MV_2;
+		}
+	}
+}
+
+# # END STRESS
+# # Begin of SDTSTART Flow
+Flow TPI_SIU_STATIC_SDTSTART @SDTSTART_SubFlow
+{
+	FlowItem SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880021_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880021_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88000012_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_0;
+			GoTo SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3;
+			# SetBin b88000004_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88000005_pass_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_1;
+			GoTo SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88000006_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_2;
+			GoTo SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3;
+			# SetBin b88000006_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTART_TAP_X_X_X_LOWV_PWRGOOD_2;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3 SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880022_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880022_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350010_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_0;
+			GoTo SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3;
+			# SetBin b88350010_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTART_TAP_X_X_X_650MV_PH3_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88350011_pass_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_1;
+			GoTo SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350012_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_650MV_PH3_2;
+			GoTo SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3;
+			# SetBin b88350012_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTART_TAP_X_X_X_650MV_PH3_2;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3 SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880023_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880023_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350013_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_0;
+			Return 1;
+			# SetBin b88350013_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTART_TAP_X_X_X_NOM_PH3_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88350014_pass_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88350015_fail_SIUP_X_ICC_E_SDTSTART_TAP_X_X_X_NOM_PH3_2;
+			Return 1;
+			# SetBin b88350015_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTART_TAP_X_X_X_NOM_PH3_2;
+		}
+	}
+}
+
+# # End of SDTSTART Flow
+# # Begin SDTEND Flow
+Flow TPI_SIU_STATIC_SDTEND @SDTEND_SubFlow
+{
+	FlowItem SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880024_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_n2;
+			Return -1;
+			# SetBin b99010001_fail_FAIL_DPS_ALARM;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880024_fail_TPI_SIU_STATIC_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_n1;
+			Return -1;
+			# SetBin b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190016_fail_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_0;
+			Return 1;
+			# SetBin b88190016_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTEND_TAP_X_X_X_1300MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIU_STATIC::p88190026_pass_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIU_STATIC::n88190017_fail_SIUP_X_ICC_E_SDTEND_TAP_X_X_X_1300MV_2;
+			Return 1;
+			# SetBin b88190017_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTEND_TAP_X_X_X_1300MV_2;
+		}
+	}
+}
+
+# # End SDTEND Flow
+# # Begin of SDTSTRESS Flow
+Flow TPI_SIU_STATIC_SDTSTRESS @SDTSTRESS_SubFlow
+{
+	FlowItem SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880025_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880025_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# IncrementCounters TPI_SIU_STATIC::n88190006_fail_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV_0;
+			# SetBin b88190006_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT;
+			# IncrementCounters TPI_SIU_STATIC::p88190010_pass_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV_1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# IncrementCounters TPI_SIU_STATIC::n88190027_fail_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV_2;
+			# SetBin b88190027_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1300MV_2;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880026_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880026_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# IncrementCounters TPI_SIU_STATIC::n88190030_fail_SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT_0;
+			# SetBin b88190030_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_X_X_X_X_VOLTAGE_SELECT_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880027_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880027_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# IncrementCounters TPI_SIU_STATIC::n88190008_fail_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV_0;
+			# SetBin b88190008_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV;
+			# IncrementCounters TPI_SIU_STATIC::p88190028_pass_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV_1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# IncrementCounters TPI_SIU_STATIC::n88190029_fail_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV_2;
+			# SetBin b88190029_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1400MV_2;
+		}
+	}
+	
+	FlowItem SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880028_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880028_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# IncrementCounters TPI_SIU_STATIC::n88190009_fail_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV_0;
+			# SetBin b88190009_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV_0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# IncrementCounters TPI_SIU_STATIC::p88190018_pass_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV_1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# IncrementCounters TPI_SIU_STATIC::n88190011_fail_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV_2;
+			# SetBin b88190011_fail_TPI_SIU_STATIC_SIUP_X_ICC_K_SDTSTRESS_TAP_X_X_X_1550MV_2;
+		}
+	}
+}

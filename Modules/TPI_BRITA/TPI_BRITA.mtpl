@@ -1,0 +1,50 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_BRITA;
+
+
+Counters
+{
+	n90940200_fail_CTRL_X_UF_E_TESTPLANENDFLOW_X_X_X_X_LOGBRITA_0
+} # End of Test Counter Definition
+
+#Test iCUserFuncTest CTRL_X_UF_E_TESTPLANENDFLOW_X_X_X_X_LOGBRITA
+#{
+#	datalog_mode = "ON";
+#	function_name = "BRITA_UF!LogTraceId";
+#	ignore_alarm = "CLAMP_KELVIN_OSC_SPIKE";
+#	bypass_global = "1";
+#}
+
+Flow TPI_BRITA_TESTPLANENDFLOW @TESTPLANENDFLOW
+{
+	FlowItem CTRL_X_UF_E_TESTPLANENDFLOW_X_X_X_X_LOGBRITA CTRL_X_UF_E_TESTPLANENDFLOW_X_X_X_X_LOGBRITA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940080_fail_TPI_BRITA_CTRL_X_UF_E_TESTPLANENDFLOW_X_X_X_X_LOGBRITA_n2;
+			Return 1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940080_fail_TPI_BRITA_CTRL_X_UF_E_TESTPLANENDFLOW_X_X_X_X_LOGBRITA_n1;
+			Return 1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BRITA::n90940200_fail_CTRL_X_UF_E_TESTPLANENDFLOW_X_X_X_X_LOGBRITA_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}

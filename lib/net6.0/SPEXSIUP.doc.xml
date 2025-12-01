@@ -1,0 +1,366 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SPEXSIUP</name>
+    </assembly>
+    <members>
+        <member name="T:SPEXSIUP.SIUPConfig">
+            <summary>
+            Holds the information for the software trigger configuration.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.ConfigSets">
+            <summary>
+            Gets or sets the SIUPSettings blocks from the json config.
+            </summary>
+        </member>
+        <member name="T:SPEXSIUP.SIUPConfig.SIUPSettings">
+            <summary>
+            abc.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.SIUPSettings.MaskPins">
+            <summary>
+            Gets or sets pins to ignore failures on during pattern execution.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.SIUPSettings.Pins">
+            <summary>
+            Gets or sets pinsettings blocks.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.SIUPSettings.TriggerMapName">
+            <summary>
+            Gets or sets the trigger map to use for hardware pattern triggers.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.SIUPSettings.SharedStoragePrefix">
+            <summary>
+            Gets or sets the sharedstorage prefix to use. Measurements will be put under this prefix, in a format such as prefix_pin_measurementnum.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.SIUPSettings.DTSPins">
+            <summary>
+            Gets or sets pins to measure DTS from.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.SIUPSettings.DTSEnableDisable">
+            <summary>
+            Gets or sets whether to take DTS measurements during test execution.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SIUPConfig.SIUPSettings.LevelsToModify">
+            <summary>
+            Gets or sets blocks of levels in which to modify the clamp on.
+            </summary>
+        </member>
+        <member name="T:SPEXSIUP.SPEXSIUP">
+            <summary>
+            Sort Test Method used for TPI_SIU_STATIC Module SIUP instances, Enhanced TriggerDc to include Shared Storage and config file capabilities.
+            </summary>
+        </member>
+        <member name="T:SPEXSIUP.SPEXSIUP.EnableDisableEnum">
+            <summary>
+            Enum for enable/disable test template parameters.
+            </summary>
+        </member>
+        <member name="F:SPEXSIUP.SPEXSIUP.EnableDisableEnum.Enabled">
+            <summary>
+            Enabled boolean.
+            </summary>
+        </member>
+        <member name="F:SPEXSIUP.SPEXSIUP.EnableDisableEnum.Disabled">
+            <summary>
+            Disabled boolean.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.AlarmPortRedirect">
+            <summary>
+            Gets or sets the alarm port redirect disabled or enabled.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.Patlist">
+            <summary>
+            Gets or sets Patlist to use.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.TimingsTc">
+            <summary>
+            Gets or sets TimingsTc to use.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.LevelsTc">
+            <summary>
+            Gets or sets LevelsTc to use.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.AlarmLevelsTc">
+            <summary>
+            Gets or sets LevelsTc to use to clear alarms.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PrePlist">
+            <summary>
+            Gets or sets the PrePlist callback to plist execution.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.MaskPins">
+            <summary>
+            Gets or sets comma separated pins for mask.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.Pins">
+            <summary>
+            Gets or sets comma separated pins to get DC results for.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.MeasurementTypes">
+            <summary>
+            Gets or sets comma separated measurement type(Current, Voltage).
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ConfigFile">
+            <summary>
+            Gets or sets config file for pins and limits.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ConfigSet">
+            <summary>
+            Gets or sets the config set to run from the config file for pins and limits.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.LowLimits">
+            <summary>
+            Gets or sets comma separated low limits for the measure pins.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.HighLimits">
+            <summary>
+            Gets or sets comma seperated high limits for the measure pins.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.TriggerMapName">
+            <summary>
+            Gets or sets TriggerMapName.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.EnableFlushSmartTc">
+            <summary>
+            Gets or sets flag to enable flushing Levels Smart TC.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.SharedStoragePrefix">
+            <summary>
+            Gets or sets a prefix for storing the results in shared storage.  If not set result(s) will not be stored.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.DTSPins">
+            <summary>
+            Gets or sets the pins for DTS reading.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.DTSEnableDisable">
+            <summary>
+            Gets or sets whether DTS vector parsing is enabled or disabled.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.LevelsToModify">
+            <summary>
+            Gets or sets whether a LevelsTc should have its clamps modified. Only allows selecting 1 LevelsTc to modify.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ClampPinsToModify">
+            <summary>
+            Gets or sets the pins on the selected LevelsTc that should be modified.
+            Requires LevelsToModify to be set. Validate error otherwise.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ClampHigh">
+            <summary>
+            Gets or sets the high clamps for the pins specified in ClampPinsToModify.
+            Requires ClampPinsToModify to be set. Validate error otherwise.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ClampLow">
+            <summary>
+            Gets or sets the low clamps for the pins specified in ClampPinsToModify.
+            Requires ClampPinsToModify to be set. Validate error otherwise.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ModifyIRange">
+            <summary>
+            Gets or sets the IRange for the pins specified in ClampPinsToModify.
+            Requires ClampPinsToModify to be set. Validate error otherwise.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.WrapItuffLines">
+            <summary>
+            Gets or sets whether to wrap the ituff lines according to the max line length.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.CompressItuffLines">
+            <summary>
+            Gets or sets whether to compress ituff lines using DeflateCompress32.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.EnablePerRailFailPorts">
+            <summary>
+            Gets or sets whether to emit failing rails on separate ports starting at 4 and going to 99, inclusive.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ExitPort">
+            <summary>
+            Gets or sets exit port.
+            </summary>
+        </member>
+        <member name="M:SPEXSIUP.SPEXSIUP.Verify">
+            <inheritdoc />
+        </member>
+        <member name="M:SPEXSIUP.SPEXSIUP.Execute">
+            <summary>
+            Execute the test method.
+            </summary>
+            <returns>Returns the exit port. </returns>
+        </member>
+        <member name="T:SPEXSIUP.SPEXSIUP.PinIClampAttribute">
+            <summary>
+            Holds pin name, irange, high clamp, and low clamp.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinIClampAttribute.PinName">
+            <summary>
+            Gets or sets pinname.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinIClampAttribute.PinIRange">
+            <summary>
+            Gets or sets pinirange.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinIClampAttribute.PinIClampHi">
+            <summary>
+            Gets or sets piniclamphi.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinIClampAttribute.PinIClampLo">
+            <summary>
+            Gets or sets piniclamplo.
+            </summary>
+        </member>
+        <member name="T:SPEXSIUP.SPEXSIUP.PinVClampAttribute">
+            <summary>
+            Holds pin name, irange, high clamp, and low clamp.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinVClampAttribute.PinName">
+            <summary>
+            Gets or sets pinname.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinVClampAttribute.PinVRange">
+            <summary>
+            Gets or sets pinirange.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinVClampAttribute.PinVClampHi">
+            <summary>
+            Gets or sets piniclamphi.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinVClampAttribute.PinVClampLo">
+            <summary>
+            Gets or sets piniclamplo.
+            </summary>
+        </member>
+        <member name="T:SPEXSIUP.SPEXSIUP.ModifiedLevelTc">
+            <summary>
+            Holds the information of what was modified in a leveltc. Has the old value and the new values.
+            </summary>
+        </member>
+        <member name="M:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.#ctor(System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXSIUP.SPEXSIUP.ModifiedLevelTc"/> class.
+            </summary>
+            <param name="levelTcName">The LevelTc to be modified.</param>
+            <param name="sessionContext">SessionContext to use for Prime.</param>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.LevelTcName">
+            <summary>
+            Gets or sets the leveltcname that is the leveltc which is to be modified.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.OldIClamps">
+            <summary>
+            Gets or sets old IClamps if those were modified.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.NewIClamps">
+            <summary>
+            Gets or sets new IClamps if those were modified.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.OldVClamps">
+            <summary>
+            Gets or sets new VClamps if those were modified.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.NewVClamps">
+            <summary>
+            Gets or sets new VClamps if those were modified.
+            </summary>
+        </member>
+        <member name="M:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.AddIClampModifyRule(System.String,System.String,System.String,System.String)">
+            <summary>
+            Add a rule to modify a specific pin in the level to have iclamphi, iclamplo, and irange.
+            </summary>
+            <param name="pinname">The pinname to be modified.</param>
+            <param name="iclamphi">The highclamp to switch to.</param>
+            <param name="iclamplo">The lowclamp to switch to.</param>
+            <param name="irange">The irange to switch to.</param>
+        </member>
+        <member name="M:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.AddVClampModifyRule(System.String,System.String,System.String,System.String)">
+            <summary>
+            Add a rule to modify a specific pin in the level to have vclamphi, vclamplo, and vrange.
+            </summary>
+            <param name="pinname">The pinname to be modified.</param>
+            <param name="vclamphi">The highclamp to switch to.</param>
+            <param name="vclamplo">The lowclamp to switch to.</param>
+            <param name="vrange">The vrange to switch to.</param>
+        </member>
+        <member name="M:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.ApplyModifications">
+            <summary>
+            Applies modifications to the levels.
+            </summary>
+        </member>
+        <member name="M:SPEXSIUP.SPEXSIUP.ModifiedLevelTc.RestorePinsToNormal">
+            <summary>
+            Restores the levels to normal.
+            </summary>
+        </member>
+        <member name="T:SPEXSIUP.SPEXSIUP.PinSetting">
+            <summary>
+            Holds pin name, high limit, low limit, and measurement type.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinSetting.PinName">
+            <summary>
+            Gets or sets pinname.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinSetting.HighLimit">
+            <summary>
+            Gets or sets pinirange.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinSetting.LowLimit">
+            <summary>
+            Gets or sets piniclamphi.
+            </summary>
+        </member>
+        <member name="P:SPEXSIUP.SPEXSIUP.PinSetting.MeasurementType">
+            <summary>
+            Gets or sets piniclamplo.
+            </summary>
+        </member>
+    </members>
+</doc>

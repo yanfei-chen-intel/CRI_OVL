@@ -1,0 +1,134 @@
+{
+  "JsonScreenConfig": [
+	{
+      "TestName": "ADD_POST_COLD",
+		"TestConfig": [
+			//## ABITS Post Processing ##//
+			//Set SDS TLO Results
+			[ "THR_NOM_TLO_VLO", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VLO", "SET", "EXPRESSION", "[G.U.D.THR_NOM_TX_VLO]", "THR_NOM_TLO_VHI", "2" ],
+			[ "THR_NOM_TLO_VHI", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VHI", "SET", "EXPRESSION", "[G.U.D.THR_NOM_TX_VHI]", "THR_AGR_TLO_VLO", "2" ],
+			[ "THR_AGR_TLO_VLO", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VLO", "SET", "EXPRESSION", "[G.U.D.THR_AGR_TX_VLO]", "THR_AGR_TLO_VHI", "2" ],
+			[ "THR_AGR_TLO_VHI", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VHI", "SET", "EXPRESSION", "[G.U.D.THR_AGR_TX_VHI]", "THR_OSC_TLO_VLO", "2" ],
+			[ "THR_OSC_TLO_VLO", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VLO", "SET", "EXPRESSION", "[G.U.D.THR_OSC_TX_VLO]", "THR_OSC_TLO_VHI", "2" ],
+			[ "THR_OSC_TLO_VHI", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VHI", "SET", "EXPRESSION", "[G.U.D.THR_OSC_TX_VHI]", "THR_NOM_TLO_VLOKILL", "2" ],
+			
+			//Kill ADD CAL
+			[ "THR_NOM_TLO_VLOKILL", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VLO", ">=", "Literal", "10", "THR_AGR_TLO_VLOKILL", "0" ],
+			[ "THR_AGR_TLO_VLOKILL", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VLO", ">=", "Literal", "11", "THR_OSC_TLO_VLOKILL", "0" ],
+			[ "THR_OSC_TLO_VLOKILL", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VLO", ">=", "Literal", "10", "THR_NOM_TLO_VLOKILL2", "0" ],
+			
+			[ "THR_NOM_TLO_VLOKILL2", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VLO", "<=", "Literal", "54", "THR_AGR_TLO_VLOKILL2", "0" ],
+			[ "THR_AGR_TLO_VLOKILL2", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VLO", "<=", "Literal", "55", "THR_OSC_TLO_VLOKILL2", "0" ],
+			[ "THR_OSC_TLO_VLOKILL2", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VLO", "<=", "Literal", "52", "THR_NOM_TLO_VHIKILL", "0" ],
+			
+			[ "THR_NOM_TLO_VHIKILL", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VHI", ">=", "Literal", "116", "THR_AGR_TLO_VHIKILL", "0" ],
+			[ "THR_AGR_TLO_VHIKILL", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VHI", ">=", "Literal", "117", "THR_OSC_TLO_VHIKILL", "0" ],
+			[ "THR_OSC_TLO_VHIKILL", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VHI", ">=", "Literal", "114", "THR_NOM_TLO_VHIKILL2", "0" ],
+			
+			[ "THR_NOM_TLO_VHIKILL2", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VHI", "<=", "Literal", "178", "THR_AGR_TLO_VHIKILL2", "0" ],
+			[ "THR_AGR_TLO_VHIKILL2", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VHI", "<=", "Literal", "179", "THR_OSC_TLO_VHIKILL2", "0" ],
+			[ "THR_OSC_TLO_VHIKILL2", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VHI", "<=", "Literal", "176", "ABITS_VCAL_VLO_SET", "0" ],
+			
+			//Set ANALOG BITS VLO and VHI
+			[ "ABITS_VCAL_VLO_SET", "Double", "SharedStorage", "DUT.ABITS_VCAL_VLO", "SET", "EXPRESSION", "[PTH_ACM::PTH_ACM.ABITS_VCAL_VLO]", "ABITS_VCAL_VHI_SET", "2" ],
+			[ "ABITS_VCAL_VHI_SET", "Double", "SharedStorage", "DUT.ABITS_VCAL_VHI", "SET", "EXPRESSION", "[PTH_ACM::PTH_ACM.ABITS_VCAL_VHI]", "ACM_TCAL_LO_SET", "2" ],
+			
+			//Set TLO and temp THI
+			[ "ACM_TCAL_LO_SET", "Double", "SharedStorage", "DUT.TCAL_LO", "SET", "EXPRESSION", "[PTH_ACM::PTH_ACM.ACM_TCAL_LO]", "ACM_TCAL_HI_SET", "2" ],
+			[ "ACM_TCAL_HI_SET", "Double", "SharedStorage", "DUT.TCAL_HI", "SET", "EXPRESSION", "[PTH_ACM::PTH_ACM.ACM_TCAL_HI]", "ABITS_TLO_SET", "2" ],
+			
+			//Calculate Temp Lo and Temp Hi and set TLO, THI, TEMP_RECIP, VLO, VHI, VCAL_RECIP
+			[ "ABITS_TLO_SET", "Double", "SharedStorage", "DUT.ABITS_TLO", "SET", "EXPRESSION", "([G.U.D.TCAL_LO] + 64) * 2", "ABITS_THI_SET", "2" ],
+			[ "ABITS_THI_SET", "Double", "SharedStorage", "DUT.ABITS_THI", "SET", "EXPRESSION", "([G.U.D.TCAL_HI] + 64) * 2", "THR_NOM_TLO_VLO_DFF", "2" ],
+			
+			//Set to DFF
+			[ "THR_NOM_TLO_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADNVL", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_NOM_TLO_VLO])", "THR_NOM_TLO_VHI_DFF", "2" ],
+			[ "THR_NOM_TLO_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADNVH", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_NOM_TLO_VHI])", "THR_AGR_TLO_VLO_DFF", "2" ],
+			[ "THR_AGR_TLO_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADAVL", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_AGR_TLO_VLO])", "THR_AGR_TLO_VHI_DFF", "2" ],
+			[ "THR_AGR_TLO_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADAVH", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_AGR_TLO_VHI])", "THR_OSC_TLO_VLO_DFF", "2" ],
+			[ "THR_OSC_TLO_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADOVL", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_OSC_TLO_VLO])", "THR_OSC_TLO_VHI_DFF", "2" ],
+			[ "THR_OSC_TLO_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADOVH", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_OSC_TLO_VHI])", "PRINT_DFF_THD1", "2" ],
+            
+            //Print ADD final dff
+			[ "PRINT_DFF_THD1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_ACADNVL,|,G.U.I.DFF_ACADAVL,|,G.U.I.DFF_ACADOVL --tname_suf  _ABITS_DFF_NOM|AGR|OSC_THD_VLO')", "PRINT_DFF_THD2", "2" ],
+			[ "PRINT_DFF_THD2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_ACADNVH,|,G.U.I.DFF_ACADAVH,|,G.U.I.DFF_ACADOVH --tname_suf  _ABITS_DFF_NOM|AGR|OSC_THD_VHI')", "ADD_MAX_VOLTAGE", "2" ],
+            
+            //ADD Interpolation MAX THD
+			[ "ADD_MAX_VOLTAGE",		"Double", 		"SharedStorage", "DUT.ADD_MAX_VOLT_THD", 				"SET", "EXPRESSION", "(([PTH_ACM::PTH_ACM.ABITS_VCAL_VHI] - [PTH_ACM::PTH_ACM.ABITS_VCAL_VLO]) * (255 - [G.U.D.THR_AGR_TLO_VHI]))/([G.U.D.THR_AGR_TLO_VHI] - [G.U.D.THR_AGR_TLO_VLO])+[PTH_ACM::PTH_ACM.ABITS_VCAL_VHI]", 	 "SLOPE_ADD", 								"2" ],
+			[ "SLOPE_ADD",   			"String", 		"SharedStorage", "DUT.ADD_SLOPE",               "SET", "EXPRESSION", "([PTH_ACM::PTH_ACM.ABITS_VCAL_VHI] - [PTH_ACM::PTH_ACM.ABITS_VCAL_VLO])/([G.U.D.THR_AGR_TLO_VHI] - [G.U.D.THR_AGR_TLO_VLO])",																					 "PRINT_ADD_MAX_VOLTAGE",        			"2" ],
+			[ "PRINT_ADD_MAX_VOLTAGE",  "String", 		"SharedStorage", "DUT.ADDMAXVOLTAGE",           "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_ADD_MAX_VOLT_THD --body_type strgval --body_data G.U.D.ADD_MAX_VOLT_THD')",																						 "1",										"2" ]
+		]
+    },
+    {
+      "TestName": "ADD_POST_HOT",
+		"TestConfig": [
+			//## ABITS Post Processing ##//
+			//Set TLO results from Sort SDS
+			[ "THR_NOM_TLO_VLO", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VLO", "SET", "EXPRESSION", "[G.U.D.ACADNVL_S]", "THR_NOM_TLO_VHI", "2" ],
+			[ "THR_NOM_TLO_VHI", "Double", "SharedStorage", "DUT.THR_NOM_TLO_VHI", "SET", "EXPRESSION", "[G.U.D.ACADNVH_S]", "THR_AGR_TLO_VLO", "2" ],
+			[ "THR_AGR_TLO_VLO", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VLO", "SET", "EXPRESSION", "[G.U.D.ACADAVL_S]", "THR_AGR_TLO_VHI", "2" ],
+			[ "THR_AGR_TLO_VHI", "Double", "SharedStorage", "DUT.THR_AGR_TLO_VHI", "SET", "EXPRESSION", "[G.U.D.ACADAVH_S]", "THR_OSC_TLO_VLO", "2" ],
+			[ "THR_OSC_TLO_VLO", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VLO", "SET", "EXPRESSION", "[G.U.D.ACADOVL_S]", "THR_OSC_TLO_VHI", "2" ],
+			[ "THR_OSC_TLO_VHI", "Double", "SharedStorage", "DUT.THR_OSC_TLO_VHI", "SET", "EXPRESSION", "[G.U.D.ACADOVH_S]", "THR_NOM_THI_VLO", "2" ],
+			//Set SDT/CLASS Hot THI Results
+			[ "THR_NOM_THI_VLO", "Double", "SharedStorage", "DUT.THR_NOM_THI_VLO", "SET", "EXPRESSION", "[G.U.D.THR_NOM_TX_VLO]", "THR_NOM_THI_VHI", "2" ],
+			[ "THR_NOM_THI_VHI", "Double", "SharedStorage", "DUT.THR_NOM_THI_VHI", "SET", "EXPRESSION", "[G.U.D.THR_NOM_TX_VHI]", "THR_AGR_THI_VLO", "2" ],
+			[ "THR_AGR_THI_VLO", "Double", "SharedStorage", "DUT.THR_AGR_THI_VLO", "SET", "EXPRESSION", "[G.U.D.THR_AGR_TX_VLO]", "THR_AGR_THI_VHI", "2" ],
+			[ "THR_AGR_THI_VHI", "Double", "SharedStorage", "DUT.THR_AGR_THI_VHI", "SET", "EXPRESSION", "[G.U.D.THR_AGR_TX_VHI]", "THR_OSC_THI_VLO", "2" ],
+			[ "THR_OSC_THI_VLO", "Double", "SharedStorage", "DUT.THR_OSC_THI_VLO", "SET", "EXPRESSION", "[G.U.D.THR_OSC_TX_VLO]", "THR_OSC_THI_VHI", "2" ],
+			[ "THR_OSC_THI_VHI", "Double", "SharedStorage", "DUT.THR_OSC_THI_VHI", "SET", "EXPRESSION", "[G.U.D.THR_OSC_TX_VHI]", "THR_NOM_THI_VLOKILL", "2" ],
+			
+			//Kill ADD CAL
+			[ "THR_NOM_THI_VLOKILL", "Double", "SharedStorage", "DUT.THR_NOM_THI_VLO", ">=", "Literal", "0", "THR_AGR_THI_VLOKILL", "0" ],
+			[ "THR_AGR_THI_VLOKILL", "Double", "SharedStorage", "DUT.THR_AGR_THI_VLO", ">=", "Literal", "0", "THR_OSC_THI_VLOKILL", "0" ],
+			[ "THR_OSC_THI_VLOKILL", "Double", "SharedStorage", "DUT.THR_OSC_THI_VLO", ">=", "Literal", "0", "THR_NOM_THI_VLOKILL2", "0" ],
+			
+			[ "THR_NOM_THI_VLOKILL2", "Double", "SharedStorage", "DUT.THR_NOM_THI_VLO", "<=", "Literal", "255", "THR_AGR_THI_VLOKILL2", "0" ],
+			[ "THR_AGR_THI_VLOKILL2", "Double", "SharedStorage", "DUT.THR_AGR_THI_VLO", "<=", "Literal", "255", "THR_OSC_THI_VLOKILL2", "0" ],
+			[ "THR_OSC_THI_VLOKILL2", "Double", "SharedStorage", "DUT.THR_OSC_THI_VLO", "<=", "Literal", "255", "THR_NOM_THI_VHIKILL", "0" ],
+			
+			[ "THR_NOM_THI_VHIKILL", "Double", "SharedStorage", "DUT.THR_NOM_THI_VHI", ">=", "Literal", "0", "THR_AGR_THI_VHIKILL", "0" ],
+			[ "THR_AGR_THI_VHIKILL", "Double", "SharedStorage", "DUT.THR_AGR_THI_VHI", ">=", "Literal", "0", "THR_OSC_THI_VHIKILL", "0" ],
+			[ "THR_OSC_THI_VHIKILL", "Double", "SharedStorage", "DUT.THR_OSC_THI_VHI", ">=", "Literal", "0", "THR_NOM_THI_VHIKILL2", "0" ],
+			
+			[ "THR_NOM_THI_VHIKILL2", "Double", "SharedStorage", "DUT.THR_NOM_THI_VHI", "<=", "Literal", "255", "THR_AGR_THI_VHIKILL2", "0" ],
+			[ "THR_AGR_THI_VHIKILL2", "Double", "SharedStorage", "DUT.THR_AGR_THI_VHI", "<=", "Literal", "255", "THR_OSC_THI_VHIKILL2", "0" ],
+			[ "THR_OSC_THI_VHIKILL2", "Double", "SharedStorage", "DUT.THR_OSC_THI_VHI", "<=", "Literal", "255", "ABITS_VCAL_VLO_SET", "0" ],
+			
+			//Set ANALOG BITS VLO and VHI
+			[ "ABITS_VCAL_VLO_SET", "Double", "SharedStorage", "DUT.ABITS_VCAL_VLO", "SET", "EXPRESSION", "[PTH_ACM::PTH_ACM.ABITS_VCAL_VLO]", "ABITS_VCAL_VHI_SET", "2" ],
+			[ "ABITS_VCAL_VHI_SET", "Double", "SharedStorage", "DUT.ABITS_VCAL_VHI", "SET", "EXPRESSION", "[PTH_ACM::PTH_ACM.ABITS_VCAL_VHI]", "ABITS_NOM_SLOPE_SET0_VLO_DFF", "2" ],
+			
+			//set DFF recommend from terry to set slope to 0 for temperatere 40C to 110c
+			[ "ABITS_NOM_SLOPE_SET0_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADNVLS", "SET", "Literal", "0", "ABITS_NOM_SLOPE_SET0_VHI_DFF", "2" ], 
+			[ "ABITS_NOM_SLOPE_SET0_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADNVHS", "SET", "Literal", "0", "ABITS_OSC_SLOPE_SET0_VLO_DFF", "2" ], 
+			[ "ABITS_OSC_SLOPE_SET0_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADOVLS", "SET", "Literal", "0", "ABITS_OSC_SLOPE_SET0_VHI_DFF", "2" ], 
+			[ "ABITS_OSC_SLOPE_SET0_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADOVHS", "SET", "Literal", "0", "ABITS_AGR_SLOPE_SET0_VLO_DFF", "2" ], 
+			[ "ABITS_AGR_SLOPE_SET0_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADAVLS", "SET", "Literal", "0", "ABITS_AGR_SLOPE_SET0_VHI_DFF", "2" ], 
+			[ "ABITS_AGR_SLOPE_SET0_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADAVHS", "SET", "Literal", "0", "PRINT_DFF_SL1", "2" ],
+            
+			//Print ADD SLOPE final dff
+			[ "PRINT_DFF_SL1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_ACADNVLS,|,G.U.I.DFF_ACADAVLS,|,G.U.I.DFF_ACADOVLS --tname_suf  _ABITS_DFF_NOM|AGR|OSC_SLOPE_VLO')", "PRINT_DFF_SL2", "2" ],
+			[ "PRINT_DFF_SL2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_ACADNVHS,|,G.U.I.DFF_ACADAVHS,|,G.U.I.DFF_ACADOVHS --tname_suf  _ABITS_DFF_NOM|AGR|OSC_SLOPE_VHI')", "THR_NOM_THI_VLO_DFF", "2" ],
+
+			//set DFF
+			[ "THR_NOM_THI_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADNVL", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_NOM_THI_VLO])", "THR_NOM_THI_VHI_DFF", "2" ],
+			[ "THR_NOM_THI_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADNVH", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_NOM_THI_VHI])", "THR_AGR_THI_VLO_DFF", "2" ],
+			[ "THR_AGR_THI_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADAVL", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_AGR_THI_VLO])", "THR_AGR_THI_VHI_DFF", "2" ],
+			[ "THR_AGR_THI_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADAVH", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_AGR_THI_VHI])", "THR_OSC_THI_VLO_DFF", "2" ],
+			[ "THR_OSC_THI_VLO_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADOVL", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_OSC_THI_VLO])", "THR_OSC_THI_VHI_DFF", "2" ],
+			[ "THR_OSC_THI_VHI_DFF", "Integer", "SharedStorage", "DUT.DFF_ACADOVH", "SET", "EXPRESSION", "ToInt32([G.U.D.THR_OSC_THI_VHI])", "PRINT_DFF_THD1", "2" ],
+            
+            //Print ADD final dff
+			[ "PRINT_DFF_THD1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_ACADNVL,|,G.U.I.DFF_ACADAVL,|,G.U.I.DFF_ACADOVL --tname_suf  _ABITS_DFF_NOM|AGR|OSC_THD_VLO')", "PRINT_DFF_THD2", "2" ],
+			[ "PRINT_DFF_THD2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_ACADNVH,|,G.U.I.DFF_ACADAVH,|,G.U.I.DFF_ACADOVH --tname_suf  _ABITS_DFF_NOM|AGR|OSC_THD_VHI')", "ADD_MAX_VOLTAGE", "2" ],
+            
+            //ADD Interpolation MAX THD
+			[ "ADD_MAX_VOLTAGE",			"Double", 		"SharedStorage", "DUT.ADD_MAX_VOLT_THD", 		"SET", "EXPRESSION", "(([PTH_ACM::PTH_ACM.ABITS_VCAL_VHI] - [PTH_ACM::PTH_ACM.ABITS_VCAL_VLO]) * (255 - [G.U.D.THR_AGR_TX_VHI]))/([G.U.D.THR_AGR_TX_VHI] - [G.U.D.THR_AGR_TX_VLO])+[PTH_ACM::PTH_ACM.ABITS_VCAL_VHI]", 				"SLOPE_ADD", 													"2" ],
+			[ "SLOPE_ADD",   				"String", 		"SharedStorage", "DUT.ADD_SLOPE",               "SET", "EXPRESSION", "([PTH_ACM::PTH_ACM.ABITS_VCAL_VHI] - [PTH_ACM::PTH_ACM.ABITS_VCAL_VLO])/([G.U.D.THR_AGR_TX_VHI] - [G.U.D.THR_AGR_TX_VLO])",																					"PRINT_ADD_MAX_VOLTAGE",        								"2" ],
+			[ "PRINT_ADD_MAX_VOLTAGE",		"String", 		"SharedStorage", "DUT.ADDMAXVOLTAGE",           "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_ADD_MAX_VOLT_THD --body_type strgval --body_data G.U.D.ADD_MAX_VOLT_THD')",        																				"1",															"2" ]
+            
+		]
+    }
+  ]
+}

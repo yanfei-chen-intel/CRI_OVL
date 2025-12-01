@@ -1,0 +1,18 @@
+Version 1.0;
+
+SpecificationSet bf_lvl_OVERRIDE_defaultExact_SA0680 (defaultExact,defaultExactSAMin,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCSA_prog = 0.68V;
+}
+
+TestConditionGroup bf_lvl_OVERRIDE_defaultExact_SA0680_TCG
+{
+	SpecificationSet = bf_lvl_OVERRIDE_defaultExact_SA0680;
+	Level = __main__::bf_lvl;
+}
+
+TestCondition bf_lvl_OVERRIDE_defaultExact_SA0680
+{
+	TestConditionGroup  = bf_lvl_OVERRIDE_defaultExact_SA0680_TCG;
+	Selector = defaultExact;
+}

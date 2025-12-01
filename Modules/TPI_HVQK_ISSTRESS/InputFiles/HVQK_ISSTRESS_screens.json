@@ -1,0 +1,20 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName": "CheckWasStress",
+			"TestConfig": [
+				[ "SetISSTRESS", "String", "SharedStorage", "DUT.ISSTRESS", "SET", "LITERAL", "1", "CheckISNONSTANDARD", "1" ],
+				[ "CheckISNONSTANDARD", "String", "SharedStorage", "DUT.ISNONSTANDARD", "==", "LITERAL", "1", "SetNonStandard", "1" ],
+				[ "SetNonStandard", "String", "SharedStorage", "DUT.ISNONSTANDARD", "SET", "LITERAL", "1", "1", "1" ]
+			]
+		},
+		{
+			"TestName": "StressLoopCheckSDS",
+			"TestConfig": [
+				[ "UPDATELOOPERSDS", "INTEGER", "SharedStorage", "U.I.COLDSTRESS_LOOP_CNTR", "SET", "EXPRESSION", "[G.U.I.COLDSTRESS_LOOP_CNTR]+1", "PrintToItuff", "2" ],
+				[ "PrintToItuff", "String", "EXPRESSION", "ExecCallback('WriteHvqkLoopCount', [G.U.I.COLDSTRESS_LOOP_CNTR])", "-", "-", "-", "StressLoopCheck", "2" ],
+				[ "StressLoopCheck", "INTEGER", "SharedStorage", "G.U.I.COLDSTRESS_LOOP_CNTR", "<", "UserVar", "EDCVars.MAXSDSSTRESSLOOP", "3", "1" ]
+			]
+		}
+	]
+}

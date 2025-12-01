@@ -1,0 +1,93 @@
+Version 1.0;
+
+Import "ThermalCont.thc";
+SpecificationSet Basic_Thermal_SpecSet 		(core,     		io,      		graphics,		outofrange)
+{
+    Double ideality_var		 	 = 			2.5,       		3.5,     		4.5,			10;      
+    Integer slope_var            =      	50,   	75,  	100,	17000;	
+    
+}
+# ideality set for room 25,cold -10
+SpecificationSet Basic_Thermal_SpecSet_TDAU 		(SDT, SDS)
+{
+	String SCOCAL_Method_GPU	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
+	String MeasurementMode_GPU = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
+	Double Ideality_GPU = 1.0166,1.0217;
+	Double D_Slope_GPU = -663.7,-663.7;
+	Current IC1_GPU = 0.000150,0.000150;
+	Current IC2_GPU = 0.000120,0.000110;
+	Current IC3_GPU = 0.000030,0.000030;
+	Boolean BaseLeakage_GPU = True,True;
+	Temperature Offset_GPU = 0,0;
+
+    String SCOCAL_Method_GPU1	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
+	String MeasurementMode_GPU1 = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
+	Double Ideality_GPU1 = 1.0173,1.0206;
+	Double D_Slope_GPU1 = -663.57,-663.57;
+	Current IC1_GPU1 = 0.000150,0.000150;
+	Current IC2_GPU1 = 0.000110,0.000120;
+	Current IC3_GPU1 = 0.000040,0.000030;
+	Boolean BaseLeakage_GPU1 = True,True;
+	Temperature Offset_GPU1 = 0,0;
+
+    String SCOCAL_Method_GPU2	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
+	String MeasurementMode_GPU2 = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
+	Double Ideality_GPU2 = 1.016,1.0223;
+	Double D_Slope_GPU2 = -663.48,-663.48;
+	Current IC1_GPU2 = 0.000150,0.000150;
+	Current IC2_GPU2 = 0.000110,0.000100;
+	Current IC3_GPU2 = 0.000030,0.000040;
+	Boolean BaseLeakage_GPU2 = True,True;
+	Temperature Offset_GPU2 = 0,0;
+}
+
+
+SpecificationSet Basic_Thermal_Control_SpecSet (min, typ, max, stop)
+{
+    Integer factor = 1, 2, 3, 0;
+}
+TestConditionGroup PowerSumming_TCG
+{
+SpecificationSet = Basic_Thermal_Control_SpecSet;
+ThermalControl = __main__::ThermalControl_PSUM_300;
+}
+TestCondition PowerSumming_TC
+{
+  TestConditionGroup = PowerSumming_TCG;
+  Selector = min;
+}
+TestCondition PowerSummingStop_TC
+{
+    TestConditionGroup = PowerSumming_TCG;
+    Selector = stop;
+}
+TestConditionGroup TDAU_TDIODE_M
+{
+	SpecificationSet = Basic_Thermal_SpecSet_TDAU;
+	ThermalMeasure = __main__::ThermalBlock_TDAU_ALL_Channel;
+}
+TestConditionGroup TDAU_SCOC_TDIODE_M
+{
+	SpecificationSet = Basic_Thermal_SpecSet_TDAU;
+	ThermalMeasure = __main__::ThermalBlock_TDAU_SOT;
+}
+TestCondition TDAU_TDIODE_SA_HOT
+{
+	TestConditionGroup = TDAU_TDIODE_M;
+	Selector = SDT;
+}
+TestCondition TDAU_TDIODE_SA_COLD
+{
+	TestConditionGroup = TDAU_TDIODE_M;
+	Selector = SDS;
+}
+TestCondition TDAU_SCOC_TDIODE_SA_HOT
+{
+	TestConditionGroup = TDAU_SCOC_TDIODE_M;
+	Selector = SDT;
+}
+TestCondition TDAU_SCOC_TDIODE_SA_COLD
+{
+	TestConditionGroup = TDAU_SCOC_TDIODE_M;
+	Selector = SDS;
+}

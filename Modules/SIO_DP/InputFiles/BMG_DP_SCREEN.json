@@ -1,0 +1,86 @@
+
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "DP_PREDR_R0",
+      "TestConfig": [
+        [ "Set_R0", "String", "SharedStorage", "U.S.DP_PREDR_R0", "SET", "Literal", "10000000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_PREDR_R1",
+      "TestConfig": [
+        [ "Set_R1", "String", "SharedStorage", "U.S.DP_PREDR_R1", "SET", "Literal", "01000000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_PREDR_R2",
+      "TestConfig": [
+        [ "Set_R2", "String", "SharedStorage", "U.S.DP_PREDR_R2", "SET", "Literal", "00100000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_PREDR_R3",
+      "TestConfig": [
+        [ "Set_R3", "String", "SharedStorage", "U.S.DP_PREDR_R3", "SET", "Literal", "00010000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_PREDR_R10",
+      "TestConfig": [
+        [ "Set_R10", "String", "SharedStorage", "U.S.DP_PREDR_R10", "SET", "Literal", "00001000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_PREDR_GENLOCKSLAVE",
+      "TestConfig": [
+        [ "Set_GENLOCKSLAVE", "String", "SharedStorage", "U.S.DP_PREDR_GENLOCKSLAVE", "SET", "Literal", "00000100", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_PREDR_R13P5",
+      "TestConfig": [
+        [ "Set_R13P5", "String", "SharedStorage", "U.S.DP_PREDR_R13P5", "SET", "Literal", "00000010", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_PREDR_R20",
+      "TestConfig": [
+        [ "Set_R20", "String", "SharedStorage", "U.S.DP_PREDR_R20", "SET", "Literal", "00000001", "1", "2" ]
+      ]
+    },
+
+    {
+      "TestName": "DP_Combine",
+      "TestConfig": [
+        [ "Combine_PHY_result1", "String", "SharedStorage", "U.S.DP_PHY_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.DP_PREDR_R0], [G.U.S.DP_PREDR_R1])", "Combine_PHY_result2", "2" ],
+        [ "Combine_PHY_result2", "String", "SharedStorage", "U.S.DP_PHY_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.DP_PHY_result], [G.U.S.DP_PREDR_R2])", "Combine_PHY_result3", "2" ],
+        [ "Combine_PHY_result3", "String", "SharedStorage", "U.S.DP_PHY_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.DP_PHY_result], [G.U.S.DP_PREDR_R3])", "Combine_PHY_result4", "2" ],
+        [ "Combine_PHY_result4", "String", "SharedStorage", "U.S.DP_PHY_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.DP_PHY_result], [G.U.S.DP_PREDR_R10])", "Combine_PHY_result5", "2" ],
+        [ "Combine_PHY_result5", "String", "SharedStorage", "U.S.DP_PHY_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.DP_PHY_result], [G.U.S.DP_PREDR_GENLOCKSLAVE])", "Combine_PHY_result6", "2" ],
+        [ "Combine_PHY_result6", "String", "SharedStorage", "U.S.DP_PHY_result", "SET", "EXPRESSION", "OrBitWise([G.U.S.DP_PHY_result], [G.U.S.DP_PREDR_R13P5])", "Combine_PHY_result7", "2" ],
+        [ "Combine_PHY_result7", "String", "SharedStorage", "U.S.DP_ALL_PHY", "SET", "EXPRESSION", "OrBitWise([G.U.S.DP_PHY_result], [G.U.S.DP_PREDR_R20])", "Print_PHY_result", "2" ],
+		
+        [ "Print_PHY_result", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _DP_ALL_PHY --body_type strgval --body_data G.U.S.DP_ALL_PHY')", "Check_DP_PHY", "2" ],
+        [ "Check_DP_PHY", "String", "SharedStorage", "U.S.DP_ALL_PHY", "==", "Literal", "00000000", "SET_DP_0", "SET_DP_1" ],
+        [ "SET_DP_0", "String", "SharedStorage", "U.S.DP_SIO", "SET", "Literal", "0", "Print_COMB_DP", "2" ],
+        [ "SET_DP_1", "String", "SharedStorage", "U.S.DP_SIO", "SET", "Literal", "1", "Print_COMB_DP", "2" ],
+        [ "Print_COMB_DP", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _COMB_DP --body_type strgval --body_data G.U.S.DP_SIO')", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DP_INIT",
+      "TestConfig": [
+        [ "EXEC", "String", "SharedStorage", "U.S.DP_SIO", "SET", "Literal", "0", "Reset_R0", "2" ],
+        [ "Reset_R0", "String", "SharedStorage", "U.S.DP_PREDR_R0", "SET", "Literal", "00000000", "Reset_R1", "2" ],
+        [ "Reset_R1", "String", "SharedStorage", "U.S.DP_PREDR_R1", "SET", "Literal", "00000000", "Reset_R2", "2" ],
+        [ "Reset_R2", "String", "SharedStorage", "U.S.DP_PREDR_R2", "SET", "Literal", "00000000", "Reset_R3", "2" ],
+        [ "Reset_R3", "String", "SharedStorage", "U.S.DP_PREDR_R3", "SET", "Literal", "00000000", "Reset_R10", "2" ],
+        [ "Reset_R10", "String", "SharedStorage", "U.S.DP_PREDR_R10", "SET", "Literal", "00000000", "Reset_GENLOCKSLAVE", "2" ],
+        [ "Reset_GENLOCKSLAVE", "String", "SharedStorage", "U.S.DP_PREDR_GENLOCKSLAVE", "SET", "Literal", "00000000", "Reset_R13P5", "2" ],
+        [ "Reset_R13P5", "String", "SharedStorage", "U.S.DP_PREDR_R13P5", "SET", "Literal", "00000000", "Reset_R20", "2" ],
+        [ "Reset_R20", "String", "SharedStorage", "U.S.DP_PREDR_R20", "SET", "Literal", "00000000", "1", "2" ]
+      ]
+    }
+  ]
+}

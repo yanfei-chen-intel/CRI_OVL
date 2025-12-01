@@ -1,0 +1,152 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_EDM;
+
+
+# Test Counter Definition
+
+Counters
+{
+	n10900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_0,
+	n15900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_2,
+	n15990024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_3,
+	n15530024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_4,
+	n10900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_0,
+	n15900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_2,
+	n15990025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_3,
+	n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_4
+
+}
+
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_2UA_X_0_SPEX
+{
+	LevelsTc = "BASE::edm_lvl_edm0_2uA_shops_dc"; # USER TODO: define value
+	Pins = "EDM_0"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.601286847V";
+	HighLimits = "0.738931153V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Enabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+CSharpTest PrimeDcTestMethod EDM_X_DC_K_START_X_X_2UA_X_1_SPEX
+{
+	LevelsTc = "BASE::edm_lvl_edm1_2uA_shops_dc"; # USER TODO: define value
+	Pins = "EDM_1"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.60501454V";
+	HighLimits = "0.73802546V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM1 will not set DFF
+	SamplingCount = "1";
+}
+
+Flow TPI_EDM_START @START_SubFlow
+{
+	
+	FlowItem EDM_X_DC_K_START_X_X_2UA_X_0_SPEX EDM_X_DC_K_START_X_X_2UA_X_0_SPEX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_0;
+			SetBin b10900024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_2UA_X_1_SPEX;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_2;
+			SetBin b15900024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_3;
+			SetBin b15990024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_4;
+			SetBin b15530024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_4;
+			Return 0;
+		}
+	}
+	
+	FlowItem EDM_X_DC_K_START_X_X_2UA_X_1_SPEX EDM_X_DC_K_START_X_X_2UA_X_1_SPEX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_0;
+			SetBin b10900025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_2;
+			SetBin b15900025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_3;
+			SetBin b15990025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_4;
+			SetBin b15530025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_4;
+			Return 0;
+		}
+	}
+}

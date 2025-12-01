@@ -1,0 +1,4923 @@
+# Module Revision: bsmith44 - WIP
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_AGG;
+
+Import "TPI_AGG.usrv";
+
+# Test Counter Definition
+
+Counters
+{
+	n26864013_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_3,
+	n26864023_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_3,
+	n26864033_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3,
+	n86860000_fail_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_2,
+	n86860001_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_3,
+	n86860002_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_3,
+	n86860004_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_3,
+	n86860005_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_3,
+	n86860006_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_3,
+	n86860007_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_3,
+	n86860008_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_3,
+	n86860020_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_3,
+	n86860021_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_3,
+	n86860022_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_3,
+	n86860023_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_3,
+	n86860024_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_3,
+	n86860025_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_3,
+	n86860026_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_3,
+	n86860027_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_3,
+	n86860028_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_3,
+	n86860029_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_3,
+	n86860030_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_3,
+	n86860031_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_3,
+	n86860032_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_3,
+	n86860533_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_3,
+	n86860563_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3,
+	n86860583_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3,
+	n86860603_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3,
+	n86861063_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_3,
+	n86862013_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_3,
+	n86862023_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_3,
+	n86862033_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3,
+	n86865063_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_3,
+	n90860000_fail_CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU_0,
+	n90860001_fail_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS_0,
+	n90860002_fail_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT_0,
+	n90860004_fail_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_0,
+	n90860005_fail_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_2,
+	n90860006_fail_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_0,
+	n90860007_fail_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_2,
+	n90860008_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_0,
+	n90860010_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_3,
+	n90860012_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0,
+	n90860013_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0,
+	n90860014_fail_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0,
+	n90860015_fail_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0,
+	n90860016_fail_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0,
+	n90860017_fail_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG_0,
+	n90860018_fail_CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG_0,
+	n90860019_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG_0,
+	n90860020_fail_CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0,
+	n90860021_fail_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG_0,
+	n90860022_fail_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG_0,
+	n90860023_fail_CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT_0,
+	n90860024_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT_0,
+	n90860025_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS_0,
+	n90860027_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS_0,
+	n90860029_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS_0,
+	n90860030_fail_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_0,
+	n90860032_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS_0,
+	n90860034_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS_0,
+	n90860036_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS_0,
+	n90860038_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS_0,
+	n90860040_fail_CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT_0,
+	n90860041_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS_0,
+	n90860043_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_2,
+	n90860044_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_0,
+	n90860045_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_4,
+	n90860046_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_5,
+	n90860047_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_6,
+	n90860048_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_0,
+	n90860049_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_4,
+	n90860050_fail_CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0,
+	n90860051_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_5,
+	n90860052_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_6,
+	n90860053_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_0,
+	n90860054_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_4,
+	n90860055_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_5,
+	n90860056_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_6,
+	n90860057_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_0,
+	n90860058_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_4,
+	n90860059_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_5,
+	n90860060_fail_CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0,
+	n90860061_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_6,
+	n90860062_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG_0,
+	n90860063_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG_0,
+	n90860064_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS_0,
+	n90860066_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS_0,
+	n90860068_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_0,
+	n90860069_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_4,
+	n90860070_fail_CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0,
+	n90860071_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_5,
+	n90860072_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_6,
+	n90860073_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_0,
+	n90860074_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_4,
+	n90860075_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_5,
+	n90860076_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_6,
+	n90860077_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_0,
+	n90860078_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_4,
+	n90860079_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_5,
+	n90860080_fail_CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0,
+	n90860081_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_6,
+	n90860082_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_0,
+	n90860083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_4,
+	n90860084_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_5,
+	n90860085_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_6,
+	n90860086_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG_0,
+	n90860087_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG_0,
+	n90860088_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS_0,
+	n90860090_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS_0,
+	n90860092_fail_CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0,
+	n90860093_fail_CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG_0,
+	n90860094_fail_CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG_0,
+	n90860175_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_0,
+	n90860176_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_4,
+	n90860177_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_5,
+	n90860178_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_6,
+	n90860179_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_0,
+	n90860180_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_4,
+	n90860181_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_5,
+	n90860182_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_6,
+	n90860183_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_0,
+	n90860184_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_4,
+	n90860185_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_5,
+	n90860186_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_6,
+	n90860187_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_0,
+	n90860188_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_4,
+	n90860189_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_5,
+	n90860190_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_6,
+	n90860191_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_0,
+	n90860192_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_4,
+	n90860193_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_5,
+	n90860194_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_6,
+	n90860195_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_0,
+	n90860196_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_4,
+	n90860197_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_5,
+	n90860198_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_6,
+	n90860199_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_0,
+	n90860200_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_4,
+	n90860201_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_5,
+	n90860202_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_6,
+	n90860203_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_0,
+	n90860204_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_4,
+	n90860205_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_5,
+	n90860206_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_6,
+	n90860207_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_0,
+	n90860208_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_4,
+	n90860209_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_5,
+	n90860210_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_6,
+	n90860211_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_0,
+	n90860212_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_4,
+	n90860213_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_5,
+	n90860214_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_6,
+	n90860215_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_0,
+	n90860216_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_4,
+	n90860217_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_5,
+	n90860218_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_6,
+	n90860219_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_0,
+	n90860220_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_4,
+	n90860221_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_5,
+	n90860222_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_6,
+	n90860530_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_0,
+	n90860534_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_4,
+	n90860535_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_5,
+	n90860536_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_6,
+	n90860550_fail_CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0,
+	n90860560_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0,
+	n90860564_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4,
+	n90860565_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5,
+	n90860566_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6,
+	n90860570_fail_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0,
+	n90860580_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0,
+	n90860584_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4,
+	n90860585_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5,
+	n90860586_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6,
+	n90860590_fail_CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0,
+	n90860600_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0,
+	n90860604_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4,
+	n90860605_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5,
+	n90860606_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6,
+	n90861040_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_0,
+	n90861050_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG_0,
+	n90861060_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_0,
+	n90861064_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_4,
+	n90861065_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_5,
+	n90861066_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_6,
+	n90861070_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_0,
+	n90861072_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_2,
+	n90861080_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_0,
+	n90861100_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG_0,
+	n90861120_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG_0,
+	n90862010_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_0,
+	n90862014_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_4,
+	n90862015_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_5,
+	n90862016_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_6,
+	n90862020_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_0,
+	n90862024_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_4,
+	n90862025_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_5,
+	n90862026_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_6,
+	n90862030_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_0,
+	n90862034_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_4,
+	n90862035_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_5,
+	n90862036_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6,
+	n90864010_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_0,
+	n90864014_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_4,
+	n90864015_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_5,
+	n90864016_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_6,
+	n90864020_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_0,
+	n90864024_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_4,
+	n90864025_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_5,
+	n90864026_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_6,
+	n90864030_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_0,
+	n90864034_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_4,
+	n90864035_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_5,
+	n90864036_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6,
+	n90865040_fail_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_0,
+	n90865042_fail_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_2,
+	n90865050_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG_0,
+	n90865060_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_0,
+	n90865064_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_4,
+	n90865065_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_5,
+	n90865066_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_6,
+	n90865070_fail_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_0,
+	n90865072_fail_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_2,
+	n90865080_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG_0,
+	n90865100_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG_0,
+	n90865120_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG_0,
+	n90869010_fail_CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING_0,
+	n90869020_fail_CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING_0,
+	p90860003_pass_CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT_2,
+	p90860009_pass_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_2,
+	p90860026_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS_2,
+	p90860028_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS_2,
+	p90860031_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS_2,
+	p90860033_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS_2,
+	p90860035_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS_2,
+	p90860037_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS_2,
+	p90860039_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS_2,
+	p90860042_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS_2,
+	p90860065_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS_2,
+	p90860067_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS_2,
+	p90860089_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS_2,
+	p90860091_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS_2,
+	p99861081_pass_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_1
+} # End of Test Counter Definition
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
+{
+	BypassPort = 1;
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "DE_SKU_START_UPDATE_SDT";
+	RequiredTagsForEvaluation = "DE_SKU";
+	ResultSkuKey = "DE_SKU";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
+{
+	BypassPort = 1;
+	UserInput = "TPIAGG_RGSTRING_DE";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "DE_SKU_START_UPDATE_SDT";
+	Area = "DE";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
+{
+	BypassPort = 1;
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "GDDR_SKU_START_UPDATE_SDT";
+	RequiredTagsForEvaluation = "GDDR_SKU";
+	ResultSkuKey = "GDDR_SKU";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
+{
+	BypassPort = 1;
+	UserInput = "TPIAGG_RGSTRING_GDDR";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "GDDR_SKU_START_UPDATE_SDT";
+	Area = "GDDR";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
+{
+	BypassPort = 1;
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "GT_SKU_START_UPDATE_SDT";
+	RequiredTagsForEvaluation = "GT_SKU";
+	ResultSkuKey = "GT_SKU";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
+{
+	BypassPort = 1;
+	UserInput = "TPIAGG_RGSTRING_GT";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "GT_SKU_START_UPDATE_SDT";
+	Area = "GT";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU
+{
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "DE_ARR_SKU,DE_SCN_SKU,DE_FUN_SKU,DE_SKU";
+	ResultSkuKey = "DE_SKU";
+	FailRecoveryGroupsKey = "DE_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU
+{
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GDDR_SCN_SKU,GDDR_MIO_SKU,GDDR_SKU";
+	ResultSkuKey = "GDDR_SKU";
+	FailRecoveryGroupsKey = "GDDR_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU
+{
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GT_ARR_SKU,GT_SCN_SKU,GT_FUN_SKU,GT_SKU";
+	ResultSkuKey = "GT_SKU";
+	FailRecoveryGroupsKey = "GT_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC
+{
+	Tag = "SOC_SKU";
+	Area = "SOC";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "SOC_SKU_BEGIN";
+	RequiredTagsForEvaluation = "SOC_SKU";
+	ResultSkuKey = "SOC_SKU";
+	FailRecoveryGroupsKey = "SOC_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU
+{
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "DE_SKU_BEGIN_UPDATE";
+	RequiredTagsForEvaluation = "DE_SKU";
+	ResultSkuKey = "DE_SKU";
+	FailRecoveryGroupsKey = "DE_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU
+{
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "GDDR_SKU_BEGIN_UPDATE";
+	RequiredTagsForEvaluation = "GDDR_SKU";
+	ResultSkuKey = "GDDR_SKU";
+	FailRecoveryGroupsKey = "GDDR_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU
+{
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "GT_SKU_BEGIN_UPDATE";
+	RequiredTagsForEvaluation = "GT_SKU";
+	ResultSkuKey = "GT_SKU";
+	FailRecoveryGroupsKey = "GT_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU
+{
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "DE_ARR_SKU,DE_SCN_SKU,DE_FUN_SKU,DE_SKU";
+	ResultSkuKey = "DE_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU
+{
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GDDR_SCN_SKU,GDDR_MIO_SKU,GDDR_SKU";
+	ResultSkuKey = "GDDR_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU
+{
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GT_ARR_SKU,GT_SCN_SKU,GT_FUN_SKU,GT_SKU";
+	ResultSkuKey = "GT_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC
+{
+	Tag = "SOC_SKU";
+	Area = "SOC";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "SOC_SKU_END";
+	RequiredTagsForEvaluation = "SOC_SKU";
+	ResultSkuKey = "SOC_SKU";
+	FailRecoveryGroupsKey = "SOC_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU
+{
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "DE_SKU_END_UPDATE";
+	RequiredTagsForEvaluation = "DE_SKU";
+	ResultSkuKey = "DE_SKU";
+	FailRecoveryGroupsKey = "DE_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU
+{
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "GDDR_SKU_END_UPDATE";
+	RequiredTagsForEvaluation = "GDDR_SKU";
+	ResultSkuKey = "GDDR_SKU";
+	FailRecoveryGroupsKey = "GDDR_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU
+{
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "GT_SKU_END_UPDATE";
+	RequiredTagsForEvaluation = "GT_SKU";
+	ResultSkuKey = "GT_SKU";
+	FailRecoveryGroupsKey = "GT_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU
+{
+	BypassPort = -1;
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "DE_ARR_SKU,DE_SCN_SKU,DE_FUN_SKU,DE_SKU";
+	ResultSkuKey = "DE_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU
+{
+	BypassPort = 1;
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GDDR_SCN_SKU,GDDR_MIO_SKU,GDDR_SKU";
+	ResultSkuKey = "GDDR_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU
+{
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GT_ARR_SKU,GT_SCN_SKU,GT_FUN_SKU,GT_SKU";
+	ResultSkuKey = "GT_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU
+{
+	BypassPort = -1;
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "DE_ARR_SKU,DE_SCN_SKU,DE_FUN_SKU,DE_SKU";
+	ResultSkuKey = "DE_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU
+{
+	BypassPort = 1;
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GDDR_SCN_SKU,GDDR_MIO_SKU,GDDR_SKU";
+	ResultSkuKey = "GDDR_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU
+{
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "GT_ARR_SKU,GT_SCN_SKU,GT_FUN_SKU,GT_SKU";
+	ResultSkuKey = "GT_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC
+{
+	BypassPort = 1;
+	Tag = "SOC_SKU";
+	Area = "SOC";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "SOC_SKU_START_SDT";
+	RequiredTagsForEvaluation = "SOC_SKU";
+	ResultSkuKey = "SOC_SKU";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "RESET_ALL_TOPSKU_TOKENS";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_SOC";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "SOC_SKU_BEGIN";
+	Area = "SOC";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_DE";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "DE_SKU_BEGIN_UPDATE";
+	Area = "DE";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_GDDR";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "GDDR_SKU_BEGIN_UPDATE";
+	Area = "GDDR";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_GT";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "GT_SKU_BEGIN_UPDATE";
+	Area = "GT";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_SOC";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "SOC_SKU_END";
+	Area = "SOC";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_DE";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "DE_SKU_END_UPDATE";
+	Area = "DE";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_GDDR";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "GDDR_SKU_END_UPDATE";
+	Area = "GDDR";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_GT";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "GT_SKU_END_UPDATE";
+	Area = "GT";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU
+{
+	BypassPort = 1;
+	UserInput = "SOC_SKU";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "SOC_SKU_START_SDT";
+	Area = "SOC";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "BUILD_SOC_RECSTRING";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "PROCESS_SOC_RECSTRING";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "BUILD_SOC_RECSTRING";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "PROCESS_SOC_RECSTRING";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING
+{
+	BypassPort = 1;
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "PROCESS_SOC_RECSTRING";
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING
+{
+	Callback = "CompileUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_UserCode.cs  --namespace.class TPI_AGG.Callbacks --method BuildSOCRECString";
+	BypassPort = 1;
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING
+{
+	Callback = "CompileUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_UserCode.cs  --namespace.class TPI_AGG.Callbacks --method ProcessSOCRECString";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+{
+	Area = "GT";
+}
+
+CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+{
+	Area = "DE";
+}
+
+CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+{
+	Area = "GDDR";
+}
+
+CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+{
+	BypassPort = -1;
+	Area = "PCIE";
+}
+
+CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+{
+	Area = "SOC";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "CHECK_SDT_SOCKET";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "INIT_SKU_RGSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "SET_DLCPVARS_AND_CHECK_SOCKET";
+}
+
+CSharpTest PrimeSetDffTestMethod CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS
+{
+	TokenName = "GTSKU,DESKU,GDDRSKU,PCIESKU,DISPSKU,SOCSKU";
+	TokenValue = "Storage.GT_SKU,Storage.DE_SKU,Storage.GDDR_SKU,Storage.PCIE_SKU,Storage.DISP_SKU,Storage.SOC_SKU";
+}
+
+CSharpTest PrimeSetDffTestMethod CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT
+{
+	TokenName = "GTSKU,DESKU,GDDRSKU,PCIESKU,DISPSKU,SOCSKU";
+	TokenValue = "Storage.GT_SKU,Storage.DE_SKU,Storage.GDDR_SKU,Storage.PCIE_SKU,Storage.DISP_SKU,Storage.SOC_SKU";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG
+{
+	BypassPort = -1;
+	UserInput = "DSS32";
+	Tag = "GT_ARR_SKU";
+	Area = "GT";
+	Content = "ARRAY";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
+{
+	BypassPort = 1;
+	UserInput = "DSS32";
+	Tag = "GT_SCN_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG
+{
+	BypassPort = -1;
+	UserInput = "POR";
+	Tag = "DE_ARR_SKU";
+	Area = "DE";
+	Content = "ARRAY";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
+{
+	BypassPort = 1;
+	UserInput = "POR";
+	Tag = "DE_SCN_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
+{
+	BypassPort = -1;
+	UserInput = "GDDRA";
+	Tag = "GDDR_SCN_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG
+{
+	BypassPort = -1;
+	UserInput = "GDDRA";
+	Tag = "GDDR_MIO_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG
+{
+	UserInput = "DSS32_MEDall_POR_GDDRA_PCIEX16_DISPFULL";
+	Tag = "SOC_SKU";
+	Area = "SOC";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG
+{
+	UserInput = "DSS32";
+	Tag = "GT_SKU";
+	Area = "GT";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG
+{
+	UserInput = "POR";
+	Tag = "DE_SKU";
+	Area = "DE";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG
+{
+	UserInput = "GDDRA";
+	Tag = "GDDR_SKU";
+	Area = "GDDR";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT
+{
+	BypassPort = -1;
+	Callback = "CompileUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_UserCode.cs  --namespace.class TPI_AGG.Callbacks --method PrintEUCountToItuff";
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT
+{
+	BypassPort = -1;
+	Callback = "RunUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_UserCode.cs --namespace.class TPI_AGG.Callbacks --method PrintEUCountToItuff";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_GT_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_DE_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_GDDR_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_SOC_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_GT_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_DE_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_GDDR_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_SOC_RECSTRINGS";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU
+{
+	Tag = "PCIE_SKU";
+	Area = "PCIE";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "PCIE_ARR_SKU,PCIE_SIO_SKU,PCIE_SCN_SKU,PCIE_SKU";
+	ResultSkuKey = "PCIE_SKU";
+	FailRecoveryGroupsKey = "PCIE_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU
+{
+	Tag = "DISP_SKU";
+	Area = "DISP_PHY";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "DISP_ARR_SKU,DISP_SIO_HDMI_SKU,DISP_SIO_DP_SKU,DISP_SIO_AUX_SKU,DISP_SCN_SKU,DISP_SKU";
+	ResultSkuKey = "DISP_SKU";
+	FailRecoveryGroupsKey = "DISP_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU
+{
+	Tag = "PCIE_SKU";
+	Area = "PCIE";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "PCIE_SKU_BEGIN_UPDATE";
+	RequiredTagsForEvaluation = "PCIE_SKU";
+	ResultSkuKey = "PCIE_SKU";
+	FailRecoveryGroupsKey = "PCIE_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU
+{
+	Tag = "DISP_SKU";
+	Area = "DISP_PHY";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "DISP_SKU_BEGIN_UPDATE";
+	RequiredTagsForEvaluation = "DISP_SKU";
+	ResultSkuKey = "DISP_SKU";
+	FailRecoveryGroupsKey = "DISP_FRG";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_PCIE";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "PCIE_SKU_BEGIN_UPDATE";
+	Area = "PCIE";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_DISP";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "DISP_SKU_BEGIN_UPDATE";
+	Area = "DISP_PHY";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_PCIE_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_DISP_RECSTRINGS";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU
+{
+	Tag = "PCIE_SKU";
+	Area = "PCIE";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "PCIE_ARR_SKU,PCIE_SIO_SKU,PCIE_SCN_SKU,PCIE_SKU";
+	ResultSkuKey = "PCIE_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU
+{
+	Tag = "DISP_SKU";
+	Area = "DISP_PHY";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "DISP_ARR_SKU,DISP_SIO_HDMI_SKU,DISP_SIO_DP_SKU,DISP_SIO_AUX_SKU,DISP_SCN_SKU,DISP_SKU";
+	ResultSkuKey = "DISP_SKU";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU
+{
+	Tag = "PCIE_SKU";
+	Area = "PCIE";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "PCIE_SKU_END_UPDATE";
+	RequiredTagsForEvaluation = "PCIE_SKU";
+	ResultSkuKey = "PCIE_SKU";
+	FailRecoveryGroupsKey = "PCIE_FRG";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU
+{
+	Tag = "DISP_SKU";
+	Area = "DISP_PHY";
+	Content = "SCAN";
+	OptionalTagsForEvaluation = "DISP_SKU_END_UPDATE";
+	RequiredTagsForEvaluation = "DISP_SKU";
+	ResultSkuKey = "DISP_SKU";
+	FailRecoveryGroupsKey = "DISP_FRG";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_PCIE";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "PCIE_SKU_END_UPDATE";
+	Area = "PCIE";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG
+{
+	UserInput = "TPIAGG_RGSTRING_DISP";
+	UserInputType = "RecoveryStringSharedStorageKey";
+	Tag = "DISP_SKU_END_UPDATE";
+	Area = "DISP_PHY";
+	Content = "SCAN";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_PCIE_RECSTRINGS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "COMPARE_DISP_RECSTRINGS";
+}
+
+CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+{
+	BypassPort = -1;
+	Area = "DISP_PHY";
+}
+
+# Test iCGFXAggregatorSetupTest CTRL_GT_GFXAGG_K_INIT_X_X_X_X_SETUP_EVG
+# {
+# eid_config_file = "./Modules/TPI_AGG/InputFiles/GFXAggregator_EID.XML";
+# sku_config_file = "./Modules/TPI_AGG/InputFiles/GFXAggregator_SKU.XML";
+# }
+# Test iCGFXAggregatorStartOfDeviceTest CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_EVG
+# {
+# area_type = "DE";
+# }
+# Test iCGFXAggregatorStartOfDeviceTest CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_EVG
+# {
+# area_type = "GT";
+# }
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG
+{
+	UserInput = "PCIEX16";
+	Tag = "PCIE_SKU";
+	Area = "PCIE";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG
+{
+	UserInput = "DISPFULL";
+	Tag = "DISP_SKU";
+	Area = "DISP_PHY";
+	Content = "SCAN";
+	UserInputType = "SkuName";
+}
+
+Flow TPI_AGG_INIT @INIT @SDTINIT
+{
+	FlowItem CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860001_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860001_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90869010_fail_CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING_0;
+			SetBin b90869010_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_BUILD_SOC_BITSTRING_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860000_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860000_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90869020_fail_CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			SetBin b90869020_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860002_fail_TPI_AGG_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860002_fail_TPI_AGG_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860004_fail_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_0;
+			SetBin b90860004_fail_TPI_AGG_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860005_fail_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_2;
+			SetBin b90860005_fail_TPI_AGG_CTRL_X_SCREEN_K_INIT_X_X_X_X_INIT_STORAGE_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860003_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860003_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860023_fail_CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT_0;
+			SetBin b90860023_fail_TPI_AGG_CTRL_X_UF_K_INIT_X_X_X_X_PRINT_GT_EUCOUNT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_AGG_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
+{
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860005_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860005_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860044_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_0;
+			SetBin b90860044_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860001_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_3;
+			SetBin b86860001_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860045_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_4;
+			SetBin b90860045_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860046_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_5;
+			SetBin b90860046_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860047_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_6;
+			SetBin b90860047_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860006_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860006_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860048_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_0;
+			SetBin b90860048_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860002_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_3;
+			SetBin b86860002_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860049_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_4;
+			SetBin b90860049_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860051_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_5;
+			SetBin b90860051_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860052_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_6;
+			SetBin b90860052_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860007_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860007_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860053_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			SetBin b90860053_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860004_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			SetBin b86860004_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860054_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			SetBin b90860054_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860055_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			SetBin b90860055_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860056_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			SetBin b90860056_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860008_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860008_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861060_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_0;
+			SetBin b90861060_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86861063_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_3;
+			SetBin b86861063_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_3;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861064_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_4;
+			SetBin b90861064_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861065_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_5;
+			SetBin b90861065_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861066_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_6;
+			SetBin b90861066_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860009_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860009_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860057_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_0;
+			SetBin b90860057_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860005_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_3;
+			SetBin b86860005_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_3;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860058_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_4;
+			SetBin b90860058_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860059_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_5;
+			SetBin b90860059_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860061_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_6;
+			SetBin b90860061_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860010_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860010_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860068_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_0;
+			SetBin b90860068_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860006_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_3;
+			SetBin b86860006_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_3;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860069_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_4;
+			SetBin b90860069_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860071_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_5;
+			SetBin b90860071_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860072_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_6;
+			SetBin b90860072_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860011_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860011_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860073_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_0;
+			SetBin b90860073_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860007_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_3;
+			SetBin b86860007_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_3;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860074_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_4;
+			SetBin b90860074_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860075_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_5;
+			SetBin b90860075_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860076_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_6;
+			SetBin b90860076_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860012_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860012_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861050_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG_0;
+			SetBin b90861050_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG_0;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860013_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860013_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861100_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG_0;
+			SetBin b90861100_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DE_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860014_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860014_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861120_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG_0;
+			SetBin b90861120_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860015_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860015_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861080_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_0;
+			SetBin b90861080_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p99861081_pass_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_1;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860016_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860016_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861040_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_0;
+			SetBin b90861040_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_0;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860043_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_2;
+			SetBin b90860043_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING_2;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860017_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860017_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861070_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			SetBin b90861070_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90861072_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_2;
+			SetBin b90861072_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_PROCESS_SOC_RECSTRING_2;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860018_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860018_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860025_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS_0;
+			SetBin b90860025_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860026_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GT_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860019_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860019_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860027_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS_0;
+			SetBin b90860027_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DE_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860028_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DE_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860020_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860020_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860029_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS_0;
+			SetBin b90860029_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GDDR_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860031_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_GDDR_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860021_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860021_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860032_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS_0;
+			SetBin b90860032_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_SOC_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860033_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_RECSTRINGS_2;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860022_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860022_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860077_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_0;
+			SetBin b90860077_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860008_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_3;
+			SetBin b86860008_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860078_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_4;
+			SetBin b90860078_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860079_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_5;
+			SetBin b90860079_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860081_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_6;
+			SetBin b90860081_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCIE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860023_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860023_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860082_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_0;
+			SetBin b90860082_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860020_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_3;
+			SetBin b86860020_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_3;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_BUILD_SOC_BITSTRING;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_4;
+			SetBin b90860083_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860084_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_5;
+			SetBin b90860084_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860085_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_6;
+			SetBin b90860085_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_DISP_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860024_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860024_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860175_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_0;
+			SetBin b90860175_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860021_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_3;
+			SetBin b86860021_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_3;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860176_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_4;
+			SetBin b90860176_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860177_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_5;
+			SetBin b90860177_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860178_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_6;
+			SetBin b90860178_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860025_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860025_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860179_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_0;
+			SetBin b90860179_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860022_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_3;
+			SetBin b86860022_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860180_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_4;
+			SetBin b90860180_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860181_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_5;
+			SetBin b90860181_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860182_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_6;
+			SetBin b90860182_fail_TPI_AGG_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860026_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860026_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860062_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG_0;
+			SetBin b90860062_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860027_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860027_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860063_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG_0;
+			SetBin b90860063_fail_TPI_AGG_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_DISP_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860028_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860028_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860064_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS_0;
+			SetBin b90860064_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860065_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860029_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860029_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860066_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS_0;
+			SetBin b90860066_fail_TPI_AGG_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_DISP_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860067_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_DISP_RECSTRINGS_2;
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_AGG_END @END_SubFlow @SDTEND_SubFlow
+{
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860030_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860030_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860183_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_0;
+			SetBin b90860183_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860023_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_3;
+			SetBin b86860023_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860184_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_4;
+			SetBin b90860184_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860185_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_5;
+			SetBin b90860185_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860186_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_6;
+			SetBin b90860186_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860031_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860031_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860187_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_0;
+			SetBin b90860187_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860024_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_3;
+			SetBin b86860024_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860188_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_4;
+			SetBin b90860188_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860189_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_5;
+			SetBin b90860189_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860190_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_6;
+			SetBin b90860190_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860032_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860032_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860191_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			SetBin b90860191_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860025_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			SetBin b86860025_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860192_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			SetBin b90860192_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860193_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			SetBin b90860193_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860194_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			SetBin b90860194_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860033_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860033_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865060_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_0;
+			SetBin b90865060_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86865063_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_3;
+			SetBin b86865063_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_3;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865064_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_4;
+			SetBin b90865064_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865065_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_5;
+			SetBin b90865065_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865066_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_6;
+			SetBin b90865066_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860034_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860034_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860195_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_0;
+			SetBin b90860195_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860026_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_3;
+			SetBin b86860026_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_3;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860196_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_4;
+			SetBin b90860196_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860197_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_5;
+			SetBin b90860197_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860198_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_6;
+			SetBin b90860198_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860035_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860035_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860199_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_0;
+			SetBin b90860199_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860027_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_3;
+			SetBin b86860027_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_3;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860200_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_4;
+			SetBin b90860200_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860201_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_5;
+			SetBin b90860201_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860202_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_6;
+			SetBin b90860202_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860036_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860036_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860203_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_0;
+			SetBin b90860203_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860028_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_3;
+			SetBin b86860028_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_3;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860204_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_4;
+			SetBin b90860204_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860205_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_5;
+			SetBin b90860205_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860206_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_6;
+			SetBin b90860206_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860037_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860037_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865050_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG_0;
+			SetBin b90865050_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG_0;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860038_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860038_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865100_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG_0;
+			SetBin b90865100_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DE_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860039_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860039_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865120_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG_0;
+			SetBin b90865120_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GDDR_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860040_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860040_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865080_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG_0;
+			SetBin b90865080_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860041_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860041_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865040_fail_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_0;
+			SetBin b90865040_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_0;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865042_fail_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_2;
+			SetBin b90865042_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING_2;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860042_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860042_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865070_fail_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			SetBin b90865070_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90865072_fail_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_2;
+			SetBin b90865072_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_PROCESS_SOC_RECSTRING_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860043_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860043_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860034_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS_0;
+			SetBin b90860034_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GT_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860035_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GT_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860044_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860044_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860036_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS_0;
+			SetBin b90860036_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DE_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860037_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DE_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860045_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860045_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860038_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS_0;
+			SetBin b90860038_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_GDDR_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860039_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_GDDR_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860046_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860046_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860041_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS_0;
+			SetBin b90860041_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_END_X_X_X_X_SET_SOC_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860042_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_RECSTRINGS_2;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860047_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860047_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860207_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_0;
+			SetBin b90860207_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860029_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_3;
+			SetBin b86860029_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860208_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_4;
+			SetBin b90860208_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860209_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_5;
+			SetBin b90860209_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860210_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_6;
+			SetBin b90860210_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860048_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860048_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860211_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_0;
+			SetBin b90860211_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860030_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_3;
+			SetBin b86860030_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_3;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_BUILD_SOC_BITSTRING;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860212_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_4;
+			SetBin b90860212_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860213_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_5;
+			SetBin b90860213_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860214_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_6;
+			SetBin b90860214_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_DISP_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860049_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860049_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860215_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_0;
+			SetBin b90860215_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860031_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_3;
+			SetBin b86860031_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_3;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860216_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_4;
+			SetBin b90860216_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860217_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_5;
+			SetBin b90860217_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860218_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_6;
+			SetBin b90860218_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860050_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860050_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860219_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_0;
+			SetBin b90860219_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860032_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_3;
+			SetBin b86860032_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860220_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_4;
+			SetBin b90860220_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860221_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_5;
+			SetBin b90860221_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860222_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_6;
+			SetBin b90860222_fail_TPI_AGG_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860051_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860051_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860086_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG_0;
+			SetBin b90860086_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860052_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860052_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860087_fail_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG_0;
+			SetBin b90860087_fail_TPI_AGG_CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_DISP_SKU;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860053_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860053_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860088_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS_0;
+			SetBin b90860088_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860089_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS_2;
+			GoTo CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860054_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860054_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860090_fail_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS_0;
+			SetBin b90860090_fail_TPI_AGG_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_DISP_TAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860091_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_DISP_RECSTRINGS_2;
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_AGG_FINAL @FINAL_SubFlow @SDTFINAL_SubFlow
+{
+	FlowItem CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860055_fail_TPI_AGG_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860055_fail_TPI_AGG_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860008_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_0;
+			SetBin b90860008_fail_TPI_AGG_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860009_pass_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_2;
+			GoTo CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860010_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_3;
+			SetBin b90860010_fail_TPI_AGG_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860056_fail_TPI_AGG_CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860056_fail_TPI_AGG_CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860024_fail_CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT_0;
+			SetBin b90860024_fail_TPI_AGG_CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860057_fail_TPI_AGG_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860057_fail_TPI_AGG_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860001_fail_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS_0;
+			SetBin b90860001_fail_TPI_AGG_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT;
+		}
+	}
+	
+	FlowItem CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860058_fail_TPI_AGG_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860058_fail_TPI_AGG_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860002_fail_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT_0;
+			SetBin b90860002_fail_TPI_AGG_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_FINAL_X_X_X_X_PRINT_GT_EUCOUNT;
+		}
+	}
+}
+
+Flow TPI_AGG_POSTHVQK @POSTHVQK_SubFlow
+{
+	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860059_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860059_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864010_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_0;
+			SetBin b90864010_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n26864013_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_3;
+			SetBin b26864013_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864014_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_4;
+			SetBin b90864014_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864015_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_5;
+			SetBin b90864015_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864016_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_6;
+			SetBin b90864016_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860060_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860060_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864020_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_0;
+			SetBin b90864020_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n26864023_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_3;
+			SetBin b26864023_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864024_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_4;
+			SetBin b90864024_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864025_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_5;
+			SetBin b90864025_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864026_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_6;
+			SetBin b90864026_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860061_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860061_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864030_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			##EDC## SetBin b90864030_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n26864033_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			##EDC## SetBin b26864033_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864034_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			##EDC## SetBin b90864034_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864035_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			##EDC## SetBin b90864035_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90864036_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			##EDC## SetBin b90864036_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			Return 0;
+		}
+	}
+}
+
+Flow TPI_AGG_PREHVQK @PREHVQK_SubFlow
+{
+	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860062_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860062_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862010_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_0;
+			SetBin b90862010_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86862013_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_3;
+			SetBin b86862013_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862014_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_4;
+			SetBin b90862014_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862015_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_5;
+			SetBin b90862015_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862016_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_6;
+			SetBin b90862016_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GT_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860063_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860063_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862020_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_0;
+			SetBin b90862020_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86862023_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_3;
+			SetBin b86862023_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_3;
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862024_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_4;
+			SetBin b90862024_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862025_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_5;
+			SetBin b90862025_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862026_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_6;
+			SetBin b90862026_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860064_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860064_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862030_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			##EDC## SetBin b90862030_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86862033_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			##EDC## SetBin b86862033_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862034_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			##EDC## SetBin b90862034_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862035_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			##EDC## SetBin b90862035_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90862036_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			##EDC## SetBin b90862036_fail_TPI_AGG_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6;
+			Return 0;
+		}
+	}
+}
+
+Flow TPI_AGG_START_SDT
+{
+	FlowItem CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860066_fail_TPI_AGG_CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860066_fail_TPI_AGG_CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860000_fail_CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU_0;
+			SetBin b90860000_fail_TPI_AGG_CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC;
+		}
+	}
+	
+	FlowItem CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860067_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860067_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860580_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
+			SetBin b90860580_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860583_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
+			SetBin b86860583_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
+			GoTo CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860584_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
+			SetBin b90860584_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860585_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
+			SetBin b90860585_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860586_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
+			SetBin b90860586_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860068_fail_TPI_AGG_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860068_fail_TPI_AGG_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860570_fail_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
+			SetBin b90860570_fail_TPI_AGG_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE;
+		}
+	}
+	
+	FlowItem CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860069_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860069_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860600_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
+			SetBin b90860600_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860603_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
+			SetBin b86860603_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860604_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
+			SetBin b90860604_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860605_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
+			SetBin b90860605_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860606_fail_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
+			SetBin b90860606_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860070_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860070_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860590_fail_CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
+			SetBin b90860590_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE;
+		}
+	}
+	
+	FlowItem CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860071_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860071_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860560_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
+			SetBin b90860560_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860563_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
+			SetBin b86860563_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
+			GoTo CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860564_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
+			SetBin b90860564_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860565_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
+			SetBin b90860565_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860566_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
+			SetBin b90860566_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860072_fail_TPI_AGG_CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860072_fail_TPI_AGG_CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860550_fail_CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
+			SetBin b90860550_fail_TPI_AGG_CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860073_fail_TPI_AGG_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860073_fail_TPI_AGG_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860530_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_0;
+			SetBin b90860530_fail_TPI_AGG_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860533_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_3;
+			SetBin b86860533_fail_TPI_AGG_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_3;
+			GoTo CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860534_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_4;
+			SetBin b90860534_fail_TPI_AGG_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860535_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_5;
+			SetBin b90860535_fail_TPI_AGG_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860536_fail_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_6;
+			SetBin b90860536_fail_TPI_AGG_CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC_6;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860074_fail_TPI_AGG_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860074_fail_TPI_AGG_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860030_fail_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			SetBin b90860030_fail_TPI_AGG_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GT_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n86860000_fail_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_2;
+			SetBin b86860000_fail_TPI_AGG_CTRL_X_SCREEN_K_SDTSTART_X_X_X_X_PROCESS_SOC_RECSTRING_2;
+			Return 0;
+		}
+	}
+}
+
+Flow TPI_AGG_START @START_SubFlow @SDTSTART_SubFlow
+{
+	FlowItem CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860075_fail_TPI_AGG_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860075_fail_TPI_AGG_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860006_fail_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_0;
+			SetBin b90860006_fail_TPI_AGG_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860007_fail_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_2;
+			SetBin b90860007_fail_TPI_AGG_CTRL_X_GFXAGG_K_START_X_X_X_X_RESET_TAGS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860076_fail_TPI_AGG_CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860076_fail_TPI_AGG_CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860020_fail_CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			SetBin b90860020_fail_TPI_AGG_CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860077_fail_TPI_AGG_CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860077_fail_TPI_AGG_CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860050_fail_CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			SetBin b90860050_fail_TPI_AGG_CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860078_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860078_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860060_fail_CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			SetBin b90860060_fail_TPI_AGG_CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860079_fail_TPI_AGG_CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860079_fail_TPI_AGG_CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860070_fail_CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			SetBin b90860070_fail_TPI_AGG_CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860080_fail_TPI_AGG_CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860080_fail_TPI_AGG_CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860080_fail_CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			SetBin b90860080_fail_TPI_AGG_CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860081_fail_TPI_AGG_CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860081_fail_TPI_AGG_CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860040_fail_CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT_0;
+			SetBin b90860040_fail_TPI_AGG_CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_AGG_START_SDT;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_AGG::p90860003_pass_CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem TPI_AGG_START_SDT TPI_AGG_START_SDT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860082_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860082_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860012_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			SetBin b90860012_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG;
+		}
+	}
+	
+	FlowItem CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860083_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860083_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860013_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0;
+			SetBin b90860013_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG;
+		}
+	}
+	
+	FlowItem CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860084_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860084_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860014_fail_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			SetBin b90860014_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG;
+		}
+	}
+	
+	FlowItem CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860085_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860085_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860015_fail_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0;
+			SetBin b90860015_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG;
+		}
+	}
+	
+	FlowItem CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860086_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860086_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860016_fail_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0;
+			SetBin b90860016_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG;
+		}
+	}
+	
+	FlowItem CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860087_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860087_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860017_fail_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG_0;
+			SetBin b90860017_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG;
+		}
+	}
+	
+	FlowItem CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860088_fail_TPI_AGG_CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860088_fail_TPI_AGG_CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860018_fail_CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG_0;
+			SetBin b90860018_fail_TPI_AGG_CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT;
+		}
+	}
+	
+	FlowItem CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860089_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860089_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860019_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG_0;
+			SetBin b90860019_fail_TPI_AGG_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_GT_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME;
+		}
+	}
+	
+	FlowItem CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860090_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860090_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860021_fail_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG_0;
+			SetBin b90860021_fail_TPI_AGG_CTRL_DE_GFXTAG_K_START_X_X_X_X_INIT_DE_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_GDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME;
+		}
+	}
+	
+	FlowItem CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860091_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860091_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860022_fail_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG_0;
+			SetBin b90860022_fail_TPI_AGG_CTRL_GDDR_GFXTAG_K_START_X_X_X_X_INIT_GDDR_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME;
+		}
+	}
+	
+	FlowItem CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860092_fail_TPI_AGG_CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860092_fail_TPI_AGG_CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860092_fail_CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			SetBin b90860092_fail_TPI_AGG_CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860095_fail_TPI_AGG_CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860095_fail_TPI_AGG_CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860093_fail_CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG_0;
+			SetBin b90860093_fail_TPI_AGG_CTRL_PCIE_GFXTAG_K_START_X_X_X_X_INIT_PCIE_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_DISP_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME;
+		}
+	}
+	
+	FlowItem CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860096_fail_TPI_AGG_CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860096_fail_TPI_AGG_CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860094_fail_CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG_0;
+			SetBin b90860094_fail_TPI_AGG_CTRL_DISP_GFXTAG_K_START_X_X_X_X_INIT_DISP_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME;
+		}
+	}
+}

@@ -1,0 +1,81 @@
+#LIPORT Fuse Files
+#Fuse Configuration(s):adps_tpi_fuse_presetup (3 - Snapshot)
+#File ID:  98385fe6-608d-4296-82e4-316b438a9dcb
+#Created By: amurza                 
+#Created Date/Time (UTC): 31/3/2023 
+
+#############################################################################################################################################
+#register	: Register			: Data Type		: Size        
+#############################################################################################################################################     
+register	: R_CANARY_I0_I8	: Binary		: 288   
+     
+
+#PLACEHOLDER for incase I0I3 is not working during Sort PO
+register	: R_CANARY_I0		: Binary		: 32
+register	: R_CANARY_I1		: Binary		: 32
+register	: R_CANARY_I2		: Binary		: 32
+register	: R_CANARY_I3		: Binary		: 32
+register	: R_CANARY_I4		: Binary		: 32
+register	: R_CANARY_I5		: Binary		: 32
+register	: R_CANARY_I6		: Binary		: 32
+register	: R_CANARY_I7		: Binary		: 32
+register	: R_CANARY_I8		: Binary		: 32
+
+
+#############################################################################################################################################
+#fusedef	: Register			: Address		: Fuse Type		: Setting			: Fuse Group                      
+#############################################################################################################################################
+fusedef		: R_CANARY_I0_I8	: 31-0			: senr			: F_CANARY_I0_I0	: F_CANARY_I0_I0
+fusedef		: R_CANARY_I0_I8	: 63-32			: senr			: F_CANARY_I0_I1	: F_CANARY_I0_I1 
+fusedef		: R_CANARY_I0_I8	: 95-64			: senr			: F_CANARY_I0_I2	: F_CANARY_I0_I2 
+fusedef		: R_CANARY_I0_I8	: 127-96		: senr			: F_CANARY_I0_I3	: F_CANARY_I0_I3
+fusedef		: R_CANARY_I0_I8	: 159-128		: senr			: F_CANARY_I0_I4	: F_CANARY_I0_I4
+fusedef		: R_CANARY_I0_I8	: 191-160		: senr			: F_CANARY_I0_I5	: F_CANARY_I0_I5 
+fusedef		: R_CANARY_I0_I8	: 223-192		: senr			: F_CANARY_I0_I6	: F_CANARY_I0_I6 
+fusedef		: R_CANARY_I0_I8	: 255-224		: senr			: F_CANARY_I0_I7	: F_CANARY_I0_I7 
+fusedef		: R_CANARY_I0_I8	: 287-256		: senr			: F_CANARY_I0_I8	: F_CANARY_I0_I8
+ 
+#PLACEHOLDER for incase I0I3 is not working during Sort PO
+fusedef		: R_CANARY_I0		: 31-0			: senr			: F_CANARY_I0		: F_CANARY_I0
+fusedef		: R_CANARY_I1		: 31-0			: senr 			: F_CANARY_I1		: F_CANARY_I1
+fusedef		: R_CANARY_I2		: 31-0			: senr			: F_CANARY_I2		: F_CANARY_I2
+fusedef		: R_CANARY_I3		: 31-0			: senr			: F_CANARY_I3		: F_CANARY_I3
+fusedef		: R_CANARY_I4		: 31-0			: senr			: F_CANARY_I4		: F_CANARY_I4
+fusedef		: R_CANARY_I5		: 31-0			: senr			: F_CANARY_I5		: F_CANARY_I5
+fusedef		: R_CANARY_I6		: 31-0			: senr			: F_CANARY_I6		: F_CANARY_I6
+fusedef		: R_CANARY_I7		: 31-0			: senr			: F_CANARY_I7		: F_CANARY_I7
+fusedef		: R_CANARY_I8		: 31-0			: senr			: F_CANARY_I8		: F_CANARY_I8
+#############################################################################################################################################
+#pin		: Pin Type			: Register		: Pin Name    
+#############################################################################################################################################
+pin			: pin_to_modify		: R_CANARY_I0_I8:TDI     
+pin			: pin_to_read		: R_CANARY_I0_I8:TDO 
+  
+#PLACEHOLDER for incase I0I3 is not working during Sort PO
+pin			: pin_to_modify		: R_CANARY_I0	:TDI     
+pin			: pin_to_read		: R_CANARY_I0	:TDO   
+
+pin			: pin_to_modify		: R_CANARY_I1	:TDI     
+pin			: pin_to_read		: R_CANARY_I1	:TDO   
+
+pin			: pin_to_modify		: R_CANARY_I2	:TDI     
+pin			: pin_to_read		: R_CANARY_I2	:TDO 
+
+pin			: pin_to_modify		: R_CANARY_I3	:TDI     
+pin			: pin_to_read		: R_CANARY_I3	:TDO   
+
+
+pin			: pin_to_modify		: R_CANARY_I4	:TDI     
+pin			: pin_to_read		: R_CANARY_I4	:TDO   
+
+pin			: pin_to_modify		: R_CANARY_I5	:TDI     
+pin			: pin_to_read		: R_CANARY_I5	:TDO   
+
+pin			: pin_to_modify		: R_CANARY_I6	:TDI     
+pin			: pin_to_read		: R_CANARY_I6	:TDO 
+
+pin			: pin_to_modify		: R_CANARY_I7	:TDI     
+pin			: pin_to_read		: R_CANARY_I7	:TDO 
+  
+pin			: pin_to_modify		: R_CANARY_I8	:TDI     
+pin			: pin_to_read		: R_CANARY_I8	:TDO 

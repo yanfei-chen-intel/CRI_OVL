@@ -1,0 +1,55 @@
+START_SCREEN:InitHVQKGSDS
+#Run: Test :  Data  : Param : Param1             : Oper  : Param   : Param2   : Tmp  : On       : On
+#On : Name :  Type  : Type  :                    :       : Type    :          : Store: True     : False
+EXEC: Test1:  STRING: GSDS  : U.S.WASBIN26	 :  SET  : LITERAL : "0"      : -    :   Test2  : 1
+EXEC: Test2:  STRING: GSDS  : U.S.WASVADTL	 :  SET  : LITERAL : "0"      : -    :   Test3  : 1
+EXEC: Test3:  STRING: GSDS  : U.S.WASNONSTANDARD :  SET  : LITERAL : "0"      : -    :   Test4  : 1
+EXEC: Test4:  STRING: GSDS  : U.S.WASSTRESS    	 :  SET  : LITERAL : "0"      : -    :   Test5  : 1
+EXEC: Test5:  STRING: GSDS  : U.S.ISBIN26	 :  SET  : LITERAL : "0"      : -    :   Test6  : 1
+EXEC: Test6:  STRING: GSDS  : U.S.ISVADTL	 :  SET  : LITERAL : "0"      : -    :   Test7  : 1
+EXEC: Test7:  STRING: GSDS  : U.S.ISSTRESS	 :  SET  : LITERAL : "0"      : -    :   Test8  : 1
+EXEC: Test8:  STRING: GSDS  : U.S.SDTISSTRESS	 :  SET  : LITERAL : "0"      : -    :   Test9  : 1
+EXEC: Test9:  STRING: GSDS  : U.S.SDTWASSTRESS    	 :  SET  : LITERAL : "0"      : -    :   Test10  : 1
+EXEC: Test10:  STRING: GSDS  : U.S.ISNONSTANDARD  :  SET  : LITERAL : "0"      : -    :   Test11  : 1
+EXEC: Test11:  STRING: GSDS  : U.S.WASULTPROG	 :  SET  : LITERAL : "0"      : -    :   1	: 1
+END_SCREEN
+
+START_SCREEN:CheckWasStress
+##Run : Test             : Data  : Param Type  : Param1                           : Operation : Param   : Param2       : TmpStore         : OnTrue                : OnFalse
+##On  : Name             : Type  :             :                                  :           : Type    :              :                  :                       :        
+#EXEC  : CheckForceStress : STRING: GLOBAL      : EDCVars.HVQK_Force_Stress        : ==        : LITERAL : "1"          :  -               : CheckIntraDie         : CheckSD
+EXEC  : CheckIntraDie    : STRING: GSDS        : U.S.LoopProtection        		  : ==        : LITERAL : "1"          :  -               : 2					  : 1
+#EXEC  : SetNonStandard   : STRING: GSDS        : U.S.ISNONSTANDARD                : SET       : LITERAL : "1"          :  -               : 1                     : 1
+#EXEC  : CheckSD			 : STRING: GLOBAL      : SCVars.SC_INTRO_METHOD           : ==        : LITERAL : "SD"         :  -               : CheckwasStress        : CheckF3
+#EXEC  : CheckF3			 : STRING: GLOBAL      : SCVars.SC_INTRO_METHOD           : ==        : LITERAL : "PROD"       :  -               : CheckwasStress        : 2
+#EXEC  : CheckwasStress   : STRING: GSDS        : U.S.WASSTRESS                    : ==        : LITERAL : "1"          :  -               : 2      				  : 1
+END_SCREEN
+
+START_SCREEN:CheckWasStressSDT
+##Run : Test             : Data  : Param Type  : Param1                           : Operation : Param   : Param2       : TmpStore         : OnTrue                : OnFalse
+##On  : Name             : Type  :             :                                  :           : Type    :              :                  :                       :        
+EXEC  : CheckForceStress : STRING: GLOBAL      : EDCVars.HVQK_Force_Stress_SDT        : ==        : LITERAL : "1"          :  -               : CheckIntraDie         : CheckSD
+EXEC  : CheckIntraDie    : STRING: GSDS        : U.S.LoopProtection        	  : ==        : LITERAL : "1"          :  -               : 2		          : SetNonStandard
+EXEC  : SetNonStandard   : STRING: GSDS        : U.S.ISNONSTANDARD                : SET       : LITERAL : "1"          :  -               : 1                     : 1
+EXEC  : CheckSD		 : STRING: GLOBAL      : SCVars.SC_INTRO_METHOD           : ==        : LITERAL : "SD"         :  -               : CheckwasStress        : CheckF3
+EXEC  : CheckF3		 : STRING: GLOBAL      : SCVars.SC_INTRO_METHOD           : ==        : LITERAL : "PROD"       :  -               : CheckwasStress        : 2
+EXEC  : CheckwasStress   : STRING: GSDS        : U.S.SDTWASSTRESS                    : ==        : LITERAL : "1"          :  -               : 2      		  : 1
+END_SCREEN
+
+START_SCREEN:CoreResultPreStress
+#RunOn	: TestName  	: DataType  : ParamType 	: Param1                    		: Operation 	 : ParamType    : Param2 		: TmpStore : OnTrue  		: OnFalse
+EXEC  	: MirrorDFF  	: -	    : FUNCTION 		: EXECUSERFUNC(DIE_RECOVERY!ExecSequence,MirrorDFF) : -  : - 		: -			:    -	: 	Test1a   	:  2			
+
+# 4 Core
+EXEC  	: Test1a 	: STRING    : EXPRESSION	: G.U.S.SLICE like '11110000' 		:	-	 : -		: -			:    -	: 	Test1b   	:  Test2a
+EXEC  	: Test1b 	: STRING    : GSDS	 	: U.S.DFFCHECK_SLICE			:	SET	 : GSDS		: U.S.SLICE		:    -	: 	Test1c   	:  2
+EXEC  	: Test1c 	: STRING    : GSDS	 	: U.S.CoreSelect	 		:	SET	 : LITERAL	: "4"			:    -	: 	ItuffPrint	:  2
+
+# 2 Core Recovery
+EXEC  	: Test2a 	: STRING    : EXPRESSION	: G.U.S.SLICE like '11111100' 		:	-	 : -		: -			:    -	: 	Test2g   	:  Test2b
+EXEC  	: Test2b 	: STRING    : EXPRESSION	: G.U.S.SLICE like '11110011' 		:	-	 : -		: -			:    -	: 	Test2g   	:  3
+EXEC  	: Test2g 	: STRING    : GSDS	 	: U.S.DFFCHECK_SLICE			:	SET	 : GSDS		: U.S.SLICE		:    - 	: 	Test2h   	:  2
+EXEC  	: Test2h 	: STRING    : GSDS	 	: U.S.CoreSelect	 		:	SET	 : LITERAL	: "2"			:    -	: 	ItuffPrint	:  2
+# Print to ituff
+EXEC 	: ItuffPrint	: -    	    : FUNCTION   	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff, -body_type strgval -body_data G.U.S.CoreSelect)  	: - : - : - : - : 1 		:  2
+END_SCREEN   

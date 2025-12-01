@@ -1,0 +1,90 @@
+{
+  "HRYLength": 4,
+  "GroupCount": 1,
+  "Patterns": [
+    {
+      "PatternRegex": "BMG_pre.*|.*_ddr_pll.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 0,
+                  "HRYPrint": "PREBURST"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PatternRegex": "precat|.*a_bisr_bisrwrite_x_s.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 1,
+                  "HRYPrint": "PSTBURST"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PatternRegex": ".*FUSEGPIO.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 2,
+                  "HRYPrint": "FUSEGPIO"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PatternRegex": ".*powerdown_gracefully.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 3,
+                  "HRYPrint": "Graceful"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

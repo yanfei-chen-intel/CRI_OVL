@@ -1,0 +1,30 @@
+{
+    "instances": {
+        "GT_RENDER_DDB100_DEFAULT_F1_FREQ": {
+            "instance": "FUN_GT::L3SBFT_X_SHMOO_E_END_X_X_X_X_DDB100",
+            "skip": "false",
+            "restore": "false",
+            "restore_patmods": "false",
+            "restore_plist": "false",
+            "stop_on_fail": "false",
+			"nested_loops": {
+				"levels": ["FUN_GT::bf_lvl_PARAMS_defaultExact_DDR_VTERM_0"],
+				"patlist": ["bmg_gt_vccgt_f1_sbft_ddb100_list_gpu_sort"],
+				"freq": ["0.4GHz","0.6GHz"]
+			},
+            "parameters": {
+				"LevelsTc": "${levels}",
+				"TimingsTc": "FUN_GT::sdr2_timing_OVERRIDE_tmclk_100_topclk_100",
+				"Patlist": "${patlist}",
+				"SetPointsPreInstance": "MGfun:gt_ratio_update:${freq}",
+				"SetPointsPostInstance": "MGfun:gt_ratio_update:0.4GHz",
+				"YAxisParam": "VCCGT_prog",
+				"YAxisRange": "0.5:0.01:50",
+				"YAxisParamType": "UserDefined",
+				"XAxisParam": "psbper_prog",
+				"XAxisRange": "6e-9:0.5e-9:14",
+				"XAxisParamType": "UserDefined"
+            }
+        }
+    }
+}

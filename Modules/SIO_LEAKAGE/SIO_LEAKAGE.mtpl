@@ -1,0 +1,4724 @@
+# Module Revision: abdulhan - 01/10/22 11:15 AM
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan SIO_LEAKAGE;
+
+Import "SIO_LEAKAGE.lvl";
+Import "SIO_LEAKAGE_Levels.tcg";
+Import "SIO_LEAKAGE.usrv";
+
+# Test Counter Definition
+
+Counters
+{
+	n09010003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_0,
+	n09010004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_2,
+	n09010005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_3,
+	n09020003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_0,
+	n09020004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_2,
+	n09020005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_3,
+	n09030003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0,
+	n09030004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2,
+	n09030005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3,
+	n09040003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0,
+	n09040004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2,
+	n09040005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3,
+	n09050003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_0,
+	n09050004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_2,
+	n09050005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_3,
+	n09060003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_0,
+	n09060004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_2,
+	n09060005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_3,
+	n09070003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_0,
+	n09070004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_2,
+	n09070005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_3,
+	n09080003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_0,
+	n09080004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_2,
+	n09080005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_3,
+	n9000000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_2,
+	n9000002_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_0,
+	n9000004_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_2,
+	n9000005_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_0,
+	n9000007_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_2,
+	n9000008_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23_0,
+	n9000010_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST_0,
+	n9000012_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_0,
+	n9000014_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_2,
+	n9000015_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY_0,
+	n9000017_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_0,
+	n9000019_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_2,
+	n9000020_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67_0,
+	n9001000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_0,
+	n9001200_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_0,
+	n9001400_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_2,
+	n9001500_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_0,
+	n9001700_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_2,
+	n9001800_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_0,
+	n9002000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_2,
+	n9002100_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_0,
+	n9002200_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY_0,
+	n9002400_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_0,
+	n9002600_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE_0,
+	n90090001_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_0,
+	n9015600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_0,
+	n9015800_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_2,
+	n9015900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_3,
+	n9016000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_0,
+	n9016200_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_2,
+	n9016300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_3,
+	n9016400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_0,
+	n9016600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_2,
+	n9016700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_3,
+	n9016800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_0,
+	n9017000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_2,
+	n9017100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_3,
+	n9017200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_0,
+	n9017400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_2,
+	n9017500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_3,
+	n9017600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_0,
+	n9017800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_2,
+	n9017900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_3,
+	n9018000_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_0,
+	n9018200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_2,
+	n9018300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_3,
+	n9018400_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_0,
+	n9018600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_3,
+	n9018700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_0,
+	n9018900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_2,
+	n9019000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_3,
+	n9019100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_0,
+	n9019300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_2,
+	n9019400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_3,
+	n9019500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_0,
+	n9019700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_2,
+	n9019800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_3,
+	n9019900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_0,
+	n9020100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_2,
+	n9020200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_3,
+	n9020300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_0,
+	n9020500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_2,
+	n9020600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_3,
+	n9020700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_0,
+	n9020900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_2,
+	n9021000_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_3,
+	n9021100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_0,
+	n9021300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_2,
+	n9021400_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_3,
+	n9021500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_0,
+	n9021700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_2,
+	n9021800_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_3,
+	n9021900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_0,
+	n9022100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_2,
+	n9022200_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_3,
+	n9022300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_0,
+	n9022500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_2,
+	n9022600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_3,
+	n9022700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_0,
+	n9022900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_2,
+	n9023000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_3,
+	n9023100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_0,
+	n9023300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_2,
+	n9023400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_3,
+	n9023500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_0,
+	n9023700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_2,
+	n9023800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_3,
+	n9023900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_0,
+	n9024100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_2,
+	n9024200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_3,
+	n9024300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_0,
+	n9024500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_2,
+	n9024600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_3,
+	n9024700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_0,
+	n9024900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_2,
+	n9025000_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_3,
+	n9025100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_0,
+	n9025300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_2,
+	n9025400_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_3,
+	n9025500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_0,
+	n9025700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_2,
+	n9025800_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_3,
+	n9025900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_0,
+	n9026100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_2,
+	n9026200_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_3,
+	n9026300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_0,
+	n9026500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_2,
+	n9026600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_3,
+	n9026700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_0,
+	n9026900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_2,
+	n9027000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_3,
+	n9027100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_0,
+	n9027300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_2,
+	n9027400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_3,
+	n9027500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_0,
+	n9027700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_2,
+	n9027800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_3,
+	n9027900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_0,
+	n9028100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_2,
+	n9028200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_3,
+	n9030000_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_2,
+	n9030001_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_3,
+	n9030002_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_0,
+	n9030006_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_3,
+	n9030007_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_0,
+	n9030010_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_2,
+	n9030011_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_3,
+	n9030012_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_0,
+	n9030014_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_2,
+	n9030015_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_3,
+	n9030016_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_0,
+	n9030018_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_2,
+	n9030019_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_3,
+	n9030020_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_0,
+	n9030023_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_0,
+	n9030024_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_2,
+	n9034600_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_0,
+	n9034800_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_2,
+	n9034900_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_3,
+	n9035000_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_0,
+	n9035200_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_2,
+	n9035300_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_3,
+	n9035400_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_0,
+	n9035600_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_2,
+	n9035700_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_3,
+	n9035800_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_0,
+	n9036000_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_2,
+	n9036100_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_3,
+	n9036200_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_0,
+	n9036400_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_2,
+	n9036500_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_3,
+	n9036600_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_0,
+	n9036800_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_2,
+	n9036900_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_3,
+	n9037000_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_0,
+	n9037200_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_2,
+	n9037300_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_3,
+	n9037400_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_0,
+	n9037600_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_2,
+	n9037700_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_3,
+	n9040000_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_2,
+	n9040001_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_3,
+	n9040002_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_0,
+	n9040006_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_3,
+	n9040007_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_0,
+	n9040010_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_2,
+	n9040011_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_3,
+	n9040013_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_2,
+	n9041300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_2,
+	n9090001_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_2,
+	n9090002_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_4,
+	n9090003_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_5,
+	n9090004_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_6,
+	n9090005_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_7,
+	n9090006_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_8,
+	n9090007_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_9,
+	p9000001_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_1,
+	p9000003_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_1,
+	p9000006_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_1,
+	p9000009_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23_1,
+	p9000011_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST_1,
+	p9000013_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_1,
+	p9000016_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY_1,
+	p9000018_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_1,
+	p9000021_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67_1,
+	p9000100_pass_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_1,
+	p9000300_pass_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_3,
+	p9001100_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_1,
+	p9001300_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_1,
+	p9001600_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_1,
+	p9001900_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_1,
+	p9002300_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY_1,
+	p9002500_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_1,
+	p9002700_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE_1,
+	p9015700_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_1,
+	p9016100_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_1,
+	p9016500_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_1,
+	p9016900_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_1,
+	p9017300_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_1,
+	p9017700_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_1,
+	p9018100_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_1,
+	p9018500_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_1,
+	p9018800_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_1,
+	p9019200_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_1,
+	p9019600_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_1,
+	p9020085_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_1,
+	p9020400_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_1,
+	p9020800_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_1,
+	p9021200_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_1,
+	p9021600_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_1,
+	p9022000_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_1,
+	p9022400_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_1,
+	p9022800_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_1,
+	p9023200_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_1,
+	p9023600_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_1,
+	p9024000_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_1,
+	p9024400_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_1,
+	p9024800_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_1,
+	p9025200_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_1,
+	p9025600_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_1,
+	p9026000_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_1,
+	p9026400_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_1,
+	p9026800_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_1,
+	p9027200_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_1,
+	p9027600_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_1,
+	p9028000_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_1,
+	p9030008_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_1,
+	p9030009_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_1,
+	p9030013_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_1,
+	p9030017_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_1,
+	p9030021_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_1,
+	p9030022_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_1,
+	p9034700_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_1,
+	p9035100_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_1,
+	p9035500_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_1,
+	p9035900_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_1,
+	p9036300_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_1,
+	p9036700_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_1,
+	p9037100_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_1,
+	p9037500_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_1,
+	p9037900_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_1,
+	p9038300_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_1,
+	p9038700_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1,
+	p9039100_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1,
+	p9039500_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_1,
+	p9039900_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_1,
+	p9040008_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_1,
+	p9040009_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_1,
+	p9040300_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_1,
+	p9040700_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_1
+} # End of Test Counter Definition
+
+CSharpTest PrimeScreenTestTestMethod BSCAN_X_SCREEN_K_END_X_X_X_X_LKG
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/LKG_screen.json";
+	ScreenTestSet = "LONGMV_OR_HVM";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_SURVIVABILITY_1MA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SurvivabilityLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_SURVIVABILITY_2UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SurvivabilityHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_SURVIVABILITY_2UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SurvivabilityLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_SURVIVABILITY_10UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SurvivabilityHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_SURVIVABILITY_10UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SurvivabilityLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_SURVIVABILITY_100UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SurvivabilityHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_SURVIVABILITY_100UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SurvivabilityLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_SURVIVABILITY_1MA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SurvivabilityHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_1MA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::HighzLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_2UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::HighzHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_2UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::HighzLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_10UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::HighzHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_10UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::HighzLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_100UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::HighzHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_HIGHZ_100UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::HighzLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_HIGHZ_1MA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::HighzHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSTX_1MA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsTxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSTX_2UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsTxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSTX_2UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsTxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSTX_10UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsTxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSTX_10UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsTxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSTX_100UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsTxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSTX_100UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsTxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSTX_1MA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsTxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSRX_1MA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsRxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSRX_2UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsRxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSRX_2UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsRxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSRX_10UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsRxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSRX_10UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsRxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSRX_100UA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsRxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionLo/LKGLO_SNPSRX_100UA.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsRxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/DataCollectionHiMax/LKGHI_SNPSRX_1MA.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsRxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMin/LKGHI_HIGHZ_SURVIVABILITY_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SurvivabilityHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMin/LKGLO_HIGHZ_SURVIVABILITY_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SurvivabilityLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMin/LKGHI_HIGHZ_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::HighzHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMin/LKGLO_HIGHZ_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::HighzLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMin/LKGHI_SNPSTX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsTxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMin/LKGLO_SNPSTX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsTxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMin/LKGHI_SNPSRX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsRxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultMin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMin/LKGLO_SNPSRX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsRxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMax/LKGHI_HIGHZ_SURVIVABILITY_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SurvivabilityHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMax/LKGLO_HIGHZ_SURVIVABILITY_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SurvivabilityLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMax/LKGHI_HIGHZ_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::HighzHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMax/LKGLO_HIGHZ_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::HighzLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMax/LKGHI_SNPSTX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsTxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMax/LKGLO_SNPSTX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsTxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMax/LKGHI_SNPSRX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsRxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMax/LKGLO_SNPSRX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsRxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01
+{
+	DcLevels = "SIO_LEAKAGE::imeasureddr_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A";
+	Patlist = "bscan_highz_list";
+	Pins = "gddr0,gddr1";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY
+{
+	DcLevels = "SIO_LEAKAGE::imeasureddi_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A";
+	Patlist = "bscan_iddq_list";
+	Pins = "ddi_tx,ddi_aux";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO
+{
+	DcLevels = "SIO_LEAKAGE::imeasurelgcio_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
+	Patlist = "bscan_highz_list";
+	Pins = "lgc_i2c,lgc_spi_1,gpio1p2_od_svid,lgc_tsmc_1,noab";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE
+{
+	DcLevels = "SIO_LEAKAGE::imeasurepcie_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A";
+	Patlist = "bscan_iddq_list";
+	Pins = "pcie_rx,pcie_tx";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23
+{
+	DcLevels = "SIO_LEAKAGE::imeasureddr_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A";
+	Patlist = "bscan_highz_list";
+	Pins = "gddr2,gddr3";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunGDDR23.json";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST
+{
+	DcLevels = "SIO_LEAKAGE::imeasureddr_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A,-0.04A";
+	Patlist = "bscan_highz_list";
+	Pins = "gddr4,gddr5,ddr_rst";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunGDDR45RST.json";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunGDDR01.json";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunDP.json";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunLGCIO.json";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunPCIE.json";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiNom/LKGHI_HIGHZ_SURVIVABILITY_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SurvivabilityHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoNom/LKGLO_HIGHZ_SURVIVABILITY_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SurvivabilityLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiNom/LKGHI_HIGHZ_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::HighzHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoNom/LKGLO_HIGHZ_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::HighzLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiNom/LKGHI_SNPSTX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsTxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoNom/LKGLO_SNPSTX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsTxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiNom/LKGHI_SNPSRX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::SnpsRxHi_Cold_lvl";
+	LkgHiPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bscan_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoNom/LKGLO_SNPSRX_"+ TPRules.SDS_SDT("COLD", "HOT") +"_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::SnpsRxLo_Cold_lvl";
+	LkgLoPlist = "bscan_iddq_list";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY
+{
+	DcLevels = "SIO_LEAKAGE::imeasuresurvivability_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A,0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
+	Patlist = "bscan_highz_list";
+	Pins = "lgc_spi_2,lgc_tsmc_2,pwrgd,pwrgd1p2,xtal_in,xtal_out,survivability_1,survivability_2,survivability_3,pcie_clk,fuse_1,fuse_2";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunSurvivability.json";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67
+{
+	DcLevels = "SIO_LEAKAGE::imeasureddr_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A";
+	Patlist = "bscan_highz_list";
+	Pins = "gddr6,gddr7";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunGDDR67.json";
+}
+
+Flow PRIME_IVCURVE
+{
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01 BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090001_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090001_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9001100_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23 BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090000_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090000_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000002_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000003_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000004_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090002_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090002_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000005_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000006_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000007_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090003_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090003_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001200_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9001300_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001400_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090004_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090004_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001500_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9001600_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001700_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090005_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090005_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001800_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9001900_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01 BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002100_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000001_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY23;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23 BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090007_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090007_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000008_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000009_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY23_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY45RST;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090008_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090008_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000010_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000011_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY45RST_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090009_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090009_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002200_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9002300_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DISPLAY_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002400_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9002500_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DISPLAY;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090011_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090011_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002600_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9002700_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090012_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090012_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000012_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000013_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000014_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_SURVIVABILITY_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090013_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090013_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000015_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY_0;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000016_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_SURVIVABILITY_1;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67 BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090071_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090071_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000017_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000018_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000019_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY67_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67 BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090072_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090072_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000020_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000021_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY67_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+}
+
+Flow LONGMV
+{
+	FlowItem PRIME_IVCURVE PRIME_IVCURVE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow VMAX_DATA
+{
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090014_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090014_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9015600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9015700_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9015800_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9015900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090015_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090015_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9016000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9016100_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9016200_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9016300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_2UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090016_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090016_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9016400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9016500_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9016600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9016700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090017_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090017_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9016800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9016900_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_10UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090018_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090018_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9017300_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090019_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090019_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9017700_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9017900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_100UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090020_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090020_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9018000_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9018100_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9018200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9018300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090021_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090021_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9018400_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9018500_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9041300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9018600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SURVIVABILITY_1MA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090022_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090022_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9018700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9018800_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9018900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090023_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090023_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9019200_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090024_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090024_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9019600_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_2UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090025_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090025_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9019900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9020085_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9020100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9020200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090026_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090026_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9020300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9020400_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9020500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9020600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_10UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090027_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090027_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9020700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9020800_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9020900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021000_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090028_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090028_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9021200_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021400_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_100UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090029_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090029_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9021600_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021800_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_HIGHZ_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090030_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090030_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9021900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9022000_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9022100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9022200_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090031_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090031_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9022300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9022400_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9022500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9022600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090032_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090032_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9022700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9022800_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9022900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_2UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090033_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090033_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9023200_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090034_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090034_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9023600_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_10UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090035_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090035_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9023900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9024000_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9024100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9024200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090036_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090036_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9024300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9024400_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9024500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9024600_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_100UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090037_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090037_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9024700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9024800_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9024900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025000_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSTX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090038_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090038_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_0;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9025200_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_1;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025300_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_2;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025400_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_3;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090039_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090039_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9025600_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025700_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025800_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090040_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090040_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9025900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9026000_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9026100_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9026200_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_2UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090041_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090041_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9026300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9026400_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9026500_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9026600_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090042_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090042_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9026700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9026800_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9026900_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027000_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_10UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090043_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090043_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9027200_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027300_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027400_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090044_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090044_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027500_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9027600_pass_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027700_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027800_fail_LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_100UA_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090045_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090045_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9027900_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9028000_pass_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9028100_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9028200_fail_LKGHI_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MAX_X_SNPSRX_1MA;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+}
+
+Flow DATA_COLLECTION
+{
+	FlowItem VMAX_DATA VMAX_DATA
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow VMIN_HVM
+{
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090046_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090046_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9034600_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9034700_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9034800_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9034900_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090047_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090047_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9035000_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9035100_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9035200_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9035300_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SURVIVABILITY_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090048_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090048_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9035400_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9035500_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9035600_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9035700_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090049_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090049_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9035800_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9035900_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036000_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036100_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_HIGHZ_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090050_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090050_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036200_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9036300_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036400_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036500_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090051_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090051_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036600_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9036700_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036800_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9036900_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSTX_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090052_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090052_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9037000_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9037100_pass_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9037200_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9037300_fail_LKGHI_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090053_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090053_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9037400_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_0;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9037500_pass_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_1;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9037600_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_2;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9037700_fail_LKGLO_X_DCLKG_E_END_X_X_MIN_X_SNPSRX_3;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+}
+
+Flow VMAX_HVM
+{
+	FlowItem LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090054_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090054_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09010003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_0;
+			SetBin b09010003_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_0;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9037900_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_1;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09010004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_2;
+			SetBin b09010004_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_2;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09010005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_3;
+			SetBin b09010005_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_3;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090055_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090055_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09020003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_0;
+			SetBin b09020003_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_0;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9038300_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_1;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09020004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_2;
+			SetBin b09020004_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_2;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09020005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_3;
+			SetBin b09020005_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SURVIVABILITY_3;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090056_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090056_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			SetBin b09030003_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9038700_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			SetBin b09030004_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			SetBin b09030005_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090057_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090057_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			SetBin b09040003_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9039100_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			SetBin b09040004_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			SetBin b09040005_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090058_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090058_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09050003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_0;
+			SetBin b09050003_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_0;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9039500_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_1;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09050004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_2;
+			SetBin b09050004_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_2;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09050005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_3;
+			SetBin b09050005_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_3;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090059_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090059_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09060003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_0;
+			SetBin b09060003_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_0;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9039900_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_1;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09060004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_2;
+			SetBin b09060004_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_2;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09060005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_3;
+			SetBin b09060005_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSTX_3;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090060_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090060_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09070003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_0;
+			SetBin b09070003_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_0;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9040300_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_1;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09070004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_2;
+			SetBin b09070004_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_2;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09070005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_3;
+			SetBin b09070005_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_3;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090061_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090061_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09080003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_0;
+			SetBin b09080003_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_0;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9040700_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_1;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09080004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_2;
+			SetBin b09080004_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_2;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09080005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_3;
+			SetBin b09080005_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX_3;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+}
+
+Flow VNOM_HVM
+{
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090062_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090062_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030023_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9030022_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030024_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030006_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090063_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090063_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030007_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9030008_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030000_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030001_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SURVIVABILITY_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090064_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090064_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030002_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9030009_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030010_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030011_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090065_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090065_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030012_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9030013_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030014_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030015_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_HIGHZ_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090066_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090066_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030016_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9030017_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030018_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030019_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090067_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090067_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9030020_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_0;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9030021_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_1;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040013_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_2;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040006_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSTX_3;
+			GoTo LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090068_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090068_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040007_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_0;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9040008_pass_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_1;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040000_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_2;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040001_fail_LKGHI_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_3;
+			GoTo LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090069_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090069_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040002_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_0;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9040009_pass_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_1;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040010_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_2;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9040011_fail_LKGLO_X_DCLKG_E_END_X_X_NOM_X_SNPSRX_3;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+}
+
+Flow HVM
+{
+	FlowItem VMAX_HVM VMAX_HVM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem VNOM_HVM VNOM_HVM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem VMIN_HVM VMIN_HVM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo VNOM_HVM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo VNOM_HVM;
+		}
+	}
+}
+
+Flow SIO_LEAKAGE_END @END_SubFlow @SDTEND_SubFlow
+{
+	FlowItem BSCAN_X_SCREEN_K_END_X_X_X_X_LKG BSCAN_X_SCREEN_K_END_X_X_X_X_LKG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090070_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090070_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n90090001_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_0;
+			SetBin b90090001_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_0;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000100_pass_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_1;
+			GoTo LONGMV;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9090001_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_2;
+			SetBin b9090001_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_2;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000300_pass_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_3;
+			GoTo HVM;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9090002_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_4;
+			SetBin b9090002_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_4;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9090003_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_5;
+			SetBin b9090003_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_5;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9090004_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_6;
+			SetBin b9090004_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_6;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9090005_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_7;
+			SetBin b9090005_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_7;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9090006_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_8;
+			SetBin b9090006_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_8;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 9
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9090007_fail_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_9;
+			SetBin b9090007_fail_SIO_LEAKAGE_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_9;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LONGMV LONGMV
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HVM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HVM;
+		}
+	}
+	
+	FlowItem DATA_COLLECTION DATA_COLLECTION
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem HVM HVM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}

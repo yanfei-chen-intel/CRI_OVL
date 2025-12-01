@@ -1,0 +1,28 @@
+{
+  "Configurations": [
+    {
+      "Name": "CanaryBurnFlow",
+      "Registers": [
+        {
+          "Name": "R_CANARY_I0_I8",
+          "DataLabel": "Step_43_JTAG_MANUAL_WR_DATA_BIT0",
+          "DataLabelOffset": 0,
+          "Masks": [
+            {
+              "Name": "Write_Canary",
+              "FuseGroup": "F_CANARY_I0_I0",
+              "Value": "11111111111111111111111111111111"
+            }
+          ]
+        }
+      ],
+      "BurnPatternConfig": {
+        "ReverseString": "FALSE",
+        "Ratio": 1,
+        "DataBlockSize": 1,
+        "GapSize": 423,
+        "PatternsRegex": ".*0290484.*Fuse_JtagManual_TSMC_Canary_Prog.*"
+      }
+    }
+  ]
+}

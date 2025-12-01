@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{B37224B3-71CF-4949-84BE-8D0AA0EF5C98}</ProjectTypeGuids>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <CustomProjectExtensionsPath Condition="'$(CustomProjectExtensionsPath)' == ''">$(TorchCustomProjectPath)\</CustomProjectExtensionsPath>
+    <ProjectGuid>4fd64c06-866c-4e14-9f15-e61b475b7579</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.TestProgram.props" />
+  <ItemGroup>
+    <Folder Include="ProgramFlowsTestPlan\" />
+  </ItemGroup>
+  <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.TestProgram.targets" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\TPI_AGG\TPI_AGG.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_BASE\TPI_BASE.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_HVQK\TPI_HVQK.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_BIN\TPI_BIN.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_DFF\TPI_DFF.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_HVQK_ISSTRESS\TPI_HVQK_ISSTRESS.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_VIPR_AIRSORT\TPI_VIPR_AIRSORT.mtproj" />
+    <ProjectReference Include="..\..\Shared\Common\Common.ctproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,511 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SPEXCallback</name>
+    </assembly>
+    <members>
+        <member name="T:SPEXCallback.SPEXCallback">
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+            <summary>
+            Dummy description of this test method.
+            </summary>
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+            <summary>
+            This class is intended to overwrite the test method PrimeCallbacksRegistrarTestMethod.
+            </summary>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.HvqkItuffMsg_HVQK_NS(System.String)">
+            <summary>
+            Write HvqkItuffMsg_HVQK_NS mrslt 0 or 1 in ituff.
+            </summary>
+            <param name="args">mrslt,0 or mrslt,1.</param>
+            <returns>Exit port.</returns>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.AddSharedStorage(System.String)">
+            <summary>
+            Sets Share Storage based on a given list of Var in Args.
+            </summary>
+            <param name="args">List of Variables, with the corresponding value separated by comma.
+            i.e. Var1,Value1,VarType1,Context1|Var2,Value2,VarType2,Context2|...|..|VarN,ValueN,VarTypeN,ContextN.</param>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.ShowSharedStorage(System.String)">
+            <summary>
+            Prints the share storage value saved for a Str.
+            </summary>
+            <param name="args">Expects the argument the name of the share storage variable to be found,
+            in order to look for multiple use | as separator.</param>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.ShowAllSharedStorage(System.String)">
+            <summary>
+            Prints all the shared storage available to aspecified csv file.
+            </summary>
+            <param name="args">Include a valid path to export the new dump.</param>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.ReplaceStrSharedStorage(System.String)">
+            <summary>
+            Replace Str of SharedStorage.
+            </summary>
+            <param name="args">Expects the argument the name of the share storage variable to be found,
+            in order to look for multiple use | as separator.</param>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.SearchStrSharedStorage(System.String)">
+            <summary>
+            SearchStrSharedStorage Str of SharedStorage.
+            </summary>
+            <param name="args">Expects the argument the name of the share storage variable to be found. </param>
+            <returns>  return true or throw exception port -1. </returns>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.SPEXApplyPatternTriggerMap(System.String)">
+            <summary>
+            Applies trigger map.
+            </summary>
+            <param name="args">TriggerMap,Plist.</param>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.RegisterCallbacks">
+            <inheritdoc/>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.SPEXPrintIdeality(System.String)">
+            <summary>
+            CPD_DEBUG!SPEXPrintToItuff.
+            </summary>
+            <param name="args">-tname_suf suffix to tname -body_type mrslt/strgval/rawbinary_msbF -body_data text body.</param>
+            <returns>>Exit port.</returns>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.SPEXPrintToItuff(System.String)">
+            <summary>
+            CPD_DEBUG!SPEXPrintToItuff.
+            </summary>
+            <param name="args">-tname_suf suffix to tname -body_type mrslt/strgval/rawbinary_msbF -body_data text body.</param>
+            <returns>>Exit port.</returns>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.SPEXTBin(System.String)">
+            <summary>
+            set tbin.
+            </summary>
+            <param name="args">setTBin.</param>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.WriteHvqkLoopCount(System.String)">
+            <summary>
+            Write WriteHvqkLoopCount to ituff.
+            </summary>
+            <param name="value">what to print to the ituff. </param>
+            <returns>Exit port.</returns>
+        </member>
+        <member name="M:SPEXCallback.SPEXCallback.WriteHvqkMsgToOpenDataStreams(System.String)">
+            <summary>
+            write to selectable datastreams with hvqk specific data.
+            function parameter format: value=[On,Off]|streams=[All,R,S,I];
+              example #1:  "value=On|streams=All"
+              example #2:  "value=Off|streams=R,S"
+            where 'I'=ITUFF, 'R'=RASTER, 'S'=SCANFI, and 'All' refers to all 3 data streams.
+            Note: ensure RASTER file has '##' prefix, as that file cannot change format.
+            </summary>
+            <param name="args">function parameter format: value=[On,Off]|streams=[All,R,S,I].</param>
+            <returns>Exit port.</returns>
+        </member>
+        <member name="T:SPEX.BitArrayExtensions">
+            <summary>
+            Extension functions dealing with BitArray objects.
+            </summary>
+        </member>
+        <member name="M:SPEX.BitArrayExtensions.ToBitArray(System.String)">
+            <summary>
+            String extension method. Turns a string of 1s and 0s into a BitArray.
+            A 1 in the string is a true in the BitArray, 0 (or any other character) is false.
+            </summary>
+            <param name="data">String data to convert.</param>
+            <returns>BitArray.</returns>
+            <exception cref="T:System.ArgumentNullException"> if input string is null.</exception>
+        </member>
+        <member name="M:SPEX.BitArrayExtensions.ToBinaryString(System.Collections.BitArray)">
+            <summary>
+            BitArray extension method. Turns a BitArray into a string of 1s and 0s.
+            The BitArray true maps to 1, while false maps to 0.
+            </summary>
+            <param name="data">BitArray to convert.</param>
+            <returns>string.</returns>
+            <exception cref="T:System.ArgumentNullException"> if input BitArray is null.</exception>
+        </member>
+        <member name="M:SPEX.BitArrayExtensions.Slice(System.Collections.BitArray,System.Int32,System.Int32)">
+            <summary>
+            Gets a slice of a BitArray.
+            </summary>
+            <param name="bitArray">BitArray source.</param>
+            <param name="start">Offset of the first element.</param>
+            <param name="count">NUmber of elements to get.</param>
+            <returns>A subset of the Bitarray.</returns>
+            <exception cref="T:System.ArgumentNullException"> if input BitArray is null.</exception>
+            <exception cref="T:System.ArgumentOutOfRangeException"> if start + size is larger than the size of the bit array.</exception>
+        </member>
+        <member name="M:SPEX.BitArrayExtensions.Add(System.Collections.BitArray,System.Collections.BitArray)">
+            <summary>
+            Appends one BitArray to another.
+            </summary>
+            <param name="bitArray1">Base BitArray.</param>
+            <param name="bitArray2">BitArray to add.</param>
+            <returns>new BitArray containing the contents of both BitArrays.</returns>
+            <exception cref="T:System.ArgumentNullException"> if both BitArrays are null.</exception>
+        </member>
+        <member name="M:SPEX.BitArrayExtensions.Write(System.Collections.BitArray,System.Int32,System.String)">
+            <summary>
+            Writes the binary data to the bit array starting at the given location.
+            </summary>
+            <param name="bitArray1">BitArray to write.</param>
+            <param name="start">Starting index.</param>
+            <param name="data">Binary data to write.</param>
+            <returns>New bitarray with the new data.</returns>
+        </member>
+        <member name="M:SPEX.BitArrayExtensions.Write(System.Collections.BitArray,System.Int32,System.Collections.BitArray)">
+            <summary>
+            Writes the binary data to the bit array starting at the given location.
+            </summary>
+            <param name="bitArray1">BitArray to write.</param>
+            <param name="start">Starting index.</param>
+            <param name="data">BitArray data to write.</param>
+            <returns>New bitarray with the new data.</returns>
+        </member>
+        <member name="T:SPEX.Gsds">
+            <summary>
+            Defines the <see cref="T:SPEX.Gsds" />.
+            </summary>
+        </member>
+        <member name="M:SPEX.Gsds.TokenExists(System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Checks if a token exists, returns true if it does. Throws an exception
+            if the token is not in GSDS format.
+            </summary>
+            <param name="token">GSDS token name of the form G.[ULI].[SDIO].Name.</param>
+            <param name="session">Prime Session Context Container.</param>
+            <returns>true if the token exists.</returns>
+            <exception cref="T:System.ArgumentException">Thrown when the token is in the wrong format.</exception>
+        </member>
+        <member name="M:SPEX.Gsds.IsTokenFormat(System.String)">
+            <summary>
+            Checks if a given string is in GSDS format (G.[ULI].[SDIO].Name) and returns
+            true if it is.
+            </summary>
+            <param name="token">GSDS token name.</param>
+            <returns>true if the token is in G.[ULI].[SDIO].Name format.</returns>
+        </member>
+        <member name="M:SPEX.Gsds.IsTokenFormatAndExists(System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Checks if a given string is in GSDS format (G.[ULI].[SDIO].Name) and returns
+            true if it is and the token exists. Returns false if the format is wrong
+            or the token doesn't exist.
+            </summary>
+            <param name="token">GSDS token name of the form .</param>
+            <param name="session">Prime Session Context Container.</param>
+            <returns>true if the token exists.</returns>
+        </member>
+        <member name="M:SPEX.Gsds.WriteToken(System.String,System.Object,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Writes a gsds token with the given value.
+            </summary>
+            <param name="token">GSDS token name of the form G.[ULI].[SDI].Name.</param>
+            <param name="value">GSDS value to write.</param>
+            <param name="session">Prime Session Context Container.</param>
+            <exception cref="T:System.ArgumentException">Thrown when the token is in the wrong format.</exception>
+        </member>
+        <member name="M:SPEX.Gsds.ReadToken(System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Reads a gsds token and returns the value as a string.
+            </summary>
+            <param name="token">GSDS token name of the form G.[ULI].[SDIO].Name.</param>
+            <param name="session">Prime Session Context Container.</param>
+            <returns>string.</returns>
+            <exception cref="T:System.ArgumentException">Thrown when the token is in the wrong format.</exception>
+        </member>
+        <member name="T:SPEX.HdmtExpression">
+            <summary>
+            Defines the <see cref="T:SPEX.HdmtExpression" />.
+            </summary>
+        </member>
+        <member name="M:SPEX.HdmtExpression.#ctor(System.String,NCalc.EvaluateOptions)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEX.HdmtExpression"/> class.
+            </summary>
+            <param name="expression">String expression.</param>
+            <param name="options">EvaluateOptions options.</param>
+        </member>
+        <member name="M:SPEX.HdmtExpression.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEX.HdmtExpression"/> class.
+            </summary>
+            <param name="expression">String expression.</param>
+        </member>
+        <member name="M:SPEX.HdmtExpression.op_Implicit(System.String)~SPEX.HdmtExpression">
+            <summary>
+            Defines implicit operator for string to Expression conversion.
+            </summary>
+            <param name="o">string value.</param>
+        </member>
+        <member name="T:SPEX.RadixConversion">
+            <summary>
+            Defines the <see cref="T:SPEX.RadixConversion" />.
+            </summary>
+        </member>
+        <member name="M:SPEX.RadixConversion.BinaryToHex(System.String,System.Boolean)">
+            <summary>
+            String extension method. Convert the given binary string to a Hex string (no size restrictions).
+            </summary>
+            <param name="data">Binary string.</param>
+            <param name="lsbFirst">Bool value, set to true if the binary string is LSB first. (Default is true, which means MSB first).</param>
+            <returns>Hex string.</returns>
+            <exception cref="T:System.ArgumentNullException"> if the input data is null or empty.</exception>
+        </member>
+        <member name="M:SPEX.RadixConversion.BinaryToInteger(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            String extension method. Convert the given binary string to decimal (32 bit integer).
+            </summary>
+            <param name="data">Binary string.</param>
+            <param name="lsbFirst">Bool value, set to true if the binary string is LSB first. (Default is true, which means MSB first).</param>
+            <param name="twosComp">Bool value, if true the binary is treated as a 2s compliment encoding.</param>
+            <returns>int32 value.</returns>
+        </member>
+        <member name="M:SPEX.RadixConversion.TwosComplementToInteger(System.String)">
+            <summary>
+            String extension method. Convert the given binary string (in 2s Complement encoding) to decimal (32 bit integer).
+            </summary>
+            <param name="data">Binary string.</param>
+            <returns>int32 value.</returns>
+        </member>
+        <member name="M:SPEX.RadixConversion.IntegerToBinary(System.String,System.Int32)">
+            <summary>
+            String extension method. Converts the positive integer value (stored in a string) into a binary value (stored in a string).
+            </summary>
+            <param name="data">Integer value in a string.</param>
+            <param name="size">Optional size to pad the result to.</param>
+            <returns>binary value in a string.</returns>
+        </member>
+        <member name="M:SPEX.RadixConversion.IntegerToBinary(System.Int32,System.Int32)">
+            <summary>
+            Int extension method. Converts the positive integer value into a binary value (stored in a string).
+            </summary>
+            <param name="data">Integer value.</param>
+            <param name="size">Optional size to pad the result to.</param>
+            <returns>binary value in a string.</returns>
+        </member>
+        <member name="M:SPEX.RadixConversion.HexToBinary(System.Char,System.Int32)">
+            <summary>
+            Char extension method. Converts the Hexadecimal character into a binary value.
+            </summary>
+            <param name="data">Hex value in a string.</param>
+            <param name="size">Optional size to pad the result to.</param>
+            <returns>binary value in a string.</returns>
+        </member>
+        <member name="M:SPEX.RadixConversion.HexToBinary(System.String,System.Int32)">
+            <summary>
+            String extension method. Converts the Hexadecimal value into a binary value.
+            </summary>
+            <param name="data">Hex value in a string.</param>
+            <param name="size">Optional size to pad the result to.</param>
+            <returns>binary value in a string.</returns>
+        </member>
+        <member name="T:SPEX.SpecSet">
+            <summary>
+            Defines the <see cref="T:SPEX.SpecSet" />.
+            </summary>
+        </member>
+        <member name="M:SPEX.SpecSet.ReadToken(System.String)">
+            <summary>
+            Checks if a token exists, returns true if it does. Throws an exception
+            if the token is not in SpecSet format.
+            </summary>
+            <param name="token">SpecSet token name of the form S.[TL].Name.</param>
+            <returns>SpecSet string value.</returns>
+        </member>
+        <member name="T:SPEX.StringExtensions">
+            <summary>
+            Defines the <see cref="T:SPEX.StringExtensions" />.
+            </summary>
+        </member>
+        <member name="M:SPEX.StringExtensions.Reverse(System.String)">
+            <summary>
+            Simply reverses a string. This is the fastest way I could find to do it.
+            </summary>
+            <param name="data">String to reverse.</param>
+            <returns>Reversed String.</returns>
+            <exception cref="T:System.ArgumentNullException"> if the string is null.</exception>
+        </member>
+        <member name="M:SPEX.StringExtensions.ResizeBinary(System.String,System.Int32)">
+            <summary>
+            Resizes the binary number. It will either pad (to the left) with 0s, or cut (from the left) extra bits.)
+            </summary>
+            <param name="data">Binary data.</param>
+            <param name="size">Expected size (0 means return as is).</param>
+            <returns>A resized binary string.</returns>
+        </member>
+        <member name="M:SPEX.StringExtensions.RangeToList(System.String)">
+            <summary>
+            Function to convert a string range into a list of integers.
+            Example ranges: "3,6-8" becomes { 3, 6, 7, 8 }.
+            </summary>
+            <param name="range">Range to convert.</param>
+            <returns>List of indexes.</returns>
+        </member>
+        <member name="M:SPEX.StringExtensions.ExpandRangedString(System.String)">
+            <summary>
+            Expands ranged/compressed string.
+            </summary>
+            <param name="input">Input string.</param>
+            <returns>Result.</returns>
+        </member>
+        <member name="M:SPEX.StringExtensions.ToDouble(System.String,System.Boolean)">
+            <summary>
+            Converts string with or without units to double value.
+            Able to handle units multipliers and scientific notation.
+            </summary>
+            <param name="value">string value.</param>
+            <param name="useSharedStorage">Evaluates value from SharedStorage.</param>
+            <returns>double value.</returns>
+        </member>
+        <member name="M:SPEX.StringExtensions.EvaluateToken(System.String)">
+            <summary>
+            Evaluates the token as a string gsds or uservar or literal.
+            </summary>
+            <param name="token">Token.</param>
+            <returns>Token value as a string.</returns>
+        </member>
+        <member name="M:SPEX.StringExtensions.EvaluateExpression(System.String)">
+            <summary>
+            Evaluates a string expression to a double value.
+            </summary>
+            <param name="value">Expression. Using $ as token delimiter.</param>
+            <returns>Converted double value.</returns>
+        </member>
+        <member name="M:SPEX.StringExtensions.ToInt(System.String)">
+            <summary>
+            Converts string to int32.
+            </summary>
+            <param name="value">string value.</param>
+            <returns>integer result.</returns>
+        </member>
+        <member name="M:SPEX.StringExtensions.GetPatSymbolString(System.String,System.Int32)">
+            <summary>
+            Gets string data into PatSymbol. Able to process binary, integer and hex representation.
+            </summary>
+            <param name="data">data string.</param>
+            <param name="expectedSize">data size.</param>
+            <returns>Array of PatternSymbol.</returns>
+        </member>
+        <member name="T:SPEX.TestProgramServiceExtensions">
+            <summary>
+            Defines the <see cref="T:SPEX.TestProgramServiceExtensions" />.
+            </summary>
+        </member>
+        <member name="M:SPEX.TestProgramServiceExtensions.GetCurrentDefaultTiming(Prime.TestProgramService.ITestProgramService)">
+            <summary>
+            Returns current instance timings.
+            </summary>
+            <param name="service">Service interface.</param>
+            <returns>Pattern list name.</returns>
+        </member>
+        <member name="M:SPEX.TestProgramServiceExtensions.GetCurrentDefaultLevel(Prime.TestProgramService.ITestProgramService)">
+            <summary>
+            Returns current instance levels.
+            </summary>
+            <param name="service">Service interface.</param>
+            <returns>Pattern list name.</returns>
+        </member>
+        <member name="M:SPEX.TestProgramServiceExtensions.GetCurrentFlowNumber(Prime.TestProgramService.ITestProgramService)">
+            <summary>
+            Returns current instance flow number.
+            </summary>
+            <param name="service">Service interface.</param>
+            <returns>Flow number.</returns>
+        </member>
+        <member name="M:SPEX.TestProgramServiceExtensions.GetCurrentLogLevel(Prime.TestProgramService.ITestProgramService)">
+            <summary>
+            Gets the value of the LogLevel parameter for a Callback/UserFunction.
+            Will be "DISABLED" if called from Evergreen code.
+            </summary>
+            <param name="service">Service interface.</param>
+            <returns>Value of LogLevel, DISABLED, TEST_METHOD, or PRIME_DEBUG.</returns>
+        </member>
+        <member name="T:SPEX.UserVar">
+            <summary>
+            Defines the <see cref="T:SPEX.UserVar" />.
+            </summary>
+        </member>
+        <member name="T:SPEX.UserVar.ValidTypes">
+            <summary>
+            Defines the valid Hdmt UserVariable types.
+            </summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.BOOLEAN">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.DOUBLE">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.INTEGER">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.STRING">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.ARRAYBOOLEAN">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.ARRAYDOUBLE">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.ARRAYINTEGER">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="F:SPEX.UserVar.ValidTypes.ARRAYSTRING">
+            <summary>Boolean Type.</summary>
+        </member>
+        <member name="M:SPEX.UserVar.Exists(System.String)">
+            <summary>
+            Returns true if the given UserVar exists, false otherwise.
+            </summary>
+            <param name="uservar">Hdmt UserVariable name of form collection.variable .</param>
+            <returns>bool.</returns>
+        </member>
+        <member name="M:SPEX.UserVar.Write(System.String,SPEX.UserVar.ValidTypes,System.Object)">
+            <summary>
+            Writes a uservar of the given type.
+            </summary>
+            <param name="uservar">Hdmt UserVariable of the form collection.variable .</param>
+            <param name="type">Type of the Hdmt UserVariable.</param>
+            <param name="value">String value to write. It will be converted to the correct type, ARRAY types should be a comma-separated string.</param>
+        </member>
+        <member name="M:SPEX.UserVar.Read(System.String,SPEX.UserVar.ValidTypes)">
+            <summary>
+            Reads the value of the given Hdmt UserVariable.
+            </summary>
+            <param name="uservar">Hdmt UserVariable of the form collection.variable .</param>
+            <param name="type">Type of the Hdmt UserVariable.</param>
+            <returns>Value as a string. ARRAY types will be a comma-separated string.</returns>
+        </member>
+        <member name="M:SPEX.UserVar.ReadAndGetType(System.String,SPEX.UserVar.ValidTypes@)">
+            <summary>
+            Reads the value of the given Hdmt UserVariable without knowing the type.
+            The parameter "type" will be updated with the actual type that was read.
+            </summary>
+            <param name="uservar">Hdmt UserVariable of the form collection.variable .</param>
+            <param name="type">(output) Type of the Hdmt UserVariable.</param>
+            <returns>Value as a string. ARRAY types will be a comma-separated string.</returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,34 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName": "TDIODE_SORT_TDIODEDELTA_CALC",
+			"TestConfig": [
+
+				//Store TDAU Reading
+				[ "TDAU_SA",	"Double", "SharedStorage", "DUT.SOT_SA",	"SET", "UserVar", "PTH_DIODE::PTH_DIODE.SOT_SA_START",	"TDAU_SA1",				"2" ],
+				[ "TDAU_SA1", "Double", "SharedStorage", "DUT.SOT_SA1", "SET", "UserVar", "PTH_DIODE::PTH_DIODE.SOT_SA1_START", "TDAU_SA2",				"2" ],
+				[ "TDAU_SA2", "Double", "SharedStorage", "DUT.SOT_SA2", "SET", "UserVar", "PTH_DIODE::PTH_DIODE.SOT_SA2_START", "PRINT_TDAU_SA",	"2" ],
+
+				//Print TDAU Reading 
+				[ "PRINT_TDAU_SA",	"String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TDAU_SA --body_type strgval --body_data G.U.D.SOT_SA')",		"PRINT_TDAU_SA1",							"2" ],
+				[ "PRINT_TDAU_SA1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TDAU_SA1 --body_type strgval --body_data G.U.D.SOT_SA1')", "PRINT_TDAU_SA2",							"2" ],
+				[ "PRINT_TDAU_SA2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TDAU_SA2 --body_type strgval --body_data G.U.D.SOT_SA2')", "TDAU_DELTA1_Top_LeftBottom", "2" ],
+
+				//Calculate TDAU Delta
+				[ "TDAU_DELTA1_Top_LeftBottom",		"Double", "SharedStorage", "DUT.STORE_DELTA1", "SET", "EXPRESSION", "Abs([G.U.D.SOT_SA] - [G.U.D.SOT_SA1])",		"TDAU_DELTA2_Top_RightBottom",			"2" ],
+				[ "TDAU_DELTA2_Top_RightBottom",	"Double", "SharedStorage", "DUT.STORE_DELTA2", "SET", "EXPRESSION", "Abs([G.U.D.SOT_SA] - [G.U.D.SOT_SA2])",		"TDAU_DELTA3_Left_Right",						"2" ],
+				[ "TDAU_DELTA3_Left_Right",				"Double", "SharedStorage", "DUT.STORE_DELTA3", "SET", "EXPRESSION", "Abs([G.U.D.SOT_SA1] - [G.U.D.SOT_SA2])",	"PRINT_TDAU_DELTA1_Top_LeftBottom", "2" ],
+
+				//Print TDAU Delta 
+				[ "PRINT_TDAU_DELTA1_Top_LeftBottom",		"String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TDAU_DELTA1_Top_LeftBottom --body_type strgval --body_data G.U.D.STORE_DELTA1')",	"PRINT_TDAU_DELTA2_Top_RightBottom",	"2" ],
+				[ "PRINT_TDAU_DELTA2_Top_RightBottom",	"String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TDAU_DELTA2_Top_RightBottom --body_type strgval --body_data G.U.D.STORE_DELTA2')", "PRINT_TDAU_DELTA3_Left_Right",				"2" ],
+				[ "PRINT_TDAU_DELTA3_Left_Right",				"String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TDAU_DELTA3_Left_Right --body_type strgval --body_data G.U.D.STORE_DELTA3')",			"CHECK_LIM_DELTA1_Top_LeftBottom",		"2" ],
+
+				//Apply kill limit
+				[ "CHECK_LIM_DELTA1_Top_LeftBottom",	"Double", "SharedStorage", "DUT.STORE_DELTA1", ">", "Literal", "2.8", "0", "CHECK_LIM_DELTA2_Top_RightBottom" ],
+				[ "CHECK_LIM_DELTA2_Top_RightBottom", "Double", "SharedStorage", "DUT.STORE_DELTA2", ">", "Literal", "2.8", "0", "CHECK_LIM_DELTA3_Left_Right" ],
+				[ "CHECK_LIM_DELTA3_Left_Right",			"Double", "SharedStorage", "DUT.STORE_DELTA3", ">", "Literal", "2.8", "0", "1" ]
+			]
+		}
+	]
+}

@@ -1,0 +1,5486 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan DRT_RESET;
+
+Import "DRT_RESET.usrv";
+Import "DRT_RESET_Timings.tcg";
+
+# Test Counter Definition
+
+Counters
+{
+	n19000000_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_0,
+	n19000001_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_2,
+	n19000002_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_3,
+	n19000003_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_4,
+	n19000004_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_5,
+	n19000005_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_0,
+	n19000006_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_2,
+	n19000007_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_3,
+	n19000008_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_4,
+	n19000009_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_5,
+	n19000010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_0,
+	n19000011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_2,
+	n19000012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_3,
+	n19000013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_4,
+	n19000014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_5,
+	n19000015_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_0,
+	n19000016_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_2,
+	n19000017_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_3,
+	n19000018_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_4,
+	n19000019_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_5,
+	n19000020_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_0,
+	n19000022_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_2,
+	n19000023_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_3,
+	n19000024_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_4,
+	n19000025_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_5,
+	n19100000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_0,
+	n19100001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_2,
+	n19100002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_3,
+	n19100003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_4,
+	n19100004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_5,
+	n19100005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_0,
+	n19100006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_2,
+	n19100007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_3,
+	n19100008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_4,
+	n19100009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_5,
+	n19110000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_0,
+	n19110001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_2,
+	n19110002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_3,
+	n19110003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_4,
+	n19110004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_5,
+	n19110005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_0,
+	n19110006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_2,
+	n19110008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_4,
+	n19110009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_5,
+	n19110010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_3,
+	n19200000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_0,
+	n19200001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_2,
+	n19200002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_3,
+	n19200003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_4,
+	n19200004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_5,
+	n19200005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_0,
+	n19200006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_2,
+	n19200007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_3,
+	n19200008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_4,
+	n19200009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_5,
+	n19210000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_0,
+	n19210001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_2,
+	n19210002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_3,
+	n19210005_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_4,
+	n19210006_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_5,
+	n19210007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_0,
+	n19210008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_2,
+	n19210009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_3,
+	n19210010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_4,
+	n19210011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_5,
+	n19300000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_0,
+	n19300001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_2,
+	n19300002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_3,
+	n19300003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_4,
+	n19300004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_5,
+	n19300010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_0,
+	n19300011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_2,
+	n19300012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_3,
+	n19300013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_4,
+	n19300014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_5,
+	n19310000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_0,
+	n19310001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_2,
+	n19310002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_3,
+	n19310003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_4,
+	n19310004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_5,
+	n19310010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_0,
+	n19310011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_2,
+	n19310012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_3,
+	n19310013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_4,
+	n19310014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_5,
+	n19400000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_0,
+	n19400001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_2,
+	n19400002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_3,
+	n19400003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_4,
+	n19400004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_5,
+	n19400010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_0,
+	n19400011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_2,
+	n19400012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_3,
+	n19400013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_4,
+	n19400015_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_5,
+	n19410000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_0,
+	n19410001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_2,
+	n19410002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_3,
+	n19410003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_4,
+	n19410004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_5,
+	n19410005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_0,
+	n19410006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_2,
+	n19410007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_3,
+	n19410008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_4,
+	n19410009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_5,
+	n19500000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_0,
+	n19500001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_2,
+	n19500002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_3,
+	n19500003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_4,
+	n19500004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_5,
+	n19500005_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A_0,
+	n19500006_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2_0,
+	n19500007_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE_0,
+	n19500008_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT_0,
+	n19500009_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA_0,
+	n19500028_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_0,
+	n19500029_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_2,
+	n19500030_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_3,
+	n19500031_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_4,
+	n19500032_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_5,
+	n19500033_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT_0,
+	n19500034_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST_0,
+	n19500035_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN_0,
+	n19600000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_0,
+	n19600001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_2,
+	n19600002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_3,
+	n19600003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_4,
+	n19600004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_5,
+	n19600005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_0,
+	n19600006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_2,
+	n19600010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_3,
+	n19600011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_4,
+	n19600012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_5,
+	n19600013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_3,
+	n19600014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_4,
+	n19600015_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_0,
+	n19600016_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_2,
+	n19600017_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_3,
+	n19600018_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_4,
+	n19600019_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_5,
+	n19600025_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_0,
+	n19600026_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_2,
+	n19600029_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_5,
+	n19610000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_0,
+	n19610001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_2,
+	n19610002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_3,
+	n19610003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_4,
+	n19610004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_5,
+	n19610005_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_0,
+	n19610006_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_2,
+	n19610007_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_3,
+	n19610008_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_4,
+	n19610009_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_5,
+	n19610010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_0,
+	n19610011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_2,
+	n19610012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_3,
+	n19610013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_4,
+	n19610014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_5,
+	n19610015_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_0,
+	n19610016_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_2,
+	n19610017_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_3,
+	n19610018_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_4,
+	n19610019_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_5,
+	n19610025_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_0,
+	n19610026_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_2,
+	n19610027_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_3,
+	n19610028_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_4,
+	n19610029_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_5,
+	n19610030_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_0,
+	n19610031_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_2,
+	n19610032_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_3,
+	n19610033_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_4,
+	n19610034_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_5,
+	n19700006_fail_RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG_0,
+	n19900003_fail_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_0,
+	n26190000_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_0,
+	n26190002_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_2,
+	n26190003_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_3,
+	n26190004_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_4,
+	n26190005_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_5,
+	n26190020_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_0,
+	n26190022_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_2,
+	n26190023_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_3,
+	n26190024_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_4,
+	n26190025_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_5,
+	n35000000_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB_0,
+	n35000001_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_0,
+	n35000005_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_2,
+	n35000006_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_3,
+	n35000007_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_4,
+	n35000009_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_5,
+	n35000010_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV_0,
+	n35000011_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB_0,
+	n35000012_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA_0,
+	n35000014_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_0,
+	n35000015_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_2,
+	n35000016_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_3,
+	n35000017_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_4,
+	n35000018_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_5,
+	n35010000_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_0,
+	n35010001_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_2,
+	n35010002_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_3,
+	n35010003_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_4,
+	n35010004_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_5,
+	n35010015_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_0,
+	n35010016_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_2,
+	n35010017_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_3,
+	n35010018_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_4,
+	n35010019_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_5,
+	n35020000_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_0,
+	n35020001_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_2,
+	n35020002_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_3,
+	n35020003_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_4,
+	n35020004_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_5,
+	n35020015_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_0,
+	n35020016_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_2,
+	n35020017_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_3,
+	n35020018_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_4,
+	n35020019_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_5,
+	n35100013_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_4,
+	n35110000_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_0,
+	n35110001_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_2,
+	n35110002_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_3,
+	n35110003_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_4,
+	n35110004_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_5,
+	n35900000_fail_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_0,
+	n52010000_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_0,
+	n52010002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_2,
+	n52010003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_3,
+	n52010004_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_4,
+	n52010005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_5,
+	n52020001_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_0,
+	n52020002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_2,
+	n52020003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_3,
+	n52020004_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_4,
+	n52020005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_5,
+	n52030000_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_0,
+	n52030002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_2,
+	n52030003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_3,
+	n52030005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_5,
+	n52040000_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_0,
+	n52040002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_2,
+	n52040003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_3,
+	n52040004_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_4,
+	n52040005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_5,
+	n52050000_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_0,
+	n52050002_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_2,
+	n52050003_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_3,
+	n52050004_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_4,
+	n52050005_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_5,
+	n52060000_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_0,
+	n52060002_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_2,
+	n52060003_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_3,
+	n52060004_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_4,
+	n52060005_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_5,
+	n52070000_fail_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_0,
+	n52080000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100_0,
+	n52090000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200_0,
+	n52100000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100_0,
+	n52110000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200_0,
+	n52120000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100_0,
+	n52130000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200_0,
+	n52140000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_0,
+	n52140002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_2,
+	n52140003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_3,
+	n52140004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_4,
+	n52140005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_5,
+	n52150000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_0,
+	n52150002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_2,
+	n52150003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_3,
+	n52150004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_4,
+	n52150005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_5,
+	n52160000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_0,
+	n52160002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_2,
+	n52160003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_3,
+	n52160004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_4,
+	n52160005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_5,
+	n52170000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_0,
+	n52170002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_2,
+	n52170003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_3,
+	n52170004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_4,
+	n52170005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_5,
+	n52180000_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_0,
+	n52180002_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_2,
+	n52180003_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_3,
+	n52180004_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_4,
+	n52180005_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_5,
+	n52190000_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_0,
+	n52190002_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_2,
+	n52190003_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_3,
+	n52190004_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_4,
+	n52190005_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_5,
+	n90190000_fail_RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X_0,
+	n90350000_fail_TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X_0,
+	n90350095_fail_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_2,
+	n90350096_fail_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_0,
+	n90350097_fail_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_2,
+	n90350098_fail_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_0,
+	n90880000_fail_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_0,
+	n90880002_fail_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_2,
+	n90880008_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_0,
+	n90880014_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_2,
+	n90880015_fail_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_0,
+	n90880016_fail_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_2,
+	p19900004_pass_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_1,
+	p19900005_pass_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_2,
+	p35900001_pass_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_1,
+	p35900002_pass_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_2,
+	p52070001_pass_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_1,
+	p52070002_pass_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_2,
+	p99190000_pass_RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X_1,
+	p99350000_pass_TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X_1
+} # End of Test Counter Definition
+
+# 100 = clk speed on tm pins
+CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_ddb100";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	SetPointsPreInstance = "Mhtd:reset_gtpll:0.3001GHz"; # Input Module:Name:Setpoint_Names
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_ddb200";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	SetPointsPreInstance = "Mhtd:reset_gtpll:0.6001GHz"; # Input Module:Name:Setpoint_Names
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_ddb100";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_ddb200";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+}
+
+CSharpTest PrimeSampleRateTestMethod DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X
+{
+	SamplingRateValue = DRTVars.SampleRate_DFT; # x die is sampled on every y (below) wafer, 1 is 100%
+	SampleOption = "WAFER_SAMPLING";
+	WaferSampleRateValue = "1"; # every y wafer will be sampled
+	PrintItuffExitPort = "False";
+	LogLevel = "Enabled";
+	BypassPort = DRTVars.BYP_DFT;
+	# CAKE_EXCLUDE_BYPASSRULECHECK_2 - BMG needed
+}
+
+# DFT RESET_CHARACTERIZATION
+CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_gt_ddb100";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCGT_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_gt_ddb200";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "3e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCGT_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_de_ddb100";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_de_ddb200";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "3e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_ssn100";
+	TimingsTc = "DRT_RESET::sdr2_shmoo_timing_tm4clk_100_alt";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_ssn200";
+	TimingsTc = "DRT_RESET::sdr2_shmoo_timing_tm4clk_200_alt";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "3e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph1a_bootfsm_status_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_fuse_rw_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph1a_pll_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pcodeless_check_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pll_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_renderonly";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_full";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_pll";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_disp_tcclk";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+# TODO: MOVE BACK BEFORE PHY
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gmd_pcodeless_check";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2uscan_afm";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2mbist_phypll";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2uscan_phypll_disp";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest VminTC RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM
+{
+	BypassPort = 1;
+	EndVoltageLimits = "0.76";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_full";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCGT_HC";
+	StartVoltagesForRetry = "0.5";
+	VminResult = "RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM";
+	FeatureSwitchSettings = "print_result_for_all_searches";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM --tname_suf _VMIN)"; # supposedly prints instance name automatically (takes care of vmin_result)
+}
+
+CSharpTest VminTC RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM
+{
+	BypassPort = 1;
+	EndVoltageLimits = "0.74";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pll_list";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	StartVoltagesForRetry = "0.5";
+	VminResult = "RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM";
+	FeatureSwitchSettings = "print_result_for_all_searches";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM --tname_suf _VMIN)"; # supposedly prints instance name automatically (takes care of vmin_result)
+}
+
+CSharpTest VminTC RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM
+{
+	BypassPort = 1;
+	EndVoltageLimits = "0.76";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_full";
+	StartVoltages = "RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM";
+	StepSize = 0.02;
+	TestMode = "SingleVmin"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCGT_HC";
+	VminResult = "RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM";
+	FeatureSwitchSettings = "print_result_for_all_searches";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM --tname_suf _VMIN)"; # supposedly prints instance name automatically (takes care of vmin_result)
+	# StartVoltagesForRetry = "0.7";
+}
+
+CSharpTest VminTC RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM
+{
+	BypassPort = 1;
+	EndVoltageLimits = "0.76";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pll_list";
+	StartVoltages = "RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM";
+	StepSize = 0.02;
+	TestMode = "SingleVmin"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	VminResult = "RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM";
+	FeatureSwitchSettings = "print_result_for_all_searches";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM --tname_suf _VMIN)"; # supposedly prints instance name automatically (takes care of vmin_result)
+	# StartVoltagesForRetry = "0.7";
+}
+
+CSharpTest PrimePatConfigTestMethod RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/DRT_RESET/InputFiles/BMG_PatConfig_Dummy.json"; # TODO: put in actual config file (json)
+	SetPoint = "SetPoint1"; # USER TODO: define value
+	BypassPort = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/DRT_RESET/InputFiles/BMG_PatConfig_Dummy.json"; # TOOD: put in actual config file (json)
+	SetPoint = "SetPoint2"; # USER TODO: define value
+	BypassPort = 1;
+}
+
+CSharpTest PrimeApplyTestConditionTestMethod RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X
+{
+	BypassPort = 1;
+	TestConditionName = "BASE::pwrdn_lvl_cat0";
+	TestConditionCategory = "LEVELS_SETUP";
+}
+
+CSharpTest PrimeSampleRateTestMethod RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X
+{
+	SamplingRateValue = DRTVars.SampleRate_RESET; # USER TODO: define value , #x die is sampled on every y (below) wafer, 1 is 100%
+	SampleOption = "WAFER_SAMPLING"; # no option to put in TRAY_SAMPLING
+	WaferSampleRateValue = "1"; # every y wafer will be sampled
+	PrintItuffExitPort = "False";
+	LogLevel = "Enabled";
+	BypassPort = DRTVars.BYP_RESET;
+	# CAKE_EXCLUDE_BYPASSRULECHECK_2 - BMG needed
+}
+
+# RESET_CHARACTERIZATION SEGMENT
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_ph1a_pll_list";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pll_list";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_de_pll";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_gt_full";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCGT_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_gmd_pcodeless_check";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_gmd_pcodeless_check";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCGT_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_ph2mbist_phypll";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN
+{
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_reset_ph2uscan_phypll_disp";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper_prog"; # TODO: will need to be updated
+	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.45:0.05:13";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest DDGFunctionalTC TAP_CL_FUNC_K_BEGIN_X_X_NOM_X
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_cltap_check_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PrintPreviousLabel = "ENABLED";
+}
+
+CSharpTest DDGFunctionalTC TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_a0debugstrap_check";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PrintPreviousLabel = "ENABLED";
+}
+
+CSharpTest DDGFunctionalTC TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_tap_unlock_check";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PrintPreviousLabel = "ENABLED";
+}
+
+CSharpTest DDGFunctionalTC TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_cltap_check_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PrintPreviousLabel = "ENABLED";
+}
+
+CSharpTest DDGFunctionalTC TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_a0debugstrap_check";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PrintPreviousLabel = "ENABLED";
+}
+
+CSharpTest DDGFunctionalTC TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_tap_unlock_check";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PrintPreviousLabel = "ENABLED";
+}
+
+CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_cltap_check_list";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper";
+	XAxisRange = "6e-9:1e-9:9"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.6:0.05:10";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_cltap_check_list";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper";
+	XAxisRange = "6e-9:1e-9:9"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "ttap_in_drv_co";
+	YAxisRange = "0:0.1:12"; # Start: Resolution: NumberOfPoints
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "TimingTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_cltap_check_list";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "psbper";
+	XAxisRange = "6e-9:1e-9:9"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "ttap_out_stb_co";
+	YAxisRange = "0:0.1:20";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "TimingTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
+	Patlist = "drv_cltap_check_list";
+	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	XAxisParam = "ttap_in_drv_co";
+	XAxisRange = "0:0.1:20"; # Start: Resolution: NumberOfPoints
+	YAxisParam = "ttap_out_stb_co";
+	YAxisRange = "0:0.1:20";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParamType = "TimingTestCondition";
+}
+
+# TODO: enable after validating all shmoos work
+CSharpTest PrimeSampleRateTestMethod TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X
+{
+	SamplingRateValue = DRTVars.SampleRate_TAP; # USER TODO: define value , #x die is sampled on every y (below) wafer, 1 is 100%
+	SampleOption = "WAFER_SAMPLING";
+	WaferSampleRateValue = "1"; # every x wafer will be sampled
+	PrintItuffExitPort = "False";
+	LogLevel = "Enabled";
+	BypassPort = DRTVars.BYP_TAP;
+	# CAKE_EXCLUDE_BYPASSRULECHECK_2 - BMG needed
+}
+
+# tells TOS - next time we see a levels block, reapply the powerup test sequence
+CSharpTest PVApplyLevels CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP
+{
+	BypassPort = 1;
+	LevelTc = "BASE::dps_setup_basic_allps";
+	EnableFlushSmartTc = "POWER_ON_AND_SETUP";
+}
+
+CSharpTest DDGFunctionalTC RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_lowv";
+	Patlist = "drv_tap_unlock_check";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP
+{
+	LevelsTc = "BASE::bf_siup_lvl_siup_lowv";
+	Patlist = "drv_reset_ph1a_pll_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_fuse_rw_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph1a_bootfsm_status_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph1a_pll_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pcodeless_check_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pll_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_renderonly";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_full";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_pll";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_disp_tcclk";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+# TODO: MOVE BACK BEFORE PHY
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gmd_pcodeless_check";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2uscan_afm";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2mbist_phypll";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2uscan_phypll_disp";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+# 100 = clk speed on tm pins
+CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_ddb100";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	SetPointsPreInstance = "Mhtd:reset_gtpll:0.3001GHz"; # Input Module:Name:Setpoint_Names
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_gt_ddb200";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	SetPointsPreInstance = "Mhtd:reset_gtpll:0.6001GHz"; # Input Module:Name:Setpoint_Names
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_ddb100";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_de_ddb200";
+	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ssn100";
+	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_100_alt";
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ssn200";
+	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_200_alt";
+}
+
+CSharpTest PrimePatConfigTestMethod RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/DRT_RESET/InputFiles/DRV_PatConfigSetpoints.json";
+	SetPoint = "A0_debustrap_disable";
+}
+
+# tells TOS - next time we see a levels block, reapply the powerup test sequence
+CSharpTest PVApplyLevels CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP
+{
+	BypassPort = 1;
+	LevelTc = "BASE::dps_setup_basic_allps";
+	EnableFlushSmartTc = "POWER_ON_AND_SETUP";
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ssn100";
+	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_100_alt";
+}
+
+CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ssn200";
+	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_200_alt";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2uscan_afmpll";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pll_soc_afmpll_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2uscan_afmpll";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest PrimeApplyTestConditionTestMethod RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT
+{
+	BypassPort = 1;
+	TestConditionCategory = "LEVELS_POWER_DOWN";
+	TestConditionName = "pwrdn_lvl_cat0"; # USER TODO: define value
+}
+
+# SDS Tests ########################################################################################
+# IN FINAL FLOW
+CSharpTest PVApplyLevels RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP
+{
+	BypassPort = -1;
+	LevelTc = "BASE::dps_setup_basic_allps";
+	EnableFlushSmartTc = "POWER_ON_AND_SETUP";
+}
+
+CSharpTest DDGFunctionalTC RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "drv_reset_ph2_pll_soc_afmpll_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+Flow DRT_RESET_INIT
+{
+	FlowItem RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190001_fail_DRT_RESET_RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190001_fail_DRT_RESET_RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19700006_fail_RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG_0;
+			SetBin b19700006_fail_DRT_RESET_RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow DRT_RESET_START
+{
+	FlowItem CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190002_fail_DRT_RESET_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190000_fail_DRT_RESET_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90880000_fail_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_0;
+			SetBin b90880000_fail_DRT_RESET_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90880002_fail_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_2;
+			SetBin b90880002_fail_DRT_RESET_CTRL_X_UF_K_START_X_X_X_X_SMART_TC_SETUP_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190003_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190002_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35110000_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_0;
+			SetBin b35110000_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35110001_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_2;
+			SetBin b35110001_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35110002_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_3;
+			SetBin b35110002_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35110003_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_4;
+			SetBin b35110003_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35110004_fail_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_5;
+			SetBin b35110004_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_TAPUNLOCK_SIUP_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190004_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190003_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000000_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_0;
+			SetBin b19000000_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000001_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_2;
+			SetBin b19000001_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000002_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_3;
+			SetBin b19000002_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000003_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_4;
+			SetBin b19000003_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000004_fail_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_5;
+			SetBin b19000004_fail_DRT_RESET_RESET_X_FUNC_K_START_X_X_MIN_X_PH1A_SIUP_5;
+			Return 0;
+		}
+	}
+}
+
+Flow DFT_CHARACTERIZATION
+{
+	FlowItem DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520007_fail_DRT_RESET_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520007_fail_DRT_RESET_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52070000_fail_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_0;
+			##EDC## SetBin b52070000_fail_DRT_RESET_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p52070001_pass_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_1;
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p52070002_pass_DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100 DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520008_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520008_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52080000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100_0;
+			##EDC## SetBin b52080000_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100_0;
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200;
+		}
+	}
+	
+	FlowItem DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200 DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520009_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520009_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52090000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200_0;
+			##EDC## SetBin b52090000_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200_0;
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100;
+		}
+	}
+	
+	FlowItem DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100 DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520010_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520010_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52100000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100_0;
+			##EDC## SetBin b52100000_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100_0;
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200;
+		}
+	}
+	
+	FlowItem DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200 DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520011_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520011_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52110000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200_0;
+			##EDC## SetBin b52110000_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200_0;
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100;
+		}
+	}
+	
+	FlowItem DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100 DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520012_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520012_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52120000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100_0;
+			##EDC## SetBin b52120000_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100_0;
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200;
+		}
+	}
+	
+	FlowItem DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200 DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520013_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520013_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52130000_fail_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200_0;
+			##EDC## SetBin b52130000_fail_DRT_RESET_DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow DFT_KILL
+{
+	FlowItem DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200 DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520001_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520001_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52010000_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_0;
+			SetBin b52010000_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52010002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_2;
+			SetBin b52010002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52010003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_3;
+			SetBin b52010003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52010004_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_4;
+			SetBin b52010004_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52010005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_5;
+			SetBin b52010005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100 DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52020001_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_0;
+			SetBin b52020001_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52020002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_2;
+			SetBin b52020002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52020003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_3;
+			SetBin b52020003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52020004_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_4;
+			SetBin b52020004_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52020005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_5;
+			SetBin b52020005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100 DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52030000_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_0;
+			SetBin b52030000_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52030002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_2;
+			SetBin b52030002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52030003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_3;
+			SetBin b52030003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35100013_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_4;
+			SetBin b35100013_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52030005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_5;
+			SetBin b52030005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200 DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520004_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520004_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52040000_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_0;
+			SetBin b52040000_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52040002_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_2;
+			SetBin b52040002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52040003_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_3;
+			SetBin b52040003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52040004_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_4;
+			SetBin b52040004_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52040005_fail_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_5;
+			SetBin b52040005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100 DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52050000_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_0;
+			SetBin b52050000_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52050002_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_2;
+			SetBin b52050002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52050003_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_3;
+			SetBin b52050003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52050004_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_4;
+			SetBin b52050004_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52050005_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_5;
+			SetBin b52050005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200 DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520006_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520006_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52060000_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_0;
+			SetBin b52060000_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52060002_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_2;
+			SetBin b52060002_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52060003_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_3;
+			SetBin b52060003_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52060004_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_4;
+			SetBin b52060004_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52060005_fail_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_5;
+			SetBin b52060005_fail_DRT_RESET_DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200_5;
+			Return 0;
+		}
+	}
+}
+
+Flow RESET_CHARACTERIZATION
+{
+	FlowItem RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190024_fail_DRT_RESET_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190023_fail_DRT_RESET_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19900003_fail_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_0;
+			##EDC## SetBin b19900003_fail_DRT_RESET_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p19900004_pass_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_1;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p19900005_pass_RESET_X_SAMPLE_E_BEGIN_X_X_X_X_X_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190101_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190100_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500005_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A_0;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2 RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190102_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190101_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500006_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2_0;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190103_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190102_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500007_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE_0;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190104_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190103_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500008_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT_0;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190105_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190104_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500009_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA_0;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190106_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190105_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500033_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT_0;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190107_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190106_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500034_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST_0;
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN;
+		}
+	}
+	
+	FlowItem RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190108_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190107_fail_DRT_RESET_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500035_fail_RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow RESET_LI_KILL_NOM
+{
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190038_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190037_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000005_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_0;
+			SetBin b19000005_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000006_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_2;
+			SetBin b19000006_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000007_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_3;
+			SetBin b19000007_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000008_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_4;
+			SetBin b19000008_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000009_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_5;
+			SetBin b19000009_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_FUSERW_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190039_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190038_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_0;
+			SetBin b19100000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_2;
+			SetBin b19100001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_3;
+			SetBin b19100002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_4;
+			SetBin b19100003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_5;
+			SetBin b19100004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_BOOTFSM_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190040_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190039_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_0;
+			SetBin b19110000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_2;
+			SetBin b19110001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_3;
+			SetBin b19110002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_4;
+			SetBin b19110003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_5;
+			SetBin b19110004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH1A_PLL_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190041_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190040_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_0;
+			SetBin b19200000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_2;
+			SetBin b19200001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_3;
+			SetBin b19200002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_4;
+			SetBin b19200003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_5;
+			SetBin b19200004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190042_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190041_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_0;
+			SetBin b19210000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_2;
+			SetBin b19210001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_3;
+			SetBin b19210002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210005_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_4;
+			SetBin b19210005_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210006_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_5;
+			SetBin b19210006_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190043_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190042_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_0;
+			SetBin b19300000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_2;
+			SetBin b19300001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_3;
+			SetBin b19300002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_4;
+			SetBin b19300003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_5;
+			SetBin b19300004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_RENDERONLY_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190044_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190043_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_0;
+			SetBin b19310000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_2;
+			SetBin b19310001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_3;
+			SetBin b19310002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_4;
+			SetBin b19310003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_5;
+			SetBin b19310004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_GT_FULL_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190045_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190044_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_0;
+			SetBin b19400000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_2;
+			SetBin b19400001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_3;
+			SetBin b19400002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_4;
+			SetBin b19400003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_5;
+			SetBin b19400004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_PLL_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190046_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190045_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_0;
+			SetBin b19410000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_2;
+			SetBin b19410001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_3;
+			SetBin b19410002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_4;
+			SetBin b19410003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_5;
+			SetBin b19410004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_DE_DISP_TCCLK_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190047_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190046_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_0;
+			SetBin b19500000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_2;
+			SetBin b19500001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_3;
+			SetBin b19500002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_4;
+			SetBin b19500003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_5;
+			SetBin b19500004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_GMD_PCODELESS_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190048_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190047_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_0;
+			SetBin b19600000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_2;
+			SetBin b19600001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_3;
+			SetBin b19600002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_4;
+			SetBin b19600003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_5;
+			SetBin b19600004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCAN_AFM_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190049_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190048_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600015_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_0;
+			SetBin b19600015_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600016_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_2;
+			SetBin b19600016_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600017_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_3;
+			SetBin b19600017_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600018_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_4;
+			SetBin b19600018_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600019_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_5;
+			SetBin b19600019_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_MBIST_PHYPLL_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190050_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190049_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_0;
+			SetBin b19610000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_2;
+			SetBin b19610001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_3;
+			SetBin b19610002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_4;
+			SetBin b19610003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_5;
+			SetBin b19610004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190051_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190050_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610015_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_0;
+			SetBin b19610015_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610016_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_2;
+			SetBin b19610016_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610017_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_3;
+			SetBin b19610017_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610018_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_4;
+			SetBin b19610018_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610019_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_5;
+			SetBin b19610019_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190088_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190087_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610005_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_0;
+			SetBin b19610005_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_PHYPLL_DISP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610006_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_2;
+			SetBin b19610006_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610007_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_3;
+			SetBin b19610007_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610008_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_4;
+			SetBin b19610008_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610009_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_5;
+			SetBin b19610009_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_5;
+			Return 0;
+		}
+	}
+}
+
+Flow TAP_CHARACTERIZATION
+{
+	FlowItem TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190052_fail_DRT_RESET_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190051_fail_DRT_RESET_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35900000_fail_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_0;
+			##EDC## SetBin b35900000_fail_DRT_RESET_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p35900001_pass_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_1;
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p35900002_pass_TAP_X_SAMPLE_E_BEGIN_X_X_X_X_X_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190053_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190052_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000010_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV_0;
+			##EDC## SetBin b35000010_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV_0;
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB;
+		}
+	}
+	
+	FlowItem TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190054_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190053_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000011_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB_0;
+			##EDC## SetBin b35000011_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB_0;
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB;
+		}
+	}
+	
+	FlowItem TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190055_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190054_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000012_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA_0;
+			##EDC## SetBin b35000012_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA_0;
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV;
+		}
+	}
+	
+	FlowItem TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190056_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190055_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000000_fail_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB_0;
+			##EDC## SetBin b35000000_fail_DRT_RESET_TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow PAT_CONFIG
+{
+	FlowItem RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190057_fail_DRT_RESET_RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190056_fail_DRT_RESET_RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90190000_fail_RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X_0;
+			SetBin b90190000_fail_DRT_RESET_RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p99190000_pass_RESET_X_PATCONFIG_K_BEGIN_X_X_X_X_X_1;
+			GoTo TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X;
+		}
+	}
+	
+	FlowItem TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190058_fail_DRT_RESET_TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190057_fail_DRT_RESET_TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90350000_fail_TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X_0;
+			SetBin b90350000_fail_DRT_RESET_TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters DRT_RESET::p99350000_pass_TAP_X_PATCONFIG_K_BEGIN_X_X_X_X_X_1;
+			Return 1;
+		}
+	}
+}
+
+Flow TAP_KILL
+{
+	FlowItem TAP_CL_FUNC_K_BEGIN_X_X_NOM_X TAP_CL_FUNC_K_BEGIN_X_X_NOM_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190059_fail_DRT_RESET_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190058_fail_DRT_RESET_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000001_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_0;
+			SetBin b35000001_fail_DRT_RESET_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000005_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_2;
+			SetBin b35000005_fail_DRT_RESET_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000006_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_3;
+			SetBin b35000006_fail_DRT_RESET_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000007_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_4;
+			SetBin b35000007_fail_DRT_RESET_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000009_fail_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_5;
+			SetBin b35000009_fail_DRT_RESET_TAP_CL_FUNC_K_BEGIN_X_X_NOM_X_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190060_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190059_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010000_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_0;
+			SetBin b35010000_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010001_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_2;
+			SetBin b35010001_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010002_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_3;
+			SetBin b35010002_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010003_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_4;
+			SetBin b35010003_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010004_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_5;
+			SetBin b35010004_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_DEBUG_STRAP_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190061_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190060_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020000_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_0;
+			SetBin b35020000_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020001_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_2;
+			SetBin b35020001_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020002_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_3;
+			SetBin b35020002_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020003_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_4;
+			SetBin b35020003_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020004_fail_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_5;
+			SetBin b35020004_fail_DRT_RESET_TAP_FC_FUNC_K_BEGIN_X_X_NOM_X_TAPUNLOCK_5;
+			Return 0;
+		}
+	}
+}
+
+Flow DRT_RESET_BEGIN
+{
+	FlowItem CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190062_fail_DRT_RESET_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190061_fail_DRT_RESET_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90880008_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_0;
+			SetBin b90880008_fail_DRT_RESET_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PAT_CONFIG;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90880014_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_2;
+			SetBin b90880014_fail_DRT_RESET_CTRL_X_UF_K_BEGIN_X_X_X_X_SMART_TC_SETUP_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem PAT_CONFIG PAT_CONFIG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_CHARACTERIZATION;
+		}
+	}
+	
+	FlowItem TAP_KILL TAP_KILL
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_CHARACTERIZATION;
+		}
+	}
+	
+	FlowItem DFT_CHARACTERIZATION DFT_CHARACTERIZATION
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo DFT_KILL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_KILL;
+		}
+	}
+	
+	FlowItem DFT_KILL DFT_KILL
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem RESET_CHARACTERIZATION RESET_CHARACTERIZATION
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_LI_KILL_NOM;
+		}
+	}
+	
+	FlowItem RESET_LI_KILL_NOM RESET_LI_KILL_NOM
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_CHARACTERIZATION;
+		}
+	}
+	
+	# putting characterization before kill allows us to do data collection/analysis on bad die
+	FlowItem TAP_CHARACTERIZATION TAP_CHARACTERIZATION
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_KILL;
+		}
+	}
+}
+
+Flow TAP_KILL_FF
+{
+	FlowItem TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190063_fail_DRT_RESET_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190062_fail_DRT_RESET_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000014_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_0;
+			##EDC## SetBin b35000014_fail_DRT_RESET_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_0;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000015_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_2;
+			##EDC## SetBin b35000015_fail_DRT_RESET_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_2;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000016_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_3;
+			##EDC## SetBin b35000016_fail_DRT_RESET_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_3;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000017_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_4;
+			##EDC## SetBin b35000017_fail_DRT_RESET_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_4;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35000018_fail_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_5;
+			##EDC## SetBin b35000018_fail_DRT_RESET_TAP_CL_FUNC_E_FAILFLOW_X_X_NOM_X_FF_5;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF;
+		}
+	}
+	
+	FlowItem TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190064_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190063_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010015_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_0;
+			##EDC## SetBin b35010015_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_0;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010016_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_2;
+			##EDC## SetBin b35010016_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_2;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010017_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_3;
+			##EDC## SetBin b35010017_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_3;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010018_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_4;
+			##EDC## SetBin b35010018_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_4;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35010019_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_5;
+			##EDC## SetBin b35010019_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_DEBUG_STRAP_FF_5;
+			GoTo TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF;
+		}
+	}
+	
+	FlowItem TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190065_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190064_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020015_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_0;
+			##EDC## SetBin b35020015_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020016_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_2;
+			##EDC## SetBin b35020016_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020017_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_3;
+			##EDC## SetBin b35020017_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020018_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_4;
+			##EDC## SetBin b35020018_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n35020019_fail_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_5;
+			##EDC## SetBin b35020019_fail_DRT_RESET_TAP_FC_FUNC_E_FAILFLOW_X_X_NOM_X_TAPUNLOCK_FF_5;
+			Return 1;
+		}
+	}
+}
+
+Flow RESET_LI_KILL_NOM_FF
+{
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190066_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190065_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_0;
+			##EDC## SetBin b19000010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_2;
+			##EDC## SetBin b19000011_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_3;
+			##EDC## SetBin b19000012_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_4;
+			##EDC## SetBin b19000013_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_5;
+			##EDC## SetBin b19000014_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_FUSERW_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190067_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190066_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_0;
+			##EDC## SetBin b19100005_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_2;
+			##EDC## SetBin b19100006_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_3;
+			##EDC## SetBin b19100007_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_4;
+			##EDC## SetBin b19100008_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19100009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_5;
+			##EDC## SetBin b19100009_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_BOOTFSM_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190068_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190067_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_0;
+			##EDC## SetBin b19110005_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_2;
+			##EDC## SetBin b19110006_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# EDC# SetBin b19110007_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_3;
+			IncrementCounters DRT_RESET::n19110010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_3;
+			##EDC## SetBin b19110010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_4;
+			##EDC## SetBin b19110008_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19110009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_5;
+			##EDC## SetBin b19110009_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH1A_PLL_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190069_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190068_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_0;
+			##EDC## SetBin b19200005_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_2;
+			##EDC## SetBin b19200006_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_3;
+			##EDC## SetBin b19200007_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_4;
+			##EDC## SetBin b19200008_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19200009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_5;
+			##EDC## SetBin b19200009_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PCODELESS_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190070_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190069_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_0;
+			##EDC## SetBin b19210007_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_2;
+			##EDC## SetBin b19210008_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_3;
+			##EDC## SetBin b19210009_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_4;
+			##EDC## SetBin b19210010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19210011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_5;
+			##EDC## SetBin b19210011_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190071_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190070_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_0;
+			##EDC## SetBin b19300010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_2;
+			##EDC## SetBin b19300011_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_3;
+			##EDC## SetBin b19300012_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_4;
+			##EDC## SetBin b19300013_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19300014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_5;
+			##EDC## SetBin b19300014_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_RENDERONLY_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190072_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190071_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_0;
+			##EDC## SetBin b19310010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_2;
+			##EDC## SetBin b19310011_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_3;
+			##EDC## SetBin b19310012_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_4;
+			##EDC## SetBin b19310013_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19310014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_5;
+			##EDC## SetBin b19310014_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_GT_FULL_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190073_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190072_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_0;
+			##EDC## SetBin b19400010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_2;
+			##EDC## SetBin b19400011_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_3;
+			##EDC## SetBin b19400012_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_4;
+			##EDC## SetBin b19400013_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19400015_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_5;
+			##EDC## SetBin b19400015_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_PLL_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190074_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190073_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_0;
+			##EDC## SetBin b19410005_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_2;
+			##EDC## SetBin b19410006_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410007_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_3;
+			##EDC## SetBin b19410007_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410008_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_4;
+			##EDC## SetBin b19410008_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19410009_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_5;
+			##EDC## SetBin b19410009_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_DE_DISP_TCCLK_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190075_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190074_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500028_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_0;
+			##EDC## SetBin b19500028_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500029_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_2;
+			##EDC## SetBin b19500029_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500030_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_3;
+			##EDC## SetBin b19500030_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500031_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_4;
+			##EDC## SetBin b19500031_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19500032_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_5;
+			##EDC## SetBin b19500032_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_GMD_PCODELESS_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190076_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190075_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600005_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_0;
+			##EDC## SetBin b19600005_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600006_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_2;
+			##EDC## SetBin b19600006_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# EDC# SetBin b19600007_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_3;
+			IncrementCounters DRT_RESET::n19600010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_3;
+			##EDC## SetBin b19600010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# EDC# #EDC# SetBin b19600008_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_4;
+			IncrementCounters DRT_RESET::n19600011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_4;
+			##EDC## SetBin b19600011_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# EDC# #EDC# #EDC# SetBin b19600009_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_5;
+			IncrementCounters DRT_RESET::n19600012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_5;
+			##EDC## SetBin b19600012_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCAN_AFM_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190077_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190076_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600025_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_0;
+			##EDC## SetBin b19600025_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600026_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_2;
+			##EDC## SetBin b19600026_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# EDC# SetBin b19600027_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_3;
+			IncrementCounters DRT_RESET::n19600013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_3;
+			##EDC## SetBin b19600013_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# EDC# #EDC# SetBin b19600028_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_4;
+			IncrementCounters DRT_RESET::n19600014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_4;
+			##EDC## SetBin b19600014_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19600029_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_5;
+			##EDC## SetBin b19600029_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_MBIST_PHYPLL_FF_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190078_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190077_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610025_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_0;
+			##EDC## SetBin b19610025_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610026_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_2;
+			##EDC## SetBin b19610026_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610027_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_3;
+			##EDC## SetBin b19610027_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610028_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_4;
+			##EDC## SetBin b19610028_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610029_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_5;
+			##EDC## SetBin b19610029_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF_5;
+			Return 1;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190079_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190078_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610030_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_0;
+			##EDC## SetBin b19610030_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610031_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_2;
+			##EDC## SetBin b19610031_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610032_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_3;
+			##EDC## SetBin b19610032_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610033_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_4;
+			##EDC## SetBin b19610033_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610034_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_5;
+			##EDC## SetBin b19610034_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_AFMPLL_FF_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190094_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190093_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610010_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_0;
+			##EDC## SetBin b19610010_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_0;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610011_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_2;
+			##EDC## SetBin b19610011_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_2;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610012_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_3;
+			##EDC## SetBin b19610012_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_3;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610013_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_4;
+			##EDC## SetBin b19610013_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_4;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19610014_fail_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_5;
+			##EDC## SetBin b19610014_fail_DRT_RESET_RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_PLL_SOC_AFMPLL_5;
+			GoTo RESET_FC_FUNC_E_FAILFLOW_X_X_NOM_X_PH2_USCN_PHYPLL_DISP_FF;
+		}
+	}
+}
+
+Flow DFT_KILL_FF
+{
+	FlowItem DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520014_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520014_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52140000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_0;
+			##EDC## SetBin b52140000_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_0;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52140002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_2;
+			##EDC## SetBin b52140002_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_2;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52140003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_3;
+			##EDC## SetBin b52140003_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_3;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52140004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_4;
+			##EDC## SetBin b52140004_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_4;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52140005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_5;
+			##EDC## SetBin b52140005_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF_5;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520015_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520015_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52150000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_0;
+			##EDC## SetBin b52150000_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_0;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52150002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_2;
+			##EDC## SetBin b52150002_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_2;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52150003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_3;
+			##EDC## SetBin b52150003_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_3;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52150004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_4;
+			##EDC## SetBin b52150004_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_4;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52150005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_5;
+			##EDC## SetBin b52150005_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF_5;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520016_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520016_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52160000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_0;
+			##EDC## SetBin b52160000_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_0;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52160002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_2;
+			##EDC## SetBin b52160002_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_2;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52160003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_3;
+			##EDC## SetBin b52160003_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_3;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52160004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_4;
+			##EDC## SetBin b52160004_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_4;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52160005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_5;
+			##EDC## SetBin b52160005_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF_5;
+			GoTo DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520017_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520017_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52170000_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_0;
+			##EDC## SetBin b52170000_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_0;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52170002_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_2;
+			##EDC## SetBin b52170002_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_2;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52170003_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_3;
+			##EDC## SetBin b52170003_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_3;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52170004_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_4;
+			##EDC## SetBin b52170004_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_4;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52170005_fail_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_5;
+			##EDC## SetBin b52170005_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF_5;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520018_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520018_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52180000_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_0;
+			##EDC## SetBin b52180000_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_0;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52180002_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_2;
+			##EDC## SetBin b52180002_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_2;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52180003_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_3;
+			##EDC## SetBin b52180003_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_3;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52180004_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_4;
+			##EDC## SetBin b52180004_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_4;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52180005_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_5;
+			##EDC## SetBin b52180005_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF_5;
+			GoTo DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF;
+		}
+	}
+	
+	FlowItem DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99520019_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98520019_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52190000_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_0;
+			##EDC## SetBin b52190000_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52190002_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_2;
+			##EDC## SetBin b52190002_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52190003_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_3;
+			##EDC## SetBin b52190003_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52190004_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_4;
+			##EDC## SetBin b52190004_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n52190005_fail_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_5;
+			##EDC## SetBin b52190005_fail_DRT_RESET_DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF_5;
+			Return 1;
+		}
+	}
+}
+
+Flow DRT_RESET_FAILFLOW
+{
+	FlowItem RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190086_fail_DRT_RESET_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190085_fail_DRT_RESET_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# EDC# SetBin b90350096_fail_DRT_RESET_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_0;
+			IncrementCounters DRT_RESET::n90350096_fail_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_0;
+			GoTo TAP_KILL_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_KILL_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# EDC# SetBin b90350095_fail_DRT_RESET_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_2;
+			IncrementCounters DRT_RESET::n90350095_fail_RESET_X_UF_E_FAILFLOW_X_X_X_X_SMART_TC_SETUP_2;
+			GoTo TAP_KILL_FF;
+		}
+	}
+	
+	FlowItem RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190087_fail_DRT_RESET_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190086_fail_DRT_RESET_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# EDC# SetBin b90350098_fail_DRT_RESET_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_0;
+			IncrementCounters DRT_RESET::n90350098_fail_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_0;
+			GoTo TAP_KILL_FF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TAP_KILL_FF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# EDC# SetBin b90350097_fail_DRT_RESET_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_2;
+			IncrementCounters DRT_RESET::n90350097_fail_RESET_X_PWRDWN_E_FAILFLOW_X_X_X_X_FRONT_2;
+			GoTo TAP_KILL_FF;
+		}
+	}
+	
+	FlowItem TAP_KILL_FF TAP_KILL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_LI_KILL_NOM_FF;
+		}
+	}
+	
+	FlowItem RESET_LI_KILL_NOM_FF RESET_LI_KILL_NOM_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_KILL_FF;
+		}
+	}
+	
+	FlowItem DFT_KILL_FF DFT_KILL_FF @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0; # #it was already "1" at w02.5'25##
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow DRT_RESET_POSTHVQK
+{
+	FlowItem RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190089_fail_DRT_RESET_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190088_fail_DRT_RESET_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90880015_fail_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_0;
+			SetBin b90880015_fail_DRT_RESET_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_0;
+			GoTo RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n90880016_fail_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_2;
+			SetBin b90880016_fail_DRT_RESET_RESET_X_PWRDWN_K_POSTHVQK_X_X_X_X_2;
+			GoTo RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM;
+		}
+	}
+	
+	FlowItem RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190090_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190089_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190020_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_0;
+			SetBin b26190020_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190022_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_2;
+			SetBin b26190022_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190023_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_3;
+			SetBin b26190023_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190024_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_4;
+			SetBin b26190024_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190025_fail_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_5;
+			SetBin b26190025_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM_5;
+			Return 1;
+		}
+	}
+	
+	# BIN2619 !!!
+	FlowItem RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190091_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190090_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190000_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_0;
+			SetBin b26190000_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190002_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_2;
+			SetBin b26190002_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190003_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_3;
+			SetBin b26190003_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190004_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_4;
+			SetBin b26190004_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n26190005_fail_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_5;
+			SetBin b26190005_fail_DRT_RESET_RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM_5;
+			Return 1;
+		}
+	}
+}
+
+Flow DRT_RESET_PREHVQK
+{
+	FlowItem RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190092_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190091_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000015_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_0;
+			SetBin b19000015_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000016_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_2;
+			SetBin b19000016_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000017_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_3;
+			SetBin b19000017_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000018_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_4;
+			SetBin b19000018_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000019_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_5;
+			SetBin b19000019_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_5;
+			Return 1;
+		}
+	}
+	
+	FlowItem RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99190093_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98190092_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000020_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_0;
+			SetBin b19000020_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000022_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_2;
+			SetBin b19000022_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000023_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_3;
+			SetBin b19000023_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000024_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_4;
+			SetBin b19000024_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters DRT_RESET::n19000025_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_5;
+			SetBin b19000025_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_5;
+			Return 1;
+		}
+	}
+}
+# Flow DRT_RESET_DEDC
+# {
+# FlowItem RESET_FC_DEDC_E_DEDC_X_SA_X_X_BCLK_VS_TDOSTRB RESET_FC_DEDC_E_DEDC_X_SA_X_X_BCLK_VS_TDOSTRB
+# {
+# Result -2
+# {
+# Property PassFail = "Fail";
+# SetBin b99010001_fail_FAIL_DPS_ALARM;
+# Return -2;
+# }
+# Result -1
+# {
+# Property PassFail = "Fail";
+# SetBin b98010001_fail_FAIL_SYSTEM_SOFTWARE;
+# Return -1;
+# }
+# Result 0
+# {
+# Property PassFail = "Fail";
+# IncrementCounters DRT_RESET::n90930003_fail_RESET_FC_DEDC_E_DEDC_X_SA_X_X_BCLK_VS_TDOSTRB_0;
+# Return 1;
+# }
+# Result 1
+# {
+# Property PassFail = "Pass";
+# IncrementCounters DRT_RESET::p99930008_pass_RESET_FC_DEDC_E_DEDC_X_SA_X_X_BCLK_VS_TDOSTRB_1;
+# Return 1;
+# }
+# }
+# }

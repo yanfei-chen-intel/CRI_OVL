@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SPEXEDM</name>
+    </assembly>
+    <members>
+        <member name="T:SPEXEDM.SPEXEDM">
+            <summary>
+            This class is intended to overwrite the test method PrimeDcTestMethod.
+            </summary>
+        </member>
+        <member name="T:SPEXEDM.SPEXEDM.DFFEnable">
+            <summary>
+            Enables or Disables DFF.
+            </summary>
+        </member>
+        <member name="F:SPEXEDM.SPEXEDM.DFFEnable.Enabled">
+            <summary>
+            TestMethod selected to enable DFF.
+            </summary>
+        </member>
+        <member name="F:SPEXEDM.SPEXEDM.DFFEnable.Disabled">
+            <summary>
+            TestMethod selected to disable DFF.
+            </summary>
+        </member>
+        <member name="T:SPEXEDM.SPEXEDM.FlushSmartTc">
+            <summary>
+            Enables or Disables Flushing of SmartTC Levels category.
+            </summary>
+        </member>
+        <member name="F:SPEXEDM.SPEXEDM.FlushSmartTc.Enabled">
+            <summary>
+            TestMethod selects to flush SmartTC Levels Category.
+            </summary>
+        </member>
+        <member name="F:SPEXEDM.SPEXEDM.FlushSmartTc.Disabled">
+            <summary>
+            TestMethod selected to not flush SmartTC Levels Category.
+            </summary>
+        </member>
+        <member name="T:SPEXEDM.SPEXEDM.AlarmPortRedirectModes">
+            <summary>
+            Defines the different modes for the AlarmPortRedirect functionality.
+            </summary>
+        </member>
+        <member name="F:SPEXEDM.SPEXEDM.AlarmPortRedirectModes.DISABLED">
+            <summary>
+            If the alarm port redirect is disabled, the port on an alarm event will be the default=[-2].
+            </summary>
+        </member>
+        <member name="F:SPEXEDM.SPEXEDM.AlarmPortRedirectModes.ENABLED">
+            <summary>
+            If the alarm port redirect is enabled, the port on an alarm event will be a positive value.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.AlarmPortRedirect">
+            <summary>
+            Gets or sets the alarm port redirect disabled or enabled.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.LevelsTc">
+            <summary>
+            Gets or sets LevelsTc to use.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.Pins">
+            <summary>
+            Gets or sets comma separated Pins to get DC results for.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.MeasurementTypes">
+            <summary>
+            Gets or sets comma separated measurement type(Current, Voltage").
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.DatalogLevel">
+            <summary>
+            Gets or sets datalog level(ALL, FAIL_ONLY, COMPRESS, PINMAP_COMPRESS").
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.LowLimits">
+            <summary>
+            Gets or sets comma separated low limits for the measure Pins.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.HighLimits">
+            <summary>
+            Gets or sets comma separated high limits for the measure Pins.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.IfeObject">
+            <summary>
+            Gets or sets the IFE object of type IDcExtensions.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.SamplingCount">
+            <summary>
+            Gets or sets sampling count per pin.
+            Optional field , Required when measuring the same pin few times.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.EnableFlushSmartTc">
+            <summary>
+            Gets or sets flag to enable flushing Levels Smart TC.
+            </summary>
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.DFFEnabled">
+             <summary>
+             Gets or sets if DFFing the value to SCEDM or not. Empty meaning it must be assigned.
+             </summary>
+            
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.DFFNAME">
+             <summary>
+             Gets or sets if DFFing the value to SCEDM or not. Defautled to SCEDM.
+             </summary>
+            
+        </member>
+        <member name="P:SPEXEDM.SPEXEDM.PinToDff">
+             <summary>
+             Gets or sets Pin to DFF.
+             </summary>
+            
+        </member>
+        <member name="M:SPEXEDM.SPEXEDM.Verify">
+            <inheritdoc />
+        </member>
+        <member name="M:SPEXEDM.SPEXEDM.FailingPortDelegate(Prime.TestMethods.Dc.DcTestInstanceResults)">
+            <summary>
+            This function will return a different port depending if high or low limit failed.
+            </summary>
+            <param name="results">The DC results from the DC test.</param>
+            <returns> Failing port. </returns>
+        </member>
+        <member name="M:SPEXEDM.SPEXEDM.OhmsLaw(System.String,System.Double)">
+            <summary>
+            This function will apply ohms law for the measurement type, force value, and measurement provided.
+            </summary>
+            <param name="measurementtype">current or voltage.</param>
+            <param name="measurement">value from edm measure.</param>
+            <returns> Failing port. </returns>
+        </member>
+        <member name="M:SPEXEDM.SPEXEDM.Execute">
+            <inheritdoc />
+        </member>
+        <member name="M:SPEXEDM.SPEXEDM.RetrieveForceValue">
+            <summary>
+            This function retrieves the force value based on the measurement type.
+            </summary>
+        </member>
+        <member name="M:SPEXEDM.SPEXEDM.PostProcessResults(Prime.TestMethods.Dc.DcTestInstanceResults)">
+            <summary>
+            This function will add DFF capability for EDM measurement results post process.
+            </summary>
+            <param name="results">The DC results from the DC test.</param>
+        </member>
+    </members>
+</doc>

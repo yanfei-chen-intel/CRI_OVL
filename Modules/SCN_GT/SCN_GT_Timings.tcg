@@ -1,0 +1,75 @@
+Version 1.0;
+
+#sdr2_timing_tmclk_200_tap_100 for BIB
+SpecificationSet sdr2_timing_OVERRIDE_tmclk_200_tap_100 (glclk_38p4,tck_50,tm4clk_100,tm4clk_200,tm4tapclk_50,tmclk_100,tmclk_200) Inherits __main__::sdr2_timing_PARAMS
+{
+	Time tmall_clk_ec_offset	= 2.50nS;
+	Time tmddr_stb_offset		= 13.00nS;
+	Time tmddr0_stb_offset		= tmddr_stb_offset;
+	Time tmddr1_stb_offset		= tmddr_stb_offset;
+	Time tmddr2_stb_offset		= tmddr_stb_offset;
+	Time tmddr3_stb_offset		= tmddr_stb_offset;
+}
+
+TestConditionGroup sdr2_timing_OVERRIDE_tmclk_200_tap_100_TCG
+{
+	SpecificationSet = sdr2_timing_OVERRIDE_tmclk_200_tap_100;
+	Timing = __main__::sdr2_timing;
+}
+
+TestCondition sdr2_timing_OVERRIDE_tmclk_200_tap_100
+{
+	TestConditionGroup  = sdr2_timing_OVERRIDE_tmclk_200_tap_100_TCG;
+	Selector = tmclk_200;
+}
+
+#sdr2_timing_tmclk_100_tap_100 for BEB
+
+SpecificationSet sdr2_timing_OVERRIDE_tmclk_100_tap_100 (glclk_38p4,tck_50,tm4clk_100,tm4clk_200,tm4tapclk_50,tmclk_100,tmclk_200) Inherits __main__::sdr2_timing_PARAMS
+{
+	Time tmall_clk_ec_offset	= 5.00nS;
+	Time tmddr_stb_offset		= 8.00nS;
+	Time tmddr0_stb_offset		= tmddr_stb_offset;
+	Time tmddr1_stb_offset		= tmddr_stb_offset;
+	Time tmddr2_stb_offset		= tmddr_stb_offset;
+	Time tmddr3_stb_offset		= tmddr_stb_offset;
+}
+
+TestConditionGroup sdr2_timing_OVERRIDE_tmclk_100_tap_100_TCG
+{
+	SpecificationSet = sdr2_timing_OVERRIDE_tmclk_100_tap_100;
+	Timing = __main__::sdr2_timing;
+}
+
+TestCondition sdr2_timing_OVERRIDE_tmclk_100_tap_100
+{
+	TestConditionGroup  = sdr2_timing_OVERRIDE_tmclk_100_tap_100_TCG;
+	Selector = tmclk_100;
+}
+
+#sdr2_timing_tmclk_100_tap_50 for BIB and BEB
+
+SpecificationSet sdr2_timing_OVERRIDE_tmclk_100_tap_50 (glclk_38p4,tck_50,tm4clk_100,tm4clk_200,tm4tapclk_50,tmclk_100,tmclk_200) Inherits __main__::sdr2_timing_PARAMS
+{
+	Time psbper					= 10nS;
+	Double refclk_hpc_ratio		= 1.0;
+	Double tbclk_hpc_ratio		= 0.5;
+	Time tmall_clk_ec_offset	= 2.5nS;
+	Time tmddr_stb_offset		= 13.00nS;
+	Time tmddr0_stb_offset		= tmddr_stb_offset;
+	Time tmddr1_stb_offset		= tmddr_stb_offset;
+	Time tmddr2_stb_offset		= tmddr_stb_offset;
+	Time tmddr3_stb_offset		= tmddr_stb_offset;
+}
+
+TestConditionGroup sdr2_timing_OVERRIDE_tmclk_100_tap_50_TCG
+{
+	SpecificationSet = sdr2_timing_OVERRIDE_tmclk_100_tap_50;
+	Timing = __main__::sdr2_timing;
+}
+
+TestCondition sdr2_timing_OVERRIDE_tmclk_100_tap_50
+{
+	TestConditionGroup  = sdr2_timing_OVERRIDE_tmclk_100_tap_50_TCG;
+	Selector = tmclk_200;
+}

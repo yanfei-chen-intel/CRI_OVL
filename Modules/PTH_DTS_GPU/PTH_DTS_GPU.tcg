@@ -1,0 +1,44 @@
+Version 1.0;
+
+#SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_DTSTRIMGPU (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+#{
+#	Voltage VCC1P2DTS_spec = 1.2V;
+#	Voltage VCC1P2GPIO_spec = 1.2V;
+#	Voltage VCC1P8GPIO_spec = 0V;
+#	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
+#	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
+#	Voltage VCCDDIVPH_spec = 1.2V;
+#	Voltage VCCGDDRA_AO2_spec = 0.75V;
+#	Voltage VCCGDDRA_AO0_spec = 0.75V;
+#	Voltage VCCGDDRA_AO4_spec = 0.75V;
+#	Voltage VCCSADDI_VPDIG0_spec = 0.75V;
+#	Voltage VCCGDDRIO0_spec = 0V;
+#	Voltage VCCGDDRP0_spec = 0V;
+#	Voltage VCCGDDRP2_spec = 0V;
+#	Voltage VCCGDDRP4_spec = 0V;
+#	Voltage VCCGDETVCCA_spec = 0V;
+#	Voltage VCCGT_spec = 0V;
+#	Voltage VCCPCIEVPH0_spec = 0V;
+#	Voltage VCCPLLAFMD2DMCMIB2GRVPH_spec = 1.2V;
+#	Voltage VCCSA_spec = 0.75V;
+#	Voltage VCCSADDI0_spec = 0.75V;
+#	Voltage VCCSAPCIE0_spec = 0V;
+#	Voltage VCCXOSCVDDA_spec = 1.2V;
+#}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_DTSTRIMGPU (defaultExact,defaultExactSAMin,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = 0V;
+}
+
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_DTSTRIMGPU_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_DTSTRIMGPU;
+	Level = __main__::bf_lvl;
+}
+
+TestCondition bf_lvl_defaultExact_SHARED_DTSTRIMGPU
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_DTSTRIMGPU_TCG;
+	Selector = defaultExact;
+}

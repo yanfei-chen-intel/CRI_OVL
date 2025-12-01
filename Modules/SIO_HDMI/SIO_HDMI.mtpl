@@ -1,0 +1,1885 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan SIO_HDMI;
+
+
+# Test Counter Definition
+
+Counters
+{
+	n68100000_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_0,
+	n68100005_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_3,
+	n68100013_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_0,
+	n68100015_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_2,
+	n68100016_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_3,
+	n68100017_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_4,
+	n68100018_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_5,
+	n68100019_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_0,
+	n68100022_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_2,
+	n68100023_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_3,
+	n68100024_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_4,
+	n68100025_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_5,
+	n68100026_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_0,
+	n68100028_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_2,
+	n68100029_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_3,
+	n68100030_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_4,
+	n68100031_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_5,
+	n68100037_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_0,
+	n68100039_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_2,
+	n68100040_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_3,
+	n68100041_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_4,
+	n68100042_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_5,
+	n68100043_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_0,
+	n68100045_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_2,
+	n68100046_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_3,
+	n68100047_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_4,
+	n68100048_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_5,
+	n68100049_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_0,
+	n68100051_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_2,
+	n68100052_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_3,
+	n68100053_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_4,
+	n68100054_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_5,
+	n68100055_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_0,
+	n68100057_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_2,
+	n68100058_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_3,
+	n68100059_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_4,
+	n68100060_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_5,
+	n68100100_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_2,
+	n68100300_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_4,
+	n68100400_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_5,
+	n68101900_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_0,
+	n68102000_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_2,
+	n68102100_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_3,
+	n68102200_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_4,
+	n68102300_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_5,
+	n68110000_fail_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0_0,
+	n68110002_fail_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0_0,
+	n68110004_fail_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0_0,
+	n68110008_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4,
+	n68110009_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_2,
+	n68110021_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0,
+	n68110022_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5,
+	n68110023_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6,
+	n68115000_fail_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0_0,
+	n68140000_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_2,
+	n68140008_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_2,
+	n68140009_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_2,
+	n68200000_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_0,
+	n68200100_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_2,
+	n68200200_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_3,
+	n68200300_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_4,
+	n68200400_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_5,
+	n68210001_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_0,
+	n68210002_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_2,
+	n68210003_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_3,
+	n68210004_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_4,
+	n68210005_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_5,
+	n68220000_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_0,
+	n68220001_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_0,
+	n68220002_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_2,
+	n68220003_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_3,
+	n68220004_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_4,
+	n68220005_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_5,
+	n68220100_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_2,
+	n68220200_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_3,
+	n68220300_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_4,
+	n68220400_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_5,
+	n68230001_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_0,
+	n68230002_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_2,
+	n68230003_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_3,
+	n68230004_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_4,
+	n68230005_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_5,
+	n68230011_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_0,
+	n68230012_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_2,
+	n68230013_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_3,
+	n68230014_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_4,
+	n68230015_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_5,
+	n90680000_fail_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0_0,
+	n90680001_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_0,
+	n90680076_fail_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0_0,
+	n90680090_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_0,
+	n90680091_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_0,
+	n90680092_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_0,
+	n90680093_fail_HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_0,
+	p68100004_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_1,
+	p68100014_pass_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_1,
+	p68100021_pass_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_1,
+	p68100027_pass_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_1,
+	p68100038_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1,
+	p68100044_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_1,
+	p68100050_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1,
+	p68100056_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_1,
+	p68100600_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_1,
+	p68110001_pass_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0_1,
+	p68110003_pass_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0_1,
+	p68110005_pass_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0_1,
+	p68110006_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_1,
+	p68110007_pass_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3,
+	p68110010_pass_HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_1,
+	p68110024_pass_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0_1,
+	p68110025_pass_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_1,
+	p68110026_pass_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_2,
+	p68140010_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1,
+	p68140013_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_1,
+	p68140016_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_1,
+	p68140048_pass_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0_1,
+	p68140066_pass_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0_1,
+	p68200001_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_1,
+	p68200003_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_1,
+	p68200004_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_1,
+	p68200040_pass_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_1,
+	p68200049_pass_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_1,
+	p68205000_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_1
+} # End of Test Counter Definition
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
+	Patlist = "hdmi_FH_ALL12G_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
+	Patlist = "hdmi_FH_ALL12G_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/HDMI_PatConfigSetpoints.json"; # USER TODO: define value
+	SetPoint = "vboost_set5"; # USER TODO: define value
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin"; # USER TODO: define value
+	Patlist = "hdmi_FH_ALL12G_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/HDMI_PatConfigSetpoints.json"; # USER TODO: define value
+	SetPoint = "vboost_set5"; # USER TODO: define value
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax"; # USER TODO: define value
+	Patlist = "hdmi_FH_ALL12G_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
+	Patlist = "hdmi_FH_ALL12G_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/HDMI_PatConfigSetpoints.json"; # USER TODO: define value
+	SetPoint = "vboost_set5"; # USER TODO: define value
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact"; # USER TODO: define value
+	Patlist = "hdmi_FH_ALL12G_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/HDMI_PatConfigSetpoints.json"; # USER TODO: define value
+	SetPoint = "vboost_set5"; # USER TODO: define value
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact"; # USER TODO: define value
+	Patlist = "hdmi_FH_ALL1P65G_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeScreenTestTestMethod HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/BMG_HDMI_SCREEN.json";
+	ScreenTestSet = "HDMI_INIT";
+}
+
+CSharpTest PrimeScreenTestTestMethod HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/BMG_HDMI_SCREEN.json";
+	ScreenTestSet = "HDMI_PREDR_1P65G";
+}
+
+CSharpTest PrimeScreenTestTestMethod HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/BMG_HDMI_SCREEN.json";
+	ScreenTestSet = "HDMI_PREDR_12G";
+}
+
+CSharpTest PrimeScreenTestTestMethod HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/BMG_HDMI_SCREEN.json";
+	ScreenTestSet = "HDMI_Combine";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG
+{
+	BypassPort = -1;
+	Area = "DISP_PHY";
+	Content = "SCAN";
+	Tag = "DISP_SIO_HDMI";
+	UserInput = "HDMI_SIO";
+	UserInputType = "RecoveryStringSharedStorageKey";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE
+{
+	# LogLevel = "Enabled";
+	BypassPort = -1;
+	Area = "DISP_PHY";
+	Content = "SCAN";
+	RequiredTagsForEvaluation = "DISP_SIO_HDMI_SKU";
+	Tag = "DISP_SIO_HDMI_SKU";
+	OptionalTagsForEvaluation = "DISP_SIO_HDMI";
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
+	Patlist = "hdmi_FH_ALL1P65G_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
+	Patlist = "cHDMI_H_vcm_ALL1G65_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
+	Patlist = "hdmi_FH_ALL1P65G_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
+	Patlist = "cHDMI_H_vcm_ALL1G65_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/HDMI_PatConfigSetpoints.json"; # USER TODO: define value
+	SetPoint = "vboost_set5"; # USER TODO: define value
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax"; # USER TODO: define value
+	Patlist = "hdmi_FH_ALL1P65G_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
+	Patlist = "hdmi_FH_ALL1P65G_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_HDMI/InputFiles/HDMI_PatConfigSetpoints.json"; # USER TODO: define value
+	SetPoint = "vboost_set5"; # USER TODO: define value
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin"; # USER TODO: define value
+	Patlist = "hdmi_FH_ALL1P65G_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+CSharpTest PrimeFunctionalTestMethod HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G
+{
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
+	Patlist = "cHDMI_H_vcm_ALL1G65_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	FailuresToCaptureTotal = 5;
+	MaxFailuresToItuff = 1;
+}
+
+Flow RECOVERY_VMAX_12G
+{
+	FlowItem HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0 HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750174_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750174_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68115000_fail_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0_0;
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110001_pass_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_12G_1P4_PRE0_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0 HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750175_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750175_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220000_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_0;
+			Return 1;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68205000_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_1;
+			Return 1;
+			# SetBin
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220100_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_2;
+			Return 1;
+			# SetBin
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220200_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_3;
+			Return 1;
+			# SetBin
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220300_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_4;
+			Return 1;
+			# SetBin
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220400_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_5;
+			Return 1;
+			# SetBin
+		}
+	}
+}
+
+Flow RECOVERY_VMAX_1P65G
+{
+	FlowItem HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0 HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750178_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750178_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110002_fail_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0_0;
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110003_pass_HDMI_X_PATMOD_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1P4_PRE0_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0 HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750179_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750179_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230011_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_0;
+			Return 1;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68200003_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_1;
+			Return 1;
+			# SetBin
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230012_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_2;
+			Return 1;
+			# SetBin
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230013_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_3;
+			Return 1;
+			# SetBin
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230014_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_4;
+			Return 1;
+			# SetBin
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230015_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_5;
+			Return 1;
+			# SetBin
+		}
+	}
+}
+
+Flow VMAX
+{
+	FlowItem HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750180_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750180_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VMAX_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68101900_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_0;
+			GoTo RECOVERY_VMAX_12G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100600_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VMAX_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68102000_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_2;
+			GoTo RECOVERY_VMAX_12G;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VMAX_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68102100_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_3;
+			GoTo RECOVERY_VMAX_12G;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VMAX_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68102200_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_4;
+			GoTo RECOVERY_VMAX_12G;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VMAX_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68102300_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_12G_5;
+			GoTo RECOVERY_VMAX_12G;
+		}
+	}
+	
+	FlowItem RECOVERY_VMAX_12G RECOVERY_VMAX_12G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G;
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750183_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750183_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VMAX_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100037_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_0;
+			GoTo RECOVERY_VMAX_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100038_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VMAX_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100039_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_2;
+			GoTo RECOVERY_VMAX_1P65G;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VMAX_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100040_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_3;
+			GoTo RECOVERY_VMAX_1P65G;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VMAX_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100041_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_4;
+			GoTo RECOVERY_VMAX_1P65G;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VMAX_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100042_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_PREDR_ALL_1P65G_5;
+			GoTo RECOVERY_VMAX_1P65G;
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750184_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750184_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VMAX_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100043_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100044_pass_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VMAX_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100045_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VMAX_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100046_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VMAX_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100047_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VMAX_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100048_fail_HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G_5;
+			Return 1;
+		}
+	}
+	
+	FlowItem RECOVERY_VMAX_1P65G RECOVERY_VMAX_1P65G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HDMI_X_FUNC_E_END_X_X_MAX_X_VCM_R0_1P65G;
+		}
+	}
+}
+
+Flow RECOVERY_VMIN_12G
+{
+	FlowItem HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0 HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750185_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750185_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110000_fail_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0_0;
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110024_pass_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_12G_1P4_PRE0_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0 HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750186_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750186_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68200000_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_0;
+			Return 1;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68200001_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_1;
+			Return 1;
+			# SetBin
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68200100_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_2;
+			Return 1;
+			# SetBin
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68200200_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_3;
+			Return 1;
+			# SetBin
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68200300_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_4;
+			Return 1;
+			# SetBin
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68200400_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_5;
+			Return 1;
+			# SetBin
+		}
+	}
+}
+
+Flow RECOVERY_VMIN_1P65G
+{
+	FlowItem HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0 HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750189_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750189_fail_SIO_HDMI_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110004_fail_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0_0;
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110005_pass_HDMI_X_PATMOD_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1P4_PRE0_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0 HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750190_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750190_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68210001_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_0;
+			Return 1;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68200004_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_1;
+			Return 1;
+			# SetBin
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68210002_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_2;
+			Return 1;
+			# SetBin
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68210003_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_3;
+			Return 1;
+			# SetBin
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68210004_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_4;
+			Return 1;
+			# SetBin
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68210005_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_5;
+			Return 1;
+			# SetBin
+		}
+	}
+}
+
+Flow VMIN
+{
+	FlowItem HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750191_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750191_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680200_fail_SIO_HDMI_END_VMIN_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100000_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_0;
+			GoTo RECOVERY_VMIN_12G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100004_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680200_fail_SIO_HDMI_END_VMIN_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100100_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_2;
+			GoTo RECOVERY_VMIN_12G;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680200_fail_SIO_HDMI_END_VMIN_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100005_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_3;
+			GoTo RECOVERY_VMIN_12G;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680200_fail_SIO_HDMI_END_VMIN_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100300_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_4;
+			GoTo RECOVERY_VMIN_12G;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680200_fail_SIO_HDMI_END_VMIN_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100400_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_12G_5;
+			GoTo RECOVERY_VMIN_12G;
+		}
+	}
+	
+	FlowItem RECOVERY_VMIN_12G RECOVERY_VMIN_12G
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G;
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750194_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750194_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680100_fail_SIO_HDMI_END_VMIN_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100049_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_0;
+			GoTo RECOVERY_VMIN_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100050_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680100_fail_SIO_HDMI_END_VMIN_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100051_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_2;
+			GoTo RECOVERY_VMIN_1P65G;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680100_fail_SIO_HDMI_END_VMIN_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100052_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_3;
+			GoTo RECOVERY_VMIN_1P65G;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680100_fail_SIO_HDMI_END_VMIN_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100053_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_4;
+			GoTo RECOVERY_VMIN_1P65G;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680100_fail_SIO_HDMI_END_VMIN_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100054_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_PREDR_ALL_1P65G_5;
+			GoTo RECOVERY_VMIN_1P65G;
+		}
+	}
+	
+	FlowItem RECOVERY_VMIN_1P65G RECOVERY_VMIN_1P65G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G;
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750195_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750195_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680000_fail_SIO_HDMI_END_VMIN_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100055_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100056_pass_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680000_fail_SIO_HDMI_END_VMIN_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100057_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680000_fail_SIO_HDMI_END_VMIN_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100058_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680000_fail_SIO_HDMI_END_VMIN_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100059_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680000_fail_SIO_HDMI_END_VMIN_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100060_fail_HDMI_X_FUNC_E_END_X_X_MIN_X_VCM_R0_1P65G_5;
+			Return 1;
+		}
+	}
+}
+
+Flow RECOVERY_VNOM_1P65G
+{
+	FlowItem HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0 HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750196_fail_SIO_HDMI_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750196_fail_SIO_HDMI_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n90680000_fail_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0_0;
+			SetBin b90680000_fail_SIO_HDMI_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0_0;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68140048_pass_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1P4_PRE0_1;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0 HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750197_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750197_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230001_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_0;
+			##EDC## SetBin b68230001_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_0;
+			Return 0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68200040_pass_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_1;
+			Return 1;
+			# SetBin
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230002_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_2;
+			##EDC## SetBin b68230002_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_2;
+			Return 0;
+			# SetBin
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230003_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_3;
+			##EDC## SetBin b68230003_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_3;
+			Return 0;
+			# SetBin
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230004_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_4;
+			##EDC## SetBin b68230004_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_4;
+			Return 0;
+			# SetBin
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68230005_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_5;
+			##EDC## SetBin b68230005_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_1P65G_RECOVERY_1P4_PRE0_5;
+			Return 0;
+			# SetBin
+		}
+	}
+}
+
+Flow RECOVERY_VNOM_12G
+{
+	FlowItem HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0 HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750198_fail_SIO_HDMI_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750198_fail_SIO_HDMI_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n90680076_fail_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0_0;
+			SetBin b90680076_fail_SIO_HDMI_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0_0;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68140066_pass_HDMI_X_PATMOD_K_END_X_X_NOM_X_PREDR_ALL_12G_1P4_PRE0_1;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0;
+			# SetBin
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0 HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750199_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750199_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220001_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_0;
+			##EDC## SetBin b68220001_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_0;
+			Return 0;
+			# SetBin
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68200049_pass_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_1;
+			Return 1;
+			# SetBin
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220002_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_2;
+			##EDC## SetBin b68220002_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_2;
+			Return 0;
+			# SetBin
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220003_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_3;
+			##EDC## SetBin b68220003_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_3;
+			Return 0;
+			# SetBin
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220004_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_4;
+			##EDC## SetBin b68220004_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_4;
+			Return 0;
+			# SetBin
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68220005_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_5;
+			##EDC## SetBin b68220005_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_PREDR_ALL_12G_RECOVERY_1P4_PRE0_5;
+			Return 0;
+			# SetBin
+		}
+	}
+}
+
+Flow VNOM
+{
+	FlowItem HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750200_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750200_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VNOM_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100013_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_0;
+			GoTo RECOVERY_VNOM_12G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100014_pass_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VNOM_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100015_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_2;
+			GoTo RECOVERY_VNOM_12G;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VNOM_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100016_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_3;
+			GoTo RECOVERY_VNOM_12G;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VNOM_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100017_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_4;
+			GoTo RECOVERY_VNOM_12G;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680500_fail_SIO_HDMI_END_VNOM_PREDR_ALL_12G_GPU;
+			IncrementCounters SIO_HDMI::n68100018_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_12G_5;
+			GoTo RECOVERY_VNOM_12G;
+		}
+	}
+	
+	FlowItem HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750201_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750201_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n90680001_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_0;
+			SetBin b90680001_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_0;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68140010_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_1;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68140000_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_2;
+			SetBin b68140000_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G_2;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G;
+		}
+	}
+	
+	FlowItem HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750202_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750202_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n90680090_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_0;
+			SetBin b90680090_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_0;
+			GoTo HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68140013_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_1;
+			GoTo HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68140008_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_2;
+			SetBin b68140008_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G_2;
+			GoTo HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G;
+		}
+	}
+	
+	FlowItem RECOVERY_VNOM_12G RECOVERY_VNOM_12G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_12G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G;
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750203_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750203_fail_SIO_HDMI_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VNOM_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100019_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_0;
+			GoTo RECOVERY_VNOM_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100021_pass_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_1;
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VNOM_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100022_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_2;
+			GoTo RECOVERY_VNOM_1P65G;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VNOM_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100023_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_3;
+			GoTo RECOVERY_VNOM_1P65G;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VNOM_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100024_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_4;
+			GoTo RECOVERY_VNOM_1P65G;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680400_fail_SIO_HDMI_END_VNOM_PREDR_ALL_1P485_GPU;
+			IncrementCounters SIO_HDMI::n68100025_fail_HDMI_X_FUNC_E_END_X_X_NOM_X_PREDR_ALL_1P65G_5;
+			GoTo RECOVERY_VNOM_1P65G;
+		}
+	}
+	
+	FlowItem RECOVERY_VNOM_1P65G RECOVERY_VNOM_1P65G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HDMI_X_SCREEN_K_END_X_X_NOM_X_PREDR_ALL_1P65G;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G;
+		}
+	}
+	
+	FlowItem HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750204_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750204_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VNOM_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100026_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_0;
+			SetBin b68100026_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68100027_pass_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VNOM_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100028_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_2;
+			SetBin b68100028_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VNOM_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100029_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_3;
+			SetBin b68100029_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VNOM_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100030_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_4;
+			SetBin b68100030_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			# SetBin b68680300_fail_SIO_HDMI_END_VNOM_VCM_R0_GPU;
+			IncrementCounters SIO_HDMI::n68100031_fail_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_5;
+			SetBin b68100031_fail_SIO_HDMI_HDMI_X_FUNC_K_END_X_X_NOM_X_VCM_R0_1P65G_5;
+			Return 1;
+		}
+	}
+}
+
+Flow SIO_HDMI_END @END_SubFlow @SDTEND_SubFlow
+{
+	FlowItem HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750205_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750205_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n90680091_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_0;
+			SetBin b90680091_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_0;
+			GoTo VNOM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110006_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_1;
+			GoTo VNOM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110009_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_2;
+			SetBin b68110009_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_HDMI_INIT_2;
+			GoTo VNOM;
+		}
+	}
+	
+	FlowItem VMIN VMIN
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo VMAX;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo VMAX;
+		}
+	}
+	
+	FlowItem VMAX VMAX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem VNOM VNOM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI;
+		}
+	}
+	
+	FlowItem HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750206_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750206_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n90680092_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_0;
+			SetBin b90680092_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_0;
+			GoTo HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68140016_pass_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_1;
+			GoTo HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68140009_fail_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_2;
+			SetBin b68140009_fail_SIO_HDMI_HDMI_X_SCREEN_K_END_X_X_NOM_X_COMBINEHDMI_2;
+			GoTo HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG;
+		}
+	}
+	
+	FlowItem HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750207_fail_SIO_HDMI_HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750207_fail_SIO_HDMI_HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n90680093_fail_HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_0;
+			SetBin b90680093_fail_SIO_HDMI_HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_0;
+			GoTo HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110010_pass_HDMI_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_1;
+			GoTo HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE;
+		}
+	}
+	
+	FlowItem HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99750208_fail_SIO_HDMI_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98750208_fail_SIO_HDMI_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110021_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110025_pass_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110026_pass_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_HDMI::p68110007_pass_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110008_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110022_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_HDMI::n68110023_fail_HDMI_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6;
+			Return 1;
+		}
+	}
+}

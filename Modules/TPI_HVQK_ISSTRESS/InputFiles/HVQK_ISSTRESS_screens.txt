@@ -1,0 +1,13 @@
+START_SCREEN:CheckWasStress
+#RunOn	: TestName 			:  DataType  	: Param Type  : Param1             			: Operation  : Param Type   : Param2   	: TmpStore  : OnTrue   			: OnFalse
+EXEC  	: SetISSTRESS   	: STRING		: SHAREDSTORAGE        : U.S.ISSTRESS           : SET        : LITERAL 		: "1"       :  -        : CheckISNONSTANDARD             	: 1
+EXEC  	: CheckISNONSTANDARD   	: STRING		: SHAREDSTORAGE        : U.S.ISNONSTANDARD               : ==         : LITERAL 		: "1"       :  -        : SetNonStandard    : 1
+EXEC  	: SetNonStandard   	: STRING		: SHAREDSTORAGE        : U.S.ISNONSTANDARD           : SET        : LITERAL 		: "1"       :  -        : 1             	: 1
+END_SCREEN
+
+START_SCREEN:StressLoopCheckSDS
+#RunOn : TestName : DataType : ParamType : Param1                        : Operation : ParamType        : Param2                            : TmpStore : OnTrue        : OnFalse
+EXEC : UPDATELOOPERSDS    : INTEGER : SHAREDSTORAGE : U.I.COLDSTRESS_LOOP_CNTR        : SET        : EXPRESSION    : "[G.U.I.COLDSTRESS_LOOP_CNTR]+1"    : -    : PrintToItuff        : 2
+EXEC : PrintToItuff        : STRING  : EXPRESSION : ExecCallback('WriteHvqkLoopCount', [G.U.I.COLDSTRESS_LOOP_CNTR]) : - : - : -            : -    : StressLoopCheck    : 2
+EXEC : StressLoopCheck    : INTEGER : SHAREDSTORAGE : G.U.I.COLDSTRESS_LOOP_CNTR    : <            : GLOBAL        : EDCVars.MAXSDSSTRESSLOOP            : - : 3                    : 1 
+END_SCREEN 

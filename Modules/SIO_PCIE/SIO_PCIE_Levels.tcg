@@ -1,0 +1,43 @@
+Version 1.0;
+
+SpecificationSet measurepcie_setdc_lvl_PARAMS (pcie_dc)
+{
+
+}
+
+TestConditionGroup vmeasurepcieall0_setdc_lvl_TCG
+{
+	SpecificationSet = measurepcie_setdc_lvl_PARAMS;
+	Level= SIO_PCIE::vmeasurepcieall0_setdc_lvl;
+}
+
+TestConditionGroup vmeasurepcieall1_setdc_lvl_TCG
+{
+	SpecificationSet = measurepcie_setdc_lvl_PARAMS;
+	Level= SIO_PCIE::vmeasurepcieall1_setdc_lvl;
+}
+
+TestConditionGroup vmeasurepcierx_setdc_lvl_TCG
+{
+	SpecificationSet = measurepcie_setdc_lvl_PARAMS;
+	Level= SIO_PCIE::vmeasurepcierx_setdc_lvl;
+}
+
+TestCondition vmeasurepcieall0_setdc_lvl_pcie_dc #Add TestCondition block here 
+{
+	TestConditionGroup = vmeasurepcieall0_setdc_lvl_TCG;
+	Selector = pcie_dc;
+}
+
+TestCondition vmeasurepcieall1_setdc_lvl_pcie_dc #Add TestCondition block here 
+{
+	TestConditionGroup = vmeasurepcieall1_setdc_lvl_TCG;
+	Selector = pcie_dc;
+}
+
+TestCondition vmeasurepcierx_setdc_lvl_pcie_dc #Add TestCondition block here 
+{
+	TestConditionGroup = vmeasurepcierx_setdc_lvl_TCG;
+	Selector = pcie_dc;
+}
+

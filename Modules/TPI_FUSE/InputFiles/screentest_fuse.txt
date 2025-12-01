@@ -1,0 +1,153 @@
+
+START_SCREEN:PerDieValuesInit
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName 	: DataType 	: ParamType 	: Param1			: Operation 		: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC	: Test0		: STRING	: GSDS  	: U.S.WASSTRESS								: SET 	: LITERAL	: "0"   		: - 	: Test1   	:  2
+EXEC	: Test1		: STRING	: GSDS  	: U.S.WASBIN26								: SET 	: LITERAL	: "0"       	: - 	: Test2   	:  2
+EXEC	: Test2		: STRING	: GSDS  	: U.S.WASVADTL								: SET 	: LITERAL	: "0"       	: - 	: Test3   	:  2
+EXEC	: Test3		: STRING	: GSDS  	: U.S.WASNONSTANDARD						: SET 	: LITERAL	: "0"      		: - 	: Test4   	:  2
+EXEC	: Test4		: STRING	: GSDS  	: U.S.WASMIMCAP								: SET 	: LITERAL	: "0"      		: - 	: Test5 	:  2
+EXEC	: Test5		: STRING	: GSDS  	: U.S.ISSTRESS								: SET 	: LITERAL	: "0"   		: - 	: Test6   	:  2
+EXEC	: Test6		: STRING	: GSDS  	: U.S.ISBIN26								: SET 	: LITERAL	: "0"       	: - 	: Test7	 	:  2
+EXEC	: Test7		: STRING	: GSDS  	: U.S.ISVADTL								: SET 	: LITERAL	: "0"       	: - 	: Test8   	:  2
+EXEC	: Test8		: STRING	: GSDS  	: U.S.ISNONSTANDARD							: SET 	: LITERAL	: "0"      		: - 	: Test9		:  2
+EXEC	: Test9		: STRING	: GSDS  	: U.S.ISMIMCAP								: SET 	: LITERAL	: "0"      		: - 	: Test10	:  2
+EXEC	: Test10	: STRING	: GSDS		: U.S.PASSULTRAP							: SET 	: LITERAL	: "0"			: - 	: Test11	:  2
+EXEC	: Test11	: STRING	: GSDS  	: U.S.ISBURN								: SET 	: LITERAL	: "0"  			: - 	: Test12	:  2
+EXEC	: Test12	: DOUBLE	: GSDS  	: U.D.Fuse_Voltage_VCCST_Prog_CPU0			: SET 	: LITERAL	: 0.75  		: - 	: Test13	:  2
+EXEC	: Test13	: DOUBLE	: GSDS  	: U.D.Fuse_Voltage_VCCST_NOMINAL_CPU0		: SET 	: LITERAL	: 0.75   		: - 	: Test14	:  2
+EXEC	: Test14	: DOUBLE	: GSDS  	: U.D.Fuse_Voltage_VCCFPRGx_PreProg_CPU0 	: SET 	: LITERAL	: 0.75    		: - 	: Test15	:  2
+EXEC	: Test15	: DOUBLE	: GSDS  	: U.D.Fuse_Voltage_VCCFPRGx_Prog_CPU0 		: SET 	: LITERAL	: 0.75     		: - 	: Test16	:  2
+EXEC	: Test16	: DOUBLE	: GSDS  	: U.D.Fuse_Voltage_VCCFPRGx_Prog_0_CPU0		: SET 	: LITERAL	: 1.80     		: - 	: Test17	:  2
+EXEC	: Test17	: DOUBLE	: GSDS  	: U.D.Fuse_Voltage_VCCFPRGx_Nominal_CPU0 	: SET 	: LITERAL	: 0     		: - 	: Test18	:  2
+EXEC	: Test18	: STRING	: GSDS		: U.S.FuseYieldmonIsProg					: SET 	: LITERAL	: "0"			: - 	: Test19	:  2
+EXEC	: Test19	: STRING	: GSDS		: U.S.FuseYieldmonBurn						: SET 	: LITERAL	: "101010101010101010101010101010100101010101010101010101010101010110101010101010101010101010101010010101010101010101010101010101011010101010101010101010101010101001010101010101010101010101010101101010101010101010101010101010100101010101010101010101010101010110101010101010101010101010101010010101010101010101010101010101011010101010101010101010101010101001010101010101010101010101010101101010101010101010101010101010100101010101010101010101010101010110101010101010101010101010101010010101010101010101010101010101011010101010101010101010101010101001010101010101010101010101010101"   : -     : Test20	:  2
+EXEC	: Test20	: STRING	: GSDS		: U.S.FUSETESTED							: SET 	: LITERAL	: "0"			: - 	: Test21	:  2
+EXEC	: Test21	: STRING	: GSDS		: U.S.ULT_LOCKED							: SET 	: LITERAL	: "0"			: - 	: Test22	:  2
+EXEC	: Test22	: STRING	: GSDS		: U.S.FuseUltBurned							: SET 	: LITERAL	: "0"         	: - 	: Test23	:  2
+EXEC	: Test23	: STRING	: GSDS		: U.S.WASULTPROG							: SET 	: LITERAL	: "0"			: - 	: Test24	:  2
+EXEC	: Test24	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Database_Lot				: SET 	: LITERAL	: ""			: -    	: Test25	:  2
+EXEC	: Test25	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Database_ULT 				: SET 	: LITERAL	: "INVALID"		: -    	: Test26	:  2
+EXEC	: Test26	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Database_Wafer 				: SET 	: LITERAL	: ""			: -    	: Test27	:  2
+EXEC	: Test27	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Database_X 					: SET 	: LITERAL	: ""			: -    	: Test28	:  2
+EXEC	: Test28	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Database_Y					: SET 	: LITERAL	: ""			: -    	: Test29	:  2
+EXEC	: Test29	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Fuse_Read_String			: SET 	: LITERAL	: ""			: -    	: Test30	:  2
+EXEC	: Test30	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Fuse_ULT_Encode_String		: SET 	: LITERAL	: ""			: -    	: Test31	:  2
+EXEC	: Test31	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Fuse_Write_IB26_String		: SET 	: LITERAL	: ""			: -    	: Test32	:  2
+EXEC	: Test32	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Fuse_Write_String			: SET 	: LITERAL	: ""			: -    	: Test33	:  2
+EXEC	: Test33	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Fuse_Write_VADTL_String		: SET 	: LITERAL	: ""			: -    	: Test34	:  2
+EXEC	: Test34	: STRING	: GLOBAL 	: FUSEUFGL.UFGL_Fuse_Burn_String			: SET 	: LITERAL	: ""			: -    	: 1			:  2
+
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+START_SCREEN:PrintHVQKPrevious
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName 	: DataType 	: ParamType 	: Param1			: Operation 	: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC	: TestA		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'WASSTRESS' -body_type strgval -body_data G.U.S.WASSTRESS) 			:  - : - : -    : -    : TestB	:  2
+EXEC	: TestB		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'WASBIN26' -body_type strgval -body_data G.U.S.WASBIN26) 				:  - : - : -    : -    : TestC	:  2
+EXEC	: TestC		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'WASNONSTANDARD' -body_type strgval -body_data G.U.S.WASNONSTANDARD) 	:  - : - : -    : -    : TestD	:  2
+EXEC	: TestD		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'WASVADTL' -body_type strgval -body_data G.U.S.WASVADTL) 				:  - : - : -    : -    : TestE	:  2
+EXEC	: TestE		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'WASMIMCAP' -body_type strgval -body_data G.U.S.WASMIMCAP) 			:  - : - : -    : -    : 1		:  2
+
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+START_SCREEN:PrintHVQKCurrent
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName 	: DataType 	: ParamType 	: Param1			: Operation 	: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC	: TestA		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'ISSTRESS' -body_type strgval -body_data G.U.S.ISSTRESS)				:  - : - : -    : -    : TestB	:  2
+EXEC	: TestB		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'ISBIN26' -body_type strgval -body_data G.U.S.ISBIN26) 				:  - : - : -    : -    : TestC	:  2
+EXEC	: TestC		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'ISNONSTANDARD' -body_type strgval -body_data G.U.S.ISNONSTANDARD) 	:  - : - : -    : -    : TestD	:  2
+EXEC	: TestD		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'ISVADTL' -body_type strgval -body_data G.U.S.ISVADTL) 				:  - : - : -    : -    : TestE	:  2
+EXEC	: TestE		: -			:  FUNCTION  	: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'ISMIMCAP' -body_type strgval -body_data G.U.S.ISMIMCAP) 				:  - : - : -    : -    : 1		:  2
+
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+START_SCREEN:SETDFFULTGOOD
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName 	: DataType 	: ParamType 	: Param1				: Operation 	: ParamType 	: Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC	: Test1		: STRING	: DFF		: WFR.SORT.ULT			: SET			: EXPRESSION	: FUSEUFGL.S.UFGL_Database_Lot + '_' + FUSEUFGL.S.UFGL_Database_Wafer + '_' + FUSEUFGL.S.UFGL_Database_X + '_' + FUSEUFGL.S.UFGL_Database_Y		: -    : 1	: 2
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+START_SCREEN:SETDFFULTBAD
+###Only works for notch right. Calculation will need to change for other notch direction#####
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName 	: DataType 	: ParamType 	: Param1				: Operation 	: ParamType 	: Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC	: Test1			: STRING	: DFF		: WFR.SORT.ULT		:  SET  		: EXPRESSION	: '99999999_' + SCVars.S.SC_LOT_WAFER + '_' + SCVars.S.SC_WAFERX + '_' + SCVars.S.SC_WAFERY		: -    : 1	:  2
+
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+START_SCREEN:PrintNonStandardToken
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName				: DataType 	: ParamType 	: Param1					: Operation 	: ParamType		: Param2			: TmpStore 		: OnTrue 				: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC  	: CheckwasNonStandard 	: STRING	: GSDS			: U.S.WASNONSTANDARD		: ==			: LITERAL		: "1"				: -				: PrintNonStandard1		: CheckisNonStandard
+EXEC  	: CheckisNonStandard  	: STRING	: GSDS			: U.S.ISNONSTANDARD			: ==			: LITERAL		: "1"				: -				: PrintNonStandard1		: PrintNonStandard0
+EXEC  	: PrintNonStandard1   	: -			: FUNCTION		: EXECUSERFUNC(TEMPLATE_UF!HvqkItuffMsg_HVQK_NONSTANDARD, mrslt 1) : -  : - : - : -				: 1                     : 1 
+EXEC  	: PrintNonStandard0   	: -			: FUNCTION		: EXECUSERFUNC(TEMPLATE_UF!HvqkItuffMsg_HVQK_NONSTANDARD, mrslt 0) : -  : - : - : -				: 1                     : 1 
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+START_SCREEN:ForkChkbDie
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName 			: DataType 	: ParamType 	: Param1			: Operation 	: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC	: Print_WASSTRESS	:  -        : FUNCTION		: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'WASSTRESS_GSDS' -body_type strgval -body_data G.U.S.WASSTRESS) :  - : - : -    : -    : Print_ISTRESS   :  4
+EXEC	: Print_ISTRESS		:  -        : FUNCTION		: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'ISSTRESS_GSDS' -body_type strgval -body_data G.U.S.ISSTRESS) :  - : - : -    : -    : Check_WASSTRESS   :  5
+EXEC	: Check_WASSTRESS	: STRING	: GSDS			: U.S.WASSTRESS		: ==  			: LITERAL	: "1"       : -    	   : 2	  :  Check_ISSTRESS
+EXEC	: Check_ISSTRESS	: STRING	: GSDS			: U.S.ISSTRESS		: ==  			: LITERAL	: "1"       : -		   : 2	  :  TestA
+EXEC	: TestA    			:  -        : FUNCTION		: EXECUSERFUNC(CPD_DEBUG!PrintToItuff,-tname_suf 'PRECHKB_BIN' -body_type strgval -body_data G.U.I.BIN_IB) :  - : - : -    : -    : Test1   :  3
+EXEC   	: Test1    			: INTEGER   : GSDS			: U.I.BIN_IB 		: ==			: LITERAL   : 20		: -		   : 1	  : Test3
+#EXEC   	: Test2    			: INTEGER   : GSDS			: U.I.BIN_IB 		: ==		: LITERAL   : 41		: -        : 1	  : Test3
+EXEC   	: Test3    			: INTEGER   : GSDS			: U.I.BIN_IB 		: ==			: LITERAL   : 42		: -        : 1	  : 2
+
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+START_SCREEN:Validate_HVQK
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#RunOn 	: TestName 			: DataType 	: ParamType 	: Param1					: Operation 	: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#EXEC	: CheckF5			: STRING	: GLOBAL		: SCVars.SC_INTRO_METHOD	: ==			: LITERAL		: "ENG"		: -			: CheckForceStress	: CheckF3
+#EXEC	: CheckForceStress	: STRING	: GLOBAL		: EDCVars.HVQK_Force_Stress	: ==			: LITERAL		: "1"		: -			: ClearHVQKString	: 1
+EXEC	: CheckF3			: STRING	: GLOBAL		: SCVars.SC_INTRO_METHOD	: ==			: LITERAL		: "PROD"	: -			: ClearHVQKString	: 1
+
+EXEC	: ClearHVQKString	: STRING	: GSDS			: U.S.HVQKValidator			: SET			: LITERAL		: ""		: -			: JoinHVQKString	: 2
+EXEC	: JoinHVQKString	: STRING	: GSDS			: U.S.HVQKValidator			: SET			: EXPRESSION	: G.U.S.ISVADTL + G.U.S.ISNONSTANDARD + G.U.S.ISBIN26 + G.U.S.ISSTRESS	: -	: Test1			: 2
+
+EXEC	: Test1				: STRING	: GSDS			: U.S.HVQKValidator			: ==			: LITERAL		: "0011"	:-			: 1					: Test2		#ONLY B26 was set
+EXEC	: Test2				: STRING	: GSDS			: U.S.HVQKValidator			: ==			: LITERAL		: "1011"	:-			: 1					: Test3		#VADTL and BIN26 set
+EXEC	: Test3				: STRING	: GSDS			: U.S.HVQKValidator			: ==			: LITERAL		: "0111"	:-			: 1					: Test4		#Nonstandard with b26 only
+EXEC	: Test4				: STRING	: GSDS			: U.S.HVQKValidator			: ==			: LITERAL		: "1111"	:-			: 1					: Test5		#Non standard with vadtl and b26
+EXEC	: Test5				: STRING	: GSDS			: U.S.HVQKValidator			: ==			: LITERAL		: "1001"	:-			: 1					: Test6		#VADTL no BIN26 no NS
+EXEC	: Test6				: STRING	: GSDS			: U.S.HVQKValidator			: ==			: LITERAL		: "1101"	:-			: 1					: 2			#VADTL no BIN26 WITH NS
+
+END_SCREEN
+
+#################################################################################################################################################
+#################################################################################################################################################
+
+

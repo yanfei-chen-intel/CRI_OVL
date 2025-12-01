@@ -1,0 +1,283 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_FUSE_SIFP;
+
+
+Counters
+{
+	n31550000_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_0,
+	n31560000_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_0,
+	n31560001_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_3,
+	n31560002_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_4,
+	n31560003_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_5,
+	n31570000_fail_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_0,
+	n31570001_fail_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_2,
+	n31580000_fail_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_0,
+	n31580002_fail_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_2,
+	n31590000_fail_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_0,
+	n31590001_fail_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_2,
+	p31550001_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_1,
+	p31550002_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_2,
+	p31560004_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_1,
+	p31560005_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_2,
+	p31570002_pass_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_1,
+	p31580001_pass_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_1,
+	p31590002_pass_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_1
+	# TODO add counters here
+} # End of Test Counter Definition
+
+CSharpTest PrimeScreenTestTestMethod FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS
+{
+	ScreenTestSet = "Reset_All_Status";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/prime/SIFP.screentest.txt";
+}
+
+CSharpTest PrimeScreenTestTestMethod FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW
+{
+	ScreenTestSet = "IFP_PREBURN_FLOW";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/prime/SIFP.screentest.txt";
+}
+
+CSharpTest PrimeFuseReadMaskTestMethod FUSE_SIFP_IR_K_FINAL_X_X_X_X
+{
+	ConfigName = "SIFP_Read";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/prime/SIFP.fuseReadMask.json";
+	PassingMaskName = "mask_intelifp_not_programmed";
+	FailingMaskName = "mask_intelifp_opensocket, mask_intelifp_tapbypass, mask_intelifp_psburnread_data";
+	RegisterName = "IFP0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "cpu_fuse_read_ifp_x_unbypass";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ExecutionMode = "ExecutePattern";
+}
+
+CSharpTest PrimeFuseBurnMaskTestMethod FUSE_SIFP_BURN_K_FINAL_X_X_X_X
+{
+	ConfigName = "SIFPBurnFlow";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/prime/SIFP.fuseBurnMask.json";
+	MaskNames = "Clear_Burn_Data, Write_SIFP";
+	RegisterNames = "IFP0";
+	Patlist = "cpu_fuse_write_ifp_x_unbypass";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/prime/SIFP.fuseBurnVoltageFile.json";
+	SkipPatternExecute = "DISABLED";
+}
+
+CSharpTest PrimeFuseReadMaskTestMethod FUSE_SIFP_RAP_K_FINAL_X_X_X_X
+{
+	ConfigName = "SIFP_Read";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/prime/SIFP.fuseReadMask.json";
+	PassingMaskName = "mask_intelifp_psburnread_data";
+	RegisterName = "IFP0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "cpu_fuse_read_ifp_x_unbypass";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ExecutionMode = "ExecutePattern";
+}
+
+# TODO add content here
+Flow TPI_FUSE_SIFP_FINAL @FINAL_SubFlow
+{
+	FlowItem FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310077_fail_TPI_FUSE_SIFP_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310043_fail_TPI_FUSE_SIFP_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31580000_fail_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_0;
+			SetBin b31580000_fail_TPI_FUSE_SIFP_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_SIFP::p31580001_pass_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_1;
+			GoTo FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31580002_fail_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_2;
+			SetBin b31580002_fail_TPI_FUSE_SIFP_FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310078_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310044_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31550000_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_0;
+			SetBin b31550000_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_SIFP::p31550001_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_1;
+			GoTo FUSE_SIFP_IR_K_FINAL_X_X_X_X;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_SIFP::p31550002_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem FUSE_SIFP_IR_K_FINAL_X_X_X_X FUSE_SIFP_IR_K_FINAL_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310079_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310045_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31560000_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_0;
+			SetBin b31560000_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_SIFP::p31560004_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_1;
+			GoTo FUSE_SIFP_BURN_K_FINAL_X_X_X_X;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_SIFP::p31560005_pass_FUSE_SIFP_IR_K_FINAL_X_X_X_X_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31560001_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_3;
+			SetBin b31560001_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31560002_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_4;
+			SetBin b31560002_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31560003_fail_FUSE_SIFP_IR_K_FINAL_X_X_X_X_5;
+			SetBin b31560003_fail_TPI_FUSE_SIFP_FUSE_SIFP_IR_K_FINAL_X_X_X_X_5;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_SIFP_BURN_K_FINAL_X_X_X_X FUSE_SIFP_BURN_K_FINAL_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310080_fail_TPI_FUSE_SIFP_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310046_fail_TPI_FUSE_SIFP_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31570000_fail_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_0;
+			SetBin b31570000_fail_TPI_FUSE_SIFP_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_SIFP::p31570002_pass_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_1;
+			GoTo FUSE_SIFP_RAP_K_FINAL_X_X_X_X;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31570001_fail_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_2;
+			SetBin b31570001_fail_TPI_FUSE_SIFP_FUSE_SIFP_BURN_K_FINAL_X_X_X_X_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem FUSE_SIFP_RAP_K_FINAL_X_X_X_X FUSE_SIFP_RAP_K_FINAL_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99310081_fail_TPI_FUSE_SIFP_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98310047_fail_TPI_FUSE_SIFP_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31590000_fail_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_0;
+			SetBin b31590000_fail_TPI_FUSE_SIFP_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_SIFP::p31590002_pass_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_SIFP::n31590001_fail_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_2;
+			SetBin b31590001_fail_TPI_FUSE_SIFP_FUSE_SIFP_RAP_K_FINAL_X_X_X_X_2;
+			Return 0;
+		}
+	}
+}

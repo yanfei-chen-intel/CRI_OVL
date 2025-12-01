@@ -1,0 +1,80 @@
+###################################################################################################################################################################
+#   Filename: custom_fuse_data.txt
+#-------------------------------------------------------------------------------
+#    Purpose: Fuse Read custom file
+#-------------------------------------------------------------------------------
+# Created by: Doh Tagah
+#       Date: 20-MAY-2022 Rev0
+###################################################################################################################################################################
+
+###################################################################################################################################################################
+#DEFINE	: SETPOINT		: DATA_TYPE		: VARIABLE								: VARIABLE_TYPE	: VALUE													: CONDITION
+###################################################################################################################################################################
+# define	: MAIN 			: STRING		: force_stress							: GLOBAL		: EDCVars.HVQK_Force_Stress								: *
+# define	: MAIN 			: STRING		: force_stress_enable					: LITERAL		: "1"													: *
+# define	: MAIN 			: STRING		: intro_method_glb						: GLOBAL		: SCVars.SC_INTRO_METHOD								: *
+# define	: MAIN 			: STRING		: intro_method_val_prod					: LITERAL		: "PROD"												: *
+# define	: MAIN 			: STRING		: intro_method_val_eng					: LITERAL		: "ENG"													: *
+# define	: MAIN 			: STRING		: intro_method_val_sd					: LITERAL		: "SD"													: *
+# define	: MAIN 			: STRING		: operation_glb							: GLOBAL		: SCVars.SC_LOCN										: *
+# define	: MAIN 			: STRING		: operation_val_prod					: LITERAL		: "132110"												: *
+# define	: MAIN 			: STRING		: custom_UFGL_Fuse_ULT_Encode_String	: GLOBAL		: FUSEUFGL.UFGL_Fuse_ULT_Encode_String					: *
+# define	: MAIN 			: STRING		: custom_checkerboard_burn_string		: FUNCTION		: GETGSDSDATA(FuseCheckerboardBurn, UNT, -98)			: *
+
+# define	: MAIN			: STRING		: no_hvqk_vadtl_recovery_data			: LITERAL		: "00000000000000000000000000000000000000000000000000"	: *
+# define	: MAIN			: STRING		: initial_hvqk_vadtl_recovery			: FUNCTION		: GETGSDSDATA(WASHVQKVADTLRECOVERY,UNT,-98)				: *
+# define	: MAIN			: STRING		: custom_HVQK_VADTL_RECOVERY			: FUNCTION		: GETGSDSDATA(ISHVQKVADTLRECOVERY,UNT,-98)				: *
+
+# define	: MAIN			: STRING		: no_core_disable_bad_fuse_data			: LITERAL		: "00000000000000000000000000000000000000000000000000"	: *
+# define	: MAIN			: STRING		: initial_core_disable_bad_fuse			: FUNCTION		: GETGSDSDATA(WASCOREDISABLEBADFUSES,UNT,-98)			: *
+# define	: MAIN			: STRING		: custom_CORE_DISABLE_BAD_FUSE			: FUNCTION		: GETGSDSDATA(ISCOREDISABLEBADFUSES, UNT, -98)			: *
+
+# define	: YIELDMON		: STRING		: custom_yieldmon_burn_string			: FUNCTION		: GETGSDSDATA(FuseYieldmonBurn, UNT, -98)				: *
+# define	: YIELDMON		: STRING		: custom_yieldmon_read_string			: FUNCTION		: GETFUSEREADATA(YIELDMON)								: *
+# define	: YIELDMON		: STRING		: custom_yieldmon_read_string			: FUNCTION		: SETGSDSDATA(FuseYieldmonRead, UNT, -98, 1)			: *
+
+
+###################################################################################################################################################################
+#HVQK_VADTL_RECOVERY_and_COREDISABLE_BAD_FUSE
+###################################################################################################################################################################
+#DEFINE	: SETPOINT		: DATA_TYPE		: VARIABLE								: VARIABLE_TYPE	: VALUE													: CONDITION
+###################################################################################################################################################################
+# define	: VADTL			: STRING		: force_stress							: GLOBAL		: EDCVars.HVQK_Force_Stress								: *
+# define	: VADTL			: STRING		: force_stress_enable					: LITERAL		: "1"													: *
+# define	: VADTL			: STRING		: intro_method_glb						: GLOBAL		: SCVars.SC_INTRO_METHOD								: *
+# define	: VADTL			: STRING		: intro_method_val_prod					: LITERAL		: "PROD"												: *
+# define	: VADTL			: STRING		: intro_method_val_eng					: LITERAL		: "ENG"													: *
+# define	: VADTL			: STRING		: intro_method_val_sd					: LITERAL		: "SD"													: *
+# define	: VADTL			: STRING		: operation_glb							: GLOBAL		: SCVars.SC_LOCN										: *
+# define	: VADTL			: STRING		: operation_val_prod					: LITERAL		: "132110"												: *
+# define	: VADTL			: STRING		: custom_UFGL_Fuse_ULT_Encode_String	: GLOBAL		: FUSEUFGL.UFGL_Fuse_ULT_Encode_String					: *
+
+# define	: VADTL			: STRING		: no_hvqk_vadtl_recovery_data			: LITERAL		: "00000000000000000000000000000000000000000000000000"	: *
+# define	: VADTL			: STRING		: initial_hvqk_vadtl_recovery			: FUNCTION		: GETGSDSDATA(WASHVQKVADTLRECOVERY,UNT,-98)				: *
+# define	: VADTL			: STRING		: custom_HVQK_VADTL_RECOVERY			: FUNCTION		: GETGSDSDATA(ISHVQKVADTLRECOVERY,UNT,-98)				: * 
+
+# define	: VADTL			: STRING		: no_core_disable_bad_fuse_data			: LITERAL		: "00000000000000000000000000000000000000000000000000"	: *
+# define	: VADTL			: STRING		: initial_core_disable_bad_fuse			: FUNCTION		: GETGSDSDATA(WASCOREDISABLEBADFUSES,UNT,-98)			: *
+# define	: VADTL 		: STRING		: custom_CORE_DISABLE_BAD_FUSE			: FUNCTION		: GETGSDSDATA(ISCOREDISABLEBADFUSES, UNT, -98)			: *
+
+###################################################################################################################################################################
+#FUSE_SDT
+###################################################################################################################################################################
+#DEFINE	: SETPOINT		: DATA_TYPE		: VARIABLE								: VARIABLE_TYPE	: VALUE													: CONDITION
+###################################################################################################################################################################
+
+define	: MAINSDT 		: STRING		: force_stress_sdt						: GLOBAL		: EDCVars.HVQK_Force_Stress_SDT							: *
+define	: MAINSDT 		: STRING		: force_stress_sdt_enable				: LITERAL		: "1"													: *
+define	: MAINSDT 		: STRING		: intro_method_glb						: GLOBAL		: SCVars.SC_INTRO_METHOD								: *
+define	: MAINSDT 		: STRING		: intro_method_val_prod					: LITERAL		: "PROD"												: *
+define	: MAINSDT 		: STRING		: intro_method_val_eng					: LITERAL		: "ENG"													: *
+define	: MAINSDT 		: STRING		: intro_method_val_sd					: LITERAL		: "SD"													: *
+define	: MAINSDT 		: STRING		: operation_glb							: GLOBAL		: SCVars.SC_LOCN										: *
+define	: MAINSDT 		: STRING		: operation_val_prod					: LITERAL		: "132150"												: *
+define	: MAINSDT 		: STRING		: custom_UFGL_Fuse_ULT_Encode_String	: GLOBAL		: FUSEUFGL.UFGL_Fuse_ULT_Encode_String					: *
+
+###################################################################################################################################################################
+#DEFINE	: SETPOINT		: DATA_TYPE		: VARIABLE								: VARIABLE_TYPE	: VALUE													: CONDITION
+###################################################################################################################################################################
+
+define : ALL     		: STRING 		: NULL       	: LITERAL       	:   ""  	: *

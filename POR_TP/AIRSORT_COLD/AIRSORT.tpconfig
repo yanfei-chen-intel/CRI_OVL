@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Configuration
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<TestProgram>
+		<TpTag></TpTag>
+		<ProductCodeName>CRI</ProductCodeName>
+		<!--New attribute-->
+		<TestProgramDescriptiveName>AIRSORT_COLD</TestProgramDescriptiveName>
+		<TeamEmailAddress>cri.pde.sort@intel.com</TeamEmailAddress>
+		<SortClassType>SORT</SortClassType>
+		<TPNameUservar>RunTimeLibraryVars.iCGL_TpAltName</TPNameUservar>
+		<!--New attribute-->
+	</TestProgram>
+	<TestProgramFiles>
+		<BaseTplPath>..\..\BaseTestPlan.tpl</BaseTplPath>
+		<!--Define the path to the .tpl file-->
+		<ENVPath>EnvironmentFile_!ENG!.env</ENVPath>
+		<!--Define the path to the .env file-->
+		<STPLPath>AIRSORT.stpl</STPLPath>
+		<!--Define the path to the .stpl file-->
+		<PlistPath>PLIST_ALL.plist.xml</PlistPath>
+		<!--Optional. Define the path to the Plist refernce file  -->
+		<SOCPath>..\..\Shared\Common\SDX_CRI_X1.soc</SOCPath>
+		<!--Optional. Define the path to the socket file-->
+		<RootPath>..\..\</RootPath>
+		<!--Define the solution topmost folder-->
+		<TPIESignaturePath>..\..\TPIE.Signature</TPIESignaturePath>
+		<!--Define the path to the TPIE.Signature file-->
+	</TestProgramFiles>
+	<Export>
+		<PostExportScript Path="../../UserCode/KillTorchExport.ps1" CustomArgs="-a SDS" Timeout="60" Enabled="true" />
+	</Export>
+	<!--
+  <LTLTestProgramNameToSocketMapping><TPToSocketMapping TPNameUservar="TPNameVars.TPName1" SocketFile="..\..\Shared\Common\SORT_SVR_15C_XRC.soc" /></LTLTestProgramNameToSocketMapping><SupportedBomGroups FlowMatrixPath="..\..\Shared\Common\FlowMatrix.xml"><BomGroup name="SDS_XCC" plist="PLIST_ALL.plist.xml" slimplist="PLIST_ALL.slimplist.xml" soc="..\..\Shared\Common\SORT_SVR_15C_XRC.soc"/></SupportedBomGroups><Recipes><Seeds DirectoryName="I:\engineering\dev\sctp\recipe_gen\hdmx\central\Seed\{latest}"/><LocationsStandard FileName="I:\engineering\dev\sctp\recipe_gen\hdmx\central\locationsStandard.xml"/><Settings FileName="I:\engineering\dev\sctp\recipe_gen\hdmx\icl\u42\recipeGenerationSettings.xml"/></Recipes>
+-->
+	<TPCustomAttributes>
+		<!--place any custom XML tags here -->
+		<Milestone></Milestone>
+		<ChiefEngineer></ChiefEngineer>
+	</TPCustomAttributes>
+</Configuration>

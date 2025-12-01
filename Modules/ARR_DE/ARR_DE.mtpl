@@ -1,0 +1,4050 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan ARR_DE;
+
+Counters
+{
+	n26650010_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_2,
+	n26650011_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_3,
+	n26650012_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_4,
+	n26650013_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_5,
+	n26650014_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_2,
+	n26650015_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_3,
+	n26650016_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_4,
+	n26650017_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_5,
+	n26650018_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3,
+	n26650019_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_3,
+	n26650020_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_7,
+	n26650103_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_0,
+	n26650104_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_0,
+	n26650111_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_3,
+	n26651010_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_7,
+	n65000017_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_7,
+	n65000027_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_7,
+	n65100000_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_3,
+	n65100001_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_7,
+	n65100002_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_2,
+	n65100003_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_3,
+	n65100004_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_4,
+	n65100005_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_5,
+	n65100006_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_3,
+	n65100007_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_7,
+	n65100017_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_3,
+	n65100043_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_0,
+	n65101027_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_7,
+	n65110000_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_2,
+	n65110001_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_3,
+	n65110002_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_4,
+	n65110003_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_5,
+	n65110004_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_2,
+	n65110005_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_3,
+	n65110006_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_4,
+	n65110007_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_5,
+	n65110017_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3,
+	n65110100_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_0,
+	n65110101_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_0,
+	n65140000_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_3,
+	n65140001_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_7,
+	n65140005_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_3,
+	n65150004_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_2,
+	n65150005_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_3,
+	n65150006_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_4,
+	n65150007_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_5,
+	n90650011_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_0,
+	n90650012_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_2,
+	n90650013_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP_0,
+	n90650018_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP_0,
+	n90650019_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_0,
+	n90650020_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_0,
+	n90650023_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_0,
+	n90650024_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_4,
+	n90650025_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_5,
+	n90650026_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_6,
+	n90650027_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_2,
+	n90650028_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_0,
+	n90650031_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_2,
+	n90650032_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_4,
+	n90650033_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_5,
+	n90650037_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP_0,
+	n90650039_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_0,
+	n90650040_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_4,
+	n90650041_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_5,
+	n90650042_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_6,
+	n90650044_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_6,
+	n90650046_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK_0,
+	n90650047_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_0,
+	n90650048_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_4,
+	n90650051_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_5,
+	n90650056_fail_RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM_0,
+	n90650057_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_6,
+	n90650058_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_0,
+	n90650060_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_4,
+	n90650061_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_5,
+	n90650062_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_0,
+	n90650063_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_4,
+	n90650064_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_6,
+	n90650065_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_5,
+	n90650066_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_6,
+	n90650067_fail_RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM_3,
+	n90650099_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0_0,
+	n90650100_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0_0,
+	n90650101_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM_0,
+	n90650103_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN_0,
+	n90650105_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_0,
+	n90650106_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_2,
+	n90650107_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_0,
+	n90650108_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_0,
+	n90650109_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_2,
+	n90650110_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN_0,
+	n90650111_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_0,
+	n90650112_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_3,
+	n90650114_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_0,
+	n90650115_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_4,
+	n90650116_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_5,
+	n90650117_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_6,
+	n90650118_fail_CTRL_X_SETDFF_K_BEGIN_X_X_X_X_0,
+	n90650119_fail_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_0,
+	n90650120_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_0,
+	n90650122_fail_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0_0,
+	n90650123_fail_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0_0,
+	n90650124_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0,
+	n90650125_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4,
+	n90650126_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5,
+	n90650127_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6,
+	n90650128_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_0,
+	n90650129_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK_0,
+	n90650130_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_0,
+	n90650131_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_0,
+	n90650132_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_4,
+	n90650133_fail_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0_0,
+	n90650134_fail_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0_0,
+	n90650135_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0,
+	n90650136_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4,
+	n90650137_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5,
+	n90650138_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6,
+	n90650139_fail_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_0,
+	n90650140_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_5,
+	n90650144_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_0,
+	n90650145_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_4,
+	n90650146_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_5,
+	n90650147_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_6,
+	n90650148_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_0,
+	n90650149_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_0,
+	n90650150_fail_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_0,
+	n90650151_fail_CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR_0,
+	n90650152_fail_CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR_0,
+	n90650153_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_6,
+	n90650196_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_5,
+	n90650197_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_6,
+	n90650217_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_7,
+	n90650225_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_7,
+	n90650226_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_8,
+	n90650237_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_0,
+	n90650238_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_5,
+	n90650239_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_6,
+	n90650240_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_8,
+	n90651010_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_0,
+	n90651020_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_0,
+	n90651024_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_4,
+	n90651025_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_5,
+	n90651026_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_6,
+	n90651040_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_4,
+	n90651050_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_5,
+	n90651060_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_6,
+	n90651070_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_7,
+	n90651110_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_3,
+	n90651210_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_0,
+	n90651310_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_2,
+	n90651410_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_3,
+	n90651510_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_4,
+	n90651610_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_5,
+	n90651710_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_6,
+	p99850006_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_1,
+	p99850007_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_2,
+	p99850008_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_1,
+	p99850009_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_2,
+	p99850010_pass_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_1,
+	p99850011_pass_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_2,
+	p99850012_pass_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_1,
+	p99850013_pass_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_2,
+	p99850014_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_1,
+	p99850015_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_2,
+	p99850016_pass_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_1,
+	p99850017_pass_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_2
+} # End of Test Counter Definition
+
+CSharpTest PrimeGfxScoreBoardTestMethod DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_PBISTFORCEFAIL.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_fail_de_Flat_lfm_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Tag = "DE_ARR_BEGIN_PBISTFF";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL
+{
+	EndVoltageLimits = "0.74";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_fastrasterfail_de_Flat_lfm_fullring_list";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.VMIN_DE_ARR_FASTRASTER_FAIL_CHECK --tname_suf _VMIN)";
+	StartVoltages = "VMIN_DE_ARR_FASTRASTER_FAIL_CHECK_PREDICT";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	StartVoltagesForRetry = "0.40";
+	VminResult = "VMIN_DE_ARR_FASTRASTER_FAIL_CHECK";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_PRE_REPAIR
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ats_de_lfm_Flat_all_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryPerPattern = "ENABLED";
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_all_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_all_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_all_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Tag = "DE_ARR_BEGIN_KS";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ats_de_lfm_Flat_all_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryPerPattern = "ENABLED";
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE
+{
+	Area = "DE";
+	Content = "ARRAY";
+	Tag = "DE_ARR_SKU";
+	HryTreeLevelDatalog = -1;
+	RequiredTagsForEvaluation = "DE_ARR_SKU";
+	OptionalTagsForEvaluation = "DE_ARR_BEGIN_FRFAIL,DE_ARR_BEGIN_CRCFAIL,DE_ARR_BEGIN_KS,DE_ARR_BEGIN_PBISTFF";
+	ResultSkuKey = "DE_ARR_SKU_BEGIN";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0
+{
+	Area = "DE";
+	Content = "ARRAY";
+	UserInput = "DE0";
+	Tag = "DE_ARR_BEGIN_CRCFAIL";
+	BypassPort = -1;
+	UserInputType = "SkuName";
+}
+
+# Test iCPacMinTest RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR
+# {
+# config_file = "./Modules/ARR_DE/InputFiles/PACMIN_ARR_DE_REPAIR_RTM.xml";
+# config_set = "DE_REPAIR_RTM";
+# level = "BASE::bf_lvl_defaultExactSAMin";
+# patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_x_all_rtm_list";
+# timings = "BASE::sdr1_timing_bclk_100";
+# scanfi_datalog_mode = "RASTER_DATA";
+# area_type = "DE";
+# content_type = "ARRAY";
+# gfx_aggregator = "ENABLED";
+# hry_raw_string_datalog = "ENABLE";
+# hry_tree_level_datalog = 1;
+# bypass_global = "-1";
+# }
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0
+{
+	Area = "DE";
+	Content = "ARRAY";
+	UserInput = "DE0";
+	Tag = "DE_ARR_BEGIN_FRFAIL";
+	BypassPort = -1;
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_FASTRASTERFAIL.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_fastrasterfail_de_Flat_lfm_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM
+{
+	EndVoltageLimits = "0.74";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_hvqk_prepost_ssa_lfm_Flat_pmovi_fullring_list";
+	StartVoltages = "SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_PREDICT";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM --tname_suf _VMIN)";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	VminResult = "SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM";
+	StartVoltagesForRetry = "0.40";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = 1;
+}
+
+CSharpTest VminTC LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM
+{
+	EndVoltageLimits = "0.74";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_hvqk_prepost_lsa_lfm_Flat_pmovi_fullring_list";
+	StartVoltages = "LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_PREDICT";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM --tname_suf _VMIN)";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	VminResult = "LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM";
+	StartVoltagesForRetry = "0.40";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0
+{
+	Area = "DE";
+	Content = "ARRAY";
+	UserInput = "DE0";
+	Tag = "DE_ARR_PREHVQK_SSA";
+	BypassPort = 1;
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0
+{
+	Area = "DE";
+	Content = "ARRAY";
+	UserInput = "DE0";
+	Tag = "DE_ARR_PREHVQK_LSA";
+	BypassPort = 1;
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
+{
+	Area = "DE";
+	Content = "ARRAY";
+	Tag = "DE_ARR_SKU";
+	HryTreeLevelDatalog = -1;
+	RequiredTagsForEvaluation = "DE_ARR_SKU";
+	OptionalTagsForEvaluation = "DE_ARR_PREHVQK_SSA,DE_ARR_PREHVQK_LSA";
+	ResultSkuKey = "DE_ARR_SKU_PREHVQK";
+	BypassPort = 1;
+}
+
+CSharpTest VminTC SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM
+{
+	EndVoltageLimits = "0.74";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_hvqk_prepost_ssa_lfm_Flat_pmovi_fullring_list";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM --tname_suf _VMIN)";
+	StartVoltages = "SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	VminResult = "SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = 1;
+}
+
+CSharpTest VminTC LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM
+{
+	EndVoltageLimits = "0.74";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_hvqk_prepost_lsa_lfm_Flat_pmovi_fullring_list";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM --tname_suf _VMIN)";
+	StartVoltages = "LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	VminResult = "LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0
+{
+	Area = "DE";
+	Content = "ARRAY";
+	UserInput = "DE0";
+	Tag = "DE_ARR_POSTHVQK_SSA";
+	BypassPort = 1;
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0
+{
+	Area = "DE";
+	Content = "ARRAY";
+	UserInput = "DE0";
+	Tag = "DE_ARR_POSTHVQK_LSA";
+	BypassPort = 1;
+	UserInputType = "SkuName";
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE
+{
+	Area = "DE";
+	Content = "ARRAY";
+	Tag = "DE_ARR_SKU";
+	HryTreeLevelDatalog = -1;
+	RequiredTagsForEvaluation = "DE_ARR_SKU";
+	OptionalTagsForEvaluation = "DE_ARR_POSTHVQK_SSA,DE_ARR_POSTHVQK_LSA";
+	ResultSkuKey = "DE_ARR_SKU_POSTHVQK";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_all_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Tag = "DE_ARR_END_KS";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE
+{
+	Area = "DE";
+	Content = "ARRAY";
+	Tag = "DE_ARR_SKU";
+	HryTreeLevelDatalog = -1;
+	RequiredTagsForEvaluation = "DE_ARR_SKU";
+	OptionalTagsForEvaluation = "DE_ARR_END_KS";
+	ResultSkuKey = "DE_ARR_SKU_END";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_X_GFXSB_E_DEDC_X_X_X_X
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_all_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryTreeLevelDatalog = 0;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC RAM_X_VMIN_E_DEDC_X_X_X_X
+{
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_hvqk_prepost_ssa_lfm_Flat_all_fullring_list";
+	StartVoltages = "0.50";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR
+{
+	Callback = "CompileUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/CALLBACK_ARR_DE.cs --namespace.class CALLBACK_ARR_DE.CLASS_ARR_DE --method PostProcessDERepair";
+	BypassPort = -1;
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM
+{
+	Callback = "RunUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/CALLBACK_ARR_DE.cs --namespace.class CALLBACK_ARR_DE.CLASS_ARR_DE --method PostProcessDERepair";
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR
+{
+	Callback = "CompileUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/CALLBACK_ARR_DE.cs --namespace.class CALLBACK_ARR_DE.CLASS_ARR_DE --method PreProcessDERepair";
+	BypassPort = -1;
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP
+{
+	Callback = "RunUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/CALLBACK_ARR_DE.cs --namespace.class CALLBACK_ARR_DE.CLASS_ARR_DE --method PostProcessDERepair";
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP
+{
+	BypassPort = 1;
+	Callback = "RunUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/CALLBACK_ARR_DE.cs --namespace.class CALLBACK_ARR_DE.CLASS_ARR_DE --method PreProcessDERepair";
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN
+{
+	BypassPort = 1;
+	Callback = "RunUserCode";
+	Parameters = "--file " + GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/CALLBACK_ARR_DE.cs --namespace.class CALLBACK_ARR_DE.CLASS_ARR_DE --method PostProcessDERepair";
+}
+
+CSharpTest VminTC RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM
+{
+	EndVoltageLimits = "0.74";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_all_fullring_list";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM --tname_suf _VMIN)";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	VminResult = "RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM";
+	StartVoltagesForRetry = "0.40";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	DtsConfiguration = TPRules.SDS_SDT("","topdie_all_ctv");
+	BypassPort = 1;
+}
+
+CSharpTest PrimeSetDffTestMethod CTRL_X_SETDFF_K_BEGIN_X_X_X_X
+{
+	TokenName = "SDER";
+	TokenValue = "Storage.DFF_SDER";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_E_DEDC_X_X_X_X
+{
+	InputFile = "CHANGME"; # USER TODO: define value
+	Tags = "CHANGEME"; # USER TODO: define value
+	BypassPort = 1;
+}
+
+CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_MMV_SHMOO
+{
+	BypassPort = 1;
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/JSONRUN_ARR_DE_MMV_SHMOO.json";
+}
+
+CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_PEREID_SHMOO
+{
+	BypassPort = 1;
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/JSONRUN_ARR_DE_PEREID_SHMOO.json";
+}
+
+CSharpTest PrimeShmooTestMethod RAM_X_SHMOO_E_DEDC_X_X_X_X
+{
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_all_fullring_list";
+	XAxisParam = "psbper_prog";
+	XAxisRange = "8e-9:5e-10:9";
+	XAxisDatalogPrefix = "Nano";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParam = "VCCSA_prog";
+	YAxisRange = "0.40:0.02:31";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM
+{
+	ScreenTestSet = "ARRDE_FuseConfig";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/SCREEN_ARR_DE_RTM_SETUP.json";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/FUSECONFIG_ARR_DE_CONFIGSETPOINT.json";
+	SetPoint = "DE_DIRECT_REPAIR";
+	RegEx = "BMG_pre_B9999991_.*_.*_.*_.*_Has_.*";
+	PostInstance = "WriteSharedStorage(--token G.U.S.DEFECT_REPAIR --value 1)";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN
+{
+	BypassPort = 1;
+	ScreenTestSet = "ARRDE_FuseConfig";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/SCREEN_ARR_DE_RTM_SETUP.json";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/FUSECONFIG_ARR_DE_CONFIGSETPOINT.json";
+	SetPoint = "DE_DIRECT_REPAIR";
+	RegEx = "BMG_pre_B9999991_.*_.*_.*_.*_Has_.*";
+	PostInstance = "WriteSharedStorage(--token G.U.S.VMIN_REPAIR --value 1)";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0
+{
+	BypassPort = 1;
+	Expression = "[G.U.S.DE_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='DE0'?2:1";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0
+{
+	Expression = "[G.U.S.DE_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='DE0'?2:1";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0
+{
+	Expression = "[G.U.S.DE_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='DE0'?2:1";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0
+{
+	Expression = "[G.U.S.DE_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='DE0'?2:1";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0
+{
+	BypassPort = 1;
+	Expression = "[G.U.S.DE_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='DE0'?2:1";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0
+{
+	Expression = "[G.U.S.DE_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='DE0'?2:1";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS
+{
+	ScreenTestSet = "ResetPacreGSDS";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/SCREEN_TEST_ARR_DE.json";
+	PostInstance = "PrintSharedStorage(--token G.U.S.DE_ARR_SKU_GROUP,G.U.S.DE_ARR_VMIN_REPAIR,G.U.S.DE_ARR_DISABLED_EU,G.U.S.DE_ARR_FEID,G.U.S.DE_ARR_FRG,G.U.D.DE_ARR_VOLTAGE,G.U.S.DE_ARR_REPAIR)";
+	# PostInstance = "CPD_DEBUG!PrintAllGSDS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS
+{
+	ScreenTestSet = "ResetMiscGSDS";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/SCREEN_TEST_ARR_DE.json";
+	PostInstance = "PrintSharedStorage(--token G.U.S.DE_ARR_SKU_BEGIN,G.U.S.DE_ARR_SKU_PREHVQK,G.U.S.DE_ARR_SKU_POSTHVQK,G.U.S.DE_ARR_SKU_END,G.U.D.VMIN_DE_ARR_FASTRASTER_FAIL_CHECK,G.U.S.DE_REPAIR_DIRECT,G.U.S.DFF_SDER)";
+	# PostInstance = "CPD_DEBUG!PrintAllGSDS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR
+{
+	BypassPort = 1;
+	ScreenTestSet = "DFTVminCheckB4VminRepair";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/SCREEN_TEST_ARR_DE.json";
+	PostInstance = "PrintSharedStorage(--token G.U.S.DE_ARR_REPAIR_HARD_DEFECT,G.U.D.VMIN_DE_ARR_FASTRASTER_FAIL_CHECK)";
+	# PostInstance = "CPD_DEBUG!PrintAllGSDS";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP
+{
+	ScreenTestSet = "ARRDE_FuseConfig";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/SCREEN_ARR_DE_RTM_SETUP.json";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/FUSECONFIG_ARR_DE_CONFIGSETPOINT.json";
+	SetPoint = "DE_DIRECT_REPAIR";
+	RegEx = "BMG_pre_B9999991_.*_.*_.*_.*_Has_.*";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/DE_RWA4HVQK.PatConfigSetPoints.json";
+	SetPoint = "RWA4HVQK";
+}
+
+CSharpTest PrimeGfxPacketMonitorTestMethod RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER
+{
+	BypassPort = -1;
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/ARR_DE_Packetmonitor.json";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_raster_de_lfm_Flat_all_fastraster_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Area = "DE";
+	Content = "ARRAY";
+	HryRawStringDatalog = "ENABLED";
+	HryTreeLevelDatalog = -1;
+	PacketDatalogMode = "TFILE";
+	MaximumTotalFailures = 25000;
+	GfxAggregationMode = "ENABLED";
+	ArrayName = "DE_RASTER_RAM_PRIME";
+	MaximumFailuresPerPattern = 64500;
+}
+
+CSharpTest PrimeGfxPacketMonitorTestMethod RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR
+{
+	BypassPort = 1;
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/ARR_DE_Packetmonitor.json";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_x_all_rtm_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Area = "DE";
+	Content = "ARRAY";
+	HryRawStringDatalog = "ENABLED";
+	HryTreeLevelDatalog = -1;
+	PacketDatalogMode = "TFILE";
+	MaximumTotalFailures = 25000;
+	GfxAggregationMode = "ENABLED";
+	ArrayName = "DE_RASTER_RAM_PRIME";
+	MaximumFailuresPerPattern = 15480;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_stress_de_lfm_Flat_x_sort_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryTreeLevelDatalog = 0;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PreInstance = "ApplyPatternTriggerMap(HVQK_GFX_1600MV_SA,array_pbist_taptap_vccsa_stress_de_lfm_Flat_x_sort_fullring_list)";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_stress_de_lfm_Flat_x_sort_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	HryTreeLevelDatalog = 0;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PreInstance = "ApplyPatternTriggerMap(HVQK_GFX_1500MV_SA,array_pbist_taptap_vccsa_stress_de_lfm_Flat_x_sort_fullring_list)";
+	BypassPort = 1;
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/DE_RWA4HVQK.PatConfigSetPoints.json";
+	SetPoint = "RESETRWA";
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_hvqk_prepost_ssa_lfm_Flat_pmovi_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Tag = "DE_ARR_POSTHVQK_SSA";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxScoreBoardTestMethod LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM
+{
+	Area = "DE";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/GFXSB_ARR_DE_ATS.gfxscrbd.json";
+	Content = "ARRAY";
+	CtvPinName = "TDO";
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin";
+	Patlist = "array_pbist_taptap_vccsa_hvqk_prepost_lsa_lfm_Flat_pmovi_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Tag = "DE_ARR_POSTHVQK_LSA";
+	HryTreeLevelDatalog = -1;
+	EidDecodeMethod = "CHUNK_THEN_ITERATE";
+	DOAPinNames = "TDO";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxPacketRepairTestMethod RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME
+{
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
+	PacketConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/ARR_DE_Packetmonitor.json"; # USER TODO: define value
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_x_all_rtm_list"; # USER TODO: define value
+	RepairConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/ARR_DE_PacketRepair_VNOM.json"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	Area = "DE";
+	Content = "ARRAY";
+	Tag = "PacketRepairTest";
+	LowestSkuAsNoSku = "Enabled";
+	HryRawStringDatalog = "ENABLED";
+	HryTreeLevelDatalog = -1;
+	MaximumTotalFailures = 25000;
+	MaximumFailuresPerPattern = 64500;
+	FailEidsKey = "DE_ARR_FEID";
+	FailRecoveryGroupsKey = "DE_ARR_FRG";
+	ResultSkuKey = "DE_ARR_SKU_GROUP";
+	ResultVminKey = "DE_ARR_VOLTAGE";
+}
+
+CSharpTest PrimeHvqkTestMethod RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "array_pbist_taptap_vccsa_Dtsstress_de_lfm_Flat_x_sort_fullring_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/HVQK_ARR_DE.hvqk.config.json";
+	DtsConfigurationName = "topdie_all_array_de";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeGfxPacketRepairTestMethod RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME
+{
+	BypassPort = 1;
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
+	PacketConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/ARR_DE_Packetmonitor.json"; # USER TODO: define value
+	Patlist = "array_pbist_taptap_vccsa_ks_de_lfm_Flat_x_all_rtm_list"; # USER TODO: define value
+	RepairConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_DE/InputFiles/ARR_DE_PacketRepair_VMIN.json"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	Area = "DE";
+	Content = "ARRAY";
+	Tag = "PacketRepairTest";
+	LowestSkuAsNoSku = "Enabled";
+	HryRawStringDatalog = "ENABLED";
+	HryTreeLevelDatalog = -1;
+	MaximumTotalFailures = 25000;
+	MaximumFailuresPerPattern = 64500;
+	FailEidsKey = "DE_ARR_FEID";
+	FailRecoveryGroupsKey = "DE_ARR_FRG";
+	ResultSkuKey = "DE_ARR_SKU_GROUP";
+	ResultVminKey = "DE_ARR_VOLTAGE";
+}
+
+Flow SETUP
+{
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650000_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650000_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650011_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_0;
+			SetBin b90650011_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650012_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_2;
+			SetBin b90650012_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_PACRE_GSDS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650002_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650002_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650013_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP_0;
+			SetBin b90650013_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650004_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650004_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650018_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP_0;
+			SetBin b90650018_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_SETUP;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650007_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650007_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650023_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_0;
+			SetBin b90650023_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BEGIN_X_X_X_X_PREPROCESS_DEREPAIR_SETUP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650027_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_2;
+			SetBin b90650027_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_MISC_GSDS_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650008_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650008_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650028_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_0;
+			SetBin b90650028_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650031_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_2;
+			SetBin b90650031_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DEREPAIR_RTM_SETUP_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650009_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650009_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650037_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP_0;
+			SetBin b90650037_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow HVM
+{
+	FlowItem DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650010_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650010_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650019_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_0;
+			SetBin b90650019_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100000_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_3;
+			SetBin b65100000_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_3;
+			GoTo DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650032_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_4;
+			SetBin b90650032_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650033_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_5;
+			SetBin b90650033_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650042_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_6;
+			SetBin b90650042_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_6;
+			Return 0;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100001_fail_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_7;
+			SetBin b65100001_fail_ARR_DE_DFT_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_PBIST_FORCE_FAIL_7;
+			GoTo DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL;
+		}
+	}
+	
+	FlowItem DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650011_fail_ARR_DE_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650011_fail_ARR_DE_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100043_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_0;
+			SetBin b65100043_fail_ARR_DE_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_0;
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100002_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_2;
+			SetBin b65100002_fail_ARR_DE_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_2;
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100003_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_3;
+			SetBin b65100003_fail_ARR_DE_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_3;
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100004_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_4;
+			SetBin b65100004_fail_ARR_DE_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_4;
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100005_fail_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_5;
+			SetBin b65100005_fail_ARR_DE_DFT_ALL_VMIN_K_BEGIN_TITO_SA_MIN_LFM_FASTRASTER_FAIL_5;
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0;
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_PRE_REPAIR RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_PRE_REPAIR @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650012_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_PRE_REPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650012_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_PRE_REPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650013_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650013_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651020_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_0;
+			##EDC## SetBin b90651020_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651024_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_4;
+			##EDC## SetBin b90651024_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651025_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_5;
+			##EDC## SetBin b90651025_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651026_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_6;
+			##EDC## SetBin b90651026_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_6;
+			Return 0;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65101027_fail_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_7;
+			##EDC## SetBin b65101027_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_PRE_REPAIR_7;
+			GoTo CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0;
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650015_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650015_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650017_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650017_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650047_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_0;
+			SetBin b90650047_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100006_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_3;
+			SetBin b65100006_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_3;
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650048_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_4;
+			SetBin b90650048_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650051_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_5;
+			SetBin b90650051_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650057_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_6;
+			SetBin b90650057_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_6;
+			Return 0;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100007_fail_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_7;
+			SetBin b65100007_fail_ARR_DE_RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR_7;
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR;
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650018_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650018_fail_ARR_DE_RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_ATS_POST_REPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0 CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650019_fail_ARR_DE_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650019_fail_ARR_DE_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650099_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0_0;
+			SetBin b90650099_fail_ARR_DE_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_CRC_FAIL_SET_DE0_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	# FlowItem RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR @EDC
+	# {
+	# Result -2
+	# {
+	# Property PassFail = "Fail";
+	# SetBin b99650001_fail_FAIL_DPS_ALARM;
+	# Return -2;
+	# }
+	# Result -1
+	# {
+	# Property PassFail = "Fail";
+	# SetBin b98650001_fail_FAIL_SYSTEM_SOFTWARE;
+	# Return -1;
+	# }
+	# Result 0
+	# {
+	# Property PassFail = "Fail";
+	# GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+	# }
+	# Result 1
+	# {
+	# Property PassFail = "Pass";
+	# GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+	# }
+	# Result 2
+	# {
+	# Property PassFail = "Fail";
+	# GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+	# }
+	# Result 3
+	# {
+	# Property PassFail = "Fail";
+	# GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+	# }
+	# Result 4
+	# {
+	# Property PassFail = "Pass";
+	# GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+	# }
+	# Result 5
+	# {
+	# Property PassFail = "Fail";
+	# GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+	# }
+	# }
+	FlowItem CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0 CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650020_fail_ARR_DE_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650020_fail_ARR_DE_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650100_fail_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0_0;
+			SetBin b90650100_fail_ARR_DE_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FASTRASTER_FAIL_SET_DE0_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650021_fail_ARR_DE_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650021_fail_ARR_DE_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651010_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_0;
+			##EDC## SetBin b90651010_fail_ARR_DE_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651110_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_3;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651040_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_4;
+			##EDC## SetBin b90651040_fail_ARR_DE_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651050_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_5;
+			##EDC## SetBin b90651050_fail_ARR_DE_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651060_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_6;
+			##EDC## SetBin b90651060_fail_ARR_DE_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_6;
+			Return 0;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651070_fail_DFT_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_FASTRASTER_FAIL_7;
+			Return 0;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650023_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650023_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650101_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM_0;
+			SetBin b90650101_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650025_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650025_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650103_fail_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN_0;
+			SetBin b90650103_fail_ARR_DE_CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650030_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650030_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650105_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_0;
+			SetBin b90650105_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650106_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_2;
+			SetBin b90650106_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_RTM_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650031_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650031_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650107_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_0;
+			SetBin b90650107_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_RTM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650032_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650032_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650108_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_0;
+			SetBin b90650108_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650109_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_2;
+			SetBin b90650109_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_SETUP_DEREPAIR_VMIN_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650033_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650033_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650110_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN_0;
+			SetBin b90650110_fail_ARR_DE_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_APPLY_DEREPAIR_VMIN_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650034_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650034_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650111_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_0;
+			SetBin b90650111_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650112_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_3;
+			SetBin b90650112_fail_ARR_DE_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_DFT_VMINCHECK_B4_VMINREPAIR_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650035_fail_ARR_DE_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650035_fail_ARR_DE_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651210_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_0;
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651310_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_2;
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651410_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_3;
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651510_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_4;
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651610_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_5;
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90651710_fail_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_RASTER_6;
+			GoTo RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR;
+		}
+	}
+	
+	FlowItem RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650036_fail_ARR_DE_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650036_fail_ARR_DE_RAM_ALL_PACMIN_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME;
+		}
+		Result 4
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			GoTo RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME;
+		}
+	}
+	
+	FlowItem RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650206_fail_ARR_DE_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650206_fail_ARR_DE_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650237_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_0;
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_RTM;
+		}
+		Result 4
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650238_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_5;
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650239_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_6;
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650225_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_7;
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650226_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_NOM_LFM_CRTM_REPAIR_PRIME_8;
+			GoTo RAM_ALL_GFXSB_E_BEGIN_TITO_SA_NOM_LFM_KS_MID;
+		}
+	}
+	
+	FlowItem RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650016_fail_ARR_DE_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650016_fail_ARR_DE_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650120_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_0;
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_BEGIN_X_X_X_X_POSTPROCESS_DEREPAIR_VMIN;
+		}
+		Result 4
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650140_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_5;
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650153_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_6;
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650217_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_7;
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+		Result 8
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650240_fail_RAM_ALL_PACRE_E_BEGIN_TITO_SA_MIN_LFM_VMIN_REPAIR_PRIME_8;
+			GoTo RAM_ALL_GFXSB_K_BEGIN_TITO_SA_NOM_LFM_KS_POST_REPAIR;
+		}
+	}
+}
+
+Flow ARR_DE_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
+{
+	FlowItem SETUP SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE; # USER TODO: define value
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo HVM; # USER TODO: define value
+		}
+	}
+	
+	FlowItem HVM HVM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE; # USER TODO: define value
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE; # USER TODO: define value
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650038_fail_ARR_DE_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650038_fail_ARR_DE_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650114_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_0;
+			SetBin b90650114_fail_ARR_DE_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_0;
+			GoTo CTRL_X_SETDFF_K_BEGIN_X_X_X_X;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SETDFF_K_BEGIN_X_X_X_X;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SETDFF_K_BEGIN_X_X_X_X;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65100017_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_3;
+			SetBin b65100017_fail_ARR_DE_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_3;
+			GoTo CTRL_X_SETDFF_K_BEGIN_X_X_X_X;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650115_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_4;
+			SetBin b90650115_fail_ARR_DE_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_4;
+			GoTo CTRL_X_SETDFF_K_BEGIN_X_X_X_X;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650116_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_5;
+			SetBin b90650116_fail_ARR_DE_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_5;
+			GoTo CTRL_X_SETDFF_K_BEGIN_X_X_X_X;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650117_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_6;
+			SetBin b90650117_fail_ARR_DE_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_6;
+			GoTo CTRL_X_SETDFF_K_BEGIN_X_X_X_X;
+		}
+	}
+	
+	FlowItem CTRL_X_SETDFF_K_BEGIN_X_X_X_X CTRL_X_SETDFF_K_BEGIN_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650039_fail_ARR_DE_CTRL_X_SETDFF_K_BEGIN_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650039_fail_ARR_DE_CTRL_X_SETDFF_K_BEGIN_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650118_fail_CTRL_X_SETDFF_K_BEGIN_X_X_X_X_0;
+			SetBin b90650118_fail_ARR_DE_CTRL_X_SETDFF_K_BEGIN_X_X_X_X_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow ARR_DE_PREHVQK @PREHVQK_SubFlow
+{
+	FlowItem CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0 CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650040_fail_ARR_DE_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650040_fail_ARR_DE_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650119_fail_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_0;
+			SetBin b90650119_fail_ARR_DE_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850006_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_1;
+			GoTo SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850007_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_DE0_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650041_fail_ARR_DE_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650041_fail_ARR_DE_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110100_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_0;
+			SetBin b65110100_fail_ARR_DE_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_0;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110000_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_2;
+			SetBin b65110000_fail_ARR_DE_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_2;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110001_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_3;
+			SetBin b65110001_fail_ARR_DE_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_3;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110002_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_4;
+			SetBin b65110002_fail_ARR_DE_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_4;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110003_fail_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_5;
+			SetBin b65110003_fail_ARR_DE_SSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_5;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+	}
+	
+	FlowItem LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650042_fail_ARR_DE_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650042_fail_ARR_DE_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110101_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_0;
+			SetBin b65110101_fail_ARR_DE_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_0;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110004_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_2;
+			SetBin b65110004_fail_ARR_DE_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_2;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110005_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_3;
+			SetBin b65110005_fail_ARR_DE_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_3;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110006_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_4;
+			SetBin b65110006_fail_ARR_DE_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_4;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110007_fail_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_5;
+			SetBin b65110007_fail_ARR_DE_LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM_5;
+			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0 CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650043_fail_ARR_DE_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650043_fail_ARR_DE_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650122_fail_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0_0;
+			SetBin b90650122_fail_ARR_DE_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_ALL_VMIN_K_PREHVQK_TITO_SA_MIN_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0 CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650044_fail_ARR_DE_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650044_fail_ARR_DE_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650123_fail_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0_0;
+			SetBin b90650123_fail_ARR_DE_CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650045_fail_ARR_DE_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650045_fail_ARR_DE_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650124_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
+			SetBin b90650124_fail_ARR_DE_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65110017_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
+			SetBin b65110017_fail_ARR_DE_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650125_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
+			SetBin b90650125_fail_ARR_DE_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650126_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
+			SetBin b90650126_fail_ARR_DE_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650127_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
+			SetBin b90650127_fail_ARR_DE_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
+			Return 1;
+		}
+	}
+}
+
+Flow ARR_DE_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
+{
+	FlowItem CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0 CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650046_fail_ARR_DE_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650046_fail_ARR_DE_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650128_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_0;
+			SetBin b90650128_fail_ARR_DE_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850008_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_1;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850009_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_DE0_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650051_fail_ARR_DE_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650051_fail_ARR_DE_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650129_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK_0;
+			SetBin b90650129_fail_ARR_DE_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RWA_4HVQK_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM;
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6 RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650052_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650052_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650020_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_0;
+			##EDC## SetBin b90650020_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650024_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_4;
+			##EDC## SetBin b90650024_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650025_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_5;
+			##EDC## SetBin b90650025_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650026_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_6;
+			##EDC## SetBin b90650026_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_6;
+			Return 0;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65000027_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_7;
+			##EDC## SetBin b65000027_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6_7;
+			GoTo RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5;
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5 RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650053_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650053_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650039_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_0;
+			##EDC## SetBin b90650039_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650040_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_4;
+			##EDC## SetBin b90650040_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650041_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_5;
+			##EDC## SetBin b90650041_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_5;
+			Return 0;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650044_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_6;
+			##EDC## SetBin b90650044_fail_ARR_DE_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_6;
+			Return 0;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65000017_fail_RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P5_7;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650054_fail_ARR_DE_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650054_fail_ARR_DE_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650046_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK_0;
+			SetBin b90650046_fail_ARR_DE_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo RAM_ALL_GFXSB_E_STRESS_TITO_SA_MAX_LFM_DEBUG_1P6;
+		}
+	}
+	
+	FlowItem RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650006_fail_ARR_DE_RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650006_fail_ARR_DE_RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650056_fail_RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM_0;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650067_fail_RAM_ALL_HVQK_K_STRESS_TITO_SA_MAX_LFM_3;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA_4HVQK;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+}
+
+Flow ARR_DE_POSTHVQK @POSTHVQK_SubFlow
+{
+	FlowItem CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0 CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650055_fail_ARR_DE_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650055_fail_ARR_DE_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650130_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_0;
+			SetBin b90650130_fail_ARR_DE_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850010_pass_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_1;
+			GoTo SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850011_pass_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_DE0_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650056_fail_ARR_DE_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650056_fail_ARR_DE_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650103_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_0;
+			SetBin b26650103_fail_ARR_DE_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_0;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650010_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_2;
+			SetBin b26650010_fail_ARR_DE_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_2;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650011_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_3;
+			SetBin b26650011_fail_ARR_DE_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_3;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650012_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_4;
+			SetBin b26650012_fail_ARR_DE_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_4;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650013_fail_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_5;
+			SetBin b26650013_fail_ARR_DE_SSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_5;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0;
+		}
+	}
+	
+	FlowItem LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650057_fail_ARR_DE_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650057_fail_ARR_DE_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650104_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_0;
+			SetBin b26650104_fail_ARR_DE_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_0;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650014_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_2;
+			SetBin b26650014_fail_ARR_DE_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_2;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650015_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_3;
+			SetBin b26650015_fail_ARR_DE_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_3;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650016_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_4;
+			SetBin b26650016_fail_ARR_DE_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_4;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650017_fail_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_5;
+			SetBin b26650017_fail_ARR_DE_LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM_5;
+			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0 CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650058_fail_ARR_DE_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650058_fail_ARR_DE_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650133_fail_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0_0;
+			SetBin b90650133_fail_ARR_DE_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_ALL_VMIN_K_POSTHVQK_TITO_SA_MIN_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0 CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650059_fail_ARR_DE_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650059_fail_ARR_DE_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650134_fail_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0_0;
+			SetBin b90650134_fail_ARR_DE_CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650060_fail_ARR_DE_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650060_fail_ARR_DE_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650135_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
+			SetBin b90650135_fail_ARR_DE_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650018_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
+			SetBin b26650018_fail_ARR_DE_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650136_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
+			SetBin b90650136_fail_ARR_DE_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650137_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
+			SetBin b90650137_fail_ARR_DE_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650138_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
+			SetBin b90650138_fail_ARR_DE_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
+			Return 1;
+		}
+	}
+	
+	FlowItem SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650061_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650061_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650058_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_0;
+			SetBin b90650058_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_0;
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650111_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_3;
+			SetBin b26650111_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_3;
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650060_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_4;
+			SetBin b90650060_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_4;
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650061_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_5;
+			SetBin b90650061_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_5;
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650064_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_6;
+			SetBin b90650064_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_6;
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26651010_fail_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_7;
+			SetBin b26651010_fail_ARR_DE_SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_7;
+			GoTo LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM;
+		}
+	}
+	
+	FlowItem LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650062_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650062_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650131_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_0;
+			SetBin b90650131_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_0;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650019_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_3;
+			SetBin b26650019_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_3;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650132_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_4;
+			SetBin b90650132_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_4;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650196_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_5;
+			SetBin b90650196_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_5;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650197_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_6;
+			SetBin b90650197_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_6;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n26650020_fail_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_7;
+			SetBin b26650020_fail_ARR_DE_LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM_7;
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE;
+		}
+	}
+}
+
+Flow ARR_DE_END @END_SubFlow @SDTEND_SubFlow
+{
+	FlowItem CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0 CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650063_fail_ARR_DE_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650063_fail_ARR_DE_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650139_fail_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_0;
+			SetBin b90650139_fail_ARR_DE_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850012_pass_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_1;
+			GoTo RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850013_pass_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_DE0_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650064_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650064_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650062_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_0;
+			SetBin b90650062_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_0;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65140000_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_3;
+			SetBin b65140000_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_3;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650063_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_4;
+			SetBin b90650063_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_4;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650065_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_5;
+			SetBin b90650065_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_5;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650066_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_6;
+			SetBin b90650066_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_6;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65140001_fail_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_7;
+			SetBin b65140001_fail_ARR_DE_RAM_ALL_GFXSB_K_END_TITO_SA_NOM_LFM_KS_7;
+			GoTo CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE;
+		}
+	}
+	
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650065_fail_ARR_DE_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650065_fail_ARR_DE_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650144_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_0;
+			SetBin b90650144_fail_ARR_DE_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65140005_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_3;
+			SetBin b65140005_fail_ARR_DE_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650145_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_4;
+			SetBin b90650145_fail_ARR_DE_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650146_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_5;
+			SetBin b90650146_fail_ARR_DE_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650147_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_6;
+			SetBin b90650147_fail_ARR_DE_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_6;
+			Return 1;
+		}
+	}
+}
+
+Flow ARR_DE_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
+{
+	FlowItem CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0 CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650066_fail_ARR_DE_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650066_fail_ARR_DE_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650148_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_0;
+			SetBin b90650148_fail_ARR_DE_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850014_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_1;
+			GoTo RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850015_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_4_DE0_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650067_fail_ARR_DE_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650067_fail_ARR_DE_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650149_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_0;
+			##EDC## SetBin b90650149_fail_ARR_DE_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65150004_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_2;
+			##EDC## SetBin b65150004_fail_ARR_DE_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65150005_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_3;
+			##EDC## SetBin b65150005_fail_ARR_DE_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65150006_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_4;
+			##EDC## SetBin b65150006_fail_ARR_DE_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n65150007_fail_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_5;
+			##EDC## SetBin b65150007_fail_ARR_DE_RAM_ALL_VMIN_E_EXVF_TITO_SA_MIN_LFM_5;
+			Return 1;
+		}
+	}
+}
+
+Flow MMV_SHMOO
+{
+	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_MMV_SHMOO CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_MMV_SHMOO @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650068_fail_ARR_DE_CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_MMV_SHMOO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650068_fail_ARR_DE_CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_MMV_SHMOO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow PEREID_SHMOO
+{
+	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_PEREID_SHMOO CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_PEREID_SHMOO @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650069_fail_ARR_DE_CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_PEREID_SHMOO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650069_fail_ARR_DE_CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_PEREID_SHMOO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow ARR_DE_DEDC @DEDC_SubFlow
+{
+	FlowItem CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0 CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650070_fail_ARR_DE_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650070_fail_ARR_DE_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650150_fail_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_0;
+			SetBin b90650150_fail_ARR_DE_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850016_pass_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_1;
+			GoTo MMV_SHMOO;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_DE::p99850017_pass_CTRL_X_AUX_K_DEDC_X_X_X_X_FORK_4_DE0_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem RAM_X_GFXSB_E_DEDC_X_X_X_X RAM_X_GFXSB_E_DEDC_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650071_fail_ARR_DE_RAM_X_GFXSB_E_DEDC_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650071_fail_ARR_DE_RAM_X_GFXSB_E_DEDC_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem RAM_X_VMIN_E_DEDC_X_X_X_X RAM_X_VMIN_E_DEDC_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650072_fail_ARR_DE_RAM_X_VMIN_E_DEDC_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650072_fail_ARR_DE_RAM_X_VMIN_E_DEDC_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_E_DEDC_X_X_X_X CTRL_X_PATMOD_E_DEDC_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650073_fail_ARR_DE_CTRL_X_PATMOD_E_DEDC_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650073_fail_ARR_DE_CTRL_X_PATMOD_E_DEDC_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem MMV_SHMOO MMV_SHMOO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo PEREID_SHMOO;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PEREID_SHMOO;
+		}
+	}
+	
+	FlowItem PEREID_SHMOO PEREID_SHMOO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem RAM_X_SHMOO_E_DEDC_X_X_X_X RAM_X_SHMOO_E_DEDC_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650074_fail_ARR_DE_RAM_X_SHMOO_E_DEDC_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650074_fail_ARR_DE_RAM_X_SHMOO_E_DEDC_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow ARR_DE_INIT @INIT_SubFlow @SDTINIT_SubFlow
+{
+	FlowItem CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650075_fail_ARR_DE_CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650075_fail_ARR_DE_CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650151_fail_CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR_0;
+			SetBin b90650151_fail_ARR_DE_CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_DEREPAIR_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650076_fail_ARR_DE_CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650076_fail_ARR_DE_CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_DE::n90650152_fail_CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR_0;
+			SetBin b90650152_fail_ARR_DE_CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_DEREPAIR_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+}

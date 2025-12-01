@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <CustomProjectExtensionsPath Condition=" '$(CustomProjectExtensionsPath)' == '' ">$(TorchCustomProjectPath)\</CustomProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.Module.props" />
+  <ItemGroup>
+    <FlwFile Remove="InputFiles_old\**" />
+    <LvlFile Remove="InputFiles_old\**" />
+    <MConfigFile Remove="InputFiles_old\**" />
+    <None Remove="InputFiles_old\**" />
+    <PConfigFile Remove="InputFiles_old\**" />
+    <PgmRulesFile Remove="InputFiles_old\**" />
+    <SubBdefsFile Remove="InputFiles_old\**" />
+    <TcgFile Remove="InputFiles_old\**" />
+    <TimFile Remove="InputFiles_old\**" />
+    <TplFile Remove="InputFiles_old\**" />
+    <UsrVarsFile Remove="InputFiles_old\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Common\Common.ctproj" />
+  </ItemGroup>
+  <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.Module.targets" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

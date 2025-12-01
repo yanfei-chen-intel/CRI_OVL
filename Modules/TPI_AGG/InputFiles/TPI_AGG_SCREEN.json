@@ -1,0 +1,164 @@
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "RESET_ALL_TOPSKU_TOKENS",
+      "TestConfig": [
+        [ "SET_TOP_GTSKU", "String", "SharedStorage", "DUT.GT_SKU", "SET", "Literal", "DSS32", "SET_TOP_DESKU", "2" ],
+        [ "SET_TOP_DESKU", "String", "SharedStorage", "DUT.DE_SKU", "SET", "Literal", "POR", "SET_TOP_GDDRSKU", "2" ],
+        [ "SET_TOP_GDDRSKU", "String", "SharedStorage", "DUT.GDDR_SKU", "SET", "Literal", "GDDRA", "SET_TOP_PCIESKU", "2" ],
+        [ "SET_TOP_PCIESKU", "String", "SharedStorage", "DUT.PCIE_SKU", "SET", "Literal", "PCIEX16", "SET_TOP_DISPSKU", "2" ],
+        [ "SET_TOP_DISPSKU", "String", "SharedStorage", "DUT.DISP_SKU", "SET", "Literal", "DISPFULL", "SET_TOP_SOCSKU", "2" ],
+        [ "SET_TOP_SOCSKU", "String", "SharedStorage", "DUT.SOC_SKU", "SET", "Literal", "DSS32_MEDall_POR_GDDRA_PCIEX16_DISPFULL", "SET_TOP_UB_GDDRSREC", "2" ],
+        [ "SET_TOP_UB_GDDRSREC", "String", "SharedStorage", "DUT.GDDRSREC", "SET", "Literal", "00000000", "SET_TOP_UB_SOCSREC", "2" ],
+        [ "SET_TOP_UB_SOCSREC", "String", "SharedStorage", "DUT.SOCSREC", "SET", "Literal", "0000000000000000000000000000000000000000000000000000000000000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "CHECK_SDT_SOCKET",
+      "TestConfig": [
+        [ "Check_SDT", "String", "UserVar", "_UserVars.PrimarySocketLocn", "==", "Literal", "ALL_SDT", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "BUILD_SOC_RECSTRING",
+      "TestConfig": [
+        [ "SetSoC", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_SOC", "SET", "EXPRESSION", "[G.U.S.GTSREC] + [G.U.S.DESREC] + [G.U.S.GDDRSREC] + [G.U.S.PCIESREC] + [G.U.S.DISP_PHYSREC]", "DatalogSoC", "2" ],
+        [ "DatalogSoC", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.TPIAGG_RGSTRING_SOC --tname_suf _FINAL')", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "PROCESS_SOC_RECSTRING",
+      "TestConfig": [
+        [ "SetGT", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_GT", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], 0, 47)", "SetDE", "2" ],
+        [ "SetDE", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_DE", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], Length([G.U.S.TPIAGG_RGSTRING_GT]), 1)", "SetGDDR", "2" ],
+        [ "SetGDDR", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_GDDR", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], Length([G.U.S.TPIAGG_RGSTRING_GT]) + Length([G.U.S.TPIAGG_RGSTRING_DE]), 8)", "SetPCIE", "2" ],
+        [ "SetPCIE", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_PCIE", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], Length([G.U.S.TPIAGG_RGSTRING_GT]) + Length([G.U.S.TPIAGG_RGSTRING_DE]) + Length([G.U.S.TPIAGG_RGSTRING_GDDR]), 4)", "SetDISP", "2" ],
+        [ "SetDISP", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_DISP", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], Length([G.U.S.TPIAGG_RGSTRING_GT]) + Length([G.U.S.TPIAGG_RGSTRING_DE]) + Length([G.U.S.TPIAGG_RGSTRING_GDDR]) + Length([G.U.S.TPIAGG_RGSTRING_PCIE]), 1)", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "INIT_SKU_RGSTRINGS",
+      "TestConfig": [
+        [ "Set_GT_RGSTRING", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_GT", "SET", "Literal", "00000000000000000000000000000000000000000000000", "Set_DE_RGSTRING", "2" ],
+        [ "Set_DE_RGSTRING", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_DE", "SET", "Literal", "0", "Set_GDDR_RGSTRING", "2" ],
+        [ "Set_GDDR_RGSTRING", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_GDDR", "SET", "Literal", "00000000", "Set_PCIE_RGSTRING", "2" ],
+        [ "Set_PCIE_RGSTRING", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_PCIE", "SET", "Literal", "0000", "Set_DISP_RGSTRING", "2" ],
+        [ "Set_DISP_RGSTRING", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_DISP", "SET", "Literal", "0", "Set_SOC_RGSTRING", "2" ],
+        [ "Set_SOC_RGSTRING", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_SOC", "SET", "Literal", "0000000000000000000000000000000000000000000000000000000000000", "Set_SOC_SKU", "2" ],
+        [ "Set_SOC_SKU", "String", "SharedStorage", "DUT.SOC_SKU", "SET", "Literal", "0000000000000000000000000000000000000000000000000000000000000", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "SET_DLCPVARS_AND_CHECK_SOCKET",
+      "TestConfig": [
+        [ "Check_GT0", "String", "SharedStorage", "DUT.GT_SKU", "==", "Literal", "GT0", "Set_EUCOUNT_0", "Set_DSS_Substring" ],
+        [ "Set_DSS_Substring", "String", "SharedStorage", "DUT.TPIAGG_DSS_SBSTR", "SET", "EXPRESSION", "Substring([G.U.S.GT_SKU], 0, 5)", "Check_DSS32", "3" ],
+        [ "Check_DSS32", "String", "SharedStorage", "DUT.TPIAGG_DSS_SBSTR", "==", "Literal", "DSS32", "Set_EUCOUNT_512", "Check_DSS28" ],
+        [ "Check_DSS28", "String", "SharedStorage", "DUT.TPIAGG_DSS_SBSTR", "==", "Literal", "DSS28", "Set_EUCOUNT_448", "Check_DSS20" ],
+        [ "Check_DSS20", "String", "SharedStorage", "DUT.TPIAGG_DSS_SBSTR", "==", "Literal", "DSS20", "Set_EUCOUNT_320", "Check_DSS18" ],		
+        [ "Check_DSS18", "String", "SharedStorage", "DUT.TPIAGG_DSS_SBSTR", "==", "Literal", "DSS18", "Set_EUCOUNT_288", "Check_DSS16" ],
+        [ "Check_DSS16", "String", "SharedStorage", "DUT.TPIAGG_DSS_SBSTR", "==", "Literal", "DSS16", "Set_EUCOUNT_256", "Check_DSS12" ],
+        [ "Check_DSS12", "String", "SharedStorage", "DUT.TPIAGG_DSS_SBSTR", "==", "Literal", "DSS12", "Set_EUCOUNT_192", "Set_EUCOUNT_0" ],
+        [ "Set_EUCOUNT_512", "String", "SharedStorage", "DUT.EUCOUNT", "SET", "Literal", "512", "Print_EUCOUNT", "3" ],
+        [ "Set_EUCOUNT_448", "String", "SharedStorage", "DUT.EUCOUNT", "SET", "Literal", "448", "Print_EUCOUNT", "3" ],
+        [ "Set_EUCOUNT_320", "String", "SharedStorage", "DUT.EUCOUNT", "SET", "Literal", "320", "Print_EUCOUNT", "3" ],
+        [ "Set_EUCOUNT_288", "String", "SharedStorage", "DUT.EUCOUNT", "SET", "Literal", "288", "Print_EUCOUNT", "3" ],        
+        [ "Set_EUCOUNT_256", "String", "SharedStorage", "DUT.EUCOUNT", "SET", "Literal", "256", "Print_EUCOUNT", "3" ],
+        [ "Set_EUCOUNT_192", "String", "SharedStorage", "DUT.EUCOUNT", "SET", "Literal", "192", "Print_EUCOUNT", "3" ],
+        [ "Set_EUCOUNT_0", "String", "SharedStorage", "DUT.EUCOUNT", "SET", "Literal", "0", "Print_EUCOUNT", "3" ],
+        [ "Print_EUCOUNT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.EUCOUNT --tname_suf _EUCOUNT')", "Set_DE_Substring", "3" ],
+        [ "Set_DE_Substring", "String", "SharedStorage", "DUT.TPIAGG_DE_SBSTR", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], 47, 1)", "Check_DE_POR", "3" ],
+        [ "Check_DE_POR", "String", "SharedStorage", "DUT.TPIAGG_DE_SBSTR", "==", "Literal", "0", "Set_DE_POR", "Check_DE_DE0" ],
+        [ "Check_DE_DE0", "String", "SharedStorage", "DUT.TPIAGG_DE_SBSTR", "==", "Literal", "1", "Set_DE_DE0", "3" ],
+        [ "Set_DE_POR", "String", "SharedStorage", "DUT.DECOUNT", "SET", "Literal", "1", "Print_DE", "3" ],
+        [ "Set_DE_DE0", "String", "SharedStorage", "DUT.DECOUNT", "SET", "Literal", "0", "Print_DE", "3" ],
+        [ "Print_DE", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.DECOUNT --tname_suf _DECOUNT')", "Set_GDDR_Substring", "3" ],
+        [ "Set_GDDR_Substring", "String", "SharedStorage", "DUT.TPIAGG_GDDR_SBSTR", "SET", "EXPRESSION", "Substring([G.U.S.GDDRSREC], 0, 8)", "Check_GDDR_CH_8", "3" ],
+        [ "Check_GDDR_CH_8", "String", "SharedStorage", "DUT.TPIAGG_GDDR_SBSTR", "==", "Literal", "00000000", "Set_GDDR_CH_8", "Check_GDDR_CH_6" ],
+        [ "Check_GDDR_CH_6", "String", "SharedStorage", "DUT.TPIAGG_GDDR_SBSTR", "==", "Literal", "01010000", "Set_GDDR_CH_6", "Check_GDDR_CH_0" ],
+        [ "Check_GDDR_CH_0", "String", "SharedStorage", "DUT.TPIAGG_GDDR_SBSTR", "==", "Literal", "11111111", "Set_GDDR_CH_0", "3" ],
+        [ "Set_GDDR_CH_8", "String", "SharedStorage", "DUT.GDDR_CH", "SET", "Literal", "8", "Print_GDDR_CH", "3" ],
+        [ "Set_GDDR_CH_6", "String", "SharedStorage", "DUT.GDDR_CH", "SET", "Literal", "6", "Print_GDDR_CH", "3" ],
+        [ "Set_GDDR_CH_0", "String", "SharedStorage", "DUT.GDDR_CH", "SET", "Literal", "0", "Print_GDDR_CH", "3" ],
+        [ "Print_GDDR_CH", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.GDDR_CH --tname_suf _GDDR_CH')", "Set_MEDIABOX_Substring", "3" ],
+        [ "Set_MEDIABOX_Substring", "String", "SharedStorage", "DUT.TPIAGG_MEDIABOX_SBSTR", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], 1, 2)", "Check_MEDIA_FULL", "3" ],
+        [ "Check_MEDIA_FULL", "String", "SharedStorage", "DUT.TPIAGG_MEDIABOX_SBSTR", "==", "Literal", "00", "Set_MEDIA_FULL", "Check_MEDIA_LOW1" ],
+        [ "Check_MEDIA_LOW1", "String", "SharedStorage", "DUT.TPIAGG_MEDIABOX_SBSTR", "==", "Literal", "10", "Set_MEDIA_LOW", "Check_MEDIA_LOW2" ],
+        [ "Check_MEDIA_LOW2", "String", "SharedStorage", "DUT.TPIAGG_MEDIABOX_SBSTR", "==", "Literal", "01", "Set_MEDIA_LOW", "Check_MEDIA_NONE" ],
+        [ "Check_MEDIA_NONE", "String", "SharedStorage", "DUT.TPIAGG_MEDIABOX_SBSTR", "==", "Literal", "11", "Set_MEDIA_NONE", "3" ],
+        [ "Set_MEDIA_FULL", "String", "SharedStorage", "DUT.MEDIABOX", "SET", "Literal", "2", "Print_MEDIABOX", "3" ],
+        [ "Set_MEDIA_LOW", "String", "SharedStorage", "DUT.MEDIABOX", "SET", "Literal", "1", "Print_MEDIABOX", "3" ],
+        [ "Set_MEDIA_NONE", "String", "SharedStorage", "DUT.MEDIABOX", "SET", "Literal", "0", "Print_MEDIABOX", "3" ],
+        [ "Print_MEDIABOX", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.MEDIABOX --tname_suf _MEDIABOX')", "Set_L3_Substring", "3" ],
+        [ "Set_L3_Substring", "String", "SharedStorage", "DUT.TPIAGG_L3_SBSTR", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], 43, 4)", "Check_L3_24", "3" ],
+        [ "Check_L3_24", "String", "SharedStorage", "DUT.TPIAGG_L3_SBSTR", "==", "Literal", "0000", "Set_L3_24", "Check_L3_18a" ],
+        [ "Check_L3_18a", "String", "SharedStorage", "DUT.TPIAGG_L3_SBSTR", "==", "Literal", "0001", "Set_L3_18", "Check_L3_18b" ],
+        [ "Check_L3_18b", "String", "SharedStorage", "DUT.TPIAGG_L3_SBSTR", "==", "Literal", "0010", "Set_L3_18", "Check_L3_18c" ],
+        [ "Check_L3_18c", "String", "SharedStorage", "DUT.TPIAGG_L3_SBSTR", "==", "Literal", "0100", "Set_L3_18", "Check_L3_18d" ],
+        [ "Check_L3_18d", "String", "SharedStorage", "DUT.TPIAGG_L3_SBSTR", "==", "Literal", "1000", "Set_L3_18", "Check_L3_NONE" ],
+        [ "Check_L3_NONE", "String", "SharedStorage", "DUT.TPIAGG_L3_SBSTR", "==", "Literal", "1111", "Set_L3_NONE", "3" ],
+        [ "Set_L3_24", "String", "SharedStorage", "DUT.L3", "SET", "Literal", "24", "Print_L3", "3" ],
+        [ "Set_L3_18", "String", "SharedStorage", "DUT.L3", "SET", "Literal", "18", "Print_L3", "3" ],
+        [ "Set_L3_NONE", "String", "SharedStorage", "DUT.L3", "SET", "Literal", "0", "Print_L3", "3" ],
+        [ "Print_L3", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.L3 --tname_suf _L3')", "Set_PCIE_Substring", "3" ],
+        [ "Set_PCIE_Substring", "String", "SharedStorage", "DUT.TPIAGG_PCIE_SBSTR", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], 56, 4)", "Check_PCIE_X16", "3" ],
+        [ "Check_PCIE_X16", "String", "SharedStorage", "DUT.TPIAGG_PCIE_SBSTR", "==", "Literal", "0000", "Set_PCIE_X16", "Check_PCIE_X8" ],
+        [ "Check_PCIE_X8", "String", "SharedStorage", "DUT.TPIAGG_PCIE_SBSTR", "==", "Literal", "0011", "Set_PCIE_X8", "Set_PCIE_X0" ],
+        [ "Set_PCIE_X16", "String", "SharedStorage", "DUT.PCIE_CH", "SET", "Literal", "16", "Print_PCIE_CH", "3" ],
+        [ "Set_PCIE_X8", "String", "SharedStorage", "DUT.PCIE_CH", "SET", "Literal", "8", "Print_PCIE_CH", "3" ],
+        [ "Set_PCIE_X4", "String", "SharedStorage", "DUT.PCIE_CH", "SET", "Literal", "4", "Print_PCIE_CH", "3" ],
+        [ "Set_PCIE_X0", "String", "SharedStorage", "DUT.PCIE_CH", "SET", "Literal", "0", "Print_PCIE_CH", "3" ],
+        [ "Print_PCIE_CH", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.PCIE_CH --tname_suf _PCIE_CH')", "Set_DISP_Substring", "3" ],        
+        [ "Set_DISP_Substring", "String", "SharedStorage", "DUT.TPIAGG_DISP_SBSTR", "SET", "EXPRESSION", "Substring([G.U.S.SOCSREC], 60, 1)", "Check_DISP_FULL", "3" ],
+        [ "Check_DISP_FULL", "String", "SharedStorage", "DUT.TPIAGG_DISP_SBSTR", "==", "Literal", "0", "Set_DISP_FULL", "Check_DISP_OFF" ],
+        [ "Check_DISP_OFF", "String", "SharedStorage", "DUT.TPIAGG_DISP_SBSTR", "==", "Literal", "1", "Set_DISP_OFF", "3" ],
+        [ "Set_DISP_FULL", "String", "SharedStorage", "DUT.DISP_PHY", "SET", "Literal", "4", "Print_DISP_PHY", "3" ],
+        [ "Set_DISP_OFF", "String", "SharedStorage", "DUT.DISP_PHY", "SET", "Literal", "0", "Print_DISP_PHY", "3" ],
+        [ "Print_DISP_PHY", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.S.DISP_PHY --tname_suf _DISP_PHY')", "Check_SDT", "3" ],
+        [ "Check_SDT", "String", "UserVar", "_UserVars.PrimarySocketLocn", "==", "Literal", "ALL_SDT", "2", "1" ]
+      ]
+    },
+    {
+      "TestName": "Check_GT_DOWNSKU",
+      "TestConfig": [
+        [ "Test1", "String", "SharedStorage", "DUT.GT_SKU", "==", "Literal", "DSS32", "2", "1" ]
+      ]
+    },
+    {
+      "TestName": "COMPARE_GT_RECSTRINGS",
+      "TestConfig": [
+        [ "Compare_GT_Strings", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_GT", "==", "SharedStorage", "DUT.GTSREC", "2", "1" ]
+      ]
+    },
+    {
+      "TestName": "COMPARE_DE_RECSTRINGS",
+      "TestConfig": [
+        [ "Compare_DE_Strings", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_DE", "==", "SharedStorage", "DUT.DESREC", "2", "1" ]
+      ]
+    },
+    {
+      "TestName": "COMPARE_GDDR_RECSTRINGS",
+      "TestConfig": [
+        [ "Compare_GDDR_Strings", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_GDDR", "==", "SharedStorage", "DUT.GDDRSREC", "2", "1" ]
+      ]
+    },
+    {
+      "TestName": "COMPARE_PCIE_RECSTRINGS",
+      "TestConfig": [
+        [ "Compare_PCIE_Strings", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_PCIE", "==", "SharedStorage", "DUT.PCIESREC", "2", "1" ]
+      ]
+    },
+    {
+      "TestName": "COMPARE_DISP_RECSTRINGS",
+      "TestConfig": [
+        [ "Compare_DISP_Strings", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_DISP", "==", "SharedStorage", "DUT.DISP_PHYSREC", "2", "1" ]
+      ]
+    },
+    {
+      "TestName": "COMPARE_SOC_RECSTRINGS",
+      "TestConfig": [
+        [ "Compare_SOC_Strings", "String", "SharedStorage", "DUT.TPIAGG_RGSTRING_SOC", "==", "SharedStorage", "DUT.SOCSREC", "2", "1" ]
+      ]
+    }
+  ]
+}

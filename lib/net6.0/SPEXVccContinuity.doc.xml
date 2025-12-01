@@ -1,0 +1,558 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SPEXVccContinuity</name>
+    </assembly>
+    <members>
+        <member name="T:SPEXVccContinuity.SPEXVccContinuity">
+            <summary>
+            ConfigSet set up.
+            </summary>
+            <summary>
+            This test method is to take Vcc continuity measurement in different test modes.
+            </summary>
+        </member>
+        <member name="T:SPEXVccContinuity.SPEXVccContinuity.Condition">
+            <summary>
+            ConfigSet set up.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.FailPort">
+            <summary>
+            Gets or sets the FailPort.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.Pin">
+            <summary>
+            Gets or sets a pin to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.LowerLimit">
+            <summary>
+            Gets or sets the lower limit for the pins to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.UpperLimit">
+            <summary>
+            Gets or sets the upper limit for the pins to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.ClampHi">
+            <summary>
+            Gets or sets the Clamp Hight for the pins to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.ClampLo">
+            <summary>
+            Gets or sets the Clamp Low for the pins to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.Force">
+            <summary>
+            Gets or sets the Force value for the pins to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.PreMeasurementDelay">
+            <summary>
+            Gets or sets the PreMeasurementDelay for the pins to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.MeasurementRange">
+            <summary>
+            Gets or sets the  measurement range for the pins to be tested.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.Type">
+            <summary>
+            Gets or sets the measurement type.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.CharStart">
+            <summary>
+            Gets or sets the starting point of the characterize.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.CharStop">
+            <summary>
+            Gets or sets the stopping point of the characterize.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.CharStep">
+            <summary>
+            Gets or sets the step size of the characterize.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.Condition.FreeDriveTime">
+            <summary>
+            Gets or sets the freedrivetime of the pin.
+            </summary>
+        </member>
+        <member name="M:SPEXVccContinuity.SPEXVccContinuity.Condition.GeneratePinAtttribute(System.Double,Prime.TestConditionService.ITestCondition,Prime.SessionService.ISessionContextProviderContainer,System.String)">
+            <summary>
+            Generates the Pin Attributes for testing.
+            </summary>
+            <param name="forceValue">The force value for testing in DC_Mode or Characterization.</param>
+            <param name="testCondition">Test Condition used for testing.</param>
+            <param name="sessionContext">The current instance's session context.</param>
+            <param name="fdt">Free drive time, if a custom one is desired. Defaults to the one from the testCondition.</param>
+            <returns>A List of Dictionary Attributes for testing in DC_Mode or Characterization.</returns>
+        </member>
+        <member name="M:SPEXVccContinuity.SPEXVccContinuity.Condition.GenerateCharacterizationPoints(Prime.TestConditionService.ITestCondition,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Generates the list of Characterization points for testing to generate IV Curve.
+            </summary>
+            <param name="testCondition">Test Condition used for testing.</param>
+            <param name="sessionContext">The current instance's session context.</param>
+            <returns>A List of List of Dictionary Attributes to generate an IV Curve.</returns>
+        </member>
+        <member name="T:SPEXVccContinuity.SPEXVccContinuity.Mode">
+            <summary>
+            Determines the TestMode to run: Level_Mode, DC_Mode, Characterization.
+            </summary>
+        </member>
+        <member name="F:SPEXVccContinuity.SPEXVccContinuity.Mode.LEVEL_MODE">
+            <summary>
+            Execution the level block.
+            </summary>
+        </member>
+        <member name="F:SPEXVccContinuity.SPEXVccContinuity.Mode.DC_MODE">
+            <summary>
+            Apply the pin attributes from the input.
+            </summary>
+        </member>
+        <member name="F:SPEXVccContinuity.SPEXVccContinuity.Mode.CHARACTERIZATION">
+            <summary>
+            Apply force value sweep from the input.
+            </summary>
+        </member>
+        <member name="T:SPEXVccContinuity.SPEXVccContinuity.AlarmPortRedirectModes">
+            <summary>
+            Defines the different modes for the AlarmPortRedirect functionality.
+            </summary>
+        </member>
+        <member name="F:SPEXVccContinuity.SPEXVccContinuity.AlarmPortRedirectModes.DISABLED">
+            <summary>
+            If the alarm port redirect is disabled, the port on an alarm event will be the default=[-2].
+            </summary>
+        </member>
+        <member name="F:SPEXVccContinuity.SPEXVccContinuity.AlarmPortRedirectModes.ENABLED">
+            <summary>
+            If the alarm port redirect is enabled, the port on an alarm event will be a positive value.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.TestMode">
+            <summary>
+            Gets or sets the TestMode. Default is LEVEL_MODE.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.LevelsTc">
+            <summary>
+            Gets or sets LevelsTc to use.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.ConfigFile">
+            <summary>
+            Gets or sets the ConfigFile.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.ConfigSet">
+            <summary>
+            Gets or sets configuration set to make forking decisions.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.AlarmPortRedirect">
+            <summary>
+            Gets or sets the alarm port redirect disabled or enabled.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.AlarmLevelsTc">
+            <summary>
+            Gets or sets LevelsTc to use to clear alarms.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.SPEXVccContinuity.SharedStoragePrefix">
+            <summary>
+            Gets or sets a prefix for storing the results in shared storage.  If not set result(s) will not be stored.
+            </summary>
+        </member>
+        <member name="M:SPEXVccContinuity.SPEXVccContinuity.Verify">
+            <inheritdoc />
+        </member>
+        <member name="M:SPEXVccContinuity.SPEXVccContinuity.Execute">
+            <summary>
+            Execute the code.
+            </summary>
+            <returns>Returns the exit port.</returns>
+        </member>
+        <member name="T:SPEXVccContinuity.Config`1">
+            <summary>
+            Dummy.
+            </summary>
+            <typeparam name="T">Dummy2.</typeparam>
+        </member>
+        <member name="P:SPEXVccContinuity.Config`1.ConfigSets">
+            <summary>
+            Gets or sets the different ConfigSet to determine which port to exit when a condition is met for a config set.
+            </summary>
+        </member>
+        <member name="T:SPEXVccContinuity.DcAttribute">
+            <summary>
+            Dummy1.
+            </summary>
+        </member>
+        <member name="M:SPEXVccContinuity.DcAttribute.#ctor(System.String,System.String,System.Double,System.Double,System.Double,Prime.PlatformService.MeasurementType)">
+            <summary>
+            Initializes a new instance of the <see cref="T:SPEXVccContinuity.DcAttribute"/> class.
+            </summary>
+            <param name="dpsResourceType">dummy1.</param>
+            <param name="measurementRange">dummy5.</param>
+            <param name="forceValue">dummy2.</param>
+            <param name="lowerLimit">dummy3.</param>
+            <param name="upperLimit">dummy4.</param>
+            <param name="measurementType">dummy6.</param>
+        </member>
+        <member name="P:SPEXVccContinuity.DcAttribute.ResourceType">
+            <summary>
+            Gets or sets Dummy1.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.DcAttribute.MeasurementRange">
+            <summary>
+            Gets or sets Dummy1.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.DcAttribute.ForceValue">
+            <summary>
+            Gets or sets Dummy1.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.DcAttribute.LowerLimit">
+            <summary>
+            Gets or sets Dummy1.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.DcAttribute.UpperLimit">
+            <summary>
+            Gets or sets dummy1.
+            </summary>
+        </member>
+        <member name="P:SPEXVccContinuity.DcAttribute.Type">
+            <summary>
+            Gets or sets dummy1.
+            </summary>
+        </member>
+        <member name="T:SPEX.Console.DC">
+            <summary>
+            Standardized Console Prints.
+            </summary>
+        </member>
+        <member name="M:SPEX.Console.DC.Header(System.String,System.Int32)">
+            <summary>
+            Prints Header For DC Results.
+            </summary>
+            <param name="pinName">Name of the pin or pin group to be printed.</param>
+            <param name="pinNameLength">Defines the pin name length by the user if not its 10 by default.</param>
+            <returns>Returns a formatted console header.</returns>
+        </member>
+        <member name="M:SPEX.Console.DC.Result(System.String,System.Double,System.String,System.Int32)">
+            <summary>
+            Prints per pin result for DC Results.
+            </summary>
+            <param name="pin">Name of the pin the result is being printed.</param>
+            <param name="result">Result of the pin.</param>
+            <param name="status">Pass Fail result of the pin.</param>
+            <param name="pinNameLength">Defines the pin name length by the user if not its 10 by default.</param>
+            <returns>Result a formatted console result.</returns>
+        </member>
+        <member name="M:SPEX.Console.DC.Footer(System.Int32)">
+            <summary>
+            Prints footer DC Results.
+            </summary>
+            <param name="pinNameLength">Defines the pin name length by the user if not its 10 by default.</param>
+            <returns>Result a formatted console result.</returns>
+        </member>
+        <member name="T:SPEX.IO.File">
+            <summary>
+            Common Reading File Functions.
+            </summary>
+        </member>
+        <member name="M:SPEX.IO.File.ReadJSON``1(System.String)">
+            <summary>
+            Reads a JSON File and returns the parsed object.
+            </summary>
+            <typeparam name="T">The JSON Format to be passed against.</typeparam>
+            <param name="configFile">The JSON File with path to be parsed.</param>
+            <returns>The pasred ojbect back to the main function.</returns>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum">
+            <summary>
+            enum drop down menus.
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.StartEnd">
+            <summary>
+            Determines if an item is START or END.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.StartEnd.START">
+            <summary>
+            START.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.StartEnd.END">
+            <summary>
+            END.
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.EnableDisable">
+            <summary>
+            Determines if an item is enabled or disabled.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.EnableDisable.ENABLED">
+            <summary>
+            The current.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.EnableDisable.DISABLED">
+            <summary>
+            The voltage.
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR">
+            <summary>
+            Valid Current Range for HV DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR.IR25uA">
+            <summary>
+            25uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR.IR250uA">
+            <summary>
+            250uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR.IR2_5mA">
+            <summary>
+            2.5mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR.IR25mA">
+            <summary>
+            25mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR.IR500mA">
+            <summary>
+            500mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR.IR7_5A">
+            <summary>
+            7.5A
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_IR.IR7_5A_DEGANG">
+            <summary>
+            7.5A Degang
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.HC_IR">
+            <summary>
+            Valid Current Range for HC DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HC_IR.IR25mA">
+            <summary>
+            25mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HC_IR.IR500mA">
+            <summary>
+            500mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HC_IR.IR19A">
+            <summary>
+            19A
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HC_IR.IR19A_DEGANG">
+            <summary>
+            19A Degang
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HC_IR.IR24A">
+            <summary>
+            24A
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HC_IR.IR24A_DEGANG">
+            <summary>
+            24A Degang
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR">
+            <summary>
+            Valid Current Range for LC DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.IR25uA">
+            <summary>
+            25uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.IR250uA">
+            <summary>
+            250uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.IR2_5mA">
+            <summary>
+            2.5mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.IR25mA">
+            <summary>
+            25mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.IR500mA">
+            <summary>
+            500mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.IR1_2A">
+            <summary>
+            1.2A
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.IR1_2A_DEGANG">
+            <summary>
+            1.2A Degang
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_IR.ISR2_5A">
+            <summary>
+            2.5A
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_IR">
+            <summary>
+            Valid Current Range for VLC DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_IR.IR2_56uA">
+            <summary>
+            2.56uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_IR.IR256uA">
+            <summary>
+            256uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_IR.IR2_56mA">
+            <summary>
+            2.56mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_IR.IR25_6mA">
+            <summary>
+            25.6mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_IR.IR256mA">
+            <summary>
+            256mA
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_IR">
+            <summary>
+            Valid Current Range for DPin HCPP.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_IR.IR2uA">
+            <summary>
+            2uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_IR.IR10uA">
+            <summary>
+            10uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_IR.IR100uA">
+            <summary>
+            100uA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_IR.IR1mA">
+            <summary>
+            1mA
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_IR.IR40mA">
+            <summary>
+            40mA
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.HV_VR">
+            <summary>
+            Valid Voltage Range for HV DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_VR.VR22V">
+            <summary>
+            22V
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HV_VR.VR6V">
+            <summary>
+            6V
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.HC_VR">
+            <summary>
+            Valid Voltage Range for HC DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.HC_VR.VR2_5V">
+            <summary>
+            2_5V
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.LC_VR">
+            <summary>
+            Valid Voltage Range for VC DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.LC_VR.VR5_5V">
+            <summary>
+            5.5V
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_VR">
+            <summary>
+            Valid Voltage Range for VLC DPS.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.VLC_VR.VR4V">
+            <summary>
+            4V
+            </summary>
+        </member>
+        <member name="T:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_VR">
+            <summary>
+            Valid Voltage Range for DPin HCPP.
+            </summary>
+        </member>
+        <member name="F:SPEX.Helper.GeneralEnum.GeneralEnum.DPin_VR.VR4_5V">
+            <summary>
+            4_5V
+            </summary>
+        </member>
+    </members>
+</doc>

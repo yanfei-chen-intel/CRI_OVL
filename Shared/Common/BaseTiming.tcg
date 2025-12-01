@@ -1,0 +1,259 @@
+Version 1.0;
+
+
+SpecificationSet sdr1_timing_PARAMS (bclk_100,bclk_153p6,tck_50)
+{
+	Integer f_tfall = 0;
+	Time global_skew = 0.00nS;
+	Integer hdmt_flag = 1;
+	Integer hdmt_ratio = 1;
+	Integer hpc_dmn = 1;
+	Time hpcper = 10nS;
+	Double misc_ddr_drv_co = 0;
+	Time misc_ddr_drv_offset = 0.00nS;
+	Double misc_ddr_stb_co = 0.9;
+	Time misc_ddr_stb_offset = 0.00nS;
+	Double misc_top_drv_co = 0;
+	Time misc_top_drv_offset = 0.00nS;
+	Double misc_top_stb_co = 0.9;
+	Time misc_top_stb_offset = 0.00nS;
+	Time psbper = 10nS,13nS,10nS;
+	Time refclk_hpc_offset = 0.00nS;
+	Double refclk_hpc_ratio = 1.0;
+	Double rel_gb = 0.0;
+	Double system_gb = 0.0;
+	Time tbclk_hpc_offset = 0.00nS;
+	Double tbclk_hpc_ratio = 1.0,0.5,0.5;
+	Integer tm0dmn_div = 1;
+	Integer tm0dmn_mul = 1;
+	Integer topdmn_div = 1;
+	Integer topdmn_mul = 1,1,2;
+	Time ttap_clk_ec_offset = 0.00nS;
+	Integer ttap_clk_ec_ratio = 1;
+	Double ttap_in_drv_co = 0;
+	Time ttap_in_drv_offset = 0.00nS;
+	Double ttap_in_stb_co = 0.9;
+	Time ttap_in_stb_offset = 0.00nS;
+	Double ttap_out_drv_co = 0;
+	Time ttap_out_drv_offset = 0.00nS;
+	Double ttap_out_stb_co = 0.9;
+	Time ttap_out_stb_offset = 0.00nS;
+	Double class_gb = (QA_Enable==0)?(system_gb+rel_gb):0.0;
+	Time psbper_prog = psbper/(1+class_gb);
+	Time dcyc = (hdmt_flag==1)?psbper_prog/(hdmt_ratio):psbper_prog;
+	Time Refclk_os_calc = (global_skew);
+	Time tper = (hdmt_flag==1)?(dcyc/2)*(hdmt_ratio):dcyc/2;
+	Time tm0dmn_co = tm0dmn_mul/tm0dmn_div;
+	Time misc_ddr_drv = (Refclk_os_calc+(tper*tm0dmn_co*misc_ddr_drv_co)+misc_ddr_drv_offset);
+	Time misc_ddr_stb = (Refclk_os_calc+(tper*tm0dmn_co*misc_ddr_stb_co)+misc_ddr_stb_offset);
+	Time topdmn_co = topdmn_mul/topdmn_div;
+	Time misc_top_drv = (Refclk_os_calc+(tper*topdmn_co*misc_top_drv_co)+misc_top_drv_offset);
+	Time misc_top_stb = (Refclk_os_calc+(tper*topdmn_co*misc_top_stb_co)+misc_top_stb_offset);
+	Time refclk_hpc_per = (hpc_dmn==1)?(dcyc*tm0dmn_co*refclk_hpc_ratio):hpcper;
+	Time refclk_hpc_drv = (Refclk_os_calc+refclk_hpc_offset+(f_tfall*0.5*refclk_hpc_per));
+	Time tbclk_hpc_per = (hpc_dmn==1)?(dcyc*topdmn_co*tbclk_hpc_ratio):hpcper;
+	Time tbclk_hpc_drv = (Refclk_os_calc+tbclk_hpc_offset+(f_tfall*0.5*tbclk_hpc_per));
+	Time ttap_clk_ec_drv = (Refclk_os_calc+ttap_clk_ec_offset);
+	Time ttap_clk_ec_drvf = dcyc*topdmn_co*ttap_clk_ec_ratio/2+ttap_clk_ec_drv;
+	Time ttap_in_drv = (ttap_clk_ec_drv+(tper*topdmn_co*ttap_in_drv_co)+ttap_in_drv_offset);
+	Time ttap_in_stb = (Refclk_os_calc+(tper*topdmn_co*ttap_in_stb_co)+ttap_in_stb_offset);
+	Time ttap_out_drv = (Refclk_os_calc+(tper*topdmn_co*ttap_out_drv_co)+ttap_out_drv_offset);
+	Time ttap_out_stb = (ttap_clk_ec_drv+(tper*topdmn_co*ttap_out_stb_co)+ttap_out_stb_offset);
+}
+
+SpecificationSet sdr2_timing_PARAMS (glclk_38p4,tck_50,tm4clk_100,tm4clk_200,tm4tapclk_50,tmclk_100,tmclk_200)
+{
+	Integer f_tfall = 0;
+	Time glclk_hpc_offset = 0.00nS;
+	Double glclk_hpc_ratio = 2.6,1.0,1.0,2.0,1.0,1.0,2.0;
+	Time global_skew = 0.00nS;
+	Integer hdmt_flag = 1;
+	Integer hdmt_ratio = 1;
+	Integer hpc_dmn = 1;
+	Time hpcper = 10nS;
+	Double misc_ddr_drv_co = 0;
+	Time misc_ddr_drv_offset = 0.00nS;
+	Double misc_ddr_stb_co = 0.9;
+	Time misc_ddr_stb_offset = 0.00nS;
+	Double misc_top_drv_co = 0;
+	Time misc_top_drv_offset = 0.00nS;
+	Double misc_top_stb_co = 0.9;
+	Time misc_top_stb_offset = 0.00nS;
+	Time psbper = 10nS,10nS,10nS,5nS,10nS,10nS,5nS;
+	Time refclk_hpc_offset = 0.00nS;
+	Double refclk_hpc_ratio = 1.0,1.0,1.0,2.0,1.0,1.0,2.0;
+	Double rel_gb = 0.0;
+	Double system_gb = 0.0;
+	Time tbclk_hpc_offset = 0.00nS;
+	Double tbclk_hpc_ratio = 1.0,0.5,1.0,1.0,0.5,1.0,1.0;
+	Integer tm0dmn_div = 1;
+	Integer tm0dmn_mul = 1;
+	Time tmall_clk_ec_offset = 0.00nS,0.00nS,10.00nS,5.00nS,10.00nS,0.00nS,0.00nS;
+	Integer tmall_clk_ec_ratio = 1;
+	Double tmddr0_drv_co = 0;
+	Time tmddr0_drv_offset = 0.00nS,0.00nS,15.0nS,7.50nS,15.00nS,0.00nS,0.00nS;
+	Double tmddr0_stb_co = 0.9;
+	Time tmddr0_stb_offset = 0.00nS;
+	Double tmddr1_drv_co = 0;
+	Time tmddr1_drv_offset = 0.00nS,0.00nS,7.50nS,16.50nS,7.50nS,0.00nS,0.00nS;
+	Double tmddr1_stb_co = 0.9;
+	Time tmddr1_stb_offset = 0.00nS;
+	Double tmddr2_drv_co = 0;
+	Time tmddr2_drv_offset = 0.00nS,0.00nS,15.0nS,7.50nS,15.00nS,0.00nS,0.00nS;
+	Double tmddr2_stb_co = 0.9;
+	Time tmddr2_stb_offset = 0.00nS;
+	Double tmddr3_drv_co = 0;
+	Time tmddr3_drv_offset = 0.00nS,0.00nS,7.50nS,16.50nS,7.50nS,0.00nS,0.00nS;
+	Double tmddr3_stb_co = 0.9;
+	Time tmddr3_stb_offset = 0.00nS;
+	Double tmddr4_drv_co = 0;
+	Time tmddr4_drv_offset = 0.00nS,0.00nS,15.0nS,7.50nS,15.00nS,0.00nS,0.00nS;
+	Double tmddr4_stb_co = 0.9;
+	Time tmddr4_stb_offset = 0.00nS;
+	Double tmddr5_drv_co = 0;
+	Time tmddr5_drv_offset = 0.00nS,0.00nS,15.0nS,7.50nS,15.00nS,0.00nS,0.00nS;
+	Double tmddr5_stb_co = 0.9;
+	Time tmddr5_stb_offset = 0.00nS;
+	Integer topdmn_div = 1;
+	Integer topdmn_mul = 1,2,1,2,2,1,2;
+	Time ttap_clk_ec_offset = 0.00nS;
+	Integer ttap_clk_ec_ratio = 1;
+	Double ttap_in_drv_co = 0;
+	Time ttap_in_drv_offset = 0.00nS;
+	Double ttap_in_stb_co = 0.9;
+	Time ttap_in_stb_offset = 0.00nS;
+	Double ttap_out_drv_co = 0;
+	Time ttap_out_drv_offset = 0.00nS;
+	Double ttap_out_stb_co = 0.9;
+	Time ttap_out_stb_offset = 0.00nS;
+	Double class_gb = (QA_Enable==0)?(system_gb+rel_gb):0.0;
+	Time psbper_prog = psbper/(1+class_gb);
+	Time dcyc = (hdmt_flag==1)?psbper_prog/(hdmt_ratio):psbper_prog;
+	Time Refclk_os_calc = (global_skew);
+	Time tm0dmn_co = tm0dmn_mul/tm0dmn_div;
+	Time glclk_hpc_per = (hpc_dmn==1)?(dcyc*tm0dmn_co*glclk_hpc_ratio):hpcper;
+	Time glclk_hpc_drv = (Refclk_os_calc+glclk_hpc_offset+(f_tfall*0.5*glclk_hpc_per));
+	Time tper = (hdmt_flag==1)?(dcyc/2)*(hdmt_ratio):dcyc/2;
+	Time misc_ddr_drv = (Refclk_os_calc+(tper*tm0dmn_co*misc_ddr_drv_co)+misc_ddr_drv_offset);
+	Time misc_ddr_stb = (Refclk_os_calc+(tper*tm0dmn_co*misc_ddr_stb_co)+misc_ddr_stb_offset);
+	Time topdmn_co = topdmn_mul/topdmn_div;
+	Time misc_top_drv = (Refclk_os_calc+(tper*topdmn_co*misc_top_drv_co)+misc_top_drv_offset);
+	Time misc_top_stb = (Refclk_os_calc+(tper*topdmn_co*misc_top_stb_co)+misc_top_stb_offset);
+	Time refclk_hpc_per = (hpc_dmn==1)?(dcyc*tm0dmn_co*refclk_hpc_ratio):hpcper;
+	Time refclk_hpc_drv = (Refclk_os_calc+refclk_hpc_offset+(f_tfall*0.5*refclk_hpc_per));
+	Time tbclk_hpc_per = (hpc_dmn==1)?(dcyc*topdmn_co*tbclk_hpc_ratio):hpcper;
+	Time tbclk_hpc_drv = (Refclk_os_calc+tbclk_hpc_offset+(f_tfall*0.5*tbclk_hpc_per));
+	Time tmall_clk_ec_drv = (Refclk_os_calc+tmall_clk_ec_offset);
+	Time tmall_clk_ec_drvf = dcyc*tm0dmn_co*tmall_clk_ec_ratio/2+tmall_clk_ec_drv;
+	Time tmddr0_drv = (Refclk_os_calc+(tper*tm0dmn_co*tmddr0_drv_co)+tmddr0_drv_offset);
+	Time tmddr0_stb = (Refclk_os_calc+(tper*tm0dmn_co*tmddr0_stb_co)+tmddr0_stb_offset);
+	Time tmddr1_drv = (Refclk_os_calc+(tper*tm0dmn_co*tmddr1_drv_co)+tmddr1_drv_offset);
+	Time tmddr1_stb = (Refclk_os_calc+(tper*tm0dmn_co*tmddr1_stb_co)+tmddr1_stb_offset);
+	Time tmddr2_drv = (Refclk_os_calc+(tper*tm0dmn_co*tmddr2_drv_co)+tmddr2_drv_offset);
+	Time tmddr2_stb = (Refclk_os_calc+(tper*tm0dmn_co*tmddr2_stb_co)+tmddr2_stb_offset);
+	Time tmddr3_drv = (Refclk_os_calc+(tper*tm0dmn_co*tmddr3_drv_co)+tmddr3_drv_offset);
+	Time tmddr3_stb = (Refclk_os_calc+(tper*tm0dmn_co*tmddr3_stb_co)+tmddr3_stb_offset);
+	Time tmddr4_drv = (Refclk_os_calc+(tper*tm0dmn_co*tmddr4_drv_co)+tmddr4_drv_offset);
+	Time tmddr4_stb = (Refclk_os_calc+(tper*tm0dmn_co*tmddr4_stb_co)+tmddr4_stb_offset);
+	Time tmddr5_drv = (Refclk_os_calc+(tper*tm0dmn_co*tmddr5_drv_co)+tmddr5_drv_offset);
+	Time tmddr5_stb = (Refclk_os_calc+(tper*tm0dmn_co*tmddr5_stb_co)+tmddr5_stb_offset);
+	Time ttap_clk_ec_drv = (Refclk_os_calc+ttap_clk_ec_offset);
+	Time ttap_clk_ec_drvf = dcyc*topdmn_co*ttap_clk_ec_ratio/2+ttap_clk_ec_drv;
+	Time ttap_in_drv = (ttap_clk_ec_drv+(tper*topdmn_co*ttap_in_drv_co)+ttap_in_drv_offset);
+	Time ttap_in_stb = (Refclk_os_calc+(tper*topdmn_co*ttap_in_stb_co)+ttap_in_stb_offset);
+	Time ttap_out_drv = (Refclk_os_calc+(tper*topdmn_co*ttap_out_drv_co)+ttap_out_drv_offset);
+	Time ttap_out_stb = (ttap_clk_ec_drv+(tper*topdmn_co*ttap_out_stb_co)+ttap_out_stb_offset);
+}
+
+SpecificationSet shops_timing_PARAMS (os_catone)
+{
+	Time os_dcyc = 100nS;
+	Time os_drv = 0nS;
+	Time os_offset = 50nS;
+	Time tper = 100nS;
+	Time os_stb = os_dcyc-os_offset;
+}
+
+TestConditionGroup sdr1_timing_TCG
+{
+	SpecificationSet = sdr1_timing_PARAMS;
+	Timing = __main__::sdr1_timing;
+}
+
+TestConditionGroup sdr2_timing_TCG
+{
+	SpecificationSet = sdr2_timing_PARAMS;
+	Timing = __main__::sdr2_timing;
+}
+
+TestConditionGroup shops_timing_TCG
+{
+	SpecificationSet = shops_timing_PARAMS;
+	Timing = __main__::shops_timing;
+}
+
+TestCondition sdr1_timing_bclk_100
+{
+	TestConditionGroup = sdr1_timing_TCG;
+	Selector = bclk_100;
+}
+
+TestCondition sdr1_timing_bclk_153p6
+{
+	TestConditionGroup = sdr1_timing_TCG;
+	Selector = bclk_153p6;
+}
+
+TestCondition sdr1_timing_tck_50
+{
+	TestConditionGroup = sdr1_timing_TCG;
+	Selector = tck_50;
+}
+
+TestCondition sdr2_timing_glclk_38p4
+{
+	TestConditionGroup = sdr2_timing_TCG;
+	Selector = glclk_38p4;
+}
+
+TestCondition sdr2_timing_tck_50
+{
+	TestConditionGroup = sdr2_timing_TCG;
+	Selector = tck_50;
+}
+
+TestCondition sdr2_timing_tm4clk_100
+{
+	TestConditionGroup = sdr2_timing_TCG;
+	Selector = tm4clk_100;
+}
+
+TestCondition sdr2_timing_tm4clk_200
+{
+	TestConditionGroup = sdr2_timing_TCG;
+	Selector = tm4clk_200;
+}
+
+TestCondition sdr2_timing_tm4tapclk_50
+{
+	TestConditionGroup = sdr2_timing_TCG;
+	Selector = tm4tapclk_50;
+}
+
+TestCondition sdr2_timing_tmclk_100
+{
+	TestConditionGroup = sdr2_timing_TCG;
+	Selector = tmclk_100;
+}
+
+TestCondition sdr2_timing_tmclk_200
+{
+	TestConditionGroup = sdr2_timing_TCG;
+	Selector = tmclk_200;
+}
+
+TestCondition shops_timing_os_catone
+{
+	TestConditionGroup = shops_timing_TCG;
+	Selector = os_catone;
+}

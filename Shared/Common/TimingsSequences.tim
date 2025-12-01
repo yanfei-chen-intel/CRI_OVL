@@ -1,0 +1,224 @@
+Version 1.0;
+
+Import "PinDefinitions.pin";
+
+Timing sdr1_timing
+{
+	Domain DDR
+	{
+		PeriodTable
+		{
+			Divisor = tm0dmn_div;
+			Multiplier = tm0dmn_mul;
+			Period = dcyc;
+		}
+		misc_ddr
+		{
+			compare = misc_ddr_stb;
+			drive = misc_ddr_drv;
+            EdgeCounter = "Off";
+		}
+		refclk_hpc
+		{
+			ClockSkew = refclk_hpc_drv;
+			Period = refclk_hpc_per;
+            ClockEnable = refclk_hpc_drv;
+            EdgeCounter = "Off";
+            Divisor = tm0dmn_div;
+            Multiplier = tm0dmn_mul;
+            Compare = 0;
+		}
+	}
+	Domain TOP
+	{
+		PeriodTable
+		{
+			Divisor = topdmn_div;
+			Multiplier = topdmn_mul;
+			Period = dcyc;
+		}
+		misc_top
+		{
+			compare = misc_top_stb;
+			drive = misc_top_drv;
+            EdgeCounter = "Off";
+		}
+		tbclk_hpc
+		{
+			ClockSkew = tbclk_hpc_drv;
+			Period = tbclk_hpc_per;
+            ClockEnable = tbclk_hpc_drv;
+            EdgeCounter = "Off";
+            Divisor = tm0dmn_div;
+            Multiplier = tm0dmn_mul;
+            Compare = 0;
+		}
+		ttap_clk_ec
+		{
+			Ratio = ttap_clk_ec_ratio;
+			TFall = ttap_clk_ec_drv;
+			TRise = ttap_clk_ec_drvf;
+            EdgeCounter = "Off";
+            Compare = 0;
+		}
+		ttap_in
+		{
+			compare = ttap_in_stb;
+			drive = ttap_in_drv;
+            EdgeCounter = "Off";
+		}
+		ttap_out
+		{
+			compare = ttap_out_stb;
+			drive = ttap_out_drv;
+            EdgeCounter = "Off";
+		}
+	}
+} #End of Timing Block sdr1_timing
+
+Timing sdr2_timing
+{
+	Domain TM0
+	{
+		PeriodTable
+		{
+			Divisor = tm0dmn_div;
+			Multiplier = tm0dmn_mul;
+			Period = dcyc;
+		}
+		glclk_hpc
+		{
+			ClockSkew = glclk_hpc_drv;
+			Period = glclk_hpc_per;
+            ClockEnable = glclk_hpc_drv;
+            EdgeCounter = "Off";
+            Divisor = tm0dmn_div;
+            Multiplier = tm0dmn_mul;
+            Compare = 0;
+		}
+		misc_tm0
+		{
+			compare = misc_ddr_stb;
+			drive = misc_ddr_drv;
+            EdgeCounter = "Off";
+		}
+		refclk_hpc
+		{
+			ClockSkew = refclk_hpc_drv;
+			Period = refclk_hpc_per;
+            ClockEnable = refclk_hpc_drv;
+            EdgeCounter = "Off";
+            Divisor = tm0dmn_div;
+            Multiplier = tm0dmn_mul;
+            Compare = 0;
+		}
+		tmall_clk_ec
+		{
+			Ratio = tmall_clk_ec_ratio;
+			TFall = tmall_clk_ec_drvf;
+			TRise = tmall_clk_ec_drv;
+            Compare = 0;
+            EdgeCounter = "Off";
+		}
+		tmddr0
+		{
+			compare = tmddr0_stb;
+			drive = tmddr0_drv;
+            EdgeCounter = "Off";
+		}
+		tmddr1
+		{
+			compare = tmddr1_stb;
+			drive = tmddr1_drv;
+            EdgeCounter = "Off";
+		}
+		tmddr2
+		{
+			compare = tmddr2_stb;
+			drive = tmddr2_drv;
+            EdgeCounter = "Off";
+		}
+		tmddr3
+		{
+			compare = tmddr3_stb;
+			drive = tmddr3_drv;
+            EdgeCounter = "Off";
+		}
+		tmddr4
+		{
+			compare = tmddr4_stb;
+			drive = tmddr4_drv;
+            EdgeCounter = "Off";
+		}
+		tmddr5
+		{
+			compare = tmddr5_stb;
+			drive = tmddr5_drv;
+            EdgeCounter = "Off";
+		}
+	}
+	Domain TOP
+	{
+		PeriodTable
+		{
+			Divisor = topdmn_div;
+			Multiplier = topdmn_mul;
+			Period = dcyc;
+		}
+		misc_top
+		{
+			compare = misc_top_stb;
+			drive = misc_top_drv;
+            EdgeCounter = "Off";
+		}
+		tbclk_hpc
+		{
+			ClockSkew = tbclk_hpc_drv;
+			Period = tbclk_hpc_per;
+            ClockEnable = tbclk_hpc_drv;
+            EdgeCounter = "Off";
+            Divisor = tm0dmn_div;
+            Multiplier = tm0dmn_mul;
+            Compare = 0;
+		}
+		ttap_clk_ec
+		{
+			Ratio = ttap_clk_ec_ratio;
+			TFall = ttap_clk_ec_drv;
+			TRise = ttap_clk_ec_drvf;
+            EdgeCounter = "Off";
+            Compare = 0;
+		}
+		ttap_in
+		{
+			compare = ttap_in_stb;
+			drive = ttap_in_drv;
+            EdgeCounter = "Off";
+		}
+		ttap_out
+		{
+			compare = ttap_out_stb;
+			drive = ttap_out_drv;
+            EdgeCounter = "Off";
+		}
+	}
+} #End of Timing Block sdr2_timing
+
+Timing shops_timing
+{
+	Domain ALL
+	{
+		PeriodTable
+		{
+			Divisor = 1;
+			Multiplier = 1;
+			Period = tper;
+		}
+		all_dpins
+		{
+			compare = os_stb;
+			drive = os_drv;
+            EdgeCounter = "Off";
+		}
+	}
+} #End of Timing Block shops_timing

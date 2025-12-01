@@ -1,0 +1,298 @@
+MTPL
+
+Test PGMFuncDcTC TX_RTERM_ALL0
+{
+	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
+	HighLimits = ""; # USER TODO: define value
+	LevelsTc = "BASE::bscan_lvl_defaultMin"; # USER TODO: define value
+	LowLimits = ""; # USER TODO: define value
+	Patlist = "txrterm_all_all0_gen5_nofwp_sort_bcc_list"; # USER TODO: define value
+	SamplingCount = "1,1,1,1";
+	Pins = "pcie_txp,pcie_txm,pcie_txp,pcie_txm"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	MeasurementTypes = "V,V,V,V";
+	DatalogLevel = "COMPRESS";
+	SharedStorageSuffix = "TXRTERM_ALL0";
+}
+
+Test PGMFuncDcTC TX_RTERM_ALL1
+{
+	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
+	HighLimits = ""; # USER TODO: define value
+	LevelsTc = "BASE::bscan_lvl_defaultMin"; # USER TODO: define value
+	LowLimits = ""; # USER TODO: define value
+	Patlist = "txrterm_all_all1_gen5_nofwp_sort_bcc_list"; # USER TODO: define value
+	SamplingCount = "1,1,1,1";
+	Pins = "pcie_txp,pcie_txm,pcie_txp,pcie_txm"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	MeasurementTypes = "V,V,V,V";
+	DatalogLevel = "COMPRESS";
+	SharedStorageSuffix = "TXRTERM_ALL1";
+}
+
+Test PGMFuncDcTC RX_RTERM
+{
+	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
+	HighLimits = ""; # USER TODO: define value
+	LevelsTc = "BASE::bscan_lvl_defaultMin"; # USER TODO: define value
+	LowLimits = ""; # USER TODO: define value
+	Patlist = "rxrterm_all_gen5_nofwp_sort_bcc_list"; # USER TODO: define value
+	SamplingCount = "1,1";
+	Pins = "pcie_rx,pcie_rx"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	MeasurementTypes = "V,V";
+	DatalogLevel = "COMPRESS";
+	SharedStorageSuffix = "RXRTERM";
+}
+
+Test ScreenTC TXRXRTERM
+{
+	ScreenTestsFile = "./Modules/SIO_PCIE/InputFiles/pcie_rterm.json"; # USER TODO: define value
+	ScreenTestName = "TXRXRTERM_ISVM_SORT"; # USER TODO: define value
+}
+
+-----------------------------------------
+
+SIO_PCIE_Levels.tcg
+
+TestConditionGroup vmeasurepcieall0_setdc_lvl_TCG
+{
+	SpecificationSet = measurepcie_setdc_lvl_PARAMS;
+	Level= BASE::vmeasurepcieall0_setdc_lvl;
+}
+
+TestConditionGroup vmeasurepcieall1_setdc_lvl_TCG
+{
+	SpecificationSet = measurepcie_setdc_lvl_PARAMS;
+	Level= BASE::vmeasurepcieall1_setdc_lvl;
+}
+
+TestConditionGroup vmeasurepcierx_setdc_lvl_TCG
+{
+	SpecificationSet = measurepcie_setdc_lvl_PARAMS;
+	Level= BASE::vmeasurepcierx_setdc_lvl;
+}
+
+TestCondition vmeasurepcieall0_setdc_lvl_pcie_dc #Add TestCondition block here 
+{
+	TestConditionGroup = vmeasurepcieall0_setdc_lvl_TCG;
+	Selector = pcie_dc;
+}
+
+TestCondition vmeasurepcieall1_setdc_lvl_pcie_dc #Add TestCondition block here 
+{
+	TestConditionGroup = vmeasurepcieall1_setdc_lvl_TCG;
+	Selector = pcie_dc;
+}
+
+TestCondition vmeasurepcierx_setdc_lvl_pcie_dc #Add TestCondition block here 
+{
+	TestConditionGroup = vmeasurepcierx_setdc_lvl_TCG;
+	Selector = pcie_dc;
+}
+
+------------------------------------------
+
+SIO_PCIE.lvl
+
+Levels vmeasurepcieall0_setdc_lvl
+{
+	pcie_txp
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 2mA;
+	}
+	SequenceBreak 0.001S;
+	pcie_txp
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = -2mA;
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+	pcie_txp
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 5mA;
+	}
+	SequenceBreak 0.001S;
+	pcie_txp
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = -5mA;		
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+}
+
+Levels vmeasurepcieall1_setdc_lvl
+{
+	pcie_txp
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = -2mA;
+	}
+	SequenceBreak 0.001S;
+	pcie_txp
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 2mA;
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+	pcie_txp
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = -5mA;
+	}
+	SequenceBreak 0.001S;
+	pcie_txp
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 5mA;		
+	}
+	SequenceBreak 0.001S;
+	pcie_txm
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+}
+
+Levels vmeasurepcierx_setdc_lvl
+{
+	pcie_rx
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 0mA;
+	}
+	SequenceBreak 0.001S;
+	pcie_rx
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+	pcie_rx
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 1mA;		
+	}
+	SequenceBreak 0.001S;
+	pcie_rx
+	{
+		PinModeSel = "Off";		
+	}
+	SequenceBreak 0.001S;
+}

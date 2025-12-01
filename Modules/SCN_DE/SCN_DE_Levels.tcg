@@ -1,0 +1,35 @@
+Version 1.0;
+
+SpecificationSet bf_lvl_OVERRIDE_defaultExact_DE_SA0750 (defaultExact,defaultExactSAMin,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCSA_spec = 0.75V;
+}
+
+TestConditionGroup bf_lvl_OVERRIDE_defaultExact_DE_SA0750_TCG
+{
+	SpecificationSet = bf_lvl_OVERRIDE_defaultExact_DE_SA0750;
+	Level = __main__::bf_lvl;
+}
+
+TestCondition bf_lvl_OVERRIDE_defaultExact_DE_SA0750
+{
+	TestConditionGroup  = bf_lvl_OVERRIDE_defaultExact_DE_SA0750_TCG;
+	Selector = defaultExact;
+}
+
+SpecificationSet bf_lvl_OVERRIDE_defaultMin_SA710 (defaultExact,defaultExactSAMin,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCSA_prog = 0.71V;
+}
+
+TestConditionGroup bf_lvl_OVERRIDE_defaultMin_SA710_TCG
+{
+	SpecificationSet = bf_lvl_OVERRIDE_defaultMin_SA710;
+	Level = __main__::bf_lvl;
+}
+
+TestCondition bf_lvl_OVERRIDE_defaultMin_SA710
+{
+	TestConditionGroup  = bf_lvl_OVERRIDE_defaultMin_SA710_TCG;
+	Selector = defaultMin;
+}

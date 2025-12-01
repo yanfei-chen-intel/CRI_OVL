@@ -1,0 +1,53 @@
+################################################################################
+#   Filename:  UNITINFO_ScreenTest.txt
+#-------------------------------------------------------------------------------
+#    Purpose:  SFM UNIT INFO Screen Test file
+#-------------------------------------------------------------------------------
+# Created for SFM V2.0
+#       Date:  10-May-18  
+#		Rev1.0      
+################################################################################
+
+# Defines if die is Legacy or PC locked
+# Correct unit stages are:PC Locked	        Legacy (Metal)          Phantom Creek (PC)
+# 		G_STATUS_0_FUSE_PULL_DONE 						1			1   
+#		G_TAP_CTRL_INTEL_PC_PWD_PROV					0			1   
+#		G_STATUS_0_POLICY_OUTPUT					 0010			0010 (Intel Unlocked)
+
+
+#checks if unit is fused or unfused
+#If unfused, set GSDS to "LG"
+START_SCREEN:STATUS_SET     
+        #RunOn:          TestName:              Data Type:          Param Type:          Param1:                          Operation:          Param Type:          Param2:          TmpStore:          OnTrue:               OnFalse   
+        EXEC:            FUSEDOWNLOAD:          STRING:             GSDS:                U.S.G_STATUS_0_FUSE_PULL_DONE:   ==:                 LITERAL:             "1":             -:                 REDFUSED:             2         
+        EXEC:            REDFUSED:              STRING:             GSDS:                U.S.G_TAP_CTRL_INTEL_PC_PWD_PROV:==:                 LITERAL:             "0":             -:                 1:                    5     
+#       EXEC:            SETLG:                 STRING:             GSDS:                U.S.TAP_UNLOCK:                  SET:                LITERAL:             "LG":            -:                 1:                    5         
+END_SCREEN
+
+#Port Definitions
+# 1 - Pass - PC locked unit detected
+# 2 - Fail - Reset failed, Fuses not downloaded
+# 3 - Fail - Legacy locked unit detected
+# 5 - Fail - SW failure
+
+
+#checks if fused unit is successfully unlocked
+#if unlocked, set GSDS to "PC"
+START_SCREEN:UNLOCK_SET     
+        #RunOn:          TestName:              Data Type:          Param Type:          Param1:                          Operation:          Param Type:          Param2:          TmpStore:          OnTrue:               OnFalse   
+ #      EXEC:            CHECK_ALL_ZEROS:       STRING:             GSDS:                U.S.G_FUS_UNITINFO_CSR:     	  ==:                 CUSTOM:              customv_all_zeroes: -:                5:       			 CHECK_ALL_ONES         
+ #      EXEC:            CHECK_ALL_ONES:        STRING:             GSDS:                U.S.G_FUS_UNITINFO_CSR:          ==:                 CUSTOM:              customv_all_ones:   -:                5:        			 FUSEDOWNLOAD         
+		EXEC:            FUSEDOWNLOAD:          STRING:             GSDS:                U.S.G_STATUS_0_FUSE_PULL_DONE:   ==:                 LITERAL:             "1":              -:                REDUNLOCKED:          2         
+        EXEC:            REDUNLOCKED:           STRING:             GSDS:                U.S.G_STATUS_0_POLICY_OUTPUT:    ==:                 LITERAL:             "0100":           -:                SETPC:                CHECKLG         
+        EXEC:            SETPC:                 STRING:             GSDS:                U.S.TAP_UNLOCK:                  SET:                LITERAL:             "PC":             -:                1:                    4         
+        EXEC:            CHECKLG:               STRING:             GSDS:                U.S.G_STATUS_0_POLICY_OUTPUT:    ==:                 LITERAL:             "0010":           -:                SETLG:                4         
+        EXEC:            SETLG:                 STRING:             GSDS:                U.S.TAP_UNLOCK:                  SET:                LITERAL:             "LG":             -:                1:                    4         
+
+END_SCREEN
+
+#Port Definitions
+# 1 - Pass - Unit unlocked
+# 2 - Fail - Reset failed, Fuses not downloaded
+# 4 - Fail - Invalid Phantom or Metal Unlock
+# 5 - Fail - SW failure
+

@@ -1,0 +1,111 @@
+{
+    "Screen_Config":
+    [
+        {
+            "TestName" : "PerDieValuesInit",
+            "TestConfig" : [
+				["Test0","String","SharedStorage","DUT.WASSTRESS","SET","Literal","0","Test1","2"],
+				["Test1","String","SharedStorage","DUT.WASBIN26","SET","Literal","0","Test2","2"],
+				["Test2","String","SharedStorage","DUT.WASVADTL","SET","Literal","0","Test3","2"],
+				["Test3","String","SharedStorage","DUT.WASNONSTANDARD","SET","Literal","0","Test4","2"],
+				["Test4","String","SharedStorage","DUT.ISSTRESS","SET","Literal","0","Test5","2"],
+				["Test5","String","SharedStorage","DUT.ISBIN26","SET","Literal","0","Test6","2"],
+				["Test6","String","SharedStorage","DUT.ISVADTL","SET","Literal","0","Test7","2"],
+				["Test7","String","SharedStorage","DUT.ISNONSTANDARD","SET","Literal","0","Test8","2"],
+				["Test8","String","SharedStorage","DUT.PASSULTRAP","SET","Literal","0","Test9","2"],
+				["Test9","String","SharedStorage","DUT.ISBURN","SET","Literal","0","Test10","2"],
+				["Test10","Double","SharedStorage","DUT.Fuse_Voltage_VCCST_Prog_CPU0","SET","Literal","0.75","Test11","2"],
+				["Test11","Double","SharedStorage","DUT.Fuse_Voltage_VCCST_NOMINAL_CPU0","SET","Literal","0.75","Test12","2"],
+				["Test12","Double","SharedStorage","DUT.Fuse_Voltage_VCCFPRGx_PreProg_CPU0","SET","Literal","0.75","Test13","2"],
+				["Test13","Double","SharedStorage","DUT.Fuse_Voltage_VCCFPRGx_Prog_CPU0","SET","Literal","0.75","Test14","2"],
+				["Test14","Double","SharedStorage","DUT.Fuse_Voltage_VCCFPRGx_Prog_0_CPU0","SET","Literal","1.80","Test15","2"],
+				["Test15","Double","SharedStorage","DUT.Fuse_Voltage_VCCFPRGx_Nominal_CPU0","SET","Literal","0","Test16","2"],
+				["Test16","String","SharedStorage","DUT.FuseYieldmonIsProg","SET","Literal","0","Test17","2"],
+				["Test17","String","SharedStorage","DUT.FuseYieldmonBurn","SET","Literal","101010101010101010101010101010100101010101010101010101010101010110101010101010101010101010101010010101010101010101010101010101011010101010101010101010101010101001010101010101010101010101010101101010101010101010101010101010100101010101010101010101010101010110101010101010101010101010101010010101010101010101010101010101011010101010101010101010101010101001010101010101010101010101010101101010101010101010101010101010100101010101010101010101010101010110101010101010101010101010101010010101010101010101010101010101011010101010101010101010101010101001010101010101010101010101010101","Test18","2"],
+				["Test18","String","SharedStorage","DUT.FUSETESTED","SET","Literal","0","Test19","2"],
+				["Test19","String","SharedStorage","DUT.ULT_LOCKED","SET","Literal","0","Test20","2"],
+				["Test20","String","SharedStorage","DUT.FuseUltBurned","SET","Literal","0","Test21","2"],
+				["Test21","String","SharedStorage","DUT.WASULTPROG","SET","Literal","0","Test22","2"],
+				["Test22","String","UserVar","FUSEUFGL.UFGL_Database_Lot","SET","Literal","","Test23","2"],
+				["Test23","String","UserVar","FUSEUFGL.UFGL_Database_ULT","SET","Literal","INVALID","Test24","2"],
+				["Test24","String","UserVar","FUSEUFGL.UFGL_Database_Wafer","SET","Literal","","Test25","2"],
+				["Test25","String","UserVar","FUSEUFGL.UFGL_Database_X","SET","Literal","","Test26","2"],
+				["Test26","String","UserVar","FUSEUFGL.UFGL_Database_Y","SET","Literal","","Test27","2"],
+				["Test27","String","UserVar","FUSEUFGL.UFGL_Fuse_Read_String","SET","Literal","","Test28","2"],
+				["Test28","String","UserVar","FUSEUFGL.UFGL_Fuse_ULT_Encode_String","SET","Literal","","Test29","2"],
+				["Test29","String","UserVar","FUSEUFGL.UFGL_Fuse_Write_IB26_String","SET","Literal","","Test30","2"],
+				["Test30","String","UserVar","FUSEUFGL.UFGL_Fuse_Write_String","SET","Literal","","Test31","2"],
+				["Test31","String","UserVar","FUSEUFGL.UFGL_Fuse_Write_VADTL_String","SET","Literal","","Test32","2"],
+				["Test32","String","UserVar","FUSEUFGL.UFGL_Fuse_Burn_String","SET","Literal","","1","2"]
+            ]
+        },
+		{
+			"TestName" : "PrintHVQKPrevious",
+            "TestConfig" : [
+				["TestA","String","SharedStorage","DUT.WASSTRESS_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _WASSTRESS --body_type strgval --body_data G.U.S.WASSTRESS')","TestB","2"],
+				["TestB","String","SharedStorage","DUT.WASBIN26_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _WASBIN26 --body_type strgval --body_data G.U.S.WASBIN26')","TestC","2"],
+				["TestC","String","SharedStorage","DUT.WASNONSTANDARD_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _WASNONSTANDARD --body_type strgval --body_data G.U.S.WASNONSTANDARD')","TestD","2"],
+				["TestD","String","SharedStorage","DUT.WASVADTL_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _WASVADTL --body_type strgval --body_data G.U.S.WASVADTL')","1","2"]
+			]
+		},
+		{
+			"TestName" : "PrintHVQKCurrent",
+            "TestConfig" : [
+				["TestA","String","SharedStorage","DUT.ISSTRESS_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _ISSTRESS --body_type strgval --body_data G.U.S.ISSTRESS')","TestB","2"],
+				["TestB","String","SharedStorage","DUT.ISBIN26P_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _ISBIN26 --body_type strgval --body_data G.U.S.ISBIN26')","TestC","2"],
+				["TestC","String","SharedStorage","DUT.ISNONSTANDARD_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _ISNONSTANDARD --body_type strgval --body_data G.U.S.ISNONSTANDARD')","TestD","2"],
+				["TestD","String","SharedStorage","DUT.ISVADTL_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _ISVADTL --body_type strgval --body_data G.U.S.ISVADTL')","1","2"]
+			]
+		},
+		{
+			"TestName" : "SETDFFULTGOOD",
+            "TestConfig" : [
+				["Test1","String","DFF","D.WFR.CURRENT.ULT","SET","EXPRESSION","ToString([FUSEUFGL.UFGL_Database_Lot]) + '_' + ToString([FUSEUFGL.UFGL_Database_Wafer]) + '_' + ToString([FUSEUFGL.UFGL_Database_X]) + '_' + ToString([FUSEUFGL.UFGL_Database_Y])","1","2"]
+			]
+		},
+		{
+			"TestName" : "SETDFFULTBAD",
+            "TestConfig" : [
+				["Test1","String","DFF","D.WFR.CURRENT.ULT","SET","EXPRESSION","'99999999_' + ToString([SCVars.SC_LOT_WAFER]) + '_' + ToString([SCVars.SC_WAFERX]) + '_' + ToString([SCVars.SC_WAFERY])","1","2"]
+			]
+		},
+		{
+			"TestName" : "PrintNonStandardToken",
+            "TestConfig" : [
+				["CheckwasNonStandard","String","SharedStorage","DUT.WASNONSTANDARD","==","Literal","1","PrintNonStandard1","CheckisNonStandard"],
+				["CheckisNonStandard","String","SharedStorage","DUT.ISNONSTANDARD","==","Literal","1","PrintNonStandard1","PrintNonStandard0"],
+				["PrintNonStandard1","String","SharedStorage","DUT.HVQK_NONSTANDARD_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf _HVQK_NONSTANDARD --body_type mrslt --body_data 1')","1","1"],
+				["PrintNonStandard0","String","SharedStorage","DUT.HVQK_NONSTANDARD_ITUFF","SET","EXPRESSION","ExecCallback('WriteHvqkMsgToOpenDataStreams' ,'value=On|streams=ALL')","1","1"]
+			]
+		},
+		{
+			"TestName" : "ForkChkbDie",
+            "TestConfig" : [
+				["Print_WASSTRESS","String","SharedStorage","DUT.WASSTRESS_GSDS_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf WASSTRESS_GSDS --body_type strgval --body_data G.U.S.WASSTRESS')","Print_ISTRESS","4"],
+				["Print_ISTRESS","String","SharedStorage","DUT.ISSTRESS_GSDS_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf ISSTRESS_GSDS' --body_type strgval --body_data G.U.S.ISSTRESS')","Check_WASSTRESS","5"],
+				["Check_WASSTRESS","String","SharedStorage","DUT.WASSTRESS","==","Literal","1","2","Check_ISSTRESS"],
+				["Check_ISSTRESS","String","SharedStorage","DUT.ISSTRESS","==","Literal","1","2","TestA"],
+				["TestA","String","SharedStorage","DUT.PRECHKB_BIN_ITUFF","SET","EXPRESSION","ExecCallback('PrintToItuff','--tname_suf PRECHKB_BIN --body_type strgval --body_data G.U.I.BIN_IB')","Test1","3"],
+				["Test1","Integer","SharedStorage","DUT.BIN_IB","==","Literal","20","1","Test3"],
+				//["Test2","Integer","SharedStorage","DUT.BIN_IB","==","Literal","41","1","Test3"],
+				["Test3","Integer","SharedStorage","DUT.BIN_IB","==","Literal","42","1","2"]
+			]
+		},
+		{
+			"TestName" : "Validate_HVQK",
+            "TestConfig" : [
+				//["CheckF5","String","UserVar","SCVars.SC_INTRO_METHOD","==","Literal","ENG","CheckForceStress","CheckF3"],
+				//["CheckForceStress","String","UserVar","EDCVars.HVQK_Force_Stress","==","Literal","1","ClearHVQKString","1"],
+				["CheckF3","String","UserVar","SCVars.SC_INTRO_METHOD","==","Literal","PROD","ClearHVQKString","1"],
+				["ClearHVQKString","String","SharedStorage","DUT.HVQKValidator","SET","Literal","","JoinHVQKString","2"],
+				["JoinHVQKString","String","SharedStorage","DUT.HVQKValidator","SET","EXPRESSION","ToString([G.U.S.ISVADTL]) + ToString([G.U.S.ISNONSTANDARD]) + ToString([G.U.S.ISBIN26]) + ToString([G.U.S.ISSTRESS])","Test1","2"],
+				["Test1","String","SharedStorage","DUT.HVQKValidator","==","Literal","0011","1","Test2"],		//ONLY B26 was set
+				["Test2","String","SharedStorage","DUT.HVQKValidator","==","Literal","1011","1","Test3"],		//VADTL and BIN26 set
+				["Test3","String","SharedStorage","DUT.HVQKValidator","==","Literal","0111","1","Test4"],		//Nonstandard with b26 only
+				["Test4","String","SharedStorage","DUT.HVQKValidator","==","Literal","1111","1","Test5"],		//Non standard with vadtl and b26
+				["Test5","String","SharedStorage","DUT.HVQKValidator","==","Literal","1001","1","Test6"],		//VADTL no BIN26 no NS
+				["Test6","String","SharedStorage","DUT.HVQKValidator","==","Literal","1101","1","2"]			//VADTL no BIN26 WITH NS
+			]
+		}
+    ]
+}

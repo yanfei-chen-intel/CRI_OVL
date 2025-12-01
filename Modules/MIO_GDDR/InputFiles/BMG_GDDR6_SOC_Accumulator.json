@@ -1,0 +1,100 @@
+//Exec tags , ParamA-type , ParamA-name , Operation , ParamB-type , ParamB-name , Pass result , Fail result 
+//ParamA-type, ParamB-type supports String, Integer, Double, Literal (only Param-B type)
+//ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (only ParamB-name) //operation supported <,>,<=,>=,==,!=,SET
+
+{
+  "Screen_Config": [
+    {
+      "TestName": "DQPHY_CAPHY_SKU_ORBITWISE",
+      "TestConfig": [
+        [ "DEF_RETVAL", "-", "-", "-", "EXECCALLBACK", "WriteSharedStorage", "--token G.U.I.RETVAL_INT --value 0", "ExecutionB", "2" ],
+        [ "ExecutionB", "-", "-", "-", "EXECCALLBACK", "EvaluateExpression", "--result G.U.S.RETVAL --storagetype gsds --datatype string --expression -- Dec2Bin([G.U.I.RETVAL_INT],6)", "OR_DQPHY0", "2" ],
+        [ "OR_DQPHY0", "String", "SharedStorage", "DUT.RETVAL", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_DQPHY0", "OR_DQPHY1", "2" ],
+        [ "OR_DQPHY1", "String", "SharedStorage", "DUT.RETVAL", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_DQPHY1", "OR_DQPHY2", "2" ],
+        [ "OR_DQPHY2", "String", "SharedStorage", "DUT.RETVAL", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_DQPHY2", "OR_DQPHY3", "2" ],
+        [ "OR_DQPHY3", "String", "SharedStorage", "DUT.RETVAL", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_DQPHY3", "OR_DQPHY4", "2" ],
+        [ "OR_DQPHY4", "String", "SharedStorage", "DUT.RETVAL", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_DQPHY4", "OR_DQPHY5", "2" ],
+        [ "OR_DQPHY5", "String", "SharedStorage", "DUT.RETVAL", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_DQPHY5", "OR_SOC_IO_DQPHY_GDDR_SKU", "2" ],
+        [ "OR_SOC_IO_DQPHY_GDDR_SKU", "String", "SharedStorage", "DUT.SOC_IO_DQPHY_GDDR_SKU", "SET", "SharedStorage", "DUT.RETVAL", "DEF_RETVAL2", "2" ],
+        [ "DEF_RETVAL2", "-", "-", "-", "EXECCALLBACK", "WriteSharedStorage", "--token G.U.I.RETVAL2_INT --value 0", "ExecutionB2", "2" ],
+        [ "ExecutionB2", "-", "-", "-", "EXECCALLBACK", "EvaluateExpression", "--result G.U.S.RETVAL2 --storagetype gsds --datatype string --expression -- Dec2Bin([G.U.I.RETVAL2_INT],6)", "OR_CAPHY0", "2" ],
+        [ "OR_CAPHY0", "String", "SharedStorage", "DUT.RETVAL2", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_CAPHY0", "OR_CAPHY1", "2" ],
+        [ "OR_CAPHY1", "String", "SharedStorage", "DUT.RETVAL2", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_CAPHY1", "OR_CAPHY2", "2" ],
+        [ "OR_CAPHY2", "String", "SharedStorage", "DUT.RETVAL2", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_CAPHY2", "OR_CAPHY3", "2" ],
+        [ "OR_CAPHY3", "String", "SharedStorage", "DUT.RETVAL2", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_CAPHY3", "OR_CAPHY4", "2" ],
+        [ "OR_CAPHY4", "String", "SharedStorage", "DUT.RETVAL2", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_CAPHY4", "OR_CAPHY5", "2" ],
+        [ "OR_CAPHY5", "String", "SharedStorage", "DUT.RETVAL2", "ORBITWISE", "SharedStorage", "DUT.GDDR_IO_DQPHY5", "OR_SOC_IO_CAPHY_GDDR_SKU", "2" ],
+        [ "OR_SOC_IO_CAPHY_GDDR_SKU", "String", "SharedStorage", "DUT.SOC_IO_CAPHY_GDDR_SKU", "SET", "SharedStorage", "DUT.RETVAL2", "FINAL_SKU", "2" ],
+        [ "FINAL_SKU", "-", "-", "-", "EXECCALLBACK", "WriteSharedStorage", "--token G.U.I.FINAL_SKU_INT --value 0", "ExecutionB3", "2" ],
+        [ "ExecutionB3", "-", "-", "-", "EXECCALLBACK", "EvaluateExpression", "--result G.U.S.FINAL_SKU_STR --storagetype gsds --datatype string --expression -- Dec2Bin([G.U.I.FINAL_SKU_INT],6)", "FINAL_SOC_MIO_GDDR_SKU0", "2" ],
+        [ "FINAL_SOC_MIO_GDDR_SKU0", "String", "SharedStorage", "DUT.FINAL_SKU_STR", "ORBITWISE", "SharedStorage", "DUT.SOC_IO_DQPHY_GDDR_SKU", "FINAL_SOC_MIO_GDDR_SKU1", "2" ],
+        [ "FINAL_SOC_MIO_GDDR_SKU1", "String", "SharedStorage", "DUT.FINAL_SKU_STR", "ORBITWISE", "SharedStorage", "DUT.SOC_IO_CAPHY_GDDR_SKU", "FINAL_SOC_MIO_GDDR_SKU", "2" ],
+        [ "FINAL_SOC_MIO_GDDR_SKU", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "SET", "SharedStorage", "DUT.FINAL_SKU_STR", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "DQPHY_CAPHY_SKU_ORBITWISE2",
+      "TestConfig": [
+        [ "Test1", "-", "-", "-", "EXECCALLBACK", "OrBitWiseGsds", "--input GDDR_IO_DQPHY0,GDDR_IO_DQPHY1,GDDR_IO_DQPHY2,GDDR_IO_DQPHY3,GDDR_IO_DQPHY4,GDDR_IO_DQPHY5 --output SOC_IO_DQPHY_GDDR_SKU", "Test2", "2" ],
+        [ "Test2", "-", "-", "-", "EXECCALLBACK", "OrBitWiseGsds", "--input GDDR_IO_CAPHY0,GDDR_IO_CAPHY1,GDDR_IO_CAPHY2,GDDR_IO_CAPHY3,GDDR_IO_CAPHY4,GDDR_IO_CAPHY5 --output SOC_IO_CAPHY_GDDR_SKU", "Test3", "2" ],
+        [ "Test3", "-", "-", "-", "EXECCALLBACK", "OrBitWiseGsds", "--input SOC_IO_DQPHY_GDDR_SKU,SOC_IO_CAPHY_GDDR_SKU --output SOC_MIO_GDDR_SKU", "Test4", "2" ],
+        [ "Test4", "-", "-", "-", "EXECCALLBACK", "PrintToItuff", "--body_type strgval --body_data G.U.S.SOC_MIO_GDDR_SKU --tname_suf _FINAL_SOC_MIO_GDDR_SKU", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "UPDATE_SOC_MIO_GDDR_SKU_18G",
+      "TestConfig": [
+        [ "Execution1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000000", "Match1", "Execution2" ],
+        [ "Match1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G", "SET", "Literal", "001111", "1", "2" ],
+        [ "Execution2", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000001", "Match2", "Execution3" ],
+        [ "Match2", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G", "SET", "Literal", "011111", "1", "2" ],
+        [ "Execution3", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000010", "Match3", "Execution4" ],
+        [ "Match3", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G", "SET", "Literal", "011111", "1", "2" ],
+        [ "Execution4", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000011", "Match4", "Execution5" ],
+        [ "Match4", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G", "SET", "Literal", "011111", "1", "2" ],
+        [ "Execution5", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G", "SET", "Literal", "111111", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "UPDATE_SOC_MIO_GDDR_SKU_16G",
+      "TestConfig": [
+        [ "Execution1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000000", "Match1", "Execution2" ],
+        [ "Match1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_16G", "SET", "Literal", "110011", "1", "2" ],
+        [ "Execution2", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000001", "Match2", "Execution3" ],
+        [ "Match2", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_16G", "SET", "Literal", "110111", "1", "2" ],
+        [ "Execution3", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000010", "Match3", "Execution4" ],
+        [ "Match3", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_16G", "SET", "Literal", "110111", "1", "2" ],
+        [ "Execution4", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000011", "Match4", "Execution5" ],
+        [ "Match4", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_16G", "SET", "Literal", "110111", "1", "2" ],
+        [ "Execution5", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_16G", "SET", "Literal", "111111", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "UPDATE_SOC_MIO_GDDR_SKU_14G",
+      "TestConfig": [
+        [ "Execution1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000000", "Match1", "Execution2" ],
+        [ "Match1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_14G", "SET", "Literal", "111100", "1", "2" ],
+        [ "Execution2", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000001", "Match2", "Execution3" ],
+        [ "Match2", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_14G", "SET", "Literal", "111101", "1", "2" ],
+        [ "Execution3", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000010", "Match3", "Execution4" ],
+        [ "Match3", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_14G", "SET", "Literal", "111101", "1", "2" ],
+        [ "Execution4", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000011", "Match4", "Execution5" ],
+        [ "Match4", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_14G", "SET", "Literal", "111101", "1", "2" ],
+        [ "Execution5", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_14G", "SET", "Literal", "111111", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "COMBINE_SOC_MIO_GDDR_SKU_18G_16G_14G",
+      "TestConfig": [
+        [ "Execution1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G_16G_14G", "SET", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G", "Execution2", "2" ],
+        [ "Execution2", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_18G_16G_14G", "ANDBITWISE", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU_16G", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "KILL_GDDR6",
+      "TestConfig": [
+        [ "Execution1", "String", "SharedStorage", "DUT.SOC_MIO_GDDR_SKU", "==", "Literal", "000000", "1", "2" ]
+      ]
+    }
+  ]
+}

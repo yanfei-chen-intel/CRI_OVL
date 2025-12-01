@@ -1,0 +1,20 @@
+{
+
+	"JsonScreenConfig":
+	
+	[
+				{
+			"TestName": "DieLocationCalculation",
+			"TestConfig": [
+			    [ "Calculate", "Double", "SharedStorage", "DUT.DieLocation_try", "SET", "EXPRESSION", " Sqrt(((ToDouble([SCVars.SC_WAFERY]) * 8.267 - 139.144)*(ToDouble([SCVars.SC_WAFERY]) * 8.267 - 139.144)) + ((135.155 - ToDouble([SCVars.SC_WAFERX]) * 8.657)*(135.155 - ToDouble([SCVars.SC_WAFERX]) * 8.657)))", "Test1", "2" ],
+				[ "Test1", "Double", "SharedStorage", "DUT.DieLocation_try", "<", "Literal", "50.0", "TestCenter", "Test2" ],
+				[ "Test2", "Double", "SharedStorage", "DUT.DieLocation_try", "<", "Literal", "100.0", "TestRing", "TestEdge" ],
+				[ "TestCenter", "String", "SharedStorage", "U.S.DiePositionLocation", "SET", "LITERAL", "CENTER", "1", "4" ],
+				[ "TestRing", "String", "SharedStorage", "U.S.DiePositionLocation", "SET", "LITERAL", "RING", "1", "4" ],
+				[ "TestEdge", "String", "SharedStorage", "U.S.DiePositionLocation", "SET", "LITERAL", "EDGE", "1", "4" ]
+			]
+		}
+	]
+	
+}	
+			

@@ -1,0 +1,1648 @@
+
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan PTH_ACM;
+
+Import "PTH_ACM.usrv";
+Import "PTH_ACM.tcg";
+
+Counters
+{
+	n24970005_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_0,
+	n24970006_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_2,
+	n24970007_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_3,
+	n24970008_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_4,
+	n24970009_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_5,
+	n24990008_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_0,
+	n24990009_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_2,
+	n24990010_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_3,
+	n24990011_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_4,
+	n24990012_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_0,
+	n24990013_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_2,
+	n24990014_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_3,
+	n24990015_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_4,
+	p24201000_pass_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_1,
+	p24301000_pass_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_1,
+	p24971000_pass_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_1,
+	p24991000_pass_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_1,
+	p24991001_pass_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_1,
+	n24200000_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_0,
+	n24200001_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_2,
+	n24200002_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_3,
+	n24200003_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_4,
+	n24200004_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_5,
+	n24200035_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_0,
+	p24201007_pass_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_1,
+	n24200036_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_2,
+	n24200037_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_3,
+	n24200038_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_4,
+	n24200039_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_5,
+	n24200040_fail_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_0,
+	p24201008_pass_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_1,
+	n24200041_fail_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_2,
+	n24200005_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_0,
+	p24201001_pass_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_1,
+	n24200006_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_2,
+	n24200007_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_3,
+	n24200008_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_4,
+	n24200009_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_5,
+	n24100020_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_0,
+	p24101004_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_1,
+	n24100021_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_2,
+	n24100022_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_3,
+	n24100023_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_4,
+	n24100024_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_5,
+	n24100025_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_0,
+	p24101005_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_1,
+	n24100026_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_2,
+	n24100027_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_3,
+	n24100028_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_4,
+	n24100029_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_5,
+	n24100030_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_0,
+	p24101006_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_1,
+	n24100031_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_2,
+	n24100032_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_3,
+	n24100033_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_4,
+	n24100034_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_5,
+	n24100035_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_0,
+	p24101007_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_1,
+	n24100036_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_2,
+	n24100037_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_3,
+	n24100038_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_4,
+	n24100039_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_5,
+	n24100040_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_0,
+	p24101008_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_1,
+	n24100041_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_2,
+	n24100042_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_3,
+	n24100043_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_4,
+	n24100044_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_5,
+	n24100045_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_0,
+	p24101009_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_1,
+	n24100046_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_2,
+	n24100047_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_3,
+	n24100048_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_4,
+	n24100049_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_5,
+	n24100050_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_0,
+	p24101010_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_1,
+	n24100051_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_2,
+	n24100052_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_3,
+	n24100053_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_4,
+	n24100054_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_5,
+	n24100055_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_0,
+	p24101011_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_1,
+	n24100056_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_2,
+	n24100057_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_3,
+	n24100058_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_4,
+	n24100059_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_5,
+	n24100010_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_0,
+	p24101002_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_1,
+	n24100011_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_2,
+	n24100012_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_3,
+	n24100013_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_4,
+	n24100014_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_5,
+	n24100015_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_0,
+	p24101003_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_1,
+	n24100016_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_2,
+	n24100017_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_3,
+	n24100018_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_4,
+	n24100019_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_5,
+	n24100070_fail_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0,
+	p24101014_pass_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_1,
+	n24100071_fail_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2,
+	n24300000_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_0,
+	n24300001_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_2,
+	n24300002_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_3,
+	n24300003_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_4,
+	n24300004_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_5,
+	n24300005_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_0,
+	p24301001_pass_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_1,
+	n24300006_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_2,
+	n24300007_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_0,
+	p24301002_pass_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_1,
+	n24300008_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_2,
+	n24300009_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_3,
+	n24300010_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_4,
+	n24300011_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_5,
+	n24300012_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0,
+	p24301003_pass_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_1,
+	n24300013_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2,
+	n24000004_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_0,
+	p24001001_pass_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_1,
+	n24000005_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_2
+}
+
+CSharpTest PrimeScreenTestTestMethod CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/ACM3_CAL_INIT.json";
+	ScreenTestSet = "ACM3_INIT";
+	PostInstance = "SetSharedStorageFromFile(../Modules/PTH_ACM/InputFiles/ACM_GSDS_INIT.json)";
+}
+
+CSharpTest PrimeScreenTestTestMethod CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS
+{
+	ScreenTestSet = TPRules.SDS_SDT("null","ACM3_SDT_DOWNLOAD");
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/CAL_SCREEN_DFF2GSDS_GSDS2DFF.json";
+	BypassPort = TPRules.SDS_SDT(1,-1); # Bypass at SDS
+}
+
+CSharpTest CtvDecoderSpm ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/ADD_THRESHOLD_VLO.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_addcalibration_vlo";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P60_V0"; # TRIG VBUMP DOWN TO 0P55V
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PreInstance = "ApplyPatternTriggerMap(pth_TriggerMap,bmg_acm_top_addcalibration_vlo)";
+	# BypassPort = 1;
+}
+
+CSharpTest CtvDecoderSpm ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/ADD_THRESHOLD_VHI.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_addcalibration";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P85";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	# BypassPort = 1;
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PLO.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd0";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P65";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PHI.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd3";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P65";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PLO.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd0";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P75";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PHI.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd3";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P75";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PLO.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd0";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P85";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PHI.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd3";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P85";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PLO.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd0";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P95";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+	# BypassPort = 1;
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PHI_V4_0P95.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd2";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P95";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:2.0GHz";
+	# BypassPort = 1;
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PLO_V0.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd0";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P60";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:1.0GHz"; # 1Ghz
+	# BypassPort = 1;
+}
+
+CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_A2D_PHI_V0_0P60.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_dddcalibration_prd2"; # PRDSEL2
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P60";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:dddcal_ratio_update:1.0GHz"; # 1Ghz
+	# BypassPort = 1;
+}
+
+CSharpTest PrimeScreenTestTestMethod CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	ScreenTestSet = TPRules.SDS_SDT("ACM3_SDS_UPLOAD","ACM3_SDT_UPLOAD");
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/CAL_SCREEN_DFF2GSDS_GSDS2DFF.json";
+}
+
+CSharpTest PrimeFunctionalTestMethod BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "bmg_acm_tapbabystep_ddet_nonddet";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+
+CSharpTest CtvDecoderSpm SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_ADD_PERF_CNT_READ.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_sqctl_add";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:sqctl_ratio_update:2.0GHz";
+	# BypassPort = 1;
+}
+
+CSharpTest PrimeScreenTestTestMethod SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_ADD_DDD_DELTA.json";
+	ScreenTestSet = "ADD_DELTA";
+}
+
+CSharpTest CtvDecoderSpm SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_DDD_PERF_CNT_READ.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_sqctl_ddet";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	SetPointsPreInstance = "Mpth:sqctl_ratio_update:2.0GHz";
+	# BypassPort = 1;
+}
+
+CSharpTest PrimeScreenTestTestMethod SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_ADD_DDD_DELTA.json";
+	ScreenTestSet = "DDD_DELTA";
+}
+
+CSharpTest PrimeScreenTestTestMethod ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/ADD_POST_PROCESSING.json";
+	ScreenTestSet = TPRules.SDS_SDT("ADD_POST_COLD","ADD_POST_HOT");
+	# BypassPort = TPRules.SDS_SDT(-1,1);
+}
+
+CSharpTest PrimeScreenTestTestMethod DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_POST_PROCESSING.json";
+	ScreenTestSet = TPRules.SDS_SDT("DDD_POST_COLD","DDD_POST_HOT");
+	# BypassPort = TPRules.SDS_SDT(-1,1);
+}
+
+CSharpTest CtvDecoderSpm ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/ADD_THRESHOLD_VLO.csv";
+	CtvCapturePins = "TDO";
+	Patlist = "bmg_acm_top_addcalibration_vlo_burstoff";
+	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P60_V0_RECOVERY"; # TRIG VBUMP DOWN TO 0P55V
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	PreInstance = "ApplyPatternTriggerMap(pth_TriggerMap,bmg_acm_top_addcalibration_vlo_burstoff)";
+	# BypassPort = 1;
+}
+
+Flow ADD_CAL
+{
+	FlowItem ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240001_fail_PTH_ACM_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240001_fail_PTH_ACM_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200000_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_0;
+			##EDC## SetBin b24200004_fail_PTH_ACM_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_0;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24201000_pass_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_1;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200001_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_2;
+			##EDC## SetBin b24200006_fail_PTH_ACM_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_2;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200002_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_3;
+			##EDC## SetBin b24200007_fail_PTH_ACM_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_3;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200003_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_4;
+			##EDC## SetBin b24200008_fail_PTH_ACM_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_4;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200004_fail_ADD_X_CTV_E_BEGIN_TAP_X_X_X_0P55_ADDCAL_5;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY;
+		}
+	}
+	
+	FlowItem ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240054_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240054_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200035_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_0;
+			SetBin b24200035_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_0;
+			GoTo ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24201007_pass_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_1;
+			GoTo ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200036_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_2;
+			SetBin b24200036_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_2;
+			GoTo ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200037_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_3;
+			SetBin b24200037_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_3;
+			GoTo ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200038_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_4;
+			SetBin b24200038_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_4;
+			GoTo ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200039_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_5;
+			SetBin b24200039_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL_5;
+			GoTo ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+	}
+	
+	FlowItem ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240002_fail_PTH_ACM_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240002_fail_PTH_ACM_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200040_fail_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_0;
+			SetBin b24220000_fail_PTH_ACM_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24201008_pass_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200041_fail_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_2;
+			SetBin b24220001_fail_PTH_ACM_ADD_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240003_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240003_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200005_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_0;
+			SetBin b24200005_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_0;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24201001_pass_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_1;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200006_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_2;
+			SetBin b24200006_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_2;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200007_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_3;
+			SetBin b24200007_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_3;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200008_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_4;
+			SetBin b24200008_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_4;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24200009_fail_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_5;
+			SetBin b24200009_fail_PTH_ACM_ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P55_ADDCAL_RECOVERY_5;
+			GoTo ADD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_ADDCAL;
+		}
+	}
+}
+
+Flow DDD_A2D_CAL
+{
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240020_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240020_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100010_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_0;
+			SetBin b24100010_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101002_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100011_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_2;
+			SetBin b24100011_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100012_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_3;
+			SetBin b24100012_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100013_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_4;
+			SetBin b24100013_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100014_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_5;
+			SetBin b24100014_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_PLO_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240005_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240005_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100020_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_0;
+			SetBin b24100020_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101004_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100021_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_2;
+			SetBin b24100021_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100022_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_3;
+			SetBin b24100022_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100023_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_4;
+			SetBin b24100023_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100024_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_5;
+			SetBin b24100024_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240006_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240006_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100025_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_0;
+			SetBin b24100025_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101005_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100026_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_2;
+			SetBin b24100026_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100027_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_3;
+			SetBin b24100027_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100028_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_4;
+			SetBin b24100028_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100029_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_5;
+			SetBin b24100029_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PHI_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240007_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240007_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100030_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_0;
+			SetBin b24100030_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101006_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100031_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_2;
+			SetBin b24100031_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100032_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_3;
+			SetBin b24100032_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100033_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_4;
+			SetBin b24100033_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100034_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_5;
+			SetBin b24100034_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PLO_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240008_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240008_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100035_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_0;
+			SetBin b24100035_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101007_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100036_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_2;
+			SetBin b24100036_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100037_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_3;
+			SetBin b24100037_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100038_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_4;
+			SetBin b24100038_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100039_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_5;
+			SetBin b24100039_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P75_DDDA2DCAL_PHI_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240009_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240009_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100040_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_0;
+			SetBin b24100040_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101008_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100041_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_2;
+			SetBin b24100041_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100042_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_3;
+			SetBin b24100042_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100043_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_4;
+			SetBin b24100043_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100044_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_5;
+			SetBin b24100044_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PLO_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240010_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240010_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100045_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_0;
+			SetBin b24100045_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101009_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100046_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_2;
+			SetBin b24100046_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100047_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_3;
+			SetBin b24100047_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100048_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_4;
+			SetBin b24100048_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100049_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_5;
+			SetBin b24100049_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P85_DDDA2DCAL_PHI_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240012_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240012_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100050_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_0;
+			SetBin b24100050_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101010_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100051_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_2;
+			SetBin b24100051_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100052_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_3;
+			SetBin b24100052_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100053_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_4;
+			SetBin b24100053_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100054_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_5;
+			SetBin b24100054_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PLO_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240013_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240013_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100055_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_0;
+			SetBin b24100055_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_0;
+			GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101011_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_1;
+			GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100056_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_2;
+			SetBin b24100056_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_2;
+			GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100057_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_3;
+			SetBin b24100057_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_3;
+			GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100058_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_4;
+			SetBin b24100058_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_4;
+			GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100059_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_5;
+			SetBin b24100059_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P95_DDDA2DCAL_PHI_5;
+			GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+	}
+	
+	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240021_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240021_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100015_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_0;
+			SetBin b24100015_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_0;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101003_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_1;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100016_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_2;
+			SetBin b24100016_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_2;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100017_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_3;
+			SetBin b24100017_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_3;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100018_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_4;
+			SetBin b24100018_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_4;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100019_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_5;
+			SetBin b24100019_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P60_DDDA2DCAL_5;
+			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_0P65_DDDA2DCAL_PLO;
+		}
+	}
+	
+	FlowItem DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240024_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240024_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100070_fail_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0;
+			SetBin b24100070_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24101014_pass_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24100071_fail_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2;
+			SetBin b24100071_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2;
+			Return 1;
+		}
+	}
+}
+
+Flow TAPBABYSTEP
+{
+	FlowItem BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240025_fail_PTH_ACM_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240025_fail_PTH_ACM_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24970005_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_0;
+			SetBin b24970005_fail_PTH_ACM_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24971000_pass_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24970006_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_2;
+			SetBin b24970006_fail_PTH_ACM_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24970007_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_3;
+			SetBin b24970007_fail_PTH_ACM_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_3;
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24970008_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_4;
+			SetBin b24970008_fail_PTH_ACM_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24970009_fail_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_5;
+			SetBin b24970009_fail_PTH_ACM_BABYSTEP_X_FUNC_K_BEGIN_TAP_X_X_X_ACM_5;
+			Return 0;
+		}
+	}
+}
+
+Flow SQUASH_CONTROLLER
+{
+	FlowItem SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240026_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240026_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300000_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_0;
+			SetBin b24300000_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_0;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24301000_pass_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_1;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300001_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_2;
+			SetBin b24300001_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_2;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300002_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_3;
+			SetBin b24300002_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_3;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300003_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_4;
+			SetBin b24300003_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_4;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300004_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_5;
+			SetBin b24300004_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_ADD_5;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST;
+		}
+	}
+	
+	FlowItem SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240027_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240027_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300005_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_0;
+			SetBin b24300005_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_0;
+			GoTo SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24301001_pass_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_1;
+			GoTo SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300006_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_2;
+			SetBin b24300006_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_ADDPOST_2;
+			GoTo SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD;
+		}
+	}
+	
+	FlowItem SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240028_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240028_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300007_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_0;
+			SetBin b24300007_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_0;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24301002_pass_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_1;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300008_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_2;
+			SetBin b24300008_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_2;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300009_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_3;
+			SetBin b24300009_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_3;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300010_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_4;
+			SetBin b24300010_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_4;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300011_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_5;
+			SetBin b24300011_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_5;
+			GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
+		}
+	}
+	
+	FlowItem SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240029_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240029_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300012_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0;
+			SetBin b24300012_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24301003_pass_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24300013_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2;
+			SetBin b24300013_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2;
+			Return 1;
+		}
+	}
+}
+
+Flow PTH_ACM_BEGIN
+{
+	FlowItem CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240085_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240085_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_n1;
+			Return -1;
+		}	
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24000004_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_0;
+			SetBin b24000004_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_0;
+			GoTo CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS;
+		}		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24001001_pass_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_1;
+			GoTo CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS;
+		}		
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24000005_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_2;
+			SetBin b24000005_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INIT_2;
+			GoTo CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS;
+		}		
+	}
+	FlowItem CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240030_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240030_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990008_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_0;
+			SetBin b24990008_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_0;
+			GoTo TAPBABYSTEP;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24991000_pass_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_1;
+			GoTo TAPBABYSTEP;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990009_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_2;
+			SetBin b24990009_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_2;
+			GoTo TAPBABYSTEP;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990010_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_3;
+			SetBin b24990010_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_3;
+			GoTo TAPBABYSTEP;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990011_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_4;
+			SetBin b24990011_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_DFF2GSDS_4;
+			GoTo TAPBABYSTEP;
+		}
+	}
+	
+	FlowItem ADD_CAL ADD_CAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DDD_A2D_CAL;
+		}
+	}
+	
+	FlowItem DDD_A2D_CAL DDD_A2D_CAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SQUASH_CONTROLLER;
+		}
+	}
+	
+	FlowItem CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99240031_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98240031_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990012_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_0;
+			SetBin b24990012_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_ACM::p24991001_pass_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990013_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_2;
+			SetBin b24990013_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990014_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_3;
+			SetBin b24990014_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_ACM::n24990015_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_4;
+			SetBin b24990015_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF_4;
+			Return 1;
+		}
+	}
+	
+	FlowItem TAPBABYSTEP TAPBABYSTEP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0; # USER TODO: define value
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ADD_CAL;
+		}
+	}
+	
+	FlowItem SQUASH_CONTROLLER SQUASH_CONTROLLER
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_GSDS2DFF;
+		}
+	}
+}

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Binner xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="GEN_UltraBinner_tt.xsd">
+  <ib_hierarchy>08,88,26,90,98,99,10,15,30,80,53,35,19,31,28,52,23,33,60,62,65,20,22,81,82,41,42,85,86,12,44,45,61,63,21,24,66,43,27,64,39,32,25,11,13,09,51,16,34,54,18,14,17,38,97,36,37,40,46,47,48,49,50,55,56,57,58,59,67,68,70,71,72,73,74,75,76,77,78,79,83,84,87,89,91,92,93,94,95,96,69,29,07</ib_hierarchy>
+  <!-- Required, digits between 07-99, total 93 inputs, can't make unique of all inputs string -->
+  <sdt_subflow_list>
+    <bintrace_name>BINTRACEBEGIN</bintrace_name>
+	<bintrace_name>BINTRACEPREHVQK</bintrace_name>
+    <bintrace_name>BINTRACESTRESS</bintrace_name>
+	<bintrace_name>BINTRACEPOSTHVQK</bintrace_name>
+    <bintrace_name>BINTRACEEND</bintrace_name>
+  </sdt_subflow_list>
+  <good_die_gsds_config>
+    <!-- GOODDIE_VARS_AND_MAPPING -->
+    <!-- GSDS value should be defaulted to 'INITIAL' in code -->
+    <!-- GSDS is not accessible by python script -->
+    <!-- GSDS Good Die Vars Usage Model-->
+	  <!-- GSDS value should be defaulted to 'INITIAL' in code -->
+	  <!-- GSDS is not accessible by python script -->
+	  <structure name="GTConfig">G.U.S.EUCOUNT</structure>
+	  <structure name="DEConfig">G.U.S.DE_SKU</structure>
+	  <structure name="GDDRChannels">G.U.S.GDDR_CH</structure>
+	  <structure name="GTMediaConfig">G.U.S.MEDIABOX</structure>	  
+	  <structure name="L3Config">G.U.S.L3</structure>
+	  <structure name="PCIEConfig">G.U.S.PCIE_CH</structure>
+	  <!--structure name="DISPPHYConfig">G.U.S.DISP_PHY</structure-->  
+	  <structure name="DefectRepairFlag">G.U.S.DEFECT_REPAIR</structure>
+	  <structure name="VminRepairFlag">G.U.S.VMIN_REPAIR</structure>
+	  <structure name="GoodDieBinning">G.U.S.GOODDIEBINNING</structure>
+	  <!-- XML Good Die Binning Table
+-->
+  </good_die_gsds_config>
+  <good_die_bin_assignment>
+	  <!-- 320 EU POR Configurations Good Die Binning -->
+	  <fbin value="101" LineID_value="1001">
+		  <good_die_configs>
+			  <config name="GTConfig">320</config>
+			  <config name="DEConfig">POR</config>
+			  <config name="GDDRChannels">6</config>
+			  <config name="DefectRepairFlag">0</config>
+			  <config name="VminRepairFlag">0</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">ALL</config>
+			  <config name="L3Config">18</config>
+			  <config name="PCIEConfig">8</config>			  
+		  </good_die_configs>
+	  </fbin>
+	  <!-- 320 EU POR with Vmin Repair Configurations Good Die Binning -->
+	  <fbin value="198" LineID_value="1001">
+		  <good_die_configs>
+			  <config name="GTConfig">320</config>
+			  <config name="DEConfig">POR</config>
+			  <config name="GDDRChannels">6</config>
+			  <config name="DefectRepairFlag">0</config>
+			  <config name="VminRepairFlag">1</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">ALL</config>
+			  <config name="L3Config">18</config>
+			  <config name="PCIEConfig">8</config>
+		  </good_die_configs>
+	  </fbin>
+	  <!-- 320 EU POR with Defect Repair Configurations Good Die Binning -->
+	  <fbin value="201" LineID_value="1002">
+		  <good_die_configs>
+			  <config name="GTConfig">320</config>
+			  <config name="DEConfig">POR</config>
+			  <config name="GDDRChannels">6</config>
+			  <config name="DefectRepairFlag">1</config>
+			  <config name="VminRepairFlag">N/A</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">ALL</config>
+			  <config name="L3Config">18</config>
+			  <config name="PCIEConfig">8</config>
+		  </good_die_configs>
+	  </fbin>
+	  <!-- 256 EU POR 13P5 L3 Configurations Good Die Binning -->
+	  <fbin value="301" LineID_value="1003">
+		  <good_die_configs>
+			  <config name="GTConfig">256</config>
+			  <config name="DEConfig">POR</config>
+			  <config name="GDDRChannels">6</config>
+			  <config name="DefectRepairFlag">N/A</config>
+			  <config name="VminRepairFlag">N/A</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">ALL</config>
+			  <config name="L3Config">13P5</config>
+			  <config name="PCIEConfig">8</config>
+		  </good_die_configs>
+	  </fbin>
+	  <!-- 256 EU POR LOWMedia 4 GDDR 13P5 L3 Configurations Good Die Binning -->
+	  <fbin value="302" LineID_value="1003">
+		  <good_die_configs>
+			  <config name="GTConfig">256</config>
+			  <config name="DEConfig">POR</config>
+			  <config name="GDDRChannels">4</config>
+			  <config name="DefectRepairFlag">N/A</config>
+			  <config name="VminRepairFlag">N/A</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">LOW</config>
+			  <config name="L3Config">13P5</config>
+			  <config name="PCIEConfig">8</config>
+		  </good_die_configs>
+	  </fbin>
+	  <!-- 320 EU DE0 Configurations Good Die Binning -->
+	  <fbin value="401" LineID_value="1004">
+		  <good_die_configs>
+			  <config name="GTConfig">320</config>
+			  <config name="DEConfig">DE0</config>
+			  <config name="GDDRChannels">6</config>
+			  <config name="DefectRepairFlag">N/A</config>
+			  <config name="VminRepairFlag">N/A</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">ALL</config>
+			  <config name="L3Config">18</config>
+			  <config name="PCIEConfig">8</config>
+		  </good_die_configs>
+	  </fbin>
+	  <!-- 192 EU DE0 4 GDDR 4 PCIE Configurations Good Die Binning -->
+	  <fbin value="402" LineID_value="1004">
+		  <good_die_configs>
+			  <config name="GTConfig">192</config>
+			  <config name="DEConfig">DE0</config>
+			  <config name="GDDRChannels">4</config>
+			  <config name="DefectRepairFlag">N/A</config>
+			  <config name="VminRepairFlag">N/A</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">ALL</config>
+			  <config name="L3Config">18</config>
+			  <config name="PCIEConfig">4</config>
+		  </good_die_configs>
+	  </fbin>
+	  <!-- GT0/DE0 Configurations Good Die Binning -->
+	  <fbin value="601" LineID_value="1006">
+		  <good_die_configs>
+			  <config name="GTConfig">0</config>
+			  <config name="DEConfig">DE0</config>
+			  <config name="GDDRChannels">0</config>
+			  <config name="DefectRepairFlag">N/A</config>
+			  <config name="VminRepairFlag">N/A</config>
+			  <config name="GoodDieBinning">1</config>
+			  <config name="GTMediaConfig">NONE</config>
+			  <config name="L3Config">0</config>
+			  <config name="PCIEConfig">0</config>
+		  </good_die_configs>
+	  </fbin>
+  </good_die_bin_assignment>
+  <exclude>
+    <!-- optional information, used for bad die binning decisions. -->
+    <ibins>
+      <!-- two digit hardbin, 7-99 -->
+      <!-- <ibin>" & Chr(10)12</ibin>" & Chr(10) -->
+    </ibins>
+    <dbins>
+      <!-- 8 digit bin, Start with bin 9xxxxxxx 90HBHBSB, only 1 port per dbin-->
+      <!-- <dbin>" & Chr(10)90080802</dbin>" & Chr(10) -->
+      <!-- <dbin port="2">" & Chr(10)90656503</dbin>" & Chr(10) -->
+    </dbins>
+    <instances>
+    </instances>
+  </exclude>
+</Binner>
+

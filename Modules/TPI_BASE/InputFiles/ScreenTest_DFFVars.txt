@@ -1,0 +1,13 @@
+#####################################################
+##### DFF
+#####################################################
+
+START_SCREEN:SET_DFF_VARS
+#RunOn 	: TestName : DataType 	: ParamType 	: Param1			: Operation 	: ParamType : Param2   		: TmpStore : OnTrue 	: OnFalse
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EXEC 	: ReadDFF 	: STRING    : GLOBAL   		: DFFVars.READ_OPTYPE 	: SET   		: LITERAL 		: "SORT"        	: -   	   : WriteDFF  	: 2
+EXEC 	: WriteDFF 	: STRING    : GLOBAL   		: DFFVars.WRITE_OPTYPE 	: SET   		: LITERAL 		: "SORT"        	: -   	   : WModeDFF  	: 2
+EXEC 	: WModeDFF 	: STRING    : GLOBAL   		: DFFVars.WRITE_MODE 	: SET   		: LITERAL 		: "WRITE"        	: -   	   : CheckSDT 	: 2
+EXEC 	: CheckSDT 	: STRING    : GLOBAL   		: PRIMARY_OPTYPE 		: ==   			: LITERAL 		: "ALL_SDT"        	: -   	   : SetSDTDFF	: 1
+EXEC 	: SetSDTDFF	: STRING    : GLOBAL   		: DFFVars.READ_OPTYPE 	: SET   		: LITERAL 		: "132110"        	: -   	   : 1		: 2
+END_SCREEN
