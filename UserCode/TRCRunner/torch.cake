@@ -1,4 +1,4 @@
-<Cake OriginalMD5="3cd1f3a61fa12b42229b13a5d0f199c7" CurrentMD5="1e5e16efdaa3165aa1998b4b2b8d83aa" SaveUser="xyang20" LastSaveTime="10/23/2025 6:14:25 AM">
+<Cake OriginalMD5="3c9dc0467eb909bcd7a2302601094216" CurrentMD5="e26bba2ebb030b485abe200de00e44ba" SaveUser="qinsilin" LastSaveTime="12/2/2025 6:30:06 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -71,6 +71,7 @@
  * v1.6 - Fix reply.WriteConsoleError = false; to be set to true only when running in Export
  * v1.7 - Changing TPConfig parsing from XML read to using Cake scripting object
  * v1.8 - Add GlobalConfig variable check
+ * v1.9 - add ability for TPConfig to contain the cake version
 */
 
 using System;
@@ -107,7 +108,7 @@ namespace Scripting
         }
 
         //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
-        public override string Description { get { return "-:TorchTP:-Standard:1.8 A Global script standard for Torch TP loading Globals from tpconfig works for torch.cake and post_torch.cake scripts"; } }
+        public override string Description { get { return "-:TorchTP:-Standard:1.9 A Global script standard for Torch TP loading Globals from tpconfig works for torch.cake and post_torch.cake scripts"; } }
 
         //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
         //static string currentFolder = @""; // Use this line when debugging
@@ -180,10 +181,10 @@ namespace Scripting
 
                 //Update to the Min Version if Required
                 reply.LogMessage("Checking CAKE version", LogLevel.Info);
-                //if (!string.IsNullOrEmpty(tpConfigFile.MinVersion))
-                //    Updater.Update(tpConfigFile.MinVersion));
-                //else
-                Updater.Update(GlobalConfig.GetValuebyKey("MinVersion")); //Check if we meet the minimum version or force an Update to the Beta Version
+                if (!string.IsNullOrEmpty(tpConfigFile.MinVersion))
+                    Updater.Update(tpConfigFile.MinVersion);
+                else
+                    Updater.Update(GlobalConfig.GetValuebyKey("MinVersion")); //Check if we meet the minimum version or force an Update to the Beta Version
 
                 //Set The Product/Socket from the TP Config
                 GlobalConfig.UpdateOrAdd("Product", tpConfigFile.ProductCodeName); //Product is Unique product indicator like ABC_XXX
@@ -315,6 +316,7 @@ namespace Scripting
                     }
                     //Turn off Console Error writing and enable it again in TP Load when running in Visual Studio verses Export
                     reply.WriteConsoleError = false; //Set to True to write to the Console
+                    //reply.HideInfoOnLaunch = true; //hides info messages on script reply form, click hide info to show it
                 }
 
                 //Log to console for easier viewing
@@ -1891,7 +1893,7 @@ namespace Scripting
                 //VADTLConfig.TestInputsWithoutGSDSHeader.Add("NVminSearchServer");
 
                 //By default his should be error
-                VADTLConfig.TRCVADTL_GSDSNameMatchTestName = LogLevel.Error;
+                VADTLConfig.TRCVADTL_GSDSNameMatchTestName = LogLevel.Info;
 
                 //For the following REMOVE from TRC as Default Level for Cake is info for MV Test Programs, Warn for Full PO/ES1 Programs, Error for Full TP ES2+ Programs
                 VADTLConfig.VerifyGsdsFromXmlAreDefinedInTpl_LogLevel = LogLevel.Info; 
@@ -2228,6 +2230,179 @@ namespace Scripting
         {
             //The Try/Catch/Finally blocks wraps your content, while it's not required as CAKE will handle all errors, it's your opportunity 
             //to Catch and handle errors in your script
+            try
+            {
+            }
+            catch (Exception executeEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(executeEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + executeEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+    }
+}
+</Script>
+</ScriptObject>
+<ScriptObject>
+  <Order>17</Order>
+  <ScriptDisabled>0</ScriptDisabled>
+  <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
+//css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+
+/*
+ * Change log
+ * v1.0 - Initial Version
+ */
+
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Cake.Scripting;
+using Cake.Scripting.OTPL;
+using System.Diagnostics;
+using System.Collections.Generic;
+
+namespace Scripting
+{
+    public class TRCBin69Checks : ScriptMethodBase
+    {
+
+        [STAThread]
+        static public void Main(string[] args)
+        {
+            //When Doing Debug Set to a location containing what you are debugging
+            currentFolder = @"";
+
+            //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
+            ScriptReply reply = new TRCBin69Checks //Update this to Match Script Name above for debug in VS
+            {
+                //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
+                //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
+                //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
+                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.966" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
+            }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
+        }
+
+        //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
+        public override string Description { get { return "-:TorchTP:-Standard:1.0 TRCBin69Checks is to validate flows to make sure good dice don't exit the flow early"; } }
+
+        //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
+        static string currentFolder = Environment.CurrentDirectory;
+
+        public override ScriptReply ExecuteVerify(ScriptReply reply)
+        {
+            try
+            {
+                TRCBin69ChecksConfig b69Config = new TRCBin69ChecksConfig();
+                //log level for tests that didn't set a bin before exiting, BKM is to use CAKE_EXCLUDE_B69_VALID_EXIT only on valid modules (TPI only)
+                //b69Config.TestDidntSetBinOnEarlyExit = LogLevel.Caution;
+                //Start flow validation for continuing to test without exiting the flow
+                //b69Config.StartFlowValidation = LogLevel.Caution;
+                TRCSuite.SetConfigValue(b69Config, "StartFlowValidation", LogLevel.Warn);
+                TRCSuite.TRCBin69Checks(b69Config);
+            }
+            catch (Exception verifyEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + verifyEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+
+        public override ScriptReply ExecuteScript(ScriptReply reply)
+        {
+            //The Try/Catch/Finally blocks wraps your content, while it's not required as CAKE will handle all errors, it's your opportunity 
+            //to Catch and handle errors in your script
+            try
+            {
+            }
+            catch (Exception executeEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(executeEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + executeEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+    }
+}
+</Script>
+</ScriptObject>
+<ScriptObject>
+  <Order>18</Order>
+  <ScriptDisabled>0</ScriptDisabled>
+  <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
+//css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+
+/*
+ * Change log
+ * v1.0 - Initial Version
+ */
+
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Cake.Scripting;
+using Cake.Scripting.OTPL;
+using System.Diagnostics;
+using System.Collections.Generic;
+
+namespace Scripting
+{
+    public class TRCSortArchitecture : ScriptMethodBase
+    {
+
+        [STAThread]
+        static public void Main(string[] args)
+        {
+            //When Doing Debug Set to a location containing what you are debugging
+            currentFolder = @"";
+
+            //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
+            ScriptReply reply = new TRCSortArchitecture //Update this to Match Script Name above for debug in VS
+            {
+                //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
+                //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
+                //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
+                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPCONFIG", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.919" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" }, { @"USRVFILE", @"default" } }
+            }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
+        }
+
+        //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
+        public override string Description { get { return "-:TorchTP:-Standard:1.0 TRCModuleOwner checks owner.txt files"; } }
+
+        //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
+        static string currentFolder = Environment.CurrentDirectory;
+
+        public override ScriptReply ExecuteVerify(ScriptReply reply)
+        {
+            try
+            {
+                TRCSortArchitectureConfig archConfig = new TRCSortArchitectureConfig();
+                TRCSuite.TRCSortArchitecture(archConfig);
+            }
+            catch (Exception verifyEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + verifyEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+
+        public override ScriptReply ExecuteScript(ScriptReply reply)
+        {
             try
             {
             }
