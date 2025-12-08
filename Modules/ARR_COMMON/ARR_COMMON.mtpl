@@ -1,3 +1,4 @@
+
 Version 1.0;
 
 ProgramStyle = Modular;
@@ -10,82 +11,61 @@ Import "ARR_COMMON.usrv";
 
 Counters
 {
-    n60900000_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_0,
-    n60900001_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_2,
-    n60900002_fail_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_0,
-    n60900003_fail_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_2,
-    n60900006_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_0,
-    n60900007_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_2,
-    n60900008_fail_ALL_X_VFDM_K_PREHVQK_X_X_X_X_X_VFDM_REBUILD_0,
-    n60900009_fail_ALL_X_VFDM_K_PREHVQK_X_X_X_X_X_VFDM_REBUILD_2,
-    n60900012_fail_ALL_X_VFDM_K_VMAX_X_X_X_X_X_VFDM_REBUILD_0,
-    n60900013_fail_ALL_X_VFDM_K_VMAX_X_X_X_X_X_VFDM_REBUILD_2,
-    n60900026_fail_ALL_X_FUSECONFIG_E_BEGIN_X_X_X_X_X_DFF_TO_PATCONFIG_0,
-    n60900027_fail_ALL_X_FUSECONFIG_E_BEGIN_X_X_X_X_X_DFF_TO_PATCONFIG_2,
-    n60900028_fail_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_0,
-    n60900030_fail_ALL_X_FUSECONFIG_K_VMAX_X_X_X_X_X_APPLY_TO_FUSE_0,
-	n60450000_fail_ALL_X_UF_K_INIT_X_X_X_X_X_PINMAP_0,
-	n60450001_fail_ALL_X_UF_K_INIT_X_X_X_X_X_BISRWR_STRESS_ENABLE_0,
-	n60460000_fail_ALL_X_PATMOD_K_INIT_X_X_X_X_X_ECC_DISABLE_0,
+	n60900000_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_0,
+	n60900001_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_2,
+	n60900002_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_0,
+	n60900003_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_2,
+	n60900006_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_0,
+	n60900007_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_2,
 	n60900011_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_3,
 	n60900024_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_4,
 	n60900025_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_5,
-	n60900016_fail_ALL_X_AUX_E_END_X_X_X_X_COMBINE_REPAIRDFF_SVHCS_0,
-	n60900017_fail_ALL_X_AUX_E_END_X_X_X_X_COMBINE_REPAIRDFF_SVHCS_2,
-	n60900018_fail_ALL_X_AUX_E_END_X_X_X_X_COMBINE_REPAIRDFF_SVFDS1_0,
-	n60900019_fail_ALL_X_AUX_E_END_X_X_X_X_COMBINE_REPAIRDFF_SVFDS1_2,
-	n60900020_fail_ALL_X_AUX_E_END_X_X_X_X_COMBINE_REPAIRDFF_SVFDS2_0,
-	n60900021_fail_ALL_X_AUX_E_END_X_X_X_X_COMBINE_REPAIRDFF_SVFDS2_2,
-	n60900004_fail_ALL_X_HRY_E_END_X_X_X_X_X_X_MBIST_HRY_INIT_0,
-	n60900005_fail_ALL_X_HRY_E_END_X_X_X_X_X_X_MBIST_HRY_INIT_5,
-	n60900010_fail_ALL_X_HRY_E_END_X_X_X_X_X_X_MBIST_HRY_INIT_6,
-	n60900014_fail_ALL_X_HRY_E_END_X_X_X_X_X_X_MBIST_HRY_INIT_7,
-	n60900015_fail_ALL_X_HRY_E_END_X_X_X_X_X_X_MBIST_HRY_INIT_8,
-	n60900029_fail_ALL_X_HRY_E_END_X_X_X_X_X_X_MBIST_HRY_INIT_9
+	n60940000_fail_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_0
 } # End of Test Counter Definition
 
 CSharpTest PrimeScreenTestTestMethod ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET
 {
-    ScreenTestSet = "HcsFdsDefault";
-    ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/ResetDFFTest.txt";
-    BypassPort = 1;
-} 
+	ScreenTestSet = "HcsFdsDefault";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/ResetDFFTest.txt";
+	BypassPort = 1;
+}
 
 CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT
 {
-    Patlist = "arr_mbist_x_x_tap_x_socp_rasterautoinc_all_pcie_ssa_bp101__perbistportallsteps_list";
-    LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = -1;
-    CtvCapturePins = "TDO";
-    EnableRepair = "FALSE";
-    FailuresToCapturePerPattern = 0;
-    FailuresToCaptureTotal = 0;
-    FuseFunctionality = "initialize";
-    MaxFailuresPerPatternToItuff = 0;
-    MaxFailuresToItuff = 0;
-    RasterInputFile = GetEnvironmentVariable("MARRMBIST_PATMODIFY_PATH") + "/BMG_A/G31/RASTER/MBIST/MBIST_RASTER_list.json"; 
-    RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/RASTER_REPAIR_CONFIG.json";
+	Patlist = "arr_mbist_x_x_tap_x_socp_rasterautoinc_all_pcie_ssa_bp101__perbistportallsteps_list";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	BypassPort = -1;
+	CtvCapturePins = "TDO";
+	EnableRepair = "FALSE";
+	FailuresToCapturePerPattern = 0;
+	FailuresToCaptureTotal = 0;
+	FuseFunctionality = "initialize";
+	MaxFailuresPerPatternToItuff = 0;
+	MaxFailuresToItuff = 0;
+	RasterInputFile = GetEnvironmentVariable("MARRMBIST_PATMODIFY_PATH") + "/BMG_A/G31/RASTER/MBIST/MBIST_RASTER_list.json";
+	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/RASTER_REPAIR_CONFIG.json";
 }
 
 CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod LL_X_VFDM_K_PREHVQK_X_X_X_X_X_VFDM_REBUILD
 {
-    BypassPort = 1;
-    FdsSharedStorageKey = "CPU0_FUSE_EMB_VFDM_FDS_BINARY";
-    FuseDataGap = "CPU0.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
-    FuseDescriptorGap = "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
-    HcsSharedStorageKey = "CPU0_FUSE_EMB_VFDM_HCS_BINARY";
-    Namespace = "CPU0";
-    Tags = "";
+	BypassPort = 1;
+	FdsSharedStorageKey = "CPU0_FUSE_EMB_VFDM_FDS_BINARY";
+	FuseDataGap = "CPU0.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
+	FuseDescriptorGap = "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
+	HcsSharedStorageKey = "CPU0_FUSE_EMB_VFDM_HCS_BINARY";
+	Namespace = "CPU0";
+	Tags = "";
 }
 
 CSharpTest PrimePatConfigTestMethod ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE
 {
-    BypassPort = 1;
-    ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_perunit.PatConfigSetpoints.json";
-    RegEx = "[gdx].*_longreset_fuseover.*_MC.*(arr|fun|fun.*)";
-    SetPoint = "CPU0_APPLY_VFDM";
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_perunit.PatConfigSetpoints.json";
+	RegEx = "[gdx].*_longreset_fuseover.*_MC.*(arr|fun|fun.*)";
+	SetPoint = "CPU0_APPLY_VFDM";
 }
+
 CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT
 {
 	Patlist = "arr_mbist_x_x_tap_x_hry_all_socp_lsa_perbistportallsteps_list";
@@ -95,17 +75,18 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT
 	BypassPort = -1;
 	ClearVariables = "all";
 	FailCaptureCount = 10000000;
-    LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\MOD_MBIST_HRY_list_updated.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\MOD_MBIST_HRY_list_updated.json"; # need update in CRI
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\SharedStortoDFFMap.json"; # need update in CRI
 	MbistTestMode = "Initialize";
 }
 
 CSharpTest PrimeScreenTestTestMethod ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET
 {
-    ScreenTestSet = "MbistDFFDefault"; # need update in CRI
-    ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/ResetDFFTest.txt"; # need update in CRI
-    BypassPort = 1;
+	ScreenTestSet = "MbistDFFDefault"; # need update in CRI
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/ResetDFFTest.txt"; # need update in CRI
+	BypassPort = 1;
 }
+
 CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_VMIN
 {
 	Patlist = "arr_cdie_begin_mbist_uncore_all_lsa_vnnaon_hry_x_sds_tap_list";
@@ -115,116 +96,115 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_VMI
 	BypassPort = 1;
 	ClearVariables = "all";
 	FailCaptureCount = 10000000;
- LookupTableConfigurationFile = ARR_COMMON_Specs.HRY_LIST;
+	LookupTableConfigurationFile = ARR_COMMON_Specs.HRY_LIST;
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/SharedStorageDFFMap_VMINREP.json";
 	MbistTestMode = "Initialize";
 }
 
-
-
 Flow ARR_COMMON_BEGIN @BEGIN_SubFlow
 {
-    FlowItem ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET @EDC
-    {
-        Result -2
-        {
-            Property PassFail = "Fail";
-            SetBin b99601692_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_n2;
-            Return -2;
-        }
-        Result -1
-        {
-            Property PassFail = "Fail";
-            SetBin b98601692_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_n1;
-            Return -1;
-        }
-        Result 0
-        {
-            Property PassFail = "Fail";
-            ##EDC## SetBin b60900000_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_0;
-            IncrementCounters ARR_COMMON::n60900000_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_0;
+	FlowItem ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99601692_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98601692_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_COMMON::n60900000_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_0;
+			##EDC## SetBin b60900000_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_0;
 			GoTo ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT;
-        }
-        Result 1
-        {
-            Property PassFail = "Pass";
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			GoTo ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT;
-        }
-        Result 2
-        {
-            Property PassFail = "Fail";
-            ##EDC## SetBin b60900001_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_2;
-            IncrementCounters ARR_COMMON::n60900001_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_WRITE_DFF_2;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_COMMON::n60900001_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_2;
+			##EDC## SetBin b60900001_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_HCS_FDS_RESET_2;
 			GoTo ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT;
-        }
-    }
-    
-    FlowItem ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT @EDC
-    {
-        Result -2
-        {
-            Property PassFail = "Fail";
-            SetBin b99601693_fail_ARR_COMMON_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_n2;
-            Return -2;
-        }
-        Result -1
-        {
-            Property PassFail = "Fail";
-            SetBin b98601693_fail_ARR_COMMON_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_n1;
-            Return -1;
-        }
-        Result 0
-        {
-            Property PassFail = "Fail";
-            ##EDC## SetBin b60900002_fail_ARR_COMMON_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_0;
-            IncrementCounters ARR_COMMON::n60900002_fail_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_0;
+		}
+	}
+	
+	FlowItem ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99601693_fail_ARR_COMMON_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98601693_fail_ARR_COMMON_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_COMMON::n60900002_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_0;
+			##EDC## SetBin b60900002_fail_ARR_COMMON_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_0;
 			GoTo ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET;
-        }
-        Result 1
-        {
-            Property PassFail = "Pass";
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			GoTo ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET;
-        }
-        Result 2
-        {
-            Property PassFail = "Fail";
-            ##EDC## SetBin b60900003_fail_ARR_COMMON_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_2;
-            IncrementCounters ARR_COMMON::n60900003_fail_ALL_X_RASTER_K_BEGIN_X_X_X_X_X_X_F1_RASTER_INIT_2;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_COMMON::n60900003_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_2;
+			##EDC## SetBin b60900003_fail_ARR_COMMON_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_2;
 			GoTo ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET;
-        }
-        Result 3
-        {
-            Property PassFail = "Fail";
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n60900011_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_3;
 			GoTo ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET;
-        }
-        Result 4
-        {
-            Property PassFail = "Fail";
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n60900024_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_4;
 			GoTo ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET;
-        }
-        Result 5
-        {
-            Property PassFail = "Fail";
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n60900025_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_5;
 			GoTo ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET;
-        }
-    }
+		}
+	}
+	
 	FlowItem ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT @EDC
 	{
-		Result -2 
-        { 
-            Property PassFail = "Fail"; 
-            SetBin b99010001_fail_FAIL_DPS_ALARM; 
-            Return -2;
-        }
-		Result -1 
-        { 
-            Property PassFail = "Fail";
-            SetBin b98010001_fail_FAIL_SYSTEM_SOFTWARE; 
-            Return -1; 
-        }
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99600001_fail_ARR_COMMON_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98600001_fail_ARR_COMMON_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_n1;
+			Return -1;
+		}
 		Result 0
 		{
 			Property PassFail = "Fail";
@@ -272,59 +252,60 @@ Flow ARR_COMMON_BEGIN @BEGIN_SubFlow
 		}
 		Result 9
 		{
-			Property PassFail = "Pass";
+			Property PassFail = "Fail";
 			GoTo ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_VMIN;
 		}
 	}
-    
-    FlowItem ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET @EDC
-    {
-        Result -2
-        {
-            Property PassFail = "Fail";
-            SetBin b99601695_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_n2;
-            Return -2;
-        }
-        Result -1
-        {
-            Property PassFail = "Fail";
-            SetBin b98601695_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_n1;
-            Return -1;
-        }
-        Result 0
-        {
-            Property PassFail = "Fail";
-            ##EDC## SetBin b60900006_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_0;
-            IncrementCounters ARR_COMMON::n60900006_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_0;
+	
+	FlowItem ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99601695_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98601695_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_COMMON::n60900006_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_0;
+			##EDC## SetBin b60900006_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_0;
 			Return 1;
-        }
-        Result 1
-        {
-            Property PassFail = "Pass";
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			Return 1;
-        }
-        Result 2
-        {
-            Property PassFail = "Fail";
-            ##EDC## SetBin b60900007_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_2;
-            IncrementCounters ARR_COMMON::n60900007_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_F1_RESET_GSDS_2;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_COMMON::n60900007_fail_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_2;
+			##EDC## SetBin b60900007_fail_ARR_COMMON_ALL_X_SCREEN_E_BEGIN_X_X_X_X_MBIST_DFF_RESET_2;
 			Return 1;
-        }
-    }
+		}
+	}
+	
 	FlowItem ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_VMIN ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_VMIN @EDC
 	{
-		Result -2 
-        { 
-            Property PassFail = "Fail"; 
-            SetBin b99010001_fail_FAIL_DPS_ALARM; 
-            Return -2;
-        }
-		Result -1 
-        { 
-            Property PassFail = "Fail";
-            SetBin b98010001_fail_FAIL_SYSTEM_SOFTWARE; 
-            Return -1; 
-        }
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99600000_fail_ARR_COMMON_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_VMIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98600000_fail_ARR_COMMON_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_VMIN_n1;
+			Return -1;
+		}
 		Result 0
 		{
 			Property PassFail = "Fail";
@@ -372,42 +353,39 @@ Flow ARR_COMMON_BEGIN @BEGIN_SubFlow
 		}
 		Result 9
 		{
-			Property PassFail = "Pass";
+			Property PassFail = "Fail";
+			GoTo ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT;
 		}
 	}
-    
 }
 
 Flow ARR_COMMON_PREHVQK @PREHVQK_SubFlow
 {
-    
-    FlowItem ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE
-    {
-        Result -2
-        {
-            Property PassFail = "Fail";
-            SetBin b99602182_fail_ARR_COMMON_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_n2;
-            Return -2;
-        }
-        Result -1
-        {
-            Property PassFail = "Fail";
-            SetBin b98602182_fail_ARR_COMMON_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_n1;
-            Return -1;
-        }
-        Result 0
-        {
-            Property PassFail = "Fail";
-           SetBin b60940000_fail_ARR_COMMON_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_0;
-            IncrementCounters ARR_COMMON::n60900028_fail_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_0;
-            Return 1;
-        }
-        Result 1
-        {
-            Property PassFail = "Pass";
-            Return 1;
-        }
-    }
-    
+	FlowItem ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99602182_fail_ARR_COMMON_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98602182_fail_ARR_COMMON_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_COMMON::n60940000_fail_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_0;
+			SetBin b60940000_fail_ARR_COMMON_ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
 }
-
