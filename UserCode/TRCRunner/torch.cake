@@ -1431,117 +1431,118 @@ namespace Scripting
 <ScriptObject>
   <Order>9</Order>
   <ScriptDisabled>0</ScriptDisabled>
-  <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
-//css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
-using System;
-using System.ComponentModel;
-using System.Data;
-using System.Runtime.CompilerServices;
-using System.Text;
-using Cake.Scripting;
-using Cake.Scripting.OTPL;
-using System.Diagnostics;
-using System.IO;
+  <Script>
+	  //css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
+	  //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+	  using System;
+	  using System.ComponentModel;
+	  using System.Data;
+	  using System.Runtime.CompilerServices;
+	  using System.Text;
+	  using Cake.Scripting;
+	  using Cake.Scripting.OTPL;
+	  using System.Diagnostics;
+	  using System.IO;
 
-namespace Scripting
-{
-    public class TRCHVQK : ScriptMethodBase
-    {
+	  namespace Scripting
+	  {
+	  public class TRCHVQK : ScriptMethodBase
+	  {
 
-        [STAThread]
-        static public void Main(string[] args)
-        {
-            //When Doing Debug Set to a location containing what you are debugging
-            currentFolder = @"";
+	  [STAThread]
+	  static public void Main(string[] args)
+	  {
+	  //When Doing Debug Set to a location containing what you are debugging
+	  currentFolder = @"";
 
-            //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
-            ScriptReply reply = new TRCHVQK //Update this to Match Script Name above for debug in VS
-            {
-                //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
-                //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
-                //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
-                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.739" }, { @"Product", @"xxx" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
-            }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
-        }
+	  //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
+	  ScriptReply reply = new TRCHVQK //Update this to Match Script Name above for debug in VS
+	  {
+	  //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
+	  //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
+	  //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
+	  GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.739" }, { @"Product", @"xxx" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
+	  }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
+	  }
 
-        //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
-        public override string Description { get { return "-:TorchTP:-Standard:1.0 TRCHVQK used to verify b26 binning, Pre/Post equivalency setup, no recovery in POST, etc."; } }
+	  //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
+	  public override string Description { get { return "-:TorchTP:-Standard:1.0 TRCHVQK used to verify b26 binning, Pre/Post equivalency setup, no recovery in POST, etc."; } }
 
-        //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
-        static string currentFolder = Environment.CurrentDirectory;
+	  //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
+	  static string currentFolder = Environment.CurrentDirectory;
 
-        public override ScriptReply ExecuteVerify(ScriptReply reply)
-        {
-            try
-            {
-                TRCHVQKConfig HVQKconfig = new TRCHVQKConfig();
+	  public override ScriptReply ExecuteVerify(ScriptReply reply)
+	  {
+	  try
+	  {
+	  TRCHVQKConfig HVQKconfig = new TRCHVQKConfig();
 
-                //The test that is checking recovery strings after POSTHVQK runs (to make sure no downSKUs happen during POSTHVQK)
-                //Can also set for SDT TPs, check is skipped if no POSTHVQK flow exists
-                //HVQKconfig.TRCHVQK_PostHVQKRecoveryScreenTest = "TPI_RECOVERY::CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU"; 
-                
-                //If no recovery use the below line and comment out the line above
-                //HVQKconfig.TRCHVQK_PostHVQKRecoveryScreenTest = TRCHVQKConfig.TRCHVQK_PostHVQKRecoveryOverride; // sets CAKE_EXCLUDE_NORECOVERYTEST
-                
-                //Test instances that don't have an equivalent PRE test get added here (with scrutiny)
-                //HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("ARR_ATOM_CXX::CTRL_X_UF_E_POSTHVQK_X_X_X_X_SETVMINGB");
-                        
-                //Infra tests that set a b90 if they fail go here. These tests are allowed because a failure does not mean the unit failed after STRESS but that the SW failed:
-                //HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_DIERECOVERY_K_POSTHVQK_X_X_X_X_TRACKERTOCORE");
-                //HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_DIERECOVERY_K_POSTHVQK_X_X_X_X_TRACKERTOSLICE");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_HVQKFAILURE");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_STRESSINDUCEDFAILURE");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN1");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN2");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN3");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN4");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN5");
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN6");
-				HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN");				
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_RENDER_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("RAM_RENDER_GFXSB_K_POSTHVQK_TITO_GT_NOM_LFM") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("RAM_MEDIA_GFXSB_K_POSTHVQK_TITO_GT_NOM_LFM") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_DE_EVALUATE") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_ALL_GFXSB_K_POSTHVQK_BIBO_SA_NOM_LFM_TK3_80FG") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_GT_EVALUATE") ;
-                HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_MEDIA_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3") ;
-                TRCSuite.TRCHVQK(HVQKconfig);
-            }
-            catch (Exception verifyEX)
-            {
-                //Log any exceptions and Stop returning that log to the calling function Do not remove
-                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
-                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + verifyEX));
-            }
-            //Return Data to calling Script Engine Do not Remove
-            return reply;
-        }
+	  //The test that is checking recovery strings after POSTHVQK runs (to make sure no downSKUs happen during POSTHVQK)
+	  //Can also set for SDT TPs, check is skipped if no POSTHVQK flow exists
+	  //HVQKconfig.TRCHVQK_PostHVQKRecoveryScreenTest = "TPI_RECOVERY::CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU";
 
-        public override ScriptReply ExecuteScript(ScriptReply reply)
-        {
-            //The Try/Catch/Finally blocks wraps your content, while it's not required as CAKE will handle all errors, it's your opportunity 
-            //to Catch and handle errors in your script
-            try
-            {
-            }
-            catch (Exception executeEX)
-            {
-                //Log any exceptions and Stop returning that log to the calling function Do not remove
-                reply.LogException(executeEX, new StackFrame(1).GetMethod().ReflectedType.Name);
-                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + executeEX));
-            }
-            //Return Data to calling Script Engine Do not Remove
-            return reply;
-        }
-    }
-}
-</Script>
+	  //If no recovery use the below line and comment out the line above
+	  //HVQKconfig.TRCHVQK_PostHVQKRecoveryScreenTest = TRCHVQKConfig.TRCHVQK_PostHVQKRecoveryOverride; // sets CAKE_EXCLUDE_NORECOVERYTEST
+
+	  //Test instances that don't have an equivalent PRE test get added here (with scrutiny)
+	  //HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("ARR_ATOM_CXX::CTRL_X_UF_E_POSTHVQK_X_X_X_X_SETVMINGB");
+
+	  //Infra tests that set a b90 if they fail go here. These tests are allowed because a failure does not mean the unit failed after STRESS but that the SW failed:
+	  //HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_DIERECOVERY_K_POSTHVQK_X_X_X_X_TRACKERTOCORE");
+	  //HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_DIERECOVERY_K_POSTHVQK_X_X_X_X_TRACKERTOSLICE");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_HVQKFAILURE");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_STRESSINDUCEDFAILURE");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_START");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_BINTRACE_K_POSTHVQK_X_X_X_X_STOP");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN1");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN2");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN3");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN4");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN5");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN6");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN");
+	  HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_RENDER_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("LSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("RAM_RENDER_GFXSB_K_POSTHVQK_TITO_GT_NOM_LFM") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("RAM_MEDIA_GFXSB_K_POSTHVQK_TITO_GT_NOM_LFM") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_DE_EVALUATE") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_ALL_GFXSB_K_POSTHVQK_BIBO_SA_NOM_LFM_TK3_80FG") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_GT_EVALUATE") ;
+	  HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_MEDIA_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3") ;
+	  TRCSuite.TRCHVQK(HVQKconfig);
+	  }
+	  catch (Exception verifyEX)
+	  {
+	  //Log any exceptions and Stop returning that log to the calling function Do not remove
+	  reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+	  Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + verifyEX));
+	  }
+	  //Return Data to calling Script Engine Do not Remove
+	  return reply;
+	  }
+
+	  public override ScriptReply ExecuteScript(ScriptReply reply)
+	  {
+	  //The Try/Catch/Finally blocks wraps your content, while it's not required as CAKE will handle all errors, it's your opportunity
+	  //to Catch and handle errors in your script
+	  try
+	  {
+	  }
+	  catch (Exception executeEX)
+	  {
+	  //Log any exceptions and Stop returning that log to the calling function Do not remove
+	  reply.LogException(executeEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+	  Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + executeEX));
+	  }
+	  //Return Data to calling Script Engine Do not Remove
+	  return reply;
+	  }
+	  }
+	  }
+  </Script>
 </ScriptObject>
 <ScriptObject>
   <Order>10</Order>
