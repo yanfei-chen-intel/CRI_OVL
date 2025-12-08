@@ -1,4 +1,4 @@
-<Cake OriginalMD5="3c9dc0467eb909bcd7a2302601094216" CurrentMD5="e26bba2ebb030b485abe200de00e44ba" SaveUser="qinsilin" LastSaveTime="12/2/2025 6:30:06 AM">
+<Cake OriginalMD5="a0ae5b62a83cb4decfc30e41b873fb97" CurrentMD5="b3b9f2e343d4382d25c98c9e734190ad" SaveUser="xyang20" LastSaveTime="12/8/2025 5:38:27 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -1460,7 +1460,7 @@ namespace Scripting
                 //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
                 //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
                 //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
-                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.739" }, { @"Product", @"xxx" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
+                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.966" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
             }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
         }
 
@@ -1511,6 +1511,7 @@ namespace Scripting
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_ALL_GFXSB_K_POSTHVQK_BIBO_SA_NOM_LFM_TK3_80FG") ;
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_GT_EVALUATE") ;
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_MEDIA_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3") ;
+                HVQKconfig.TRCHVQK_PostHVQKRecoveryScreenTest = "TPI_AGG::CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU";
                 TRCSuite.TRCHVQK(HVQKconfig);
             }
             catch (Exception verifyEX)
