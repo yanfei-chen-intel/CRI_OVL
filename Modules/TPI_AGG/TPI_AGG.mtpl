@@ -12,6 +12,7 @@ Import "TPI_AGG.usrv";
 
 Counters
 {
+	n26490040_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_2,
 	n26864013_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU_3,
 	n26864023_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_DE_SKU_3,
 	n26864033_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3,
@@ -45,6 +46,7 @@ Counters
 	n86862023_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU_3,
 	n86862033_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3,
 	n86865063_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC_3,
+	n90490005_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_0,
 	n90860000_fail_CTRL_SOC_GFXTAG_K_SDTSTART_X_X_X_X_SET_INCOMING_SKU_0,
 	n90860001_fail_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS_0,
 	n90860002_fail_CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT_0,
@@ -477,7 +479,10 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_
 	Area = "DE";
 	Content = "SCAN";
 	RequiredTagsForEvaluation = "DE_ARR_SKU,DE_SCN_SKU,DE_FUN_SKU,DE_SKU";
-	ResultSkuKey = "DE_SKU";
+	ResultSkuKey = "DE_SKU_POST";
+	PostInstance = "WriteSharedStorage(--token G.U.S.DE_SKU --value G.U.S.DE_SKU_POST)";
+	StartSku = "S.D.DE_SKU"; # Pre == Post, if not exit port 4
+	EndSku = "S.D.DE_SKU";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU
@@ -496,7 +501,10 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_
 	Area = "GT";
 	Content = "SCAN";
 	RequiredTagsForEvaluation = "GT_ARR_SKU,GT_SCN_SKU,GT_FUN_SKU,GT_SKU";
-	ResultSkuKey = "GT_SKU";
+	ResultSkuKey = "GT_SKU_POST";
+	PostInstance = "WriteSharedStorage(--token G.U.S.GT_SKU --value G.U.S.GT_SKU_POST)";
+	StartSku = "S.D.GT_SKU"; # Pre == Post, if not exit port 4
+	EndSku = "S.D.GT_SKU";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_DE_SKU
@@ -507,6 +515,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_D
 	Content = "SCAN";
 	RequiredTagsForEvaluation = "DE_ARR_SKU,DE_SCN_SKU,DE_FUN_SKU,DE_SKU";
 	ResultSkuKey = "DE_SKU";
+	PostInstance = "WriteSharedStorage(--token G.U.S.DE_SKU --value G.U.S.DE_SKU_PRE)";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_GDDR_SKU
@@ -525,7 +534,8 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_G
 	Area = "GT";
 	Content = "SCAN";
 	RequiredTagsForEvaluation = "GT_ARR_SKU,GT_SCN_SKU,GT_FUN_SKU,GT_SKU";
-	ResultSkuKey = "GT_SKU";
+	ResultSkuKey = "GT_SKU_PRE";
+	PostInstance = "WriteSharedStorage(--token G.U.S.GT_SKU --value G.U.S.GT_SKU_PRE)";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_SOC
@@ -1075,6 +1085,12 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_SKU
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
 	ScreenTestSet = "CHECK_END_SOC_SKU_RAW_AGG";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
+	ScreenTestSet = "CHECK_MATCH_SKU";
 }
 
 Flow TPI_AGG_INIT @INIT @SDTINIT
@@ -3776,19 +3792,18 @@ Flow TPI_AGG_POSTHVQK @POSTHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_AGG::n26864033_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3;
-			##EDC## SetBin b26864033_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_3;
-			Return 1;
+			GoTo CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU;
 		}
 		Result 4
 		{
@@ -3810,6 +3825,41 @@ Flow TPI_AGG_POSTHVQK @POSTHVQK_SubFlow
 			IncrementCounters TPI_AGG::n90864036_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6;
 			##EDC## SetBin b90864036_fail_TPI_AGG_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GDDR_SKU_6;
 			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99490203_fail_TPI_AGG_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98490002_fail_TPI_AGG_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90490005_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_0;
+			SetBin b90490005_fail_TPI_AGG_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n26490040_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_2;
+			SetBin b26490040_fail_TPI_AGG_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU_2;
+			Return 1;
 		}
 	}
 }
