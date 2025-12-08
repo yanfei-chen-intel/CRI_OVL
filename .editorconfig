@@ -1,4 +1,5 @@
 ###################
+# CakeBaseFileStandard 1.0
 # To learn more about .editorconfig see https://dev.azure.com/mit-is/TorchWiki/_wiki/wikis/TorchWiki.wiki/12939/Configure-Errors-Severity and https://aka.ms/editorconfigdocs
 
 # How to use .editorconfig: 
@@ -8,8 +9,30 @@
 # Example: 
 # [*.mconfig]
 # torch_diagnostic.TP0072.severity = warning 
-###################
+
+[*.mtpl]
+# unused result block in flow/composite 
+torch_diagnostic.TP0007.severity = none
+# Counter setup but not used
+torch_diagnostic.TP0293.severity = error
+# missing port -> cake TRCPortChecks should be able to find this
+torch_diagnostic.TP0346.severity = none
+# bdef missing errors - cake rebuilds the bdef file on export
+torch_diagnostic.TP0370.severity = none
+torch_diagnostic.TP0371.severity = none
+# Optional items:
+# A DUTFlowItem is marked with @EDC Tag but there is a SetBin. EVG Userfunction can fail and exit port 0 see BKM https://wiki.ith.intel.com/x/W4cDHQ
+#torch_diagnostic.TP0154.severity = none
+# Invalid Schema error on JSON files that do not need to be checked causing a lot of warnings for nothing
+#torch_diagnostic.TP0426.severity = none 
+# JSON Schema issues causing warnings and nothing else to be done
+#torch_diagnostic.TP0428.severity = none 
+
+[*.bdefs]
+# bin length check - TBin requires 9 digits
+torch_diagnostic.TP0066.severity = none
+# bdef missing errors - cake rebuilds the bdef file on export
+torch_diagnostic.TP0370.severity = none
+torch_diagnostic.TP0371.severity = none
 
 ###################
-[*.mtpl]
-torch_diagnostic.TP0357.severity = error

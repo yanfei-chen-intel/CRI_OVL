@@ -1,4 +1,4 @@
-<Cake OriginalMD5="fffb5a4b1ae610cc5b6d83ab2b0a6b7b" CurrentMD5="307ac57e1341824f4ba3d4109c88248f" SaveUser="qinsilin" LastSaveTime="11/28/2025 5:53:15 AM">
+<Cake OriginalMD5="6921de15f2e54a12c6a3d08b0c5a5db6" CurrentMD5="3113ab36d96a98734f1458e05699ac88" SaveUser="qinsilin" LastSaveTime="12/8/2025 8:10:53 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -103,6 +103,7 @@
  * v1.6 - Fix reply.WriteConsoleError = false; to be set to true only when running in Export
  * v1.7 - Changing TPConfig parsing from XML read to using Cake scripting object
  * v1.8 - Add GlobalConfig variable check
+ * v1.9 - add ability for TPConfig to contain the cake version
 */
 
 using System;
@@ -139,7 +140,7 @@ namespace Scripting
         }
 
         //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
-        public override string Description { get { return "-:TorchTP:-Standard:1.8 A Global script standard for Torch TP loading Globals from tpconfig works for torch.cake and post_torch.cake scripts"; } }
+        public override string Description { get { return "-:TorchTP:-Standard:1.9 A Global script standard for Torch TP loading Globals from tpconfig works for torch.cake and post_torch.cake scripts"; } }
 
         //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
         //static string currentFolder = @""; // Use this line when debugging
@@ -212,10 +213,10 @@ namespace Scripting
 
                 //Update to the Min Version if Required
                 reply.LogMessage("Checking CAKE version", LogLevel.Info);
-                //if (!string.IsNullOrEmpty(tpConfigFile.MinVersion))
-                //    Updater.Update(tpConfigFile.MinVersion));
-                //else
-                Updater.Update(GlobalConfig.GetValuebyKey("MinVersion")); //Check if we meet the minimum version or force an Update to the Beta Version
+                if (!string.IsNullOrEmpty(tpConfigFile.MinVersion))
+                    Updater.Update(tpConfigFile.MinVersion);
+                else
+                    Updater.Update(GlobalConfig.GetValuebyKey("MinVersion")); //Check if we meet the minimum version or force an Update to the Beta Version
 
                 //Set The Product/Socket from the TP Config
                 GlobalConfig.UpdateOrAdd("Product", tpConfigFile.ProductCodeName); //Product is Unique product indicator like ABC_XXX
@@ -347,6 +348,7 @@ namespace Scripting
                     }
                     //Turn off Console Error writing and enable it again in TP Load when running in Visual Studio verses Export
                     reply.WriteConsoleError = false; //Set to True to write to the Console
+                    //reply.HideInfoOnLaunch = true; //hides info messages on script reply form, click hide info to show it
                 }
 
                 //Log to console for easier viewing
