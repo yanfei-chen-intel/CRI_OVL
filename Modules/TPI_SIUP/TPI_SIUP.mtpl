@@ -61,11 +61,13 @@ Counters
 	n88160009_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME_5,
 	n88160010_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_0,
 	n88160011_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_2,
+	n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_0,
 	n88160013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_4,
 	n88160014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_5,
 	n88160015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_0,
 	n88160016_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_2,
 	n88160017_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_3,
+	n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_2,
 	n88160019_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_5,
 	n88160020_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_0,
 	n88160021_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_2,
@@ -101,19 +103,17 @@ Counters
 	n88990013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_4,
 	n88990014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3,
 	n88990015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4,
+	n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0,
 	n90880071_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_0,
+	n90880094_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_0,
 	n99990000_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_3,
-	n99990001_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1550MV_3,
+	n99990001_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_3,
 	n99990002_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_3,
 	n99990003_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_3,
-	p99880098_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1,
-	n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_0,
-	n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_2,
-	n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_3,
-	n90880094_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_0,
+	n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_3,
+	p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1,
 	p90880095_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_1,
-	n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0,
-	p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1
+	p99880098_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1
 } # End of Test Counter Definition
 
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME
@@ -422,7 +422,6 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV
 	XAxisRange = "1.3:0.025:4"; # search to 1.375v
 	XAxisParamType = "LevelsTestCondition";
 	RegionalKillLimits = "0,68"; # 6sigma  clamp = 73A
-
 }
 
 CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV
@@ -434,7 +433,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.4:0.025:4"; # 1.4 to 1.475
 	XAxisParamType = "LevelsTestCondition";
-	RegionalKillLimits = "0,131";  #6sigma, measure result = 136A
+	RegionalKillLimits = "0,131"; # 6sigma, measure result = 136A
 }
 
 CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV
@@ -446,7 +445,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.1:0.025:4"; # 1.1 to 1.175
 	XAxisParamType = "LevelsTestCondition";
-	RegionalKillLimits = "0,184"; #6sigma, clamp 189A
+	RegionalKillLimits = "0,184"; # 6sigma, clamp 189A
 }
 
 CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV
@@ -454,12 +453,11 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_gt1p6_vccgt_1p5";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	Patlist = "drv_siup_ph1a_trigger_list"; 
+	Patlist = "drv_siup_ph1a_trigger_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.5:0.025:4"; # 1.5 to 1.575
 	XAxisParamType = "LevelsTestCondition";
-	RegionalKillLimits = "0,243"; #6sigma, clamp 248A
-
+	RegionalKillLimits = "0,243"; # 6sigma, clamp 248A
 }
 
 CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV
@@ -478,7 +476,6 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV
 # # Begin START Flow
 Flow TPI_SIUP_START @START_SubFlow
 {
-	
 	FlowItem SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME
 	{
 		Result -2
@@ -567,7 +564,6 @@ Flow TPI_SIUP_START @START_SubFlow
 # ###################### Begin Stress
 Flow TPI_SIUP_STRESS @STRESS_SubFlow
 {
-
 	FlowItem CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME
 	{
 		Result -2
@@ -598,23 +594,24 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 		Result 2
 		{
 			Property PassFail = "Pass";
-			#IncrementCounters TPI_SIUP::p99880097_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_2;
+			# IncrementCounters TPI_SIUP::p99880097_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_2;
 			Return 2;
 			# CAKE_EXCLUDE_B69_VALID_EXIT - CRI - SKIP POSTHVQK and STRESS flow, go to EndFlow
 		}
 	}
+	
 	FlowItem CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99880026_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_n2;
+			SetBin b99880026_fail_TPI_SIUP_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98880026_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_n1;
+			SetBin b98880026_fail_TPI_SIUP_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_n1;
 			Return -1;
 		}
 		Result 0
@@ -1492,7 +1489,7 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_SIUP::n99990001_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1550MV_3;
+			IncrementCounters TPI_SIUP::n99990001_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV_3;
 			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV;
 		}
 	}
@@ -1602,14 +1599,25 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV;
 		}
 	}
+	
 	FlowItem SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV @EDC
 	{
-		Result -2 { Property PassFail = "Fail"; SetBin b99880021_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_n2; Return -2; }
-		Result -1 { Property PassFail = "Fail"; SetBin b98880016_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_n1; Return -1; }
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880021_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880016_fail_TPI_SIUP_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_n1;
+			Return -1;
+		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_SIUP::n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_0;
+			IncrementCounters TPI_SIUP::n88160012_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_0;
 			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV;
 		}
 		Result 1
@@ -1620,29 +1628,29 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_SIUP::n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_2;
+			IncrementCounters TPI_SIUP::n88160018_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_2;
 			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_SIUP::n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_GT_1200MV_3;
+			IncrementCounters TPI_SIUP::n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_3;
 			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV;
 		}
 	}
-
+	
 	FlowItem CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99880027_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_n2;
+			SetBin b99880027_fail_TPI_SIUP_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98880027_fail_TPI_SIU_STATIC_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_n1;
+			SetBin b98880027_fail_TPI_SIUP_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_n1;
 			Return -1;
 		}
 		Result 0
