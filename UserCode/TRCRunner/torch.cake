@@ -1500,7 +1500,7 @@ namespace Scripting
                 HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN5");
                 HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FINAL_X_X_X_X_GOODBIN6");
 				HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_UB_K_FAILFLOW_X_X_X_X_PRINT_BIN");				
-                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_SCREEN_K_FINAL_X_X_X_X_BIN26KILL_SPLIT") ;
+                HVQKconfig.TRCHVQK_IgnorePostB26CheckTests.Add("CTRL_X_SCREEN_K_BIN_X_X_X_X_BIN26KILL_SPLIT") ;
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_RENDER_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3") ;
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE") ;
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("SSA_ALL_GFXSB_K_POSTHVQK_TITO_SA_NOM_LFM") ;
