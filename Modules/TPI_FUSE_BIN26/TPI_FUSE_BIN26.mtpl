@@ -32,7 +32,7 @@ Counters
 CSharpTest PrimeScreenTestTestMethod FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS
 {
 	ScreenTestSet = "Validate_HVQK";
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/Prime/TPI_FUSE.screentest.txt";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.screentest.txt";
 }
 
 CSharpTest PVApplyLevels FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP
@@ -44,26 +44,26 @@ CSharpTest PVApplyLevels FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP
 CSharpTest PrimeScreenTestTestMethod FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW
 {
 	ScreenTestSet = "Write_MiniFlow_Bin26";
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/Prime/TPI_FUSE.screentest.txt";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.screentest.txt";
 }
 
 CSharpTest PrimeFuseBurnMaskTestMethod FUSE_BIN26_WRITE_K_BIN_X_X_X_X
 {
 	ConfigName = "FuseBurnFlow";
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/prime/TPI_FUSE.fuseBurnMask.json";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.fuseBurnMask.json";
 	MaskNames = "Write_BIN26, Write_VADTL";
 	RegisterNames = "CPU0";
 	Patlist = "cpu_fuse_write_hvm_x_unbypass";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/prime/TPI_FUSE.fuseBurnVoltageFile.json";
+	VoltageFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.fuseBurnVoltageFile.json";
 	SkipPatternExecute = "DISABLED";
 }
 
 CSharpTest PrimeFuseReadMaskTestMethod FUSE_BIN26_RAP_K_BIN_X_X_X_X
 {
 	ConfigName = "BIN26Read";
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/prime/TPI_FUSE.fuseReadMask.json";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.fuseReadMask.json";
 	PassingMaskName = "mask_not_programmed_check";
 	FailingMaskName = "mask_virgin_die";
 	RegisterName = "CPU0";
@@ -77,7 +77,7 @@ CSharpTest PrimeFuseReadMaskTestMethod FUSE_BIN26_RAP_K_BIN_X_X_X_X
 CSharpTest PrimeScreenTestTestMethod FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW
 {
 	ScreenTestSet = "Bin26_RAP_Miniflow";
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/Prime/TPI_FUSE.screentest.txt";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.screentest.txt";
 }
 
 Flow TPI_FUSE_BIN26_BIN @BIN_SubFlow
