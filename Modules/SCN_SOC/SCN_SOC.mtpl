@@ -2359,7 +2359,8 @@ Counters
 	n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2,
 	n90420065_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DISPFORK_0,
 	n90420066_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_PCIEFORK_0,
-	n90470000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0
+	n90470000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0,
+	n90420006_fail_CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK_0
 } # End of Test Counter Definition
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_MCDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_18G
@@ -11450,6 +11451,14 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_MCDDRR_SPOFI_E_END_SSN_X_NOM_LFM_LPDDR
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_tm4clk_200_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK
+{
+	BypassPort = -1;
+	Expression = "Substring([G.U.S.SOC_GDDR_END_SKU], 4, 1)"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R]== 'Z'?3:0))";
 }
 
 Flow LPDDR_BEGIN_SPOFI
@@ -42397,21 +42406,21 @@ Flow MCDDR_END
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -45215,6 +45224,44 @@ Flow MCDDR_END
 		{
 			Property PassFail = "Pass";
 			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420621_fail_SCN_SOC_CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420621_fail_SCN_SOC_CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420006_fail_CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK_0;
+			SetBin b90420006_fail_SCN_SOC_CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo LPDDR_END_SPOFI;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo LPDDR_END_SPOFI;
 		}
 	}
 }
