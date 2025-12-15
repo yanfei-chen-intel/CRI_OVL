@@ -1660,29 +1660,6 @@ Flow END_SubFlow
 			GoTo ARR_DE_END;
 		}
 	}
-	FlowItem SIO_DP_END SIO_DP::SIO_DP_END
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SIO_HDMI_END;
-		}
-	}
 	FlowItem SCN_SOC_END SCN_SOC::SCN_SOC_END
 	{
 		Result -2
@@ -1726,54 +1703,7 @@ Flow END_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SIO_DP_END;
-		}
-	}
-	FlowItem SIO_HDMI_END SIO_HDMI::SIO_HDMI_END
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
 			GoTo SIO_PCIE_END;
-		}
-	}
-	
-	FlowItem SIO_AUX_END SIO_AUX::SIO_AUX_END
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SIO_BSCAN_END;
 		}
 	}
 	FlowItem SIO_BSCAN_END SIO_BSCAN::SIO_BSCAN_END
@@ -1865,7 +1795,7 @@ Flow END_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SIO_AUX_END;
+			GoTo SIO_BSCAN_END;
 		}
 	}
 FlowItem PTH_POWER_END PTH_POWER::PTH_POWER_END
