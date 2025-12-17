@@ -682,29 +682,6 @@ Flow BEGIN_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SCN_DE_BEGIN;
-		}
-	}
-	FlowItem SCN_DE_BEGIN SCN_DE::SCN_DE_BEGIN
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
 			GoTo SCN_SOC_BEGIN;
 		}
 	}
@@ -862,7 +839,7 @@ Flow PREHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SCN_DE_PREHVQK;
+			GoTo SCN_SOC_PREHVQK;
 		}
 	}
 	FlowItem ARR_GT_PREHVQK ARR_GT::ARR_GT_PREHVQK
@@ -886,30 +863,6 @@ Flow PREHVQK_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo SCN_GT_PREHVQK;
-		}
-	}
-	
-	FlowItem SCN_DE_PREHVQK SCN_DE::SCN_DE_PREHVQK
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SCN_SOC_PREHVQK;
 		}
 	}
 	FlowItem ARR_SOC_PREHVQK ARR_SOC::ARR_SOC_PREHVQK
@@ -1125,29 +1078,6 @@ Flow STRESS_SubFlow
 		}
 	}
 	FlowItem ARR_GT_STRESS ARR_GT::ARR_GT_STRESS
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			GoTo PTH_DIODE_POSTEP0_STRESS;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SCN_DE_STRESS;
-		}
-	}
-	FlowItem SCN_DE_STRESS SCN_DE::SCN_DE_STRESS
 	{
 		Result -2
 		{
@@ -1400,7 +1330,7 @@ Flow POSTHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SCN_DE_POSTHVQK;
+			GoTo SCN_SOC_POSTHVQK;
 		}
 	}
 	FlowItem ARR_GT_POSTHVQK ARR_GT::ARR_GT_POSTHVQK
@@ -1424,29 +1354,6 @@ Flow POSTHVQK_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo SCN_GT_POSTHVQK;
-		}
-	}
-		FlowItem SCN_DE_POSTHVQK SCN_DE::SCN_DE_POSTHVQK
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SCN_SOC_POSTHVQK;
 		}
 	}
 	FlowItem ARR_SOC_POSTHVQK ARR_SOC::ARR_SOC_POSTHVQK
@@ -1597,29 +1504,6 @@ Flow END_SubFlow
 		{
 			Property PassFail = "Fail";
 			Return -1;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SCN_DE_END;
-		}
-	}
-	FlowItem SCN_DE_END SCN_DE::SCN_DE_END
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
 		}
 		Result -1
 		{
@@ -2045,13 +1929,8 @@ Flow DEDC_SubFlow
 	{
 		Result -2 { Property PassFail = "Fail"; Return -2; }
 		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 1 { Property PassFail = "Pass"; GoTo SCN_DE_DEDC; }
-	}
-	FlowItem SCN_DE_DEDC SCN_DE::SCN_DE_DEDC
-	{
-		Result -2 { Property PassFail = "Fail"; Return -2; }
-		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 1 { Property PassFail = "Pass"; GoTo SCN_GT_DEDC; }
+		Result 1 { Property PassFail = "Pass";
+			GoTo SCN_GT_DEDC; }
 	}
 	FlowItem SCN_GT_DEDC SCN_GT::SCN_GT_DEDC
 	{
