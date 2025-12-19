@@ -1966,6 +1966,7 @@ Flow FINAL_SubFlow
 	#		GoTo TPI_FUSE_FINAL;
 	#	}
 	#}
+    
 
 	FlowItem TPI_FUSE_FINAL TPI_FUSE::TPI_FUSE_FINAL
 	{
@@ -1987,10 +1988,11 @@ Flow FINAL_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_FUSE_SIFP_FINAL;
+			GoTo TPI_VCC_FINAL;
 		}		
 	}
-	FlowItem TPI_FUSE_SIFP_FINAL TPI_FUSE_SIFP::TPI_FUSE_SIFP_FINAL
+
+	FlowItem TPI_VCC_FINAL TPI_VCC::TPI_VCC_FINAL
 	{
 		Result -2
 		{
@@ -2010,10 +2012,11 @@ Flow FINAL_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_VCC_FINAL;
+			GoTo TPI_FUSE_SIFP_FINAL;
 		}
 	}
-	FlowItem TPI_VCC_FINAL TPI_VCC::TPI_VCC_FINAL
+
+	FlowItem TPI_FUSE_SIFP_FINAL TPI_FUSE_SIFP::TPI_FUSE_SIFP_FINAL
 	{
 		Result -2
 		{
@@ -2036,6 +2039,7 @@ Flow FINAL_SubFlow
 			GoTo TPI_AGG_FINAL;
 		}
 	}
+	
 	FlowItem PTH_DIODE_FINAL PTH_DIODE::PTH_DIODE_FINAL
 	{
 		Result -2
