@@ -31,21 +31,24 @@ CSharpTest PrimeElectricalZAlignmentTestMethod VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_
 	BypassPort = -1;
 }
 
-CSharpTest SPEXContactResistance VIPR_X_DC_K_START_X_X_X_X_AIRSORT
+CSharpTest PrimeContactResistanceTestMethod VIPR_X_DC_K_START_X_X_X_X_AIRSORT
 {
 	LevelsTc = "BASE::vipr_spex_lvl_cat0";
 	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/VIPR_G31.json";
 	LogLevel = "Disabled";
-	Mode = "TWOPOINT_LOGGING";
+	Mode = "TWOPOINT";
+	DatalogItems = "CresBaseLimit,TwoPointVoltage";
 	BypassPort = 1;
 }
 
-CSharpTest SPEXContactResistance VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT
+
+CSharpTest PrimeContactResistanceTestMethod VIPR_X_DC_K_SDTSTART_X_X_X_X_AIRSORT
 {
 	LevelsTc = "BASE::vipr_spex_lvl_cat0";
 	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/VIPR_G31.json";
 	LogLevel = "Disabled";
-	Mode = "TWOPOINT_LOGGING";
+	Mode = "TWOPOINT";
+	DatalogItems = "CresBaseLimit,TwoPointVoltage";
 	BypassPort = 1;
 }
 
