@@ -402,7 +402,8 @@ Counters
 	n90210615_fail_SSA_LSA_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVSSECUITYPRIME_0,
 	n90210617_fail_SSA_LSA_HVQK_E_STRESS_TAP_SA_MIN_LFM_EVSSSASPLITPRIME_0,
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
-	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2
+	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
+	n90210042_fail_ALL_X_SCREEN_K_BEGIN_X_X_X_X_SETTAG_ARRSOC_n0
 	# TODO add counters here
 } # End of Test Counter Definition
 
@@ -3282,14 +3283,21 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 	}
 	FlowItem ALL_X_SCREEN_K_BEGIN_X_X_X_X_SETTAG_ARRSOC ALL_X_SCREEN_K_BEGIN_X_X_X_X_SETTAG_ARRSOC
 	{
-		Result -2 { Property PassFail = "Fail"; SetBin b99; Return -2; }
-		Result -1 { Property PassFail = "Fail"; SetBin b98; Return -1; }
+		Result -2 { Property PassFail = "Fail"; SetBin b99210305_fail_ARR_SOC_ALL_X_SCREEN_K_BEGIN_X_X_X_X_SETTAG_ARRSOC_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98210399_fail_ARR_SOC_ALL_X_SCREEN_K_BEGIN_X_X_X_X_SETTAG_ARRSOC_n1; Return -1; }
 		Result 0
 		{
 			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210042_fail_ALL_X_SCREEN_K_BEGIN_X_X_X_X_SETTAG_ARRSOC_n0;
+			SetBin b90210042_fail_ARR_SOC_ALL_X_SCREEN_K_BEGIN_X_X_X_X_SETTAG_ARRSOC_n0;
 			Return 1;
 		}
 		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
 		{
 			Property PassFail = "Pass";
 			Return 1;
