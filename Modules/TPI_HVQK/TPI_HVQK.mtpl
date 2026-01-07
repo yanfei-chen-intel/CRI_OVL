@@ -47,7 +47,10 @@ Counters
 	n94902000_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRIME_INSTANCE_PROFILE_END_0,
 	n94960020_fail_CTRL_X_BKGND_K_BIN_X_X_X_X_END_PRIME_0,
 	n94960022_fail_CTRL_X_BKGND_K_BIN_X_X_X_X_FINALIZE_PRIME_0,
-	p99810035_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1
+	p99810035_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1,
+	n49000002_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_0,
+	n69010000_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4,
+	n49000003_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5
 } # End of Test Counter Definition
 
 # Test iCPowerDownTest CTRL_X_PWRDWN_E_BIN_X_X_X_X_ALARM_PWRDWNSAFETY
@@ -265,6 +268,10 @@ CSharpTest PrimeHvqkManagerTestMethod CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX
 	HvqkMode = "END";
 	LogLevel = "Enabled";
 }
+CSharpTest PrimeSortCheckBinTestMethod CTRL_X_UB_K_END_X_X_X_X_SKIPEND
+{
+	ConfigurationFile = TPRules.SDS_SDT("../../Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json","../../Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json");
+}
 
 Flow TPI_HVQK_END @END_SubFlow
 {
@@ -402,7 +409,48 @@ Flow TPI_HVQK_END @END_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
+			GoTo CTRL_X_UB_K_END_X_X_X_X_SKIPEND;
+		}
+	}
+	FlowItem CTRL_X_UB_K_END_X_X_X_X_SKIPEND CTRL_X_UB_K_END_X_X_X_X_SKIPEND
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99170006_fail_TPI_HVQK_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98940048_fail_TPI_HVQK_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			SetBin b49000003_fail_TPI_HVQK_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_0;
+			IncrementCounters TPI_HVQK::n49000002_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			SetBin b69010003_fail_TPI_HVQK_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4;
+			IncrementCounters TPI_HVQK::n69010000_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4;
+			Return 0;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			SetBin b49000008_fail_TPI_HVQK_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5;
+			IncrementCounters TPI_HVQK::n49000003_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5;
+			Return 0;
 		}
 	}
 }
