@@ -12,11 +12,12 @@ Counters
 	n43010000_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_3,
 	n43010002_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_0,
 	n43010004_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_0,
-	n43010005_fail_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_0,
 	n43010006_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_2,
 	n43010007_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_4,
 	n43010008_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_5,
-	n43010012_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_0
+	n43010012_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_0,
+	n43900000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW_0,
+	n90430005_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_0
 } # End of Test Counter Definition
 
 # eventually put in kill
@@ -55,12 +56,18 @@ CSharpTest PrimeSortAdtlTestMethod CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL
 	LogLevel = "Enabled";
 }
 
-CSharpTest AuxiliaryTC CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK
 {
 	Expression = "[TPI_ADTL::TPI_ADTL.EXVF_ADTL_ENABLE]";
 	Storage = "UserVar";
 	ResultPort = "[R]=='0'?2:1";
 	BypassPort = -1;
+}
+
+CSharpTest PrimeRunCallbackTestMethod CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW
+{
+	Callback = "WriteSharedStorage"; # TPI_BIN function
+	Parameters = "--token G.U.S.FLOW_COMPLETE_SDS --value 1";
 }
 
 Flow TPI_ADTL_START @START_SubFlow
@@ -95,30 +102,31 @@ Flow TPI_ADTL_START @START_SubFlow
 
 Flow TPI_ADTL_EXVF @EXVF_SubFlow
 {
-	FlowItem CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK @EDC
+	FlowItem CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99430003_fail_TPI_ADTL_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_n2;
+			SetBin b99430003_fail_TPI_ADTL_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98430003_fail_TPI_ADTL_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_n1;
+			SetBin b98430003_fail_TPI_ADTL_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_ADTL::n43010005_fail_CTRL_X_AUX_E_EXVF_X_X_X_X_CHECK_0;
-			Return 1;
+			IncrementCounters TPI_ADTL::n90430005_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_0;
+			SetBin b90430005_fail_TPI_ADTL_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_0;
+			GoTo CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW;
 		}
 		Result 2
 		{
@@ -151,7 +159,7 @@ Flow TPI_ADTL_EXVF @EXVF_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM;
+			GoTo CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW;
 		}
 		Result 2
 		{
@@ -202,6 +210,34 @@ Flow TPI_ADTL_EXVF @EXVF_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters TPI_ADTL::n43010012_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_0;
 			##EDC## SetBin b43010012_fail_TPI_ADTL_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_PGM_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99430000_fail_TPI_ADTL_CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98430000_fail_TPI_ADTL_CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43900000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW_0;
+			SetBin b43900000_fail_TPI_ADTL_CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW_0;
 			Return 0;
 		}
 		Result 1
