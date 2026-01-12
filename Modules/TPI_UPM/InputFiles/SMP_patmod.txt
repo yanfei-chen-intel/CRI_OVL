@@ -1,0 +1,93 @@
+## This is an example of pattern modify input file
+## Legend is as follows:
+##1 2     3    4   5          6 7 8    9    10
+# + LINE4 MAIN PAT basic_func 1 0 DATA P003 1
+# + LINE5 MAIN PAT basic_func 1 0 DATA P005 1 REPEAT 2
+# + LINE6 MAIN PAT func_plist!*func 1 0 DATA P002 1
+## For a Scan pattern, use SCAN instead of MAIN. 
+## For a sub-routine pattern, use SUBR.
+## Description of lines:
+## There are 10 (or 12 if using REPEAT count) fields for each vector to enable this mode. All fields are white space separated. 
+## Fields 3-10 will directly relate to test class parameters as describe above. Description of the related parameter can be found from table above.  
+## 1.	+/-: whether we want to parse this token or not. ???+??? means enable, ???-??? means disable.
+## 2.	Token_name:  This name is the identifier of each line inside the input file. This is the token recognized by parameter modify_token on 
+## 	template parameter table. 
+## 3.	pattern_type: Can be MAIN, SUBR or SCAN
+## 4.	modification_type: Can be PAT (to modify a single pattern), PLIST (to modify all patterns in a plist) or FILE (to specify a patterns file)
+## 5.	modification_name: Name of pattern, plist or patterns file. When modification_type is PAT (to modify a pattern regexp), then this field can be:
+## 	5.1 <pattern regexp> ??? the regexp will be searched in all loaded patterns. 
+## 	5.2 <Plist name>!<pattern regexp> - the regexp will be searched under that Plist (and its nested plists if exist). See 3rd line in the example (LINE6) for this syntax.
+## 6.	modify_location: Label name (string, wildcard, & regular expression) or address integer value where the modify needs to happen.
+## 7.	offset_value: offset value from label. (Note that offset is ignored if an address is specified for modify_location).
+## 8.	modify_data_type: Can be DATA, OPCODE_OPERAND, CTV, TRIGGER or MTV.
+## 9.	pin_name: If modify_data_type is DATA, then this token specifies the pin name at which modify happens.
+## 10.	data: space-separated list of data for pattern modification
+## 	[Starting evg4.5.35] a GSDS token name (i.e. G.U.S.NAME) can be at that location and the actual data will be extracted from the GSDS during execution time
+## 11.	repeat keyword: An optional REPEAT keyword can be specified to perform repetitive modifies across consecutive vectors.
+## 12.	repeat count: an integer to specify how many more times the modify operation needs to be repeated across consecutive vectors.
+
+
+########################################################################################################################################
+
++	char_100	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	97
+
+########################################################################################################################################	
+
++	char_200	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	197
+
+########################################################################################################################################
+
++	char_250	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	247
+
+########################################################################################################################################
+
++	char_300	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	297
+
+########################################################################################################################################
+
++	char_400	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	397
+
+########################################################################################################################################
+
++	char_500	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	497
+
+########################################################################################################################################
+
++	char_750	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	747
+
+########################################################################################################################################
+
++	char_1000	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	997
+
+########################################################################################################################################
+
++	char_1200	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	1197
+
+########################################################################################################################################
+
++	char_1500	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	1497
+
+########################################################################################################################################
+
++	char_1750	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	1747
+
+########################################################################################################################################
+
++	char_2000	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	1997
+
+########################################################################################################################################
+
++	char_2250	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	2247
+
+##########################################################################################################################################
+
++	char_2500	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	2497
+
+##########################################################################################################################################
+
++	char_2750	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	2747
+
+###########################################################################################################################################
+
++	char_3000	MAIN	PAT	idv_full_650mV_950mV_1100mV_list!*_IDV_*:LEG	WAIT_OSC*	2	OPCODE_OPERAND	IDXI	2997
+

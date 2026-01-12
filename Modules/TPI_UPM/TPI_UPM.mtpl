@@ -1,0 +1,221 @@
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_UPM;
+
+Import "TPI_UPM.usrv";
+
+Counters
+{
+	p99310000_pass_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_1,
+	n12340001_fail_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_0,
+	p99310001_pass_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_1,
+	n12340002_fail_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_0,
+	p99310002_pass_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_1,
+	n12340003_fail_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_0,
+	p99310003_pass_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_1,
+	n12340004_fail_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_0,
+	p99310004_pass_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_1,
+	n12340005_fail_UPM_X_AUX_K_START_X_X_X_X_SETDFF_0,
+	p99310005_pass_UPM_X_AUX_K_START_X_X_X_X_SETDFF_1,
+	n38000000_fail_UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT_0,
+	n38010000_fail_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_0,
+	n38010001_fail_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_2
+	#TODO add counters here
+}
+CSharpTest PrimeSharedStorageInserterTestMethod UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT
+{
+	Path = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PREDICTORS_INIT_FILE.json";
+}
+CSharpTest PrimeScreenTestTestMethod UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/ScreenTest_UPM.txt";
+	ScreenTestSet = "PerDieValuesInit";
+}
+CSharpTest PrimeIdvTestMethod UPM_FULL_IDV_E_START_X_X_X_X_0650MV
+{
+	CalculationsTableFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_CALC_0650.json";
+	IdvStructureFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_STRUCT.json";
+	LevelsTc = "BASE::smp_lvl_smp_750mv";
+	Patlist = "bmg_smp_full_750mV_list";
+	TapFrequency = 100.0;
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "UPM_650mV_Vbump_TriggerMap";
+}
+CSharpTest PrimeIdvTestMethod UPM_FULL_IDV_E_START_X_X_X_X_0750MV
+{
+	CalculationsTableFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_CALC_0650.json";
+	IdvStructureFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_STRUCT.json";
+	LevelsTc = "BASE::smp_lvl_smp_750mv";
+	Patlist = "bmg_smp_full_750mV_list";
+	TapFrequency = 100.0;
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "UPM_650mV_Vbump_TriggerMap";
+}
+CSharpTest PrimeIdvTestMethod UPM_FULL_IDV_E_START_X_X_X_X_0850MV
+{
+	CalculationsTableFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_CALC_0650.json";
+	IdvStructureFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_STRUCT.json";
+	LevelsTc = "BASE::smp_lvl_smp_750mv";
+	Patlist = "bmg_smp_full_750mV_list";
+	TapFrequency = 100.0;
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "UPM_650mV_Vbump_TriggerMap";
+}
+CSharpTest PrimeIdvTestMethod UPM_FULL_IDV_E_START_X_X_X_X_0950MV
+{
+	CalculationsTableFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_CALC_0650.json";
+	IdvStructureFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_UPM/InputFiles/PTG_GCD192_A0_UPM_STRUCT.json";
+	LevelsTc = "BASE::smp_lvl_smp_750mv";
+	Patlist = "bmg_smp_full_750mV_list";
+	TapFrequency = 100.0;
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "UPM_650mV_Vbump_TriggerMap";
+}
+CSharpTest PrimeSetDffTestMethod UPM_X_AUX_K_START_X_X_X_X_SETDFF
+{
+	TokenName = "UPMULVT, UPMNLKG, UPMPLKG";
+	TokenValue = "Storage.FMAX_UPM_NESTED, Storage.UPM_NLKG, Storage.UPM_PLKG";
+}
+
+#TODO add content here
+Flow TPI_UPM_START @START_SubFlow
+{
+	FlowItem UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99380002_fail_TPI_UPM_UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98380001_fail_TPI_UPM_UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n38000000_fail_UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT;
+		}
+	}
+	FlowItem UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99380000_fail_TPI_UPM_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_n2; Return -1; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98380000_fail_TPI_UPM_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n38010000_fail_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_UPM::p99310000_pass_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_1;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0650MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n38010001_fail_UPM_X_CALC_K_START_X_X_X_X_PERDIE_INIT_2;
+			Return 0;
+		}
+		
+	}
+	FlowItem UPM_FULL_IDV_E_START_X_X_X_X_0650MV UPM_FULL_IDV_E_START_X_X_X_X_0650MV @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99620001_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_n2; Return -1; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98650027_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			##EDC## SetBin b12340001_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_0;
+			IncrementCounters TPI_UPM::n12340001_fail_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_0;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0750MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_UPM::p99310001_pass_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_1;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0750MV;
+		}
+		
+	}
+	FlowItem UPM_FULL_IDV_E_START_X_X_X_X_0750MV UPM_FULL_IDV_E_START_X_X_X_X_0750MV @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99620002_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_n2; Return -1; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98650028_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			##EDC## SetBin b12340002_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_0;
+			IncrementCounters TPI_UPM::n12340002_fail_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_0;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0850MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_UPM::p99310002_pass_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_1;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0850MV;
+		}
+		
+	}
+	FlowItem UPM_FULL_IDV_E_START_X_X_X_X_0850MV UPM_FULL_IDV_E_START_X_X_X_X_0850MV @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99620003_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_n2; Return -1; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98650029_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			##EDC## SetBin b12340003_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_0;
+			IncrementCounters TPI_UPM::n12340003_fail_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_0;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0950MV;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_UPM::p99310003_pass_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_1;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0950MV;
+		}
+		
+	}
+	FlowItem UPM_FULL_IDV_E_START_X_X_X_X_0950MV UPM_FULL_IDV_E_START_X_X_X_X_0950MV @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99620004_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_n2; Return -1; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98650037_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			##EDC## SetBin b12340004_fail_TPI_UPM_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_0;
+			IncrementCounters TPI_UPM::n12340004_fail_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_0;
+			GoTo UPM_X_AUX_K_START_X_X_X_X_SETDFF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_UPM::p99310004_pass_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_1;
+			GoTo UPM_X_AUX_K_START_X_X_X_X_SETDFF;
+		}
+		
+	}
+	FlowItem UPM_X_AUX_K_START_X_X_X_X_SETDFF UPM_X_AUX_K_START_X_X_X_X_SETDFF
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99620005_fail_TPI_UPM_UPM_X_AUX_K_START_X_X_X_X_SETDFF_n2; Return -1; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98650047_fail_TPI_UPM_UPM_X_AUX_K_START_X_X_X_X_SETDFF_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			SetBin b38000001_fail_TPI_UPM_UPM_X_AUX_K_START_X_X_X_X_SETDFF_0;
+			IncrementCounters TPI_UPM::n12340005_fail_UPM_X_AUX_K_START_X_X_X_X_SETDFF_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_UPM::p99310005_pass_UPM_X_AUX_K_START_X_X_X_X_SETDFF_1;
+			Return 1;
+		}
+		
+	}
+
+}
