@@ -28,14 +28,11 @@ UserVars DFFVars
 	Boolean SKIP_UBE_FILE = TPRules.SDS_SDT(TRUE,TRUE); # ROOM change to TRUE
 }
 
-UserVars DffCheckVars
-{
-	String DFF_FLOW_ORDER = "SORT,PBIC_S1,BI";
-	String PATH_TO_MTL = "./Modules/TPI_DFF/InputFiles/BMG_G31_SDS_SORT.xml";
-}
 
 UserVars EDCVars
 {
+	Integer HVQK_CHECKERBOARD_ENABLE = 0;
+	Integer SDT_Enable = 0;
 	Integer GOODCELL_WAFER_SAMPLELOWEST = 25;
 	String HVQK_Force_Stress = "0";
 	String HVQK_Force_Stress_SDT = "0";
@@ -58,11 +55,6 @@ UserVars EDCVars
 	Integer RASTER_WAFER_SAMPLE_LOWEST  = 25;
 	Integer MBIST_RASTER_WAFER_SAMPLE_LOWEST = 25; 
 	Integer LYA_WAFER_SAMPLE_LOWEST = 25; 
-}
-
-UserVars EverythingReadyByA0
-{
-	String iCGL_EnablePatternModifyLog = "FALSE";
 }
 
 UserVars FUSEUFGL
@@ -115,12 +107,6 @@ UserVars RecoveryVars
 	String IsDownBin = "FALSE";
 }
 
-UserVars RRL
-{
-	String iCGL_LYA_H = "";
-	String iCGL_LYA_V = "";
-}
-
 UserVars PerUnitDataSizeVars
 {
 	String PerUnitSizeLoggingEnable = "FALSE";
@@ -129,8 +115,6 @@ UserVars PerUnitDataSizeVars
 UserVars RunTimeLibraryVars
 {
 	String iCGL_EnableTbinShip = "FALSE";
-	String iCGL_PrimeSimplifiedBinningIndexesForPassingBin = "0,1,2,3";
-	String iCGL_PrimeSimplifiedBinningIndexesForFailingBin = "0,1,2,3";
 	String AUTODETECT_LATEST_PATH_ENABLE = "FALSE";
 	String AUTODETECT_LATEST_PATHS_ON_ENV_VARS = "FALSE";
 	String EvgToPrimePrintToConsole = "DISABLED";
@@ -166,6 +150,8 @@ UserVars RunTimeLibraryVars
 	String iCGL_UseFlowFromInstanceParam = "";
 	Integer iCGL_ValidationEnabled = 0;
 	Integer iCGL_XsdLog_Enable = 0;
+	String iCGL_EnableSdsSdtMergeSocketBining = "FALSE";
+	String iCGL_EnableLsaSupport = "FALSE";
 }
 
 UserVars SCVars
@@ -211,7 +197,7 @@ UserVars SCVars
 	String SC_INTRO_METHOD = "SD";
 	String SC_LOADDFF = "";
 	String SC_LOADULT = "";
-	String SC_LOCN = "119325";
+	String SC_LOCN = "132330";
 	String SC_LOT_WAFER = "999";
 	String SC_LOTNAME = "41234567";
 	String SC_LOTSIZE = "";
@@ -290,6 +276,7 @@ UserVars SCVars
 	String TP_UNIT_ID = "";
 	String TP_ZHEIGHT_FAILPINS = "";
 	String TP_ZHEIGHT_FAILPINS_LIMIT = "100";
+	String SC_PUP_FILE_PATH = "";
 }
 
 UserVars SysCUserVars
@@ -379,7 +366,11 @@ UserVars
 	String UFGL_FUSE_REV = "-999";
 	Integer UpperLeafValue = 1001;
 	String Vipr_9DigitCounters = "TRUE";
-	String OWNREMAIL = "";
+	String OWNREMAIL = "cri.pde.sort@intel.com";
+	String TPDescription = "";
+	Integer isSDT = 0;
+	Double TimeOutLimit = 600;
+	String FirstSiBinning = "0";
 }
 
 UserVars BOMGroups
