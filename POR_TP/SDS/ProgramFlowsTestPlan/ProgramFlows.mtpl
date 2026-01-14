@@ -289,7 +289,7 @@ Flow START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_SMP_START;
+			GoTo TPI_UPM_START;
 		}		
 	}
 	FlowItem DRT_RESET_START DRT_RESET::DRT_RESET_START
@@ -315,7 +315,7 @@ Flow START_SubFlow
 			GoTo TPI_SIUP_START;
 		}
 	}
-	FlowItem TPI_SMP_START TPI_SMP::TPI_SMP_START
+	FlowItem TPI_UPM_START TPI_UPM::TPI_UPM_START
 	{
 		Result -2 { Property PassFail = "Fail"; Return -2; }
 		Result -1 { Property PassFail = "Fail"; Return -1; }
@@ -2714,7 +2714,7 @@ Flow INIT
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_SMP_INIT;
+			GoTo PTH_POWER_INIT;
 		}
 	}
 	FlowItem TPI_AGG_INIT TPI_AGG::TPI_AGG_INIT
@@ -2739,14 +2739,6 @@ Flow INIT
 			Property PassFail = "Pass";
 			GoTo DRT_RESET_INIT;
 		}
-	}
-	FlowItem TPI_SMP_INIT TPI_SMP::TPI_SMP_INIT
-	{
-		Result -2 { Property PassFail = "Fail"; Return -2; }
-		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 0 { Property PassFail = "Fail";
-			Return 0; }
-		Result 1 { Property PassFail = "Pass"; GoTo PTH_POWER_INIT; }
 	}
 	FlowItem TPI_BIN_INIT TPI_BIN::TPI_BIN_INIT
 	{

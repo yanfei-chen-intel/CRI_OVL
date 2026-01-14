@@ -1,4 +1,4 @@
-<Cake OriginalMD5="a0ae5b62a83cb4decfc30e41b873fb97" CurrentMD5="b3b9f2e343d4382d25c98c9e734190ad" SaveUser="xyang20" LastSaveTime="12/8/2025 5:38:27 AM">
+<Cake OriginalMD5="a0b41bd52897a2b9bb1d7d0ccd38ffd6" CurrentMD5="7a8d7ab09c5fefeb9cca7f6a082a2442" SaveUser="qinsilin" LastSaveTime="1/14/2026 6:03:26 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -54,6 +54,7 @@
   <ScriptObject>
     <Order>-999</Order>
     <ScriptDisabled>0</ScriptDisabled>
+    <ScriptLanguage>csharp</ScriptLanguage>
     <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -369,6 +370,7 @@ namespace Scripting
 <ScriptObject>
   <Order>0</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -489,6 +491,7 @@ namespace Scripting
 <ScriptObject>
   <Order>1</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -638,6 +641,7 @@ namespace Scripting
 <ScriptObject>
   <Order>2</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -747,6 +751,7 @@ namespace Scripting
 <ScriptObject>
   <Order>3</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -898,6 +903,7 @@ namespace Scripting
 <ScriptObject>
   <Order>4</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1003,6 +1009,7 @@ namespace Scripting
 <ScriptObject>
   <Order>5</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1148,6 +1155,7 @@ namespace Scripting
 <ScriptObject>
   <Order>6</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -1228,6 +1236,7 @@ namespace Scripting
 <ScriptObject>
   <Order>7</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1343,6 +1352,7 @@ namespace Scripting
 <ScriptObject>
   <Order>8</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1431,6 +1441,7 @@ namespace Scripting
 <ScriptObject>
   <Order>9</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -1547,6 +1558,7 @@ namespace Scripting
 <ScriptObject>
   <Order>10</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1667,6 +1679,7 @@ namespace Scripting
 <ScriptObject>
   <Order>11</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -1747,6 +1760,7 @@ namespace Scripting
 <ScriptObject>
   <Order>12</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1837,6 +1851,7 @@ namespace Scripting
 <ScriptObject>
   <Order>13</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1938,6 +1953,7 @@ namespace Scripting
 <ScriptObject>
   <Order>14</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -2071,6 +2087,7 @@ namespace Scripting
 <ScriptObject>
   <Order>15</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -2171,6 +2188,7 @@ namespace Scripting
 <ScriptObject>
   <Order>16</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -2250,6 +2268,7 @@ namespace Scripting
 <ScriptObject>
   <Order>17</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -2340,6 +2359,7 @@ namespace Scripting
 <ScriptObject>
   <Order>18</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -2404,6 +2424,95 @@ namespace Scripting
 
         public override ScriptReply ExecuteScript(ScriptReply reply)
         {
+            try
+            {
+            }
+            catch (Exception executeEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(executeEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + executeEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+    }
+}
+</Script>
+</ScriptObject>
+<ScriptObject>
+  <Order>19</Order>
+  <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
+  <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
+//css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+
+/*
+ * Change log
+ * v1.0 - Initial Version
+ */
+
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Cake.Scripting;
+using Cake.Scripting.OTPL;
+using System.Diagnostics;
+using System.Collections.Generic;
+
+namespace Scripting
+{
+    public class TRCUserVars : ScriptMethodBase
+    {
+
+        [STAThread]
+        static public void Main(string[] args)
+        {
+            //When Doing Debug Set to a location containing what you are debugging
+            currentFolder = @"";
+
+            //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
+            ScriptReply reply = new TRCUserVars //Update this to Match Script Name above for debug in VS
+            {
+                //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
+                //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
+                //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
+                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPCONFIG", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.919" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" }, { @"USRVFILE", @"default" } }
+            }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
+        }
+
+        //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
+        public override string Description { get { return "-:TorchTP:-Standard:1.0 TRCUserVars checks for required uservars, and default uservar values"; } }
+
+        //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
+        static string currentFolder = Environment.CurrentDirectory;
+
+        public override ScriptReply ExecuteVerify(ScriptReply reply)
+        {
+            try
+            {
+                TRCUserVarsConfig uservarsConfig = new TRCUserVarsConfig();
+                //DateTime errorDate = new DateTime(2024, 1, 1); //optional, allows up to 6 weeks past PRQ for sample rates to not be set to the required values
+                //uservarsConfig.EOL_Sample_Rate_Ignore = errorDate;
+                //uservarsConfig.MaxUservarsPerModule = 100;
+                TRCSuite.TRCUserVars(uservarsConfig);
+            }
+            catch (Exception verifyEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + verifyEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+
+        public override ScriptReply ExecuteScript(ScriptReply reply)
+        {
+            //The Try/Catch/Finally blocks wraps your content, while it's not required as CAKE will handle all errors, it's your opportunity 
+            //to Catch and handle errors in your script
             try
             {
             }
