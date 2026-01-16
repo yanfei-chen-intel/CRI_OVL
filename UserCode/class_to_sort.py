@@ -15,7 +15,7 @@ mtpls = ['SIO_BSCAN',
          'PTH_DIODE',
          'PTH_DTS_GPU',
 		 'CLK_ADPLL',
-		 'CLK_LJPLL',
+		 'CLK_ALL',
 		 'CLK_RINGPLL',
          'PTH_ACM',
          ]
