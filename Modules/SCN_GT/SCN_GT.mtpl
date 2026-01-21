@@ -615,10 +615,12 @@ Counters
 	n90829204_fail_ATSPEED_SEC_GFXSB_K_END_BIBO_GT_NOM_LFM_MEDIA_4,
 	n90829205_fail_ATSPEED_SEC_GFXSB_K_END_BIBO_GT_NOM_LFM_MEDIA_5,
 	n90829206_fail_ATSPEED_SEC_GFXSB_K_END_BIBO_GT_NOM_LFM_MEDIA_6,
+	n99810006_fail_STUCKAT_RENDER_HVQK_E_STRESS_BIBO_X_MAX_LFM_2,
+	n99810007_fail_STUCKAT_MEDIA_HVQK_E_STRESS_BIBO_X_MAX_LFM_3,
 	n99810108_fail_STUCKAT_RENDER_HVQK_E_STRESS_BIBO_X_MAX_LFM_0,
 	n99810109_fail_STUCKAT_RENDER_HVQK_E_STRESS_BIBO_X_MAX_LFM_3,
 	n99810110_fail_STUCKAT_MEDIA_HVQK_E_STRESS_BIBO_X_MAX_LFM_0,
-	n99810111_fail_STUCKAT_MEDIA_HVQK_E_STRESS_BIBO_X_MAX_LFM_3,
+	n99810111_fail_STUCKAT_MEDIA_HVQK_E_STRESS_BIBO_X_MAX_LFM_2,
 	p26820032_pass_STUCKAT_RENDER_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3_2,
 	p26820033_pass_STUCKAT_MEDIA_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3_2,
 	p81810001_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_SHMOO_CA_1,
@@ -1256,15 +1258,6 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_SEC_GFXSB_K_END_BIBO_GT_NOM_L
 	BaseNumbers = "7110";
 	SetPointsPreInstance = "MGscn:gt_ratio_update:0.601GHz";
 	SetPointsPlistMode = "Global";
-}
-
-CSharpTest PrimeScanSPOFITestMethod TUCKAT_PARC_PACMON_E_END_BIBO_GT_NOM_LFM_BYPASS_SCMI
-{
-	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_sm_atpg_bypass_scmi_cgp_bibo_list"; # USER TODO: define value
-	TimingsTc = "SCN_GT::sdr2_timing_OVERRIDE_tmclk_100_tap_100"; # USER TODO: define value
-	TotalFailCaptureCount = 25000; # max_packet = 25000;
-	PerPatternFailCaptureCount = 3000;
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_CELLAWARE
@@ -3008,23 +3001,6 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_PEID
 	# result_port = "[R] like '*GT0*'|1^2";
 }
 
-CSharpTest PrimeGfxSsnScoreBoardTestMethod TUCKAT_PARC_GFXSB_E_STRESS_BIBO_GT_MAX_LFM_SCMI
-{
-	BypassPort = 1;
-	Area = "GT";
-	Tag = "GT_SCN_STERSS_STUCKAT_SCMI_ALL";
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/GFXSB_SCN_GT_MEDIA.gfxscrbd.json";
-	Content = "SCAN";
-	HryRawStringDatalog = "DISABLED";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "scn_sm_atpg_90tc_scmi_cgp_list_scbd";
-	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	CtvCapturePin = "TDO";
-	ResultSkuKey = "GT_SCN_STERSS_STUCKAT_SCMI_ALL_FAIL";
-	TimingsTc = "SCN_GT::sdr2_timing_OVERRIDE_tmclk_100_tap_100";
-	PreInstance = "ApplyPatternTriggerMap(HVQK_1600MV_GT_SA,scn_sm_atpg_90tc_scmi_cgp_list_scbd)";
-}
-
 CSharpTest PrimeScreenTestTestMethod CTRL_RENDER_SCREEN_K_BEGIN_X_GT_X_X
 {
 	ScreenTestSet = "Check_BEGIN_RENDER_FLOW_GSDS";
@@ -3102,13 +3078,6 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_MEDIA_SPOFI_E_BEGIN_BIBO_GT_NOM_LFM_1H
 	TimingsTc = "SCN_GT::sdr2_timing_OVERRIDE_tmclk_100_tap_100"; # USER TODO: define value
 	TotalFailCaptureCount = 15000; # max_packet = 25000;
 	PerPatternFailCaptureCount = 3000;
-}
-
-CSharpTest PatConfigTC TRL_MEDIA_PATMOD_K_BEGIN_X_GT_X_X_SPOFI_DISABLE_FAILING_EID_SAG
-{
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_PEREID_DLOG_OFF.PatConfigSetPoints.json";
-	Tags = "[G.U.S.GTSCAN_CHAIN_SAG_TK8_BIBO_EID_fail]";
-	BypassPort = -1;
 }
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_MEDIA_SPOFI_E_BEGIN_BIBO_GT_NOM_LFM
@@ -3218,13 +3187,6 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_ALL_UF_K_END_X_GT_X_X_S
 	HryPassSymbol = "1";
 	HryFailSymbol = "0";
 	UserInputType = "SkuName";
-}
-
-CSharpTest PatConfigTC TRL_X_PATMOD_K_STRESS_X_X_X_X_SET_TOPSKU_FLOWEND
-{
-	BypassPort = -1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
-	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_SKU
@@ -7952,6 +7914,7 @@ Flow SCN_GT_STRESS_PRIME
 		Result 2
 		{
 			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n99810006_fail_STUCKAT_RENDER_HVQK_E_STRESS_BIBO_X_MAX_LFM_2;
 			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X;
 		}
 		Result 3
@@ -8038,12 +8001,13 @@ Flow SCN_GT_STRESS_PRIME
 		Result 2
 		{
 			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n99810111_fail_STUCKAT_MEDIA_HVQK_E_STRESS_BIBO_X_MAX_LFM_2;
 			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n99810111_fail_STUCKAT_MEDIA_HVQK_E_STRESS_BIBO_X_MAX_LFM_3;
+			IncrementCounters SCN_GT::n99810007_fail_STUCKAT_MEDIA_HVQK_E_STRESS_BIBO_X_MAX_LFM_3;
 			Return 1;
 		}
 	}
@@ -8053,7 +8017,7 @@ Flow SCN_GT_STRESS_PRIME
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99830000_fail_SCN_GT_DIODE_X_TRAMP_K_STRESS_X_X_X_X_SOAK_SCN_n2;
+			SetBin b99820044_fail_SCN_GT_DIODE_X_TRAMP_K_STRESS_X_X_X_X_SOAK_SCN_n2;
 			Return -2;
 		}
 		Result -1
