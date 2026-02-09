@@ -1,4 +1,4 @@
-<Cake OriginalMD5="6921de15f2e54a12c6a3d08b0c5a5db6" CurrentMD5="3113ab36d96a98734f1458e05699ac88" SaveUser="qinsilin" LastSaveTime="12/8/2025 8:10:53 AM">
+<Cake OriginalMD5="ec19cf8a90e1c5fb12d95f98616293ae" CurrentMD5="46fd2eb1a379534e47011b84852890da" SaveUser="qinsilin" LastSaveTime="2/9/2026 6:24:13 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -86,6 +86,7 @@
   <ScriptObject>
     <Order>-999</Order>
     <ScriptDisabled>0</ScriptDisabled>
+    <ScriptLanguage>csharp</ScriptLanguage>
     <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -402,6 +403,7 @@ namespace Scripting
 <ScriptObject>
   <Order>0</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -522,6 +524,7 @@ namespace Scripting
 <ScriptObject>
   <Order>1</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -617,6 +620,7 @@ namespace Scripting
 <ScriptObject>
   <Order>2</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -723,7 +727,410 @@ namespace Scripting
 </ScriptObject>
 <ScriptObject>
   <Order>3</Order>
+  <ScriptDisabled>1</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
+  <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
+//css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+
+/*
+ * Change log
+ * v1.0 - Initial version
+ * v1.1 - Add bools for which function to use, add PATMODIFY remove ability
+ * v1.2 - Add pretranslated section
+ */
+
+using System;
+using System.Data;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Cake.Scripting;
+using Cake.Scripting.OTPL;
+using System.Diagnostics;
+using System.Runtime.Serialization;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
+using System.Security.Cryptography;
+using System.Globalization;
+
+namespace Scripting
+{
+    public class ENVReorder : ScriptMethodBase
+    {
+        [STAThread]
+        static public void Main(string[] args)
+        {
+            //When Doing Debug Set to a location containing what you are debugging
+            currentFolder = @"";
+
+            //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
+            ScriptReply reply = new ENVReorder //Update this to Match Script Name above for debug in VS
+            {
+                //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
+                //These Globals can be accessed in Veriy or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
+                //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
+                GlobalConfig = new GlobalConfigs() { { @"MinVersion", @"1.3.4.739" }, { @"Socket", @"Default" }, { @"Product", @"BMG" }, { @"STPLFILE", @"Default" }, { @"TPLFILE", @"Default" }, { @"ENVFILE", @"Default" }, { @"TOSVERSION", @"Default" }, { @"Subfamily", @"Default" }, { @"BOMGROUP", @"Default" }, { @"PROGRAMTYPE", @"Default" }, { @"BASETPNAME", @"Default" }, { @"DEVICE", @"Default" }, { @"FuseRootDir", @"Default" }, { @"PLISTFILE", @"Default" }, { @"DEDC", @"Default" }, { @"SOCKETFILE", @"Default" }, { @"USRVFILE", @"UservarDefinitions.usrv" }, { @"EXPORT", @"1" }, { @"BdefFile", @"BinDefinitions.bdefs" }, { @"TPCONFIG", @"Default" } }
+            }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
+        }
+
+        //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
+        public override string Description { get { return "-:TorchTP:-Standard:1.2 Fixes env files for export for central resets"; } }
+
+        //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
+        static string currentFolder = Environment.CurrentDirectory;
+
+        int moveCount = 0;
+
+        /// &lt;summary&gt;
+        /// Verify is called first, for all scripts in the CAKE file. You should add all checks that you want this script to perform here
+        /// take special care to catch errors and continue the checks so you return all of the errors here in verify.
+        /// Logging of any Errors, Aborts, or Exceptions will cause the script host not to call the ExecuteScript Method
+        /// This is required by the Scripting Interface ScriptMethodBase
+        /// &lt;/summary&gt;
+        /// &lt;param name="reply"&gt;ScriptHost will pass in a reply object containing information/logs about the script user,version, etc etc&lt;/param&gt;
+        /// &lt;returns&gt;Standard Cake Script Reply, containing logs and other data to the script engine. This will be returned to the CAKE Host and added to the other Script Replies&lt;/returns&gt;
+        public override ScriptReply ExecuteVerify(ScriptReply reply)
+        {
+            //The Try/Catch/Finally blocks wraps your content, while it's not required as CAKE will handle all errors, it's your opportunity 
+            //to Catch and handle errors in your script
+            try
+            {
+                if (Path.GetFileName(currentFolder).ToLower() == "usercode")
+                {
+                    currentFolder = Path.GetDirectoryName(currentFolder);
+                }
+
+                string envFile = Path.Combine(currentFolder, GlobalConfig.GetValuebyKey("ENVFILE"));
+                //envFile = Path.Combine(currentFolder, "EnvironmentFile_!ENG!.env"); // for debug
+
+                // get all patterns in the HDST_PAT_PATH variable in the ENV file for this TP
+                ENVIRONMENTFILE_ORDERED env = new ENVIRONMENTFILE_ORDERED(ref reply, envFile);
+
+                string supersedePath = @"~HDMT_TP_BASE_DIR\Shared\Common\Supersedes\patterns";
+                bool reorderEnv = true;
+                bool removeUnusedPATMODIFY = true;
+                bool pretranslatedPaths = true;
+
+                if (reorderEnv)
+                {
+                    List&lt;string&gt; patList = env.GetResolvedVariableValue("HDST_PAT_PATH", new List&lt;string&gt;());
+
+                    // string split options
+                    // used to remove the empty entries from the split for _0_, which is used to identify if there is a version
+                    // https://docs.microsoft.com/en-us/dotnet/api/system.stringsplitoptions?view=net-6.0
+                    var pinobjs = patList.FindAll(x =&gt; Path.GetFileName(x) == @"common_files") // get all paths from the HDST_PAT_PATH env var that end in the common_files directory
+                        .Where(x =&gt; Directory.Exists(x)) // filter to entries where the directory exists
+                        .SelectMany(x =&gt; Directory.GetFiles(x) // select a list of the files from each directory
+                            .Where(y =&gt; y.EndsWith(".pinObj"))) // if they end in .pinObj, meaning they have the .pinObj extension
+                                                                // since select is used the files are also grouped by directory in the list
+                        .Select(x =&gt; new PinObj { pinobj_path = x, pinobj_subroutine_name = Path.GetFileNameWithoutExtension(x), pinobj_normal_ver = 0, pinobj_internal_ver = "" }).ToList();
+                    // this creates a new tuple where the first item is the name of the subroutine and module and the second item is the subroutine version
+                    // selectmany explodes the result into a flattened list of tuples containing the name and subroutine version //.SelectMany(x =&gt; x);
+
+                    // get the version of each subroutine using bytes 40 and 41 of the internal header
+                    foreach (var pinobj in pinobjs)
+                    {
+                        string pinobj_path = pinobj.pinobj_path;
+                        byte day, month, year, hour, minute, second;
+                        byte[] goalbyte = new byte[1];
+                        using (var filehandle = File.OpenRead(pinobj_path))
+                        {
+                            filehandle.Seek(38, SeekOrigin.Begin);
+                            filehandle.Read(goalbyte, 0, 1);
+                            second = goalbyte[0];
+                            filehandle.Read(goalbyte, 0, 1);
+                            minute = goalbyte[0];
+                            filehandle.Read(goalbyte, 0, 1);
+                            hour = goalbyte[0];
+                            filehandle.Read(goalbyte, 0, 1);
+                            day = goalbyte[0];
+                            filehandle.Read(goalbyte, 0, 1);
+                            month = goalbyte[0];
+                            filehandle.Read(goalbyte, 0, 1);
+                            year = goalbyte[0];
+                        }
+
+                        pinobj.pinobj_internal_ver = (pinobj.pinobj_internal_datetime = new DateTime(year + 1900, month, day, hour, minute, second)).ToString();
+                    }
+
+                    // reorder the list of pinobjs created above and cast them as a list
+                    List&lt;string&gt; reordered = ReorderPinobjs(pinobjs.Select(x =&gt; new Tuple&lt;string, long&gt;(x.pinobj_path, ToUnixTimestamp(x.pinobj_internal_datetime))), ref reply).ToList();
+                    //List&lt;string&gt; reordered = new List&lt;string&gt;();
+
+                    // cake evalutes HDMT_TP_BASE_DIR, so it can't be written back 1:1 without manually re-writing it
+                    patList.RemoveAt(0); // remove evaluated HDMT_TP_BASE_DIR
+
+                    // add the ordered pinobjs to the patlist, putting the ordered ones first and all the rest after
+                    List&lt;string&gt; outputPats = reordered.Where(x =&gt; !string.IsNullOrWhiteSpace(x)).Concat(patList.Where(x =&gt; !reordered.Contains(x)).ToList()).ToList();
+
+                    // add the non-evaluated HDMT_TP_BASE_DIR
+                    outputPats.Insert(0, supersedePath);
+
+                    // change the HDST_PAT_PATH variable to have the new ordered one we generated
+                    env.ReplaceVariableValues("HDST_PAT_PATH", outputPats);
+
+                    reply.LogAndConsoleMessage($"Moved {moveCount} env lines", LogLevel.Pass, ConsoleColor.Gray);
+                }
+
+                if (removeUnusedPATMODIFY)
+                {
+                    //only run if this is an eng TP
+                    List&lt;string&gt; files = FileUtilities.FindFiles(ref GlobalSuite._reply, currentFolder, "^.*[.]tpproj$", SearchOption.TopDirectoryOnly);
+                    if (files.Count == 1 &amp;&amp; files[0].EndsWith("DEBUG.tpproj") &amp;&amp; env.ContainsVariable("HDMT_TPL_INPUT_FILES"))
+                    {
+                        List&lt;string&gt; patListPlb = env.GetResolvedVariableValue("HDST_PLIST_PATH", new List&lt;string&gt;());
+                        List&lt;string&gt; patList = new List&lt;string&gt;();
+                        foreach (string plb in patListPlb)
+                        {
+                            if (plb.EndsWith("plb"))
+                                patList.Add(Path.GetDirectoryName(plb));
+                        }
+
+                        List&lt;string&gt; variablesToCommentOut = new List&lt;string&gt;();
+                        List&lt;string&gt; patmodifyEnvVars = env.GetListOfVariablenames(@"_PATMODIFY_PATH");
+                        using (progressBar bar = new progressBar(patmodifyEnvVars.Count, "Checking PATMODIFY_PATH env variables"))
+                        {
+                            foreach (string envVar in patmodifyEnvVars)
+                            {
+                                bar.update(ref reply);
+                                List&lt;string&gt; envResolvedVars = env.GetResolvedVariableValue(envVar, new List&lt;string&gt;());
+                                if (envResolvedVars.Count &gt; 1)
+                                {
+                                    reply.LogMessage(envVar + " has more than 1 path - " + string.Join(" ; ", envResolvedVars), LogLevel.Caution);
+                                }
+                                foreach (string parsedEnvVar in envResolvedVars)
+                                {
+                                    if (parsedEnvVar.EndsWith("cfg"))
+                                    {
+                                        string path = Path.GetDirectoryName(parsedEnvVar);
+                                        //check if it's a loaded plist path
+                                        if (!patList.Contains(path))
+                                        {
+                                            variablesToCommentOut.Add($"{envVar} = {path}");
+                                            env.DeleteVariable(envVar);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (variablesToCommentOut.Count &gt; 0)
+                        {
+                            reply.LogAndConsoleMessage($"Commented out {variablesToCommentOut.Count} PATMODIFY paths", LogLevel.Pass, ConsoleColor.Gray);
+                            env.AddVariableComments("HDMT_TPL_INPUT_FILES", variablesToCommentOut);
+                        }
+                    }
+                }
+
+                //use pretranslated paths for certain modules
+                if (pretranslatedPaths)
+                {
+                    // !! if soc file changes (pins added/removed/swapped), new pattern revision required for hash !!
+                    // (only comments can be changed)
+                    // Also contact Shawn P. to enable for TPTorrent to copy pretranslated patterns for a product
+
+                    List&lt;string&gt; paths = env.GetResolvedVariableValue("HDST_PAT_PATH", new List&lt;string&gt;());
+                    List&lt;string&gt; foundPaths = new List&lt;string&gt;();
+                    foreach (string path in paths)
+                    {
+                        foundPaths.Add(path);
+                    }
+                    //Get the path matching my search and replace the string with new data
+                    int count = 0;
+                    if (foundPaths.Count &gt; 0)
+                    {
+                        foreach (var path in foundPaths)
+                        {
+                            //only use pretranslated patterns, remove indv_bin (so TOS does not load if the pretranslated path is missing)
+                            if (path.Contains("indv_bin"))
+                            {
+                                int location = paths.IndexOf(path);
+                                paths.Remove(path);
+                                paths.Insert(location, path.Replace(@"indv_bin", "013e5750")); //soc hash from product env in pattern path directory (after generation), ex. a1234567
+                                count++;
+                            }
+                        }
+                    }
+
+                    //Update with the new paths
+                    paths[0] = supersedePath; // fix the supersede HDMT_TP_BASE_DIR path
+                    reply.LogAndConsoleMessage($"Updated {count} pretranslated pattern paths in env", LogLevel.Pass, ConsoleColor.Gray);
+                    env.ReplaceVariableValues("HDST_PAT_PATH", paths);
+                }
+
+                if (reorderEnv || pretranslatedPaths)
+                {
+                    // "HDST_PAT_PATH" resolved removes TORCH_AUTO_PAT_PATH -&gt; remove as not needed
+                    string torchPatPath = "TORCH_AUTO_PAT_PATH";
+                    if (env.ContainsVariable(torchPatPath))
+                    {
+                        env.DeleteVariable(torchPatPath);
+                    }
+                }
+
+                // Save, making a backup (true parameter = make a backup)
+                env.Save(true);
+            }
+            catch (Exception verifyEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+
+        /// &lt;summary&gt;
+        /// Execute is called for scripts after Verify has passed, here you should do actual modifications. 
+        /// Only a log level of Abort will cause the remaining scripts not to be run.
+        /// This is required by the Scripting Interface ScriptMethodBase.
+        /// &lt;/summary&gt;
+        /// &lt;param name="reply"&gt;ScriptHost will pass in a reply object containing information/logs about the script user,version, etc etc&lt;/param&gt;
+        /// &lt;returns&gt;Standard Cake Script Reply, containing logs and other data to the script engine. This will be returned to the executing user.&lt;/returns&gt;
+        public override ScriptReply ExecuteScript(ScriptReply reply)
+        {
+            //The Try/Catch/Finally blocks wraps your content, while it's not required as CAKE will handle all errors, it's your opportunity 
+            //to Catch and handle errors in your script
+            try
+            {
+                //This can be an Info Message, it's warning by default for new scripts
+            }
+            catch (Exception verifyEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+
+        // check the ordering between subroutines, to determine if 2 modules need their positions in the ENV file swapped
+        public Tuple&lt;string, string&gt; check_ordering(List&lt;List&lt;Tuple&lt;string, string, long&gt;&gt;&gt; check_group)
+        {
+            var checkit = check_group.SelectMany(x =&gt; x).GroupBy(x =&gt; x.Item2).Select(x =&gt; x.ToList()).ToList();
+
+            foreach (var check in checkit)
+            {
+                for (int i = 0; i &lt; check.Count - 1; i++)
+                {
+                    if (check[i].Item3 &lt; check[i + 1].Item3) // if the next module in the list has a lower version than the previous, the order is wrong
+                    {
+                        return new Tuple&lt;string, string&gt;(check[i].Item1, check[i + 1].Item1); // return the module that should be lower, and the module below it for swapping
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        public List&lt;string&gt; ReorderPinobjs(IEnumerable&lt;Tuple&lt;string, long&gt;&gt; pinobjs, ref ScriptReply reply)
+        {
+            // START MAIN ALGO
+
+            // get a tri-tuple with the directory, subroutine name, and subroutine version
+            // subroutine name is used later for circular dependency checking
+            var module_sorted = pinobjs.Select(x =&gt; new Tuple&lt;string, string, long&gt;(Path.GetDirectoryName(x.Item1), Path.GetFileName(x.Item1), x.Item2));
+
+            // order the list alphabetically to make reorder reproducable
+            module_sorted = module_sorted.OrderBy(x =&gt; x.Item1);
+
+            // order the list highest to lowest based on subroutine version
+            module_sorted = module_sorted.OrderByDescending(x =&gt; x.Item3);
+
+            // empty plist catch
+            if (module_sorted.Count() == 0)
+            {
+                return new List&lt;string&gt;();
+            }
+
+            // group by modules, because modules can't have their subroutines in the common directory split out
+            var grouped_module_sorted = module_sorted.GroupBy(x =&gt; x.Item1).Select(x =&gt; x.ToList()).ToList();
+
+            int reorder_circular_catch = 0; // circular catch stops infinite swap loops, this will normally be a circular dependency cycle, but could be an algorithmic error
+            // the idea here is:
+            Tuple&lt;string, string&gt; result;
+            while ((result = check_ordering(grouped_module_sorted)) != null &amp;&amp; ++reorder_circular_catch &lt; 10000) // stop after 10000 swaps
+            { // check the subroutine ordering for correctness each loop iteration
+                // if there's an issue, check_ordering will return the modules that need to be swapped
+                var first_item_to_move = grouped_module_sorted.Where(x =&gt; x.First().Item1 == result.Item1).First();
+                var second_item_to_move = grouped_module_sorted.Where(x =&gt; x.First().Item1 == result.Item2).First();
+
+                var first_item_index = grouped_module_sorted.IndexOf(first_item_to_move);
+                var second_item_index = grouped_module_sorted.IndexOf(second_item_to_move);
+
+                // then those modules are swapped here, and the swapping continues until all of the subroutines are ordered
+                grouped_module_sorted[first_item_index] = second_item_to_move;
+                grouped_module_sorted[second_item_index] = first_item_to_move;
+            }
+
+            // compile it down into an easy to parse string list of module names
+            List&lt;string&gt; distinct = grouped_module_sorted.SelectMany(x =&gt; x).Select(x =&gt; x.Item1).Distinct().ToList();
+
+            // END MAIN ALGO
+
+            // for logging, compare the distinct to the original ordering
+            List&lt;string&gt; original_sorted = pinobjs.Select(x =&gt; Path.GetDirectoryName(x.Item1)).Distinct().ToList();
+
+            // this was an easy way I came up with to figure out exactly what was re-ordered for logging
+            // it just indicates which common subroutines were moved above whichever others, which can be useful for debug
+            for (int i = 0; i &lt; distinct.Count; i++)
+            {
+                if (distinct[i] != original_sorted[i])
+                {
+                    reply.LogMessage(string.Format("{0} was moved above {1} for ENV reordering", distinct[i], original_sorted[i]), LogLevel.Info);
+                    moveCount++; //is a global variable
+                    original_sorted.Remove(distinct[i]);
+                    original_sorted.Insert(i, distinct[i]);
+                }
+            }
+
+            // START CIRCULAR DEPENDENCY CHECK -- always keep this, it has saved multiple bad reorders from happening
+
+            // this gets the items from module_sorted in the order of distinct, and groups them by subroutine name
+            // this is used for circulary dependency checking
+            var grouped = distinct.Join(module_sorted, a =&gt; a, b =&gt; b.Item1, (a, b) =&gt; b).GroupBy(x =&gt; x.Item2);
+
+            foreach (var grp in grouped)
+            {
+                // if, when the subroutine is reordered, the modules are in a different order than from the distinct
+                var resort = grp.OrderByDescending(x =&gt; x.Item3);
+
+                bool matching = resort.SequenceEqual(grp);
+
+                if (!matching) // then there is a circular dependency since they should be in the proper order
+                {
+                    // new circular dependency logging method using the result from the actual ordering algorithm - should be more accurate
+                    reply.LogMessage($"Failed to complete ENV Reorder -- Circular Subroutine Dependency on the following modules: {result.Item1} and {result.Item2}", LogLevel.Error);
+                    throw new Exception("ENV Reorder Failed"); // bubble up exception to kill the remaining code and prevent ENV file writing
+                }
+            }
+            // END CIRCULAR DEPENDENCY CHECK
+
+            return distinct; // return a list of the sorted modules
+        }
+
+        internal class PinObj
+        {
+            public string pinobj_path { get; set; }
+            public string pinobj_subroutine_name { get; set; }
+            public int pinobj_normal_ver { get; set; }
+            public string pinobj_internal_ver { get; set; }
+            public DateTime pinobj_internal_datetime { get; set; }
+        }
+
+        //https://gist.github.com/liddellj/980566/edc7efcafcbe735838620de4418983722da32a1c
+        public static long ToUnixTimestamp(DateTime d)
+        {
+            var epoch = d - new DateTime(1970, 1, 1, 0, 0, 0);
+            return (long)epoch.TotalSeconds;
+        }
+    }
+}
+</Script>
+</ScriptObject>
+<ScriptObject>
+  <Order>4</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -874,8 +1281,9 @@ namespace Scripting
 }</Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>4</Order>
+  <Order>5</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -989,8 +1397,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>5</Order>
+  <Order>6</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -1082,8 +1491,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>6</Order>
+  <Order>7</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -1162,8 +1572,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>7</Order>
+  <Order>8</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1263,8 +1674,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>8</Order>
+  <Order>9</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1414,8 +1826,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>9</Order>
+  <Order>10</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1501,8 +1914,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>10</Order>
+  <Order>11</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
@@ -1633,8 +2047,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>11</Order>
+  <Order>12</Order>
   <ScriptDisabled>1</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -1744,8 +2159,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>12</Order>
+  <Order>13</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
@@ -1819,8 +2235,9 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>13</Order>
+  <Order>14</Order>
   <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 
