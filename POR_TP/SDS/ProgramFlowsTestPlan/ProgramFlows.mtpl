@@ -517,29 +517,6 @@ Flow BEGIN_SubFlow
 			Property PassFail = "Pass";
 			GoTo ARR_COMMON_BEGIN;
 		}
-	}
-	FlowItem CLK_ADPLL_BEGIN CLK_ADPLL::CLK_ADPLL_BEGIN
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}		
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CLK_LJPLL_BEGIN;
-		}
 	}	
 	FlowItem DRT_RESET_BEGIN DRT_RESET::DRT_RESET_BEGIN
 	{
@@ -556,39 +533,13 @@ Flow BEGIN_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			#GoTo CLK_ADPLL_BEGIN;
 			Return 0;
 		}		
 		
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CLK_ADPLL_BEGIN;
-		}		
-	}	
-	FlowItem CLK_LJPLL_BEGIN CLK_LJPLL::CLK_LJPLL_BEGIN
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}		
-		Result 1
-		{
-			Property PassFail = "Pass";
-
-			GoTo PTH_POWER_BEGIN;
-
+			GoTo CLK_ALL_BEGIN;
 		}		
 	}
 	FlowItem SCN_SOC_BEGIN SCN_SOC::SCN_SOC_BEGIN
@@ -720,6 +671,31 @@ Flow BEGIN_SubFlow
 		}
 		Result 1 { Property PassFail = "Pass";
 			GoTo ARR_SOC_BEGIN; }
+	}	
+	FlowItem CLK_ALL_BEGIN CLK_ALL::CLK_ALL_BEGIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}		
+		
+		Result 1
+		{
+			Property PassFail = "Pass";
+
+			GoTo PTH_POWER_BEGIN;
+		}		
 	}
 }  # End of Flow POSTHVQK_SubFlow
 
@@ -838,7 +814,7 @@ Flow PREHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_AGG_PREHVQK;
+			GoTo SCN_SOC_PREHVQK;
 		}
 	}
 	FlowItem SCN_SOC_PREHVQK SCN_SOC::SCN_SOC_PREHVQK
@@ -861,7 +837,7 @@ Flow PREHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ARR_GT_PREHVQK;
+			GoTo TPI_AGG_PREHVQK;
 		}
 	}
 	FlowItem TPI_AGG_PREHVQK TPI_AGG::TPI_AGG_PREHVQK
@@ -1236,7 +1212,7 @@ Flow POSTHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SCN_SOC_POSTHVQK;
+			GoTo ARR_GT_POSTHVQK;
 		}
 	}
 	FlowItem ARR_GT_POSTHVQK ARR_GT::ARR_GT_POSTHVQK
@@ -1282,7 +1258,7 @@ Flow POSTHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_AGG_POSTHVQK;
+			GoTo SCN_SOC_POSTHVQK;
 		}
 	}
 	FlowItem SCN_SOC_POSTHVQK SCN_SOC::SCN_SOC_POSTHVQK
@@ -1305,7 +1281,7 @@ Flow POSTHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ARR_GT_POSTHVQK;
+			GoTo TPI_AGG_POSTHVQK;
 		}
 	}
 	FlowItem TPI_AGG_POSTHVQK TPI_AGG::TPI_AGG_POSTHVQK
@@ -2084,7 +2060,7 @@ Flow FAILFLOW_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CLK_ADPLL_FAILFLOW;
+			GoTo TPI_VIPR_FAILFLOW;
 		}		
 	}
 	FlowItem TPI_VIPR_FAILFLOW TPI_VIPR::TPI_VIPR_FAILFLOW
@@ -2108,52 +2084,6 @@ Flow FAILFLOW_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo TPI_BIN_FAILFLOW;
-		}		
-	}
-	FlowItem CLK_ADPLL_FAILFLOW CLK_ADPLL::CLK_ADPLL_FAILFLOW
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result 0
-		{
-			Property PassFail = "Fail";
-			GoTo TPI_VIPR_FAILFLOW;
-		}		
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CLK_LJPLL_FAILFLOW;
-		}		
-	}
-	FlowItem CLK_LJPLL_FAILFLOW CLK_LJPLL::CLK_LJPLL_FAILFLOW
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result 0
-		{
-			Property PassFail = "Fail";
-			GoTo TPI_VIPR_FAILFLOW;
-		}		
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo TPI_VIPR_FAILFLOW;
 		}		
 	}
 	FlowItem TPI_BIN_FAILFLOW TPI_BIN::TPI_BIN_FAILFLOW

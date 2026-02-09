@@ -30,11 +30,7 @@ Counters
 	n17900149_fail_CTRL_X_UF_K_START_X_X_X_X_HVQKTOKENSINIT_0,
 	n43000008_fail_CTRL_X_UF_K_END_X_X_X_X_VMINSHIFT_0,
 	n49000000_fail_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_0,
-	n49000001_fail_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_5,
 	n49000003_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_0,
-	n49000008_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5,
-	n69010003_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4,
-	n69010010_fail_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_4,
 	n90170000_fail_CTRL_X_UF_K_END_X_X_X_X_VMINSHIFT_ITUFF_PRIME_0,
 	n90170004_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_0,
 	n90170005_fail_CTRL_X_SCREEN_K_STRESS_X_X_X_X_STRESSCHBD_0,
@@ -161,9 +157,10 @@ CSharpTest PrimeVadtlTestMethod CTRL_X_UF_K_START_X_X_X_X_VADTLINIT
 	BypassPort = 1;
 }
 
-CSharpTest PrimeSortCheckBinTestMethod CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS
+CSharpTest PrimeSortCheckpointTestMethod CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS
 {
-	ConfigurationFile = TPRules.SDS_SDT("../../Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json","../../Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json");
+	BypassPort = -1;
+	BinTracesToCheck = "BINTRACEBEGIN, BINTRACEPREHVQK";
 }
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_SKIPTOFINAL
@@ -269,10 +266,10 @@ CSharpTest PrimeHvqkManagerTestMethod CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX
 	LogLevel = "Enabled";
 }
 
-CSharpTest PrimeSortCheckBinTestMethod CTRL_X_UB_K_END_X_X_X_X_SKIPEND
+CSharpTest PrimeSortCheckpointTestMethod CTRL_X_UB_K_END_X_X_X_X_SKIPEND
 {
 	BypassPort = -1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json";
+	BinTracesToCheck = "BINTRACEBEGIN, BINTRACEPREHVQK, BINTRACESTRESS, BINTRACEPOSTHVQK";
 }
 
 Flow TPI_HVQK_END @END_SubFlow
@@ -444,25 +441,6 @@ Flow TPI_HVQK_END @END_SubFlow
 		Result 2
 		{
 			Property PassFail = "Pass";
-			Return 0;
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			Return 0;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_HVQK::n69010003_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4;
-			SetBin b69010003_fail_TPI_HVQK_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_4;
-			Return 0;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_HVQK::n49000008_fail_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5;
-			SetBin b49000008_fail_TPI_HVQK_CTRL_X_UB_K_END_X_X_X_X_SKIPEND_5;
 			Return 0;
 		}
 	}
@@ -1179,27 +1157,6 @@ Flow TPI_HVQK_STRESS @STRESS_SubFlow
 			Property PassFail = "Pass";
 			# IncrementCounters TPI_HVQK::p07100000_pass_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_2;
 			# SetBin b07100000_pass_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_2;
-			GoTo CTRL_X_AUX_K_STRESS_X_X_X_X_SKIPTOFINAL;
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			# IncrementCounters TPI_HVQK::p26000001_pass_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_3;
-			# SetBin b26000000_pass_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_3;
-			GoTo CTRL_X_AUX_K_STRESS_X_X_X_X_SKIPTOFINAL;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_HVQK::n69010010_fail_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_4;
-			SetBin b69010010_fail_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_4;
-			GoTo CTRL_X_AUX_K_STRESS_X_X_X_X_SKIPTOFINAL;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_HVQK::n49000001_fail_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_5;
-			SetBin b49000001_fail_TPI_HVQK_CTRL_X_UB_K_STRESS_X_X_X_X_SHOULDISTRESS_5;
 			GoTo CTRL_X_AUX_K_STRESS_X_X_X_X_SKIPTOFINAL;
 		}
 	}
