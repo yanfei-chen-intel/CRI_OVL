@@ -8449,15 +8449,13 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_MCDDRR_SPOFI_E_END_SSN_X_NOM_LFM_GRP_1
 	TotalFailCaptureCount = 5000; # USER TODO: define value
 }
 
-CSharpTest PrimeScanHRYSSNTestMethod STUCKAT_MCDDRL_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
+CSharpTest ScanHRYOCC STUCKAT_MCDDRL_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 {
 	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_DDRL.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExactSAMin"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_MCDDRL_atpg_gddr19_group_10p_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
 	TimingsTc = "SCN_SOC::sdr2_timing_tm4clk_200_unc_alt"; # USER TODO: define value
-	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNLEFT.json";
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_GDDRL_ATPG_SKU";
 }
@@ -8475,15 +8473,13 @@ CSharpTest PrimeScanHRYSSNTestMethod STUCKAT_MCDDRR_HRY_K_BEGIN_SSN_X_NOM_LFM_GR
 	SharedStorageHRYExportKey = "SOC_SCN_GDDRR_ATPG_SKU";
 }
 
-CSharpTest PrimeScanHRYSSNTestMethod CHAIN_MCDDRL_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
+CSharpTest ScanHRYOCC CHAIN_MCDDRL_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 {
 	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_DDRL.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExactSAMin"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_MCDDRL_chain_gddr19_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
 	TimingsTc = "SCN_SOC::sdr2_timing_tm4clk_200_unc_alt"; # USER TODO: define value
-	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNLEFT.json";
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_GDDRL_CHAIN_SKU";
 }
