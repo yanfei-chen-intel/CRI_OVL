@@ -10,18 +10,18 @@ TestPlan TPI_EDM;
 
 Counters
 {
-	n10900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_0,
-	n15900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_2,
-	n15990024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_3,
-	n15530024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_4,
-	n10900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_0,
-	n15900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_2,
-	n15990025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_3,
-	n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_4
+	n10900024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_0,
+	n15900024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_2,
+	n15990024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_3,
+	n15530024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_4,
+	n10900025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_0,
+	n15900025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_2,
+	n15990025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_3,
+	n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_4
 
 }
 
-CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_2UA_X_0_SPEX
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME
 {
 	LevelsTc = "BASE::edm_lvl_edm0_2uA_shops_dc"; # USER TODO: define value
 	Pins = "EDM_0"; # USER TODO: define value
@@ -35,7 +35,7 @@ CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_2UA_X_0_SPEX
 	SamplingCount = "1";
 }
 
-CSharpTest PrimeDcTestMethod EDM_X_DC_K_START_X_X_2UA_X_1_SPEX
+CSharpTest PrimeDcTestMethod EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME
 {
 	LevelsTc = "BASE::edm_lvl_edm1_2uA_shops_dc"; # USER TODO: define value
 	Pins = "EDM_1"; # USER TODO: define value
@@ -52,74 +52,74 @@ CSharpTest PrimeDcTestMethod EDM_X_DC_K_START_X_X_2UA_X_1_SPEX
 Flow TPI_EDM_START @START_SubFlow
 {
 	
-	FlowItem EDM_X_DC_K_START_X_X_2UA_X_0_SPEX EDM_X_DC_K_START_X_X_2UA_X_0_SPEX
+	FlowItem EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99150007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_n2;
+			SetBin b99150007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98150007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_n1;
+			SetBin b98150007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n10900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_0;
-			SetBin b10900024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_0;
+			IncrementCounters TPI_EDM::n10900024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_0;
+			SetBin b10900024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_0;
 			Return 0;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo EDM_X_DC_K_START_X_X_2UA_X_1_SPEX;
+			GoTo EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n15900024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_2;
-			SetBin b15900024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_2;
+			IncrementCounters TPI_EDM::n15900024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_2;
+			SetBin b15900024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_2;
 			Return 0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n15990024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_3;
-			SetBin b15990024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_3;
+			IncrementCounters TPI_EDM::n15990024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_3;
+			SetBin b15990024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_3;
 			Return 0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n15530024_fail_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_4;
-			SetBin b15530024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_0_SPEX_4;
+			IncrementCounters TPI_EDM::n15530024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_4;
+			SetBin b15530024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_4;
 			Return 0;
 		}
 	}
 	
-	FlowItem EDM_X_DC_K_START_X_X_2UA_X_1_SPEX EDM_X_DC_K_START_X_X_2UA_X_1_SPEX
+	FlowItem EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99150008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_n2;
+			SetBin b99150008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98150008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_n1;
+			SetBin b98150008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n10900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_0;
-			SetBin b10900025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_0;
+			IncrementCounters TPI_EDM::n10900025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_0;
+			SetBin b10900025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_0;
 			Return 0;
 		}
 		Result 1
@@ -130,22 +130,22 @@ Flow TPI_EDM_START @START_SubFlow
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n15900025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_2;
-			SetBin b15900025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_2;
+			IncrementCounters TPI_EDM::n15900025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_2;
+			SetBin b15900025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_2;
 			Return 0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n15990025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_3;
-			SetBin b15990025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_3;
+			IncrementCounters TPI_EDM::n15990025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_3;
+			SetBin b15990025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_3;
 			Return 0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_EDM::n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_4;
-			SetBin b15530025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_1_SPEX_4;
+			IncrementCounters TPI_EDM::n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_4;
+			SetBin b15530025_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_4;
 			Return 0;
 		}
 	}
