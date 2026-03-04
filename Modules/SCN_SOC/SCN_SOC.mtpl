@@ -276,8 +276,8 @@ Counters
 	n41000212_fail_CHAIN_AFMN00L_SPOFI_E_END_SSN_X_NOM_LFM_2,
 	n41000213_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_3,
 	n41000214_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_4,
-	n41000215_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_5,
-	n41000216_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_6,
+	n41000215_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_2,
+	n41000216_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_3,
 	n41000217_fail_CHAIN_AFMN01L_SPOFI_E_END_SSN_X_NOM_LFM_0,
 	n41000218_fail_CHAIN_AFMN01L_SPOFI_E_END_SSN_X_NOM_LFM_2,
 	n41000219_fail_CHAIN_AFMN10L_HRY_K_END_SSN_X_NOM_LFM_0,
@@ -292,7 +292,7 @@ Counters
 	n41000228_fail_CHAIN_AFMN11L_HRY_K_END_SSN_X_NOM_LFM_4,
 	n41000229_fail_CHAIN_AFMN11L_SPOFI_E_END_SSN_X_NOM_LFM_0,
 	n41000230_fail_CHAIN_AFMN11L_SPOFI_E_END_SSN_X_NOM_LFM_2,
-	n41000231_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_7,
+	n41000231_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_4,
 	n41000232_fail_CHAIN_FABLEFTV2L_HRY_K_END_SSN_X_NOM_LFM_0,
 	n41000235_fail_CHAIN_AFMN20R_SPOFI_E_END_SSN_X_NOM_LFM_0,
 	n41000236_fail_CHAIN_AFMN20R_SPOFI_E_END_SSN_X_NOM_LFM_2,
@@ -1074,6 +1074,7 @@ Counters
 	n42000538_fail_STUCKAT_MCDDRR_SPOFI_E_END_SSN_X_NOM_LFM_LPDDR4_2,
 	n42000539_fail_DPORT_MCDDRR_SPOFI_E_END_SSN_X_NOM_LFM_LPDDR4_0,
 	n42000540_fail_DPORT_MCDDRR_SPOFI_E_END_SSN_X_NOM_LFM_LPDDR4_2,
+	n42000541_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_0,
 	n42000542_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_0,
 	n42000589_fail_STUCKAT_GTFABRTR_SPOFI_E_END_SSN_X_NOM_LFM_2,
 	n42000597_fail_STUCKAT_PCIE4RPH0_HRY_K_END_SSN_X_NOM_LFM_4,
@@ -11458,21 +11459,26 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK
 	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R]== 'Z'?3:0))";
 }
 
-CSharpTest VminTC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY
+CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY
 {
 	BypassPort = -1;
-	EndVoltageLimits = "0.7315"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExactSAMin"; # USER TODO: define value
-	Patlist = "scn_unc_gpu_prepost_vccsa_atpg_80fg_list"; # USER TODO: define value
-	StartVoltages = "0.7315"; # USER TODO: define value
-	StepSize = 0.02; # USER TODO: define value
-	# StartVoltagesForRetry = "0.5";
-	TestMode = "Functional";
+	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_MCDDRL_atpg_gddr19_group_10p_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_tm4clk_200_unc_alt"; # USER TODO: define value
-	VoltageTargets = "VCCSA_HC"; # USER TODO: define value
-	# VminResult = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM";
-	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	# PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM --tname_suf _VMIN)";
+	TotalFailCaptureCount = 5000;
+	SharedStorageHRYExportKey = "SOC_SCN_GDDRL_ATPG_SKU";
+}
+
+CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY
+{
+	BypassPort = -1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
+	LevelsTc = "BASE::bf_lvl_defaultExactSAMin"; # USER TODO: define value
+	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_MCDDRL_atpg_gddr19_group_10p_list"; # USER TODO: define value
+	TimingsTc = "SCN_SOC::sdr2_timing_tm4clk_200_unc_alt"; # USER TODO: define value
+	TotalFailCaptureCount = 5000;
+	SharedStorageHRYExportKey = "SOC_SCN_GDDRL_ATPG_SKU";
 }
 
 Flow LPDDR_BEGIN_SPOFI
@@ -17330,27 +17336,6 @@ Flow SCN_SOC_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n41000214_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_4;
 			SetBin b41000214_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_4;
-			GoTo DISPPHY_BEGIN;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n41000215_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_5;
-			SetBin b41000215_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_5;
-			GoTo DISPPHY_BEGIN;
-		}
-		Result 6
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n41000216_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_6;
-			SetBin b41000216_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_6;
-			GoTo DISPPHY_BEGIN;
-		}
-		Result 7
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n41000231_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_7;
-			SetBin b41000231_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY_7;
 			GoTo DISPPHY_BEGIN;
 		}
 	}
@@ -48533,6 +48518,55 @@ Flow FAB_END
 
 Flow SCN_SOC_END @END_SubFlow @SDTEND_SubFlow
 {
+	FlowItem STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420623_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420623_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n42000541_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_0;
+			SetBin b42000541_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_0;
+			GoTo MCDDR_END;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo MCDDR_END;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n41000215_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_2;
+			SetBin b41000215_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_2;
+			GoTo MCDDR_END;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n41000216_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_3;
+			SetBin b41000216_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_3;
+			GoTo MCDDR_END;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n41000231_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_4;
+			SetBin b41000231_fail_SCN_SOC_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY_4;
+			GoTo MCDDR_END;
+		}
+	}
+	
 	FlowItem MCDDR_END MCDDR_END
 	{
 		Result -2
