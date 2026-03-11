@@ -8,13 +8,13 @@ TestPlan TPI_VIPR;
 Counters
 {
 	n10100001_fail_VIPR_X_DC_K_START_X_X_X_X_PRIME_2,
-	n10300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_2,
+	n10300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_2,
 	n15010009_fail_VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_PRIME_0,
 	n15100000_fail_VIPR_X_DC_K_START_X_X_X_X_PRIME_0,
 	n15150001_fail_VIPR_X_DC_K_START_X_X_X_X_PRIME_3,
-	n15300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_3,
-	n30010001_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_0,
-	n30300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_4,
+	n15300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_3,
+	n30010001_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_0,
+	n30300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_4,
 	n30300001_fail_VIPR_X_DC_K_START_X_X_X_X_PRIME_4,
 	n90150000_fail_CTRL_X_DC_K_START_X_X_X_X_SPEX_PWRDWN_0,
 	n90150002_fail_CTRL_X_DC_K_START_X_X_X_X_SPEX_PWRDWN_2,
@@ -25,13 +25,13 @@ Counters
 CSharpTest PrimeElectricalZAlignmentTestMethod VIPR_X_EZA_K_DUTCHANGEFLOW_X_X_X_X_PRIME
 {
 	LevelsTc = "BASE::vipr_lvl_pwrdown";
-	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/EZA_prime_G31.json";
+	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/EZA_prime_CRI.json";
 }
 
 CSharpTest PrimeContactResistanceTestMethod VIPR_X_DC_K_START_X_X_X_X_PRIME
 {
 	LevelsTc = "BASE::vipr_spex_lvl_cat0";
-	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/VIPR_G31.json";
+	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/VIPR_CRI.json";
 	LogLevel = "Disabled";
 	Mode = "TWOPOINT";
 	DatalogItems = "CresBaseLimit,TwoPointVoltage";
@@ -44,10 +44,10 @@ CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_DC_K_START_X_X_X_X_SPEX_PWRD
 	TestConditionCategory = "LEVELS_POWER_DOWN";
 }
 
-CSharpTest PrimeContactResistanceTestMethod VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX
+CSharpTest PrimeContactResistanceTestMethod VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME
 {
 	LevelsTc = "BASE::vipr_spex_lvl_cat0";
-	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/G31_CRES_kill_VIPR.json";
+	SetupFilePath = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VIPR/InputFiles/CRI_CRES_kill_VIPR.json";
 	LogLevel = "Disabled";
 	Mode = "TWOPOINT";
 }
@@ -198,41 +198,41 @@ Flow TPI_VIPR_FAILFLOW @FAILFLOW_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters TPI_VIPR::n90300000_fail_VIPR_X_PWRDWN_K_FAILFLOW_X_X_X_X_CRES_0;
 			SetBin b90300000_fail_TPI_VIPR_VIPR_X_PWRDWN_K_FAILFLOW_X_X_X_X_CRES_0;
-			GoTo VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX;
+			GoTo VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX;
+			GoTo VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_VIPR::n90300001_fail_VIPR_X_PWRDWN_K_FAILFLOW_X_X_X_X_CRES_2;
 			SetBin b90300001_fail_TPI_VIPR_VIPR_X_PWRDWN_K_FAILFLOW_X_X_X_X_CRES_2;
-			GoTo VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX;
+			GoTo VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME;
 		}
 	}
 	
-	FlowItem VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX
+	FlowItem VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99300001_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_n2;
+			SetBin b99300001_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98300001_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_n1;
+			SetBin b98300001_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_VIPR::n30010001_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_0;
-			SetBin b30010001_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_0;
+			IncrementCounters TPI_VIPR::n30010001_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_0;
+			SetBin b30010001_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_0;
 			Return 0;
 		}
 		Result 1
@@ -243,22 +243,22 @@ Flow TPI_VIPR_FAILFLOW @FAILFLOW_SubFlow
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_VIPR::n10300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_2;
-			SetBin b10300000_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_2;
+			IncrementCounters TPI_VIPR::n10300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_2;
+			SetBin b10300000_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_2;
 			Return 0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_VIPR::n15300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_3;
-			SetBin b15300000_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_3;
+			IncrementCounters TPI_VIPR::n15300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_3;
+			SetBin b15300000_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_3;
 			Return 0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_VIPR::n30300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_4;
-			SetBin b30300000_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_SPEX_4;
+			IncrementCounters TPI_VIPR::n30300000_fail_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_4;
+			SetBin b30300000_fail_TPI_VIPR_VIPR_X_CRES_K_FAILFLOW_X_X_X_X_PRIME_4;
 			Return 0;
 		}
 	}

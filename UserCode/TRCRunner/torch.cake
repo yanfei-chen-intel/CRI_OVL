@@ -1,4 +1,4 @@
-<Cake OriginalMD5="a0b41bd52897a2b9bb1d7d0ccd38ffd6" CurrentMD5="7a8d7ab09c5fefeb9cca7f6a082a2442" SaveUser="qinsilin" LastSaveTime="1/14/2026 6:03:26 AM">
+<Cake OriginalMD5="23d8d0ba6486302dae4aa0a93e2e70b5" CurrentMD5="14d096584e4eb3b5b49a69b46f76e533" SaveUser="qinsilin" LastSaveTime="3/5/2026 6:14:18 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -941,7 +941,7 @@ namespace Scripting
                 //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
                 //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
                 //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
-                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPCONFIG", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.919" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" }, { @"USRVFILE", @"default" } }
+                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.966" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
             }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
         }
 
@@ -960,7 +960,7 @@ namespace Scripting
                 TRCPortChecksConfig config = new TRCPortChecksConfig();
                 config.TRCPortChecks_SkipPorts = new List&lt;int&gt;() { -1, -2 };
                 config.TRCPortChecks_IgnoreTests = new List&lt;string&gt;() { "" };
-                config.TRCPortChecks_CheckPreheaders = false;
+                config.TRCPortChecks_CheckPreheaders = true;
 
                 //This sections allows the test instance to set a b98/99 on a non-negative port #
                 //Add cases to skip bin 98/99 checks, format of list of skip ports, Regex of test instance name, Regex of module name
