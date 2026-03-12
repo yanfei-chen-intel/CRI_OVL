@@ -2334,6 +2334,7 @@ Counters
 	n90420004_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME_0,
 	n90420005_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME_0,
 	n90420006_fail_CTRL_X_AUX_K_END_X_X_X_X_CHECK_SPOFI_DDRFORK_0,
+	n90420007_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_0,
 	n90420008_fail_CTRL_MCDDR_SCREEN_K_BEGIN_X_X_X_X_INITGDDRRGSTRING_2,
 	n90420009_fail_CTRL_MCDDR_GFXTAG_K_BEGIN_X_X_X_X_SKU_0,
 	n90420010_fail_CTRL_MCDDR_SCREEN_K_BEGIN_X_X_X_X_INITGDDRRGSTRING_RESULT_0,
@@ -2344,6 +2345,7 @@ Counters
 	n90420015_fail_CTRL_PCIE_GFXTAG_K_BEGIN_X_X_X_X_SKU_0,
 	n90420016_fail_CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_SPOFI_GSDS_DISP_2,
 	n90420017_fail_CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI_DDRFORK_0,
+	n90420018_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_2,
 	n90420021_fail_CTRL_DISP_SCREEN_K_BEGIN_X_X_X_X_DISPAGG_0,
 	n90420024_fail_CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_SPOFI_GSDS_SA_0,
 	n90420025_fail_CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_SPOFI_GSDS_SA_2,
@@ -6237,7 +6239,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_MCDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_14G
 
 CSharpTest PrimeScreenTestTestMethod CTRL_MCDDR_SCREEN_K_BEGIN_X_X_X_X_INITGDDRRGSTRING_RESULT
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/BMG_G21_GDDR_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "GSDSToken_Replace";
 }
 
@@ -7062,7 +7064,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_WESTFAB1L_SPOFI_E_END_SSN_X_NOM_LFM
 CSharpTest PrimeScreenTestTestMethod CTRL_MCDDR_SCREEN_K_END_X_X_X_X_INITGDDRRGSTRING
 {
 	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/BMG_G21_GDDR_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN_END";
 }
 
@@ -7088,7 +7090,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_MCDDR_EVAL_K_END_X_X_X_X
 
 CSharpTest PrimeScreenTestTestMethod CTRL_MCDDR_SCREEN_K_END_X_X_X_X_INITGDDRRGSTRING_RESULT
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/BMG_G21_GDDR_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "GSDSToken_Replace_END";
 }
 
@@ -8074,7 +8076,7 @@ CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB
 CSharpTest PrimeScreenTestTestMethod CTRL_MCDDR_SCREEN_K_BEGIN_X_X_X_X_INITGDDRRGSTRING
 {
 	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/BMG_G21_GDDR_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN";
 }
 
@@ -11481,8 +11483,53 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY
 	SharedStorageHRYExportKey = "SOC_SCN_GDDRL_ATPG_SKU";
 }
 
+CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_DDRSPOFI_SCREEN.json";
+	ScreenTestSet = "EnableDDRSPOFI";
+}
+
 Flow LPDDR_BEGIN_SPOFI
 {
+	FlowItem CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420624_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420624_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420007_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_0;
+			SetBin b90420007_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_0;
+			GoTo CHAIN_MCDDRR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_LPDDR0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CHAIN_MCDDRR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_LPDDR0;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420018_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_2;
+			SetBin b90420018_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_2;
+			GoTo CHAIN_MCDDRR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_LPDDR0;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
 	FlowItem CHAIN_MCDDRR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_LPDDR0 CHAIN_MCDDRR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_LPDDR0 @EDC
 	{
 		Result -2
