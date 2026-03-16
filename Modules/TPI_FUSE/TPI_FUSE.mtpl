@@ -89,7 +89,7 @@ CSharpTest PrimeFuseReadMaskUltDecodeTestMethod FUSE_X_FUSEREAD_K_START_X_X_X_X_
 	DieIdNames = "WFR";
 	PackageEfuse = "WFR";
 	PrintUltDataPerDieIdToItuff = "DISABLED";
-	FuseGroupToDatalog = "ULT,HVQK_STRESS,HVQK_BIN26,HVQK_NONSTANDARD,HVQK_VADTL,YIELDMON";
+	FuseGroupToDatalog = "ULT,td_mfg/HVQK_STRESS,td_mfg/HVQK_BIN26,td_mfg/HVQK_VCCSHIFT,td_mfg/HVQK_VADTL";
 	PostUltExecuteMaskName = "";
 	ExecutionMode = "ExecutePattern";
 }
@@ -133,7 +133,7 @@ CSharpTest PrimeFuseBurnMaskTestMethod FUSE_X_FUSEBURN_K_FINAL_X_X_X_X_ULT_WRITE
 {
 	ConfigName = "FuseBurnFlow";
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.fuseBurnMask.json";
-	MaskNames = "Clear_Burn_Data, Write_ULT, Write_Stress, Write_Nonstandard, Write_Yieldmon";
+	MaskNames = "Clear_Burn_Data, Write_ULT, Write_Stress, Write_VCCSHIFT";
 	RegisterNames = "CPU0";
 	Patlist = "cpu_fuse_write_hvm_x_unbypass";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
@@ -156,7 +156,7 @@ CSharpTest PrimeFuseReadMaskUltDecodeTestMethod FUSE_X_FUSEREAD_K_FINAL_X_X_X_X_
 	DieIdNames = "WFR";
 	PackageEfuse = "WFR";
 	PrintUltDataPerDieIdToItuff = "DISABLED";
-	FuseGroupToDatalog = "ULT,HVQK_STRESS,HVQK_BIN26,HVQK_NONSTANDARD,HVQK_VADTL,YIELDMON";
+	FuseGroupToDatalog = "ULT,td_mfg/HVQK_STRESS,td_mfg/HVQK_BIN26,td_mfg/HVQK_VCCSHIFT,td_mfg/HVQK_VADTL";
 	PostUltExecuteMaskName = "";
 	ExecutionMode = "ExecutePattern";
 }
