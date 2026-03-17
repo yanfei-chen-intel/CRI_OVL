@@ -2210,6 +2210,38 @@ CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSETPH
 	SetPoint = "PHY_ORI";
 }
 
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR4
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/BMG_RECOVER_SCREEN.json";
+	ScreenTestSet = "ARR_SOC_END_RECOVER_Combine";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR5
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/BMG_RECOVER_SCREEN.json";
+	ScreenTestSet = "ARR_SOC_END_RECOVER_Combine";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR14
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/BMG_RECOVER_SCREEN.json";
+	ScreenTestSet = "ARR_SOC_END_RECOVER_Combine";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR15
+{
+	BypassPort = -1;
+	# LogLevel = "Enabled";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/BMG_RECOVER_SCREEN.json";
+	ScreenTestSet = "ARR_SOC_END_RECOVER_Combine";
+}
+
 Flow RASTER
 {
 	FlowItem LSA_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIRBP0 LSA_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIRBP0 @EDC
@@ -6033,12 +6065,12 @@ Flow LPDDR
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210004_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR4_0;
 			SetBin b90210004_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR4_0;
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR5;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR4;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR5;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR4;
 		}
 	}
 	
@@ -6130,12 +6162,12 @@ Flow LPDDR
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210004_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR5_0;
 			SetBin b90210004_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR5_0;
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR6;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR5;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR6;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR5;
 		}
 	}
 	
@@ -6779,12 +6811,12 @@ Flow LPDDR
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210004_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR14_0;
 			SetBin b90210004_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR14_0;
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR15;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR14;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR15;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR14;
 		}
 	}
 	
@@ -6876,12 +6908,12 @@ Flow LPDDR
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210004_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR5_0;
 			SetBin b90210004_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_DDR5_0;
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR16;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR15;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR16;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR15;
 		}
 	}
 	
@@ -7164,6 +7196,146 @@ Flow LPDDR
 			IncrementCounters ARR_SOC::n21000800_fail_ALL_X_VMIN_E_END_X_X_NOM_X_DDR19_8;
 			Return 1;
 
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR4 CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR4
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210007_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			SetBin b90210007_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR5;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000062_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			SetBin b21000062_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR5 CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR5
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210007_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			SetBin b90210007_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR6;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000062_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			SetBin b21000062_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR14 CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR14
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210007_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			SetBin b90210007_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR15;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000062_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			SetBin b21000062_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR15 CTRL_X_SCREEN_K_END_X_X_NOM_X_DDR15
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210142_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210007_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			SetBin b90210007_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ALL_X_VMIN_E_END_X_X_NOM_X_DDR16;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000062_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			SetBin b21000062_fail_ARR_SOC_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE_2;
+			Return 1;
 		}
 	}
 
