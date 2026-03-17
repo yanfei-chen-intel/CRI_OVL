@@ -32,9 +32,9 @@ EXEC : Test17 : STRING : SHAREDSTORAGE : U.S.fuseread_WFR_HVQK_STRESS          :
 EXEC : Test18 : STRING : SHAREDSTORAGE : U.S.fuseread_WFR_HVQK_BIN26           : SET : LITERAL : "0"                                                                    : - : Test19 : 2
 EXEC : Test19 : STRING : SHAREDSTORAGE : U.S.fuseread_WFR_HVQK_VADTL           : SET : LITERAL : "0"                                                                    : - : Test20 : 2
 EXEC : Test20 : STRING : SHAREDSTORAGE : U.S.fuseread_WFR_HVQK_VCCSHIFT        : SET : LITERAL : "0"                                                                    : - : Test21 : 2
-EXEC : Test21 : STRING : SHAREDSTORAGE : U.S.fuseread_WFR_ULT                  : SET : LITERAL : "0000000000000000000000000000000000000000000000000000000000000000"   : - : Test22 : 2
+EXEC : Test21 : STRING : SHAREDSTORAGE : U.S.fuseread_WFR_ULT                  : SET : LITERAL : "0000000000000000000000000000000000000000000000000000000000000000"     : - : Test22 : 2
 EXEC : Test22 : STRING : GLOBAL        : SCVars.SC_INTRO_METHOD                : ==  : LITERAL : "SD"                                                                   : - : Test23 : Test24
-EXEC : Test23 : STRING : SHAREDSTORAGE : U.S.ULT_Read_mask                     : SET : LITERAL : "0000000000000000000000000000000000000000000000000000000000000000"   : - : Test25 : 2
+EXEC : Test23 : STRING : SHAREDSTORAGE : U.S.ULT_Read_mask                     : SET : LITERAL : "0000000000000000000000000000000000000000000000000000000000000000"     : - : Test25 : 2
 EXEC : Test24 : STRING : SHAREDSTORAGE : U.S.ULT_Read_mask                     : SET : LITERAL : "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"     : - : Test25 : 2
 EXEC : Test25 : STRING : SHAREDSTORAGE : U.S.ISSTRESS_MASK                     : SET : LITERAL : "0"                                                                    : - : Test26 : 2
 EXEC : Test26 : STRING : SHAREDSTORAGE : U.S.ISVCCSHIFT_MASK                   : SET : LITERAL : "0"                                                                    : - : Test27 : 2
@@ -125,14 +125,14 @@ EXEC : Check_IsVCCSHIFT      : STRING : SHAREDSTORAGE : U.S.ISVCCSHIFT          
 EXEC : Write_VCCSHIFT        : STRING : SHAREDSTORAGE : U.S.ISVCCSHIFT_MASK                  : SET : LITERAL : "1"                                                                  : - : SetIsBurn_VCCSHIFT  : 7
 EXEC : SetIsBurn_VCCSHIFT    : STRING : SHAREDSTORAGE : U.S.ISBURN                           : SET : LITERAL : "1"                                                                  : - : CheckResort         : 7
 EXEC : CheckResort           : STRING : SHAREDSTORAGE : U.S.WASULTPROG                       : ==  : LITERAL : "1"                                                                  : - : Clear_ULT           : SetIsBurn_ULT
-EXEC : Clear_ULT             : STRING : GLOBAL        : FUSEUFGL.UFGL_Fuse_ULT_Encode_String : SET : LITERAL : "0000000000000000000000000000000000000000000000000000000000000000"  : - : CheckIsBurn         : 7
+EXEC : Clear_ULT             : STRING : GLOBAL        : FUSEUFGL.UFGL_Fuse_ULT_Encode_String : SET : LITERAL : "0000000000000000000000000000000000000000000000000000000000000000"   : - : CheckIsBurn         : 7
 EXEC : CheckIsBurn           : STRING : SHAREDSTORAGE : U.S.ISBURN                           : ==  : LITERAL : "1"                                                                  : - : 2                   : 3
 EXEC : SetIsBurn_ULT         : STRING : SHAREDSTORAGE : U.S.ISBURN                           : SET : LITERAL : "1"                                                                  : - : CheckIsBurn_EncodeULT : 7
 EXEC : CheckIsBurn_EncodeULT : STRING : SHAREDSTORAGE : U.S.ISBURN                           : ==  : LITERAL : "1"                                                                  : - : 1                   : 3
 END_SCREEN
 #Port Definitions
-# 1 - Pass - Prog ULT and/or Stress/NS/Yieldmon bits
-# 2 - Pass - Prog Stress/NS/Yieldmon bits
+# 1 - Pass - Prog ULT and/or Stress/VCCSHIFT bits
+# 2 - Pass - Prog Stress/VCCSHIFT bits
 # 3 - Pass - Nothing to burn
 # 4 - Pass - Standing die mode
 # 7 - Fail - Function error (B90)
