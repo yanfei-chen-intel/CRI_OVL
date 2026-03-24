@@ -1,25 +1,9 @@
-/*=======================================================================================================================================
-Exec tags , ParamA-type , ParamA-name , Operation , ParamB-type , ParamB-name , Pass result , Fail result 
-ParamA-type, ParamB-type supports String, Integer, Double, Literal (only Param-B type)
-ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (only ParamB-name) //operation supported <,>,<=,>=,==,!=,SET
-=======================================================================================================================================*/
-
-/*############################################
-# 1. DTS Accuracy Calculation [T<DTS>TC_POST_TEMP] - [G.U.D.POSTDTS_SA_C]		
-# 2. Print to Ituff DTS Accuracy	
-# 3. DTS Accuracy kill limit (+/-10C)					
-############################################*/
-
 {
   "JsonScreenConfig": [
     {
       "TestName": "DTS_GPU_ACCURACY_KILL",
       "TestConfig": [
-		//DTS Accuracy Calculation
-		//DTS TDAU Class TrimPretemp Offline Valdiation
-		//[ "POSTTEMP0",	"Double", 	"SharedStorage", 	"DUT.POSTDTS_SA_C", 						"SET", "Literal", 				"-8", 				"POSTTEMP1", 	"2" ],
-		//[ "POSTTEMP1",	"Double", 	"SharedStorage", 	"DUT.POSTDTS_SA1_C", 						"SET", "Literal", 				"-10", 				"POSTTEMP2", 	"2" ],
-		//[ "POSTTEMP2",	"Double", 	"SharedStorage", 	"DUT.POSTDTS_SA2_C", 						"SET", "Literal", 				"-15", 				"POSTTEMP_PIPELINE", 	"2" ],
+		
 		[ "POSTTEMP0","Double","SharedStorage","DUT.POSTDTS_SA_C","SET","UserVar","PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA_C","POSTTEMP1","2"],
 		[ "POSTTEMP1","Double","SharedStorage","DUT.POSTDTS_SA1_C","SET","UserVar","PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA1_C","POSTTEMP2","2"],
 		[ "POSTTEMP2","Double","SharedStorage","DUT.POSTDTS_SA2_C","SET","UserVar","PTH_DTS_GPU::PTH_DTS_GPU.POSTDTS_SA2_C","POSTTEMP_PIPELINE","2"],		
@@ -79,7 +63,6 @@ ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (on
 		[ "Test51", "Double", "SharedStorage", "DUT.ACC_GT34",	 "SET", "EXPRESSION", "ToDouble([G.U.D.TGT34TC_POST_TEMP] - [G.U.D.POSTDTS_SA_C])", "Test52", "2" ],
 		[ "Test52", "Double", "SharedStorage", "DUT.ACC_GT35",	 "SET", "EXPRESSION", "ToDouble([G.U.D.TGT35TC_POST_TEMP] - [G.U.D.POSTDTS_SA_C])", "ACC_PIPE_WEST", "2" ],
         
-		//Print to Ituff
 		[ "ACC_PIPE_WEST", "String", "SharedStorage", "DUT.DTSGPUACCURACY_WEST", "SET", "EXPRESSION", "ToString([G.U.D.ACC_DP]) + '|' + ToString([G.U.D.ACC_DE]) + '|' + ToString([G.U.D.ACC_DD6]) + '|' + ToString([G.U.D.ACC_DD4]) + '|' + ToString([G.U.D.ACC_DD1]) + '|' + ToString([G.U.D.ACC_DD0])", "ACC_PIPE_PCIE", "2" ],
 		[ "ACC_PIPE_PCIE", "String", "SharedStorage", "DUT.DTSGPUACCURACY_PCIE", "SET", "EXPRESSION", "ToString([G.U.D.ACC_PCIE]) + '|' + ToString([G.U.D.ACC_DD7]) + '|' + ToString([G.U.D.ACC_DD5]) + '|' + ToString([G.U.D.ACC_DD3]) + '|' + ToString([G.U.D.ACC_DD2])", "ACC_PIPE_PUNIT0", "2" ],
 		[ "ACC_PIPE_PUNIT0", "String", "SharedStorage", "DUT.DTSGPUACCURACY_PUNIT0", "SET", "EXPRESSION", "ToString([G.U.D.ACC_SC00]) + '|' + ToString([G.U.D.ACC_SC01]) + '|' + ToString([G.U.D.ACC_SAG]) + '|' + ToString([G.U.D.ACC_SC10]) + '|' + ToString([G.U.D.ACC_SC11])", "ACC_PIPE_PUNIT1", "2" ],
@@ -93,7 +76,6 @@ ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (on
         [ "PRINT_ACC_PUNIT2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _GPU_READOUT_ERROR_DTSHUB4_PUNIT2 --body_type strgval --body_data G.U.S.DTSGPUACCURACY_PUNIT2')", "PRINT_ACC_PUNIT3", "2" ],
         [ "PRINT_ACC_PUNIT3", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _GPU_READOUT_ERROR_DTSHUB5_PUNIT3 --body_type strgval --body_data G.U.S.DTSGPUACCURACY_PUNIT3')", "AccKill01a", "2" ],
 
-		//Accuracy Kill
 		[ "AccKill01a", "Double", "SharedStorage", "DUT.ACC_DP",	 "<", "Literal", "15", 	"AccKill01b", 	"0" ],
 		[ "AccKill01b", "Double", "SharedStorage", "DUT.ACC_DP",	 ">", "Literal", "-15",	"AccKill02a", 	"0" ],
 		[ "AccKill02a", "Double", "SharedStorage", "DUT.ACC_DE",	 "<", "Literal", "15", 	"AccKill02b", 	"0" ],
