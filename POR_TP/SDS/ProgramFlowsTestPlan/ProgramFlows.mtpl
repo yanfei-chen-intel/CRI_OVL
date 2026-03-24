@@ -1777,6 +1777,30 @@ Flow DEDC_SubFlow
 }
 Flow FINAL_SubFlow
 {
+
+	FlowItem TPI_VCC_FINAL TPI_VCC::TPI_VCC_FINAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_FUSE_FINAL;
+		}
+	}
 	
 	#TODO:add back in later
 	#FlowItem TPI_VCC_FINAL TPI_VCC::TPI_VCC_FINAL
@@ -1824,32 +1848,8 @@ Flow FINAL_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_VCC_FINAL;
-		}		
-	}
-
-	FlowItem TPI_VCC_FINAL TPI_VCC::TPI_VCC_FINAL
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
 			GoTo TPI_FUSE_SIFP_FINAL;
-		}
+		}		
 	}
 
 	FlowItem TPI_FUSE_SIFP_FINAL TPI_FUSE_SIFP::TPI_FUSE_SIFP_FINAL
