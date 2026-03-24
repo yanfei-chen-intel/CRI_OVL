@@ -1,22 +1,10 @@
-//#############TopDie process
-//OneStepCal - Sort Only
-// Datasheet Y = 647.37 , K  = -108.43
-//Ttemp = ((((dout * 8)/4096) * Y )+ K)
-//Terr = SORT_DIETEMP - Ttemp
-
-
 {
   "JsonScreenConfig": [
 		{
 			"TestName": "DTSTRIM_1S_TEMP",
 			"TestConfig": [
 
-				//DTS TDAU Sort TrimPretemp Offline Valdiation
-			//[ "SET_PRETEMP", "Double", "UserVar", "PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C", "SET", "Literal", "-8", "SET_PRETEMP1", "2" ],
-			//[ "SET_PRETEMP1", "Double", "UserVar", "PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA1_C", "SET", "Literal", "-10", "SET_PRETEMP2", "2" ],
-			//[ "SET_PRETEMP2", "Double", "UserVar", "PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA2_C", "SET", "Literal", "-11", "1S_TEMP_DTS1", "2" ],
 
-				// 1 step temperature calculation
 				[ "1S_TEMP_DTS1", "Double", "SharedStorage", "DUT.TDPTC_1S_TEMP", "SET", "EXPRESSION", "(((([G.U.I.TDPTC]*8)/4096) *647.37 )- 108.43)", "1S_TEMP_DTS2", "2" ],
 				[ "1S_TEMP_DTS2", "Double", "SharedStorage", "DUT.TDETC_1S_TEMP", "SET", "EXPRESSION", "(((([G.U.I.TDETC]*8)/4096) *647.37 )- 108.43)", "1S_TEMP_DTS3", "2" ],
 				[ "1S_TEMP_DTS3", "Double", "SharedStorage", "DUT.TDD6TC_1S_TEMP", "SET", "EXPRESSION", "(((([G.U.I.TDD6TC]*8)/4096) *647.37 )- 108.43)", "1S_TEMP_DTS4", "2" ],
@@ -70,8 +58,6 @@
 				[ "1S_TEMP_DTS51", "Double", "SharedStorage", "DUT.TGT34TC_1S_TEMP", "SET", "EXPRESSION", "(((([G.U.I.TGT34TC]*8)/4096) *647.37 )- 108.43)", "1S_TEMP_DTS52", "2" ],
 				[ "1S_TEMP_DTS52", "Double", "SharedStorage", "DUT.TGT35TC_1S_TEMP", "SET", "EXPRESSION", "(((([G.U.I.TGT35TC]*8)/4096) *647.37 )- 108.43)", "1S_TEMP_ERR_DTS1", "2" ],
 
-				//Checks accuracy by comparing it against the diode temperature
-				//Checks accuracy by comparing it against the diode temperature
 				[ "1S_TEMP_ERR_DTS1", "Double", "SharedStorage", "DUT.TDPTC_1S_TEMP_ERR", "SET", "EXPRESSION", "([G.U.D.TDPTC_1S_TEMP] - [PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C])", "1S_TEMP_ERR_DTS2", "2" ],
 				[ "1S_TEMP_ERR_DTS2", "Double", "SharedStorage", "DUT.TDETC_1S_TEMP_ERR", "SET", "EXPRESSION", "([G.U.D.TDETC_1S_TEMP] - [PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C])", "1S_TEMP_ERR_DTS3", "2" ],
 				[ "1S_TEMP_ERR_DTS3", "Double", "SharedStorage", "DUT.TDD6TC_1S_TEMP_ERR", "SET", "EXPRESSION", "([G.U.D.TDD6TC_1S_TEMP] - [PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C])", "1S_TEMP_ERR_DTS4", "2" ],
@@ -125,7 +111,6 @@
 				[ "1S_TEMP_ERR_DTS51", "Double", "SharedStorage", "DUT.TGT34TC_1S_TEMP_ERR", "SET", "EXPRESSION", "([G.U.D.TGT34TC_1S_TEMP] - [PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C])", "1S_TEMP_ERR_DTS52", "2" ],
 				[ "1S_TEMP_ERR_DTS52", "Double", "SharedStorage", "DUT.TGT35TC_1S_TEMP_ERR", "SET", "EXPRESSION", "([G.U.D.TGT35TC_1S_TEMP] - [PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C])", "CONVERT_1S_TEMP_DTS1", "2" ],
 
-				// Convert Double to String
 				[ "CONVERT_1S_TEMP_DTS1", "String", "SharedStorage", "DUT.TDPTC_1S_TEMP", "SET", "EXPRESSION", "ToString([G.U.D.TDPTC_1S_TEMP])", "CONVERT_1S_TEMP_DTS2", "2" ],
 				[ "CONVERT_1S_TEMP_DTS2", "String", "SharedStorage", "DUT.TDETC_1S_TEMP", "SET", "EXPRESSION", "ToString([G.U.D.TDETC_1S_TEMP])", "CONVERT_1S_TEMP_DTS3", "2" ],
 				[ "CONVERT_1S_TEMP_DTS3", "String", "SharedStorage", "DUT.TDD6TC_1S_TEMP", "SET", "EXPRESSION", "ToString([G.U.D.TDD6TC_1S_TEMP])", "CONVERT_1S_TEMP_DTS4", "2" ],

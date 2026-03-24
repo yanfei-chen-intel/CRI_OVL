@@ -35,10 +35,14 @@ CSharpTest PrimeScreenTestTestMethod FUSE_X_VALIDATE_K_BIN_X_X_X_X_HVQK_BITS
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE/InputFiles/TPI_FUSE.screentest.txt";
 }
 
-CSharpTest PVApplyLevels FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP
+#CSharpTest PVApplyLevels FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP
+CSharpTest PrimeApplyTestConditionTestMethod FUSE_X_UF_K_BIN_X_X_X_X_SMART_TC_SETUP
 {
-	LevelTc = "BASE::dps_setup_basic_allps"; # USER TODO: define value
-	EnableFlushSmartTc = "POWER_ON_AND_SETUP";
+	#LevelTc = "BASE::dps_setup_basic_allps"; # USER TODO: define value
+	#EnableFlushSmartTc = "POWER_ON_AND_SETUP";
+	TestConditionName = "dps_setup_basic_allps";
+	TestConditionCategory = "LEVELS_SETUP";
+	AlarmPortRedirect = "ENABLED";
 }
 
 CSharpTest PrimeScreenTestTestMethod FUSE_BIN26_WRITE_K_BIN_X_X_X_X_MINIFLOW
@@ -71,7 +75,7 @@ CSharpTest PrimeFuseReadMaskTestMethod FUSE_BIN26_RAP_K_BIN_X_X_X_X
 	Patlist = "cpu_fuse_read_hvm_x_unbypass";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	ExecutionMode = "ExecutePattern";
-	FuseGroupToDatalog = "HVQK_BIN26,HVQK_VADTL";
+	FuseGroupToDatalog = "td_mfg/HVQK_BIN26,td_mfg/HVQK_VADTL";
 }
 
 CSharpTest PrimeScreenTestTestMethod FUSE_BIN26_RAP_K_BIN_X_X_X_X_MINIFLOW
