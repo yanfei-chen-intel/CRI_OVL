@@ -1,39 +1,13 @@
-//Exec tags , ParamA-type , ParamA-name , Operation , ParamB-type , ParamB-name , Pass result , Fail result 
-//ParamA-type, ParamB-type supports String, Integer, Double, Literal (only Param-B type)
-//ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (only ParamB-name) //operation supported <,>,<=,>=,==,!=,SET
-
-//#############TopDie process
-
-//OneStepCal - Sort Only
-// Datasheet Y = 647.37 , K  = -108.43
-//Ttemp = ((((dout * 8)/4096) * Y )+ K)
-//Terr = SORT_DIETEMP - Ttemp
-//OFFSET = K - Terr
-//SLOPE FUSE = floor(SLOPE_RAW*64)
-//OFFSET FUSE	floor(offset*64)
-
-//Exit Ports:
-//Port2 - DTS TDAU Class TrimPretemp Setup
-//Port3 - SloepFuse kill
-//Port4 - Offset kill
-//Port5 - Offset fuse kill
-
 {
 	"JsonScreenConfig": [
 		{
 			"TestName": "DTS_GPU_1S_SLOPEOFFSET_CALC",
 			"TestConfig": [
 
-				//DTS TDAU Sort TrimPretemp Setup
 				[ "PRETEMP0", "Double", "SharedStorage", "DUT.PREDTS_SA_C", "SET", "UserVar", "PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA_C", "PRETEMP1", "2" ],
 				[ "PRETEMP1", "Double", "SharedStorage", "DUT.PREDTS_SA1_C", "SET", "UserVar", "PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA1_C", "PRETEMP2", "2" ],
 				[ "PRETEMP2", "Double", "SharedStorage", "DUT.PREDTS_SA2_C", "SET", "UserVar", "PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_SA2_C", "PRETEMP_PIPELINE", "2" ],
 
-				//DTS TDAU Sort TrimPretemp Offline Valdiation
-
-			//[ "SET_PRETEMP", "Double", "SharedStorage", "DUT.PREDTS_SA_C", "SET", "Literal", "-8", "SET_PRETEMP1", "2" ],
-			//[ "SET_PRETEMP1", "Double", "SharedStorage", "DUT.PREDTS_SA1_C", "SET", "Literal", "-10", "SET_PRETEMP2", "2" ],
-			//[ "SET_PRETEMP2", "Double", "SharedStorage", "DUT.PREDTS_SA2_C", "SET", "Literal", "-11", "PRETEMP_PIPELINE", "2" ],
 			
 				[ "PRETEMP_PIPELINE", "String", "SharedStorage", "DUT.PREDTS_TDAU_PRETEMP", "SET", "EXPRESSION", "ToString([G.U.D.PREDTS_SA_C]) + '|' + ToString([G.U.D.PREDTS_SA1_C]) + '|' + ToString([G.U.D.PREDTS_SA2_C])", "PRINT_PRETEMP", "2" ],
 				[ "PRINT_PRETEMP", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _GPU_TDAU_PRETEMP --body_type strgval --body_data G.U.S.PREDTS_TDAU_PRETEMP')", "SLOPEFUSE1", "2" ],
@@ -92,8 +66,6 @@
 				[ "SLOPEFUSE52", "Double", "SharedStorage", "DUT.DTSGT35SLOPEFUSE", "SET", "EXPRESSION", "(647.37*64)", "SLOPEFUSE_PIPE_WEST", "3" ],
 
 
-				//PRINT DTS SLOPE RAW
-				//_*to_add_to_metatag*DP|DE|DD6|DD4|DD1|DD0|PCIE|DD7|DD5|DD3|DD2|SC00|SC01|SAG|SC10|SC11|GT0|GT1|GT2|GT3|GT4|GT5|GT6|GT7|GT8|GT9|GT10|GT11|GT12|GT13|GT14|GT15|GT16|GT17|GT18|GT19|GT20|GT21|GT22|GT23|GT24|GT25|GT26|GT27|GT28|GT29|GT30|GT31|GT32|GT33|GT34|GT35
 				[ "SLOPEFUSE_PIPE_WEST", "String", "SharedStorage", "DUT.DTSGPUSLOPEFUSE_WEST", "SET", "EXPRESSION", "ToString([G.U.D.DTSDPSLOPEFUSE]) + '|' + ToString([G.U.D.DTSDESLOPEFUSE]) + '|' + ToString([G.U.D.DTSDD6SLOPEFUSE]) + '|' + ToString([G.U.D.DTSDD4SLOPEFUSE])+ '|' + ToString([G.U.D.DTSDD1SLOPEFUSE]) + '|' + ToString([G.U.D.DTSDD0SLOPEFUSE])", "SLOPEFUSE_PIPE_PCIE", "3" ],
 				[ "SLOPEFUSE_PIPE_PCIE", "String", "SharedStorage", "DUT.DTSGPUSLOPEFUSE_PCIE", "SET", "EXPRESSION", "ToString([G.U.D.DTSPCIESLOPEFUSE]) + '|' + ToString([G.U.D.DTSDD7SLOPEFUSE]) + '|' + ToString([G.U.D.DTSDD5SLOPEFUSE]) + '|' + ToString([G.U.D.DTSDD3SLOPEFUSE]) + '|' + ToString([G.U.D.DTSDD2SLOPEFUSE])", "SLOPEFUSE_PIPE_PUNIT0", "3" ],
 				[ "SLOPEFUSE_PIPE_PUNIT0", "String", "SharedStorage", "DUT.DTSGPUSLOPEFUSE_PUNIT0", "SET", "EXPRESSION", "ToString([G.U.D.DTSSC00SLOPEFUSE]) + '|' + ToString([G.U.D.DTSSC01SLOPEFUSE]) + '|' + ToString([G.U.D.DTSSAGSLOPEFUSE]) + '|' + ToString([G.U.D.DTSSC10SLOPEFUSE]) + '|' + ToString([G.U.D.DTSSC11SLOPEFUSE])", "SLOPEFUSE_PIPE_PUNIT1", "3" ],
@@ -108,9 +80,6 @@
 				[ "PRINT_SLOPEFUSE_PUNIT2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _SLOPEFUSE_HIP_DTSHUB4_PUNIT2 --body_type strgval --body_data G.U.S.DTSGPUSLOPEFUSE_PUNIT2')", "PRINT_SLOPEFUSE_PUNIT3", "3" ],
 				[ "PRINT_SLOPEFUSE_PUNIT3", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _SLOPEFUSE_HIP_DTSHUB5_PUNIT3 --body_type strgval --body_data G.U.S.DTSGPUSLOPEFUSE_PUNIT3')", "CHECK_LOW_LIM_SLOPEFUSE1", "3" ],
 
-				//SLOPE Fuse Low & High Limits Check
-				//"SLOPE_MIN_LIMIT">0
-				//"SLOPE_MAX_LIMIT">131071
 
 				[ "CHECK_LOW_LIM_SLOPEFUSE1", "Double", "SharedStorage", "DUT.DTSDPSLOPEFUSE", "<", "Literal", "0", "3", "CHECK_HIGH_LIM_SLOPEFUSE1" ],
 				[ "CHECK_HIGH_LIM_SLOPEFUSE1", "Double", "SharedStorage", "DUT.DTSDPSLOPEFUSE", ">", "Literal", "131071", "3", "CHECK_LOW_LIM_SLOPEFUSE2" ],
@@ -218,9 +187,6 @@
 					[ "CHECK_HIGH_LIM_SLOPEFUSE52", "Double", "SharedStorage", "DUT.DTSGT35SLOPEFUSE", ">", "Literal", "131071", "3", "SLOPEFUSEINT1" ],
 
 
-					//DTS SLOPE FUSE
-					//SLOPE FUSE = floor(SLOPEFUSE)= ToInt32(value)
-					//GSDS_UPLOAD_SLOPE_TOKEN=	SLOPE FUSE = STORE_T[SensorList]SL
 
 					[ "SLOPEFUSEINT1", "Integer", "SharedStorage", "DUT.STORE_TDPSL", "SET", "EXPRESSION", "ToInt32([G.U.D.DTSDPSLOPEFUSE])", "SLOPEFUSEINT2", "3" ],
 					[ "SLOPEFUSEINT2", "Integer", "SharedStorage", "DUT.STORE_TDESL", "SET", "EXPRESSION", "ToInt32([G.U.D.DTSDESLOPEFUSE])", "SLOPEFUSEINT3", "3" ],
@@ -275,8 +241,6 @@
 					[ "SLOPEFUSEINT51", "Integer", "SharedStorage", "DUT.STORE_TGT34SL", "SET", "EXPRESSION", "ToInt32([G.U.D.DTSGT34SLOPEFUSE])", "SLOPEFUSEINT52", "3" ],
 					[ "SLOPEFUSEINT52", "Integer", "SharedStorage", "DUT.STORE_TGT35SL", "SET", "EXPRESSION", "ToInt32([G.U.D.DTSGT35SLOPEFUSE])", "SLOPEFUSEBIN1", "3" ],
 
-					//GSDS_UPLOAD_SLOPE_TOKEN=	SLOPE FUSE = STORE_BIN_T[SensorList]SL for preamble overwrite
-					//[ "SLOPEFUSEBIN1", 	"String", "SharedStorage", "DUT.STORE_BIN_TDPSL", 	"SET", "EXPRESSION", "01010000111100100", "SLOPEFUSEBIN2", "4" ],
 					[ "SLOPEFUSEBIN1", "String", "SharedStorage", "DUT.STORE_BIN_TDPSL", "SET", "EXPRESSION", "Dec2Bin([G.U.I.STORE_TDPSL], 17)", "SLOPEFUSEBIN2", "4" ],
 					[ "SLOPEFUSEBIN2", "String", "SharedStorage", "DUT.STORE_BIN_TDESL", "SET", "EXPRESSION", "Dec2Bin([G.U.I.STORE_TDESL], 17)", "SLOPEFUSEBIN3", "4" ],
 					[ "SLOPEFUSEBIN3", "String", "SharedStorage", "DUT.STORE_BIN_TDD6SL", "SET", "EXPRESSION", "Dec2Bin([G.U.I.STORE_TDD6SL], 17)", "SLOPEFUSEBIN4", "4" ],
@@ -332,7 +296,6 @@
 
 
 
-					//PRINT DTS SLOPE FUSE
 					[ "SLOPEFUSE_PIPE_STORE_WEST", "String", "SharedStorage", "DUT.DTSGPUSLOPEFUSE_WEST", "SET", "EXPRESSION", "ToString([G.U.I.STORE_TDPSL]) + '|' + ToString([G.U.I.STORE_TDESL]) + '|' + ToString([G.U.I.STORE_TDD6SL]) + '|' + ToString([G.U.I.STORE_TDD4SL]) + '|' + ToString([G.U.I.STORE_TDD1SL]) + '|' + ToString([G.U.I.STORE_TDD0SL])", "SLOPEFUSE_PIPE_STORE_PCIE", "3" ],
 					[ "SLOPEFUSE_PIPE_STORE_PCIE", "String", "SharedStorage", "DUT.DTSGPUSLOPEFUSE_PCIE", "SET", "EXPRESSION", "ToString([G.U.I.STORE_TPCIESL]) + '|' + ToString([G.U.I.STORE_TDD7SL]) + '|' + ToString([G.U.I.STORE_TDD5SL]) + '|' + ToString([G.U.I.STORE_TDD3SL]) + '|' + ToString([G.U.I.STORE_TDD2SL])", "SLOPEFUSE_PIPE_STORE_PUNIT0", "3" ],
 					[ "SLOPEFUSE_PIPE_STORE_PUNIT0", "String", "SharedStorage", "DUT.DTSGPUSLOPEFUSE_PUNIT0", "SET", "EXPRESSION", "ToString([G.U.I.STORE_TSC00SL]) + '|' + ToString([G.U.I.STORE_TSC01SL]) + '|' + ToString([G.U.I.STORE_TSAGSL]) + '|' + ToString([G.U.I.STORE_TSC10SL]) + '|' + ToString([G.U.I.STORE_TSC11SL])", "SLOPEFUSE_PIPE_STORE_PUNIT1", "3" ],
@@ -346,11 +309,7 @@
 			[ "PRINT_SLOPEFUSE_STORE_PUNIT1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _SLOPEFUSE_INT_DTSHUB3_PUNIT1 --body_type strgval --body_data G.U.S.DTSGPUSLOPEFUSE_PUNIT1')", "PRINT_SLOPEFUSE_STORE_PUNIT2", "3" ],
 			[ "PRINT_SLOPEFUSE_STORE_PUNIT2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _SLOPEFUSE_INT_DTSHUB4_PUNIT2 --body_type strgval --body_data G.U.S.DTSGPUSLOPEFUSE_PUNIT2')", "PRINT_SLOPEFUSE_STORE_PUNIT3", "3" ],
 			[ "PRINT_SLOPEFUSE_STORE_PUNIT3", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _SLOPEFUSE_INT_DTSHUB5_PUNIT3 --body_type strgval --body_data G.U.S.DTSGPUSLOPEFUSE_PUNIT3')", "OFFSETRAW1", "3" ],
-
-					//DTS OFFSET FUSE Calculation
-					//OFFSET RAW =	K - Terror
-					//OFFSET RAW = -108.43 - (G.U.D.T[DTS]TC_1S_TEMP_ERR)
-					//OFFSET FUSE=	floor[(OFFSET RAW*64)]		
+		
 
 					[ "OFFSETRAW1", "Double", "SharedStorage", "DUT.STORE_TDPOFRAW", "SET", "EXPRESSION", "(-108.43 - [G.U.D.TDPTC_1S_TEMP_ERR] )", "OFFSETRAW2", "4" ],
 					[ "OFFSETRAW2", "Double", "SharedStorage", "DUT.STORE_TDEOFRAW", "SET", "EXPRESSION", "(-108.43 - [G.U.D.TDETC_1S_TEMP_ERR] )", "OFFSETRAW3", "4" ],
@@ -405,7 +364,6 @@
 					[ "OFFSETRAW51", "Double", "SharedStorage", "DUT.STORE_TGT34OFRAW", "SET", "EXPRESSION", "(-108.43 - [G.U.D.TGT34TC_1S_TEMP_ERR] )", "OFFSETRAW52", "4" ],
 					[ "OFFSETRAW52", "Double", "SharedStorage", "DUT.STORE_TGT35OFRAW", "SET", "EXPRESSION", "(-108.43 - [G.U.D.TGT35TC_1S_TEMP_ERR] )", "OFFSETFUSE1", "4" ],
 
-					//After PO, can be simplified to a shorter screen test by combining calculation
 					[ "OFFSETFUSE1", "Integer", "SharedStorage", "DUT.STORE_TDPOF", "SET", "EXPRESSION", "ToInt32(-1 *[G.U.D.STORE_TDPOFRAW] * 64)", "OFFSETFUSE2", "5" ],
 					[ "OFFSETFUSE2", "Integer", "SharedStorage", "DUT.STORE_TDEOF", "SET", "EXPRESSION", "ToInt32(-1 *[G.U.D.STORE_TDEOFRAW] * 64)", "OFFSETFUSE3", "5" ],
 					[ "OFFSETFUSE3", "Integer", "SharedStorage", "DUT.STORE_TDD6OF", "SET", "EXPRESSION", "ToInt32(-1 *[G.U.D.STORE_TDD6OFRAW] * 64)", "OFFSETFUSE4", "5" ],
@@ -460,7 +418,6 @@
 					[ "OFFSETFUSE52", "Integer", "SharedStorage", "DUT.STORE_TGT35OF", "SET", "EXPRESSION", "ToInt32(-1 *[G.U.D.STORE_TGT35OFRAW] * 64)", "OFFSETFUSEBIN1", "5" ],
 
 
-					////GSDS_UPLOAD_OFFSET_TOKEN=	OFFSET FUSE = STORE_BIN_T[SensorList]OF for preamble overwrite
 
 					[ "OFFSETFUSEBIN1", "String", "SharedStorage", "DUT.STORE_BIN_TDPOF", "SET", "EXPRESSION", "Dec2Bin([G.U.I.STORE_TDPOF], 15)", "OFFSETFUSEBIN2", "5" ],
 					[ "OFFSETFUSEBIN2", "String", "SharedStorage", "DUT.STORE_BIN_TDEOF", "SET", "EXPRESSION", "Dec2Bin([G.U.I.STORE_TDEOF], 15)", "OFFSETFUSEBIN3", "5" ],
@@ -515,7 +472,6 @@
 					[ "OFFSETFUSEBIN51", "String", "SharedStorage", "DUT.STORE_BIN_TGT34OF", "SET", "EXPRESSION", "Dec2Bin([G.U.I.STORE_TGT34OF], 15)", "OFFSETFUSEBIN52", "5" ],
 					[ "OFFSETFUSEBIN52", "String", "SharedStorage", "DUT.STORE_BIN_TGT35OF", "SET", "EXPRESSION", "Dec2Bin([G.U.I.STORE_TGT35OF], 15)", "OFFSETFUSE_PIPE_WEST", "5" ],
 
-					//PRINT DTS OFFSET FUSE
 					[ "OFFSETFUSE_PIPE_WEST", "String", "SharedStorage", "DUT.DTSGPUOFFSETFUSE_WEST", "SET", "EXPRESSION", "ToString([G.U.I.STORE_TDPOF]) + '|' + ToString([G.U.I.STORE_TDEOF]) + '|' + ToString([G.U.I.STORE_TDD6OF]) + '|' + ToString([G.U.I.STORE_TDD6OF]) + '|' + ToString([G.U.I.STORE_TDD1OF]) + '|' + ToString([G.U.I.STORE_TDD0OF])", "OFFSETFUSE_PIPE_PCIE", "5" ],
 					[ "OFFSETFUSE_PIPE_PCIE", "String", "SharedStorage", "DUT.DTSGPUOFFSETFUSE_PCIE", "SET", "EXPRESSION", "ToString([G.U.I.STORE_TPCIEOF]) + '|' + ToString([G.U.I.STORE_TDD7OF]) + '|' + ToString([G.U.I.STORE_TDD5OF]) + '|' + ToString([G.U.I.STORE_TDD3OF]) + '|' + ToString([G.U.I.STORE_TDD2OF])", "OFFSETFUSE_PIPE_PUNIT0", "5" ],
 					[ "OFFSETFUSE_PIPE_PUNIT0", "String", "SharedStorage", "DUT.DTSGPUOFFSETFUSE_PUNIT0", "SET", "EXPRESSION", "ToString([G.U.I.STORE_TSC00OF]) + '|' + ToString([G.U.I.STORE_TSC01OF]) + '|' + ToString([G.U.I.STORE_TSAGOF]) + '|' + ToString([G.U.I.STORE_TSC10OF]) + '|' + ToString([G.U.I.STORE_TSC11OF])", "OFFSETFUSE_PIPE_PUNIT1", "5" ],
@@ -530,10 +486,7 @@
 			[ "PRINT_OFFSETFUSE_PUNIT2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _OFFSETFUSE_INT_DTSHUB4_PUNIT2 --body_type strgval --body_data G.U.S.DTSGPUOFFSETFUSE_PUNIT2')", "PRINT_OFFSETFUSE_PUNIT3", "5" ],
 			[ "PRINT_OFFSETFUSE_PUNIT3", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _OFFSETFUSE_INT_DTSHUB5_PUNIT3 --body_type strgval --body_data G.U.S.DTSGPUOFFSETFUSE_PUNIT3')", "CHECK_LOW_LIM_OFFSETFUSE1", "5" ],
 
-
-					//OFFSET FUSE Low & High Limits Check	
-					//"OFFSET_MIN_LIMIT">1
-					//"OFFSET_MAX_LIMIT">1023		
+	
 
 					[ "CHECK_LOW_LIM_OFFSETFUSE1", "Integer", "SharedStorage", "DUT.STORE_TDPOF", "<", "Literal", "0", "5", "CHECK_HIGH_LIM_OFFSETFUSE1" ],
 					[ "CHECK_HIGH_LIM_OFFSETFUSE1", "Integer", "SharedStorage", "DUT.STORE_TDPOF", ">", "Literal", "32767", "5", "CHECK_LOW_LIM_OFFSETFUSE2" ],
