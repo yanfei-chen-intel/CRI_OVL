@@ -9,9 +9,15 @@
   </PropertyGroup>
   <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.TestProgram.props" />
   <ItemGroup>
+    <PlistAllFile Remove="PLIST_ALLdummy.plist.xml" />
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="ProgramFlowsTestPlan\" />
   </ItemGroup>
   <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.TestProgram.targets" />
+  <ItemGroup>
+    <None Include="PLIST_ALLdummy.plist.xml" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Modules\ARR_COMMON\ARR_COMMON.mtproj" />
     <ProjectReference Include="..\..\Modules\ARR_GT\ARR_GT.mtproj" />

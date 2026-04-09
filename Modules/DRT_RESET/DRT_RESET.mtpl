@@ -6,7 +6,7 @@ ProgramStyle = Modular;
 TestPlan DRT_RESET;
 
 Import "DRT_RESET.usrv";
-Import "DRT_RESET_Timings.tcg";
+#Import "DRT_RESET_Timings.tcg";
 
 # Test Counter Definition
 
@@ -331,7 +331,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB100
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_gt_ddb100";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	SetPointsPreInstance = "Mhtd:reset_gtpll:0.3001GHz"; # Input Module:Name:Setpoint_Names
 }
 
@@ -339,7 +340,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_GT_TM0_DDB200
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_gt_ddb200";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	SetPointsPreInstance = "Mhtd:reset_gtpll:0.6001GHz"; # Input Module:Name:Setpoint_Names
 }
 
@@ -347,14 +349,16 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB100
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_de_ddb100";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_DIDO_X_NOM_X_DE_TM2_DDB200
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_de_ddb200";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest PrimeSampleRateTestMethod DFT_X_SAMPLE_E_BEGIN_X_X_X_X_X
@@ -373,7 +377,8 @@ CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB100
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_gt_ddb100";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCGT_prog";
@@ -386,7 +391,8 @@ CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_GTDDB200
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_gt_ddb200";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "3e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCGT_prog";
@@ -399,7 +405,8 @@ CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB100
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_de_ddb100";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -412,7 +419,8 @@ CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_DEDDB200
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_de_ddb200";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "3e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -425,7 +433,8 @@ CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN100
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_ssn100";
-	TimingsTc = "DRT_RESET::sdr2_shmoo_timing_tm4clk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_shmoo_timing_tm4clk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -438,7 +447,8 @@ CSharpTest PrimeShmooTestMethod DFT_X_SHMOO_E_BEGIN_GPU_X_X_X_SSN200
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_ssn200";
-	TimingsTc = "DRT_RESET::sdr2_shmoo_timing_tm4clk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_shmoo_timing_tm4clk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "3e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -644,7 +654,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH1A
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_ph1a_pll_list";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -657,7 +668,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_PH2
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_ph2_pll_list";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -670,7 +682,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_DE
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_de_pll";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -683,7 +696,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GT
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_gt_full";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCGT_prog";
@@ -696,7 +710,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCSA
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_gmd_pcodeless_check";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -709,7 +724,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_GMDVCCGT
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_gmd_pcodeless_check";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCGT_prog";
@@ -722,7 +738,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_MBIST
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_ph2mbist_phypll";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -735,7 +752,8 @@ CSharpTest PrimeShmooTestMethod RESET_X_SHMOO_E_BEGIN_GPU_X_X_X_USCAN
 {
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_reset_ph2uscan_phypll_disp";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog"; # TODO: will need to be updated
 	XAxisRange = "7e-9:0.5e-9:12"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -801,7 +819,8 @@ CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_VCCSA
 	BypassPort = 1;
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_cltap_check_list";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper";
 	XAxisRange = "6e-9:1e-9:9"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "VCCSA_prog";
@@ -815,7 +834,8 @@ CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDIDRV
 	BypassPort = 1;
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_cltap_check_list";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper";
 	XAxisRange = "6e-9:1e-9:9"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "ttap_in_drv_co";
@@ -829,7 +849,8 @@ CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_BCLK_VS_TDOSTRB
 	BypassPort = 1;
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_cltap_check_list";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper";
 	XAxisRange = "6e-9:1e-9:9"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "ttap_out_stb_co";
@@ -843,7 +864,8 @@ CSharpTest PrimeShmooTestMethod TAP_CL_SHMOO_E_BEGIN_X_X_X_X_TDIDRV_VS_TDOSTRB
 	BypassPort = 1;
 	LevelsTc = "BASE::bf_shmoo_lvl_defaultExact";
 	Patlist = "drv_cltap_check_list";
-	TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	#TimingsTc = "DRT_RESET::sdr1_shmoo_timing_bclk_100";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "ttap_in_drv_co";
 	XAxisRange = "0:0.1:20"; # Start: Resolution: NumberOfPoints
 	YAxisParam = "ttap_out_stb_co";
@@ -997,7 +1019,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB100_FF
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_gt_ddb100";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	SetPointsPreInstance = "Mhtd:reset_gtpll:0.3001GHz"; # Input Module:Name:Setpoint_Names
 }
 
@@ -1006,7 +1029,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_GT_TM0_DDB200_FF
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_gt_ddb200";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	SetPointsPreInstance = "Mhtd:reset_gtpll:0.6001GHz"; # Input Module:Name:Setpoint_Names
 }
 
@@ -1015,7 +1039,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB100_FF
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_de_ddb100";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF
@@ -1023,7 +1048,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_DIDO_X_NOM_X_DE_TM2_DDB200_FF
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_de_ddb200";
-	TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_PARAMS_tmclk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF
@@ -1031,7 +1057,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN100_FF
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_ssn100";
-	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF
@@ -1039,7 +1066,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_E_FAILFLOW_NITO_X_NOM_X_TM4_SSN200_FF
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_ssn200";
-	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest PrimePatConfigTestMethod RESET_X_FUNC_K_INIT_X_X_X_X_X_X_FUSE_PATCONFIG
@@ -1062,7 +1090,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN100
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_ssn100";
-	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_100_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_100_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200
@@ -1070,7 +1099,8 @@ CSharpTest DDGFunctionalTC DFT_X_FUNC_K_BEGIN_NITO_X_NOM_X_TM4_SSN200
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "drv_reset_ssn200";
-	TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_200_alt";
+	#TimingsTc = "DRT_RESET::sdr2_timing_tm4clk_200_alt";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 CSharpTest DDGFunctionalTC RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_USCN_AFMPLL
