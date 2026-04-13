@@ -1,0 +1,85 @@
+name: PLT Change Request
+description: Request a change to the PLT
+title: "[CRI Sort PLT Change Request] "
+labels: ["PLT change request", "Pindef", "Level", "Timing"]
+assignees: ["chenyanf","nlin1"]
+body:
+  - type: checkboxes
+    id: pindef-change-type
+    attributes:
+      label: CRI Pindef
+      description: Please select the type(s) of change you are requesting.
+      options:
+        - label: CRI_Pindef
+          required: false
+
+  - type: checkboxes
+    id: level-change-type
+    attributes:
+      label: CRI Level
+      description: Please select the type(s) of change you are requesting.
+      options:
+        - label: templates_table
+          required: false
+        - label: parameters_table
+          required: false
+        - label: calcs_table
+          required: false
+        - label: init_table
+          required: false
+        - label: seq_dpin_table
+          required: false
+        - label: seq_power_table
+          required: false
+
+  - type: checkboxes
+    id: timing-change-type
+    attributes:
+      label: CRI Timing
+      description: Please select the type(s) of change you are requesting.
+      options:
+        - label: Table_template
+          required: false
+        - label: Table_params
+          required: false
+        - label: Table_calcs
+          required: false
+        - label: Table_domains
+          required: false
+        - label: Table_seq_nonhs
+          required: false
+        - label: Table_periods
+          required: false
+
+  - type: textarea
+    id: plt-change-description
+    attributes:
+      label: Change Description
+      description: Please provide a detailed description of the change you are requesting.
+        
+        **Pindef**
+        - Is this a new pingroup or a change to an existing pingroup?
+        
+        - What change is needed? (Please be as detailed as possible.)
+        
+        - If this is a new pingroup, please detail the pins.
+
+        **Level**
+        - Is this a new level or a change to an existing level?
+        
+        - What change is needed? (Please be as detailed as possible.)
+        
+        - If this is a new level, is it based on an existing level we can start with? If so, which?
+        
+        - If this is a new level not based on an existing level, please detail the pins and sequences needed.
+
+        **Timing**
+        - Is this a new timing or a change to an existing timing?
+        
+        - What change is needed? (Please be as detailed as possible.)
+        
+        - If this is a new timing, is it based on an existing timing we can start with? If so, which?
+        
+        - If this is a new timing not based on an existing timing, please detail timing.
+        
+      placeholder: Please describe the change in detail
