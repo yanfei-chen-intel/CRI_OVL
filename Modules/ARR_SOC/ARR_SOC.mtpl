@@ -1296,7 +1296,12 @@ Counters
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
 	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
 	n90210034_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT_0,
-	n21000031_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT_2
+	n21000031_fail_CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT_2,
+	n90210039_fail_CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE_0,
+	n90210091_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE_0,
+	n90210092_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0,
+	n90210105_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE_0,
+	n90210106_fail_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_0
 	# TODO add counters here
 } # End of Test Counter Definition
 
@@ -5361,6 +5366,41 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT
 	ScreenTestSet = "ARR_SOC_AGG_INIT";
 }
 
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
+	SetPoint = "PHY_DELAY";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
+	SetPoint = "PHY_DELAY";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
+	SetPoint = "PHY_DELAY";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
+	SetPoint = "PHY_DELAY";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
+	SetPoint = "PHY_DELAY";
+}
+
 Flow RASTER
 {
 	FlowItem LSA_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIRBP0 LSA_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIRBP0 @EDC
@@ -9213,6 +9253,34 @@ Flow PCIE_PRE
 # TODO add content here
 Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 {
+	
+	FlowItem CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210227_fail_ARR_SOC_CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210226_fail_ARR_SOC_CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210039_fail_CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			SetBin b90210009_fail_ARR_SOC_CTRL_ALL_PATMOD_K_PREHVQK_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT;
+		}
+	}
 	FlowItem CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCSKUINIT
 	{
 		Result -2
@@ -9865,6 +9933,34 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 # TODO add content here
 Flow ARR_SOC_POSTHVQK @POSTHVQK_SubFlow
 {
+	
+	FlowItem CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210229_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210228_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210091_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			SetBin b90210010_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			GoTo CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK;
+		}
+	}
 	FlowItem CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 	{
 		Result -2
@@ -11291,6 +11387,34 @@ Flow VMAX_REPAIR
 
 Flow ARR_SOC_STRESS @STRESS_SubFlow
 {
+	
+	FlowItem CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210230_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210229_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210092_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0;
+			SetBin b90210012_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0;
+			GoTo SSA_LSA_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVSDDRPRIME;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_LSA_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVSDDRPRIME;
+		}
+	}
 	FlowItem SSA_LSA_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVSDDRPRIME SSA_LSA_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVSDDRPRIME @EDC
 	{
 		Result -2
@@ -19345,6 +19469,34 @@ Flow LPDDR_10GBPS
 
 Flow ARR_SOC_END @END_SubFlow
 {
+	
+	FlowItem CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210231_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210230_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210105_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			SetBin b90210013_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCINIT;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCINIT;
+		}
+	}
 	FlowItem CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCINIT CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCINIT
 	{
 		Result -2
@@ -22032,6 +22184,34 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		{
 			Property PassFail = "Fail";
 			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210235_fail_ARR_SOC_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210234_fail_ARR_SOC_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210106_fail_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			SetBin b90210014_fail_ARR_SOC_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_0;
+			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RX;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RX;
 		}
 	}
 }
