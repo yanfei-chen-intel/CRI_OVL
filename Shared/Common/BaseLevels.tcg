@@ -3365,16 +3365,18 @@ SpecificationSet edm_lvl_PARAMS (shops_dc)
 {
 }
 
-SpecificationSet edm_lvl_edmcommon_PARAMS (shops_dc)
+SpecificationSet edm_lvl_edmcommon_PARAMS (cat0)
 {
+	Current edm_iforce_spec = 0A;
 }
 
 SpecificationSet edm_lvl_edmcommon_2uA_PARAMS (shops_dc)
 {
 }
 
-SpecificationSet edm_lvl_edmsoc_PARAMS (shops_dc)
+SpecificationSet edm_lvl_edmsoc_PARAMS (cat0)
 {
+	Current edm_iforce_spec = 0A;
 }
 
 SpecificationSet edm_lvl_edmsoc_2uA_PARAMS (shops_dc)
@@ -5736,7 +5738,7 @@ SpecificationSet siup_shmoo_stress_gt1p6_PARAMS (vccgt_1p5)
 	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
 }
 
-SpecificationSet smp_lvl_PARAMS (smp_650mv,smp_750mv,smp_850mv,smp_nom)
+SpecificationSet upm_lvl_PARAMS (upm_650mv,upm_750mv,upm_850mv,upm_950mv,upm_nom)
 {
 	Voltage hcdps_hdmt = 0.00075V;
 	Voltage hvdps_hdmt = 0.0007V;
@@ -5754,11 +5756,11 @@ SpecificationSet smp_lvl_PARAMS (smp_650mv,smp_750mv,smp_850mv,smp_nom)
 	Voltage VCC1P8GPIO_spec = 1.8V;
 	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
 	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
-	Voltage VCCGT_spec = 0.65V,0.75V,0.85V,0.9V;
+	Voltage VCCGT_spec = 0.65V,0.75V,0.85V,0.95V,0.9V;
 	Voltage VCCPCIEVPH_spec = 1.2V;
 	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
-	Voltage VCCSA_spec = 0.65V,0.75V,0.85V,0.75V;
-	Voltage VCCSAPCIE_spec = 0.65V,0.75V,0.85V,0.75V;
+	Voltage VCCSA_spec = 0.65V,0.75V,0.85V,0.95V,0.75V;
+	Voltage VCCSAPCIE_spec = 0.65V,0.75V,0.85V,0.95V,0.75V;
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
@@ -9149,10 +9151,10 @@ TestConditionGroup siup_shmoo_stress_gt1p6_TCG
 	Level = __main__::siup_shmoo_stress_gt1p6;
 }
 
-TestConditionGroup smp_lvl_TCG
+TestConditionGroup upm_lvl_TCG
 {
-	SpecificationSet = smp_lvl_PARAMS;
-	Level = __main__::smp_lvl;
+	SpecificationSet = upm_lvl_PARAMS;
+	Level = __main__::upm_lvl;
 }
 
 TestConditionGroup vbump_gt_gfx_trig_lvl_TCG
@@ -9521,10 +9523,10 @@ TestCondition edm_lvl_shops_dc
 	Selector = shops_dc;
 }
 
-TestCondition edm_lvl_edmcommon_shops_dc
+TestCondition edm_lvl_edmcommon_cat0
 {
 	TestConditionGroup = edm_lvl_edmcommon_TCG;
-	Selector = shops_dc;
+	Selector = cat0;
 }
 
 TestCondition edm_lvl_edmcommon_2uA_shops_dc
@@ -9533,10 +9535,10 @@ TestCondition edm_lvl_edmcommon_2uA_shops_dc
 	Selector = shops_dc;
 }
 
-TestCondition edm_lvl_edmsoc_shops_dc
+TestCondition edm_lvl_edmsoc_cat0
 {
 	TestConditionGroup = edm_lvl_edmsoc_TCG;
-	Selector = shops_dc;
+	Selector = cat0;
 }
 
 TestCondition edm_lvl_edmsoc_2uA_shops_dc
@@ -9773,28 +9775,34 @@ TestCondition siup_shmoo_stress_gt1p6_vccgt_1p5
 	Selector = vccgt_1p5;
 }
 
-TestCondition smp_lvl_smp_650mv
+TestCondition upm_lvl_upm_650mv
 {
-	TestConditionGroup = smp_lvl_TCG;
-	Selector = smp_650mv;
+	TestConditionGroup = upm_lvl_TCG;
+	Selector = upm_650mv;
 }
 
-TestCondition smp_lvl_smp_750mv
+TestCondition upm_lvl_upm_750mv
 {
-	TestConditionGroup = smp_lvl_TCG;
-	Selector = smp_750mv;
+	TestConditionGroup = upm_lvl_TCG;
+	Selector = upm_750mv;
 }
 
-TestCondition smp_lvl_smp_850mv
+TestCondition upm_lvl_upm_850mv
 {
-	TestConditionGroup = smp_lvl_TCG;
-	Selector = smp_850mv;
+	TestConditionGroup = upm_lvl_TCG;
+	Selector = upm_850mv;
 }
 
-TestCondition smp_lvl_smp_nom
+TestCondition upm_lvl_upm_950mv
 {
-	TestConditionGroup = smp_lvl_TCG;
-	Selector = smp_nom;
+	TestConditionGroup = upm_lvl_TCG;
+	Selector = upm_950mv;
+}
+
+TestCondition upm_lvl_upm_nom
+{
+	TestConditionGroup = upm_lvl_TCG;
+	Selector = upm_nom;
 }
 
 TestCondition vbump_gt_gfx_trig_lvl_defaultExact
