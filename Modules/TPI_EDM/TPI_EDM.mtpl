@@ -5,6 +5,7 @@ ProgramStyle = Modular;
 
 TestPlan TPI_EDM;
 
+Import "TPI_EDM_Levels.tcg";
 
 # Test Counter Definition
 
@@ -17,14 +18,42 @@ Counters
 	n10900025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_0,
 	n15900025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_2,
 	n15990025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_3,
-	n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_4
+	n15530025_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME_4,
+	n10900000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_0,
+	n15900000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_2,
+	n15990000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_3,
+	n15530000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_4,
+	n10900003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_0,
+	n15900003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_2,
+	n15990003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_3,
+	n15530003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_4,
+	n10900004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_0,
+	n15900004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_2,
+	n15990004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_3,
+	n15530004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_4,
+	n10900005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_0,
+	n15900005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_2,
+	n15990005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_3,
+	n15530005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_4,
+	n10900006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_0,
+	n15900006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_2,
+	n15990006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_3,
+	n15530006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_4,
+	n10900007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_0,
+	n15900007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_2,
+	n15990007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_3,
+	n15530007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_4,
+	n10900008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_0,
+	n15900008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_2,
+	n15990008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_3,
+	n15530008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_4
 
 }
 
 CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME
 {
 	LevelsTc = "BASE::edm_lvl_edmsoc_2uA_shops_dc"; # USER TODO: define value
-	Pins = "EDM_0"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
 	AlarmPortRedirect = "ENABLED";
 	DatalogLevel = "ALL";
 	MeasurementTypes = "Voltage";
@@ -38,7 +67,7 @@ CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME
 CSharpTest PrimeDcTestMethod EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME
 {
 	LevelsTc = "BASE::edm_lvl_edmcommon_2uA_shops_dc"; # USER TODO: define value
-	Pins = "EDM_1"; # USER TODO: define value
+	Pins = "EDM_COMMON"; # USER TODO: define value
 	AlarmPortRedirect = "ENABLED";
 	DatalogLevel = "ALL";
 	MeasurementTypes = "Voltage";
@@ -49,8 +78,490 @@ CSharpTest PrimeDcTestMethod EDM_X_DC_K_START_X_X_2UA_X_EDMCOMMON_PRIME
 	SamplingCount = "1";
 }
 
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR
+{
+	LevelsTc = "TPI_EDM::edm_lvl_edmsoc_char_1uA"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.001V";
+	HighLimits = "1.4V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR
+{
+	LevelsTc = "TPI_EDM::edm_lvl_edmsoc_char_1uA"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.001V";
+	HighLimits = "1.4V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR
+{
+	LevelsTc = "TPI_EDM::edm_lvl_edmsoc_char_1uA"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.001V";
+	HighLimits = "1.4V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR
+{
+	LevelsTc = "TPI_EDM::edm_lvl_edmsoc_char_1uA"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.001V";
+	HighLimits = "1.4V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR
+{
+	LevelsTc = "TPI_EDM::edm_lvl_edmsoc_char_1uA"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.001V";
+	HighLimits = "1.4V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR
+{
+	LevelsTc = "TPI_EDM::edm_lvl_edmsoc_char_1uA"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.001V";
+	HighLimits = "1.4V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+CSharpTest PrimeDcTestMethod  EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR
+{
+	LevelsTc = "TPI_EDM::edm_lvl_edmsoc_char_1uA"; # USER TODO: define value
+	Pins = "EDM_SOC"; # USER TODO: define value
+	AlarmPortRedirect = "ENABLED";
+	DatalogLevel = "ALL";
+	MeasurementTypes = "Voltage";
+	LowLimits = "0.001V";
+	HighLimits = "1.4V";
+	EDMEnabled = "Enabled";
+	DFFEnabled = "Disabled"; # EDM0 will set DFF
+	SamplingCount = "1";
+}
+
+
+
+Flow EDM_CHARACTERIZATION   {
+	
+	FlowItem EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150002_fail_TPI_EDM_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150002_fail_TPI_EDM_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_0;
+			SetBin b10900000_fail_TPI_EDM_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_0;
+			GoTo EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_2;
+			SetBin b15900000_fail_TPI_EDM_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_2;
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_3;
+			SetBin b15990000_fail_TPI_EDM_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_3;
+			GoTo EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530000_fail_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_4;
+			SetBin b15530000_fail_TPI_EDM_EDM_X_DC_K_START_X_X_1UA_X_EDMSOC_CHAR_4;
+			GoTo EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR;
+		}
+	}
+	
+	FlowItem EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150010_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150010_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_0;
+			SetBin b10900003_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_0;
+			GoTo EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_2;
+			SetBin b15900003_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_2;
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_3;
+			SetBin b15990003_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_3;
+			GoTo EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530003_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_4;
+			SetBin b15530003_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_CHAR_4;
+			GoTo EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR;
+		}
+	}
+	
+	FlowItem EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150011_fail_TPI_EDM_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150011_fail_TPI_EDM_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_0;
+			SetBin b10900004_fail_TPI_EDM_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_0;
+			GoTo EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_2;
+			SetBin b15900004_fail_TPI_EDM_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_2;
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_3;
+			SetBin b15990004_fail_TPI_EDM_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_3;
+			GoTo EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530004_fail_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_4;
+			SetBin b15530004_fail_TPI_EDM_EDM_X_DC_K_START_X_X_3UA_X_EDMSOC_CHAR_4;
+			GoTo EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR;
+		}
+	}
+	
+	FlowItem EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150012_fail_TPI_EDM_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150012_fail_TPI_EDM_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_0;
+			SetBin b10900005_fail_TPI_EDM_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_0;
+			GoTo EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_2;
+			SetBin b15900005_fail_TPI_EDM_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_2;
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_3;
+			SetBin b15990005_fail_TPI_EDM_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_3;
+			GoTo EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530005_fail_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_4;
+			SetBin b15530005_fail_TPI_EDM_EDM_X_DC_K_START_X_X_4UA_X_EDMSOC_CHAR_4;
+			GoTo EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR;
+		}
+	}
+	
+	FlowItem EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150013_fail_TPI_EDM_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150013_fail_TPI_EDM_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_0;
+			SetBin b10900006_fail_TPI_EDM_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_0;
+			GoTo EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_2;
+			SetBin b15900006_fail_TPI_EDM_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_2;
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_3;
+			SetBin b15990006_fail_TPI_EDM_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_3;
+			GoTo EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530006_fail_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_4;
+			SetBin b15530006_fail_TPI_EDM_EDM_X_DC_K_START_X_X_5UA_X_EDMSOC_CHAR_4;
+			GoTo EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR;
+		}
+	}
+	
+	FlowItem EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150014_fail_TPI_EDM_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150014_fail_TPI_EDM_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_0;
+			SetBin b10900007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_0;
+			GoTo EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_2;
+			SetBin b15900007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_2;
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_3;
+			SetBin b15990007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_3;
+			GoTo EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530007_fail_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_4;
+			SetBin b15530007_fail_TPI_EDM_EDM_X_DC_K_START_X_X_6UA_X_EDMSOC_CHAR_4;
+			GoTo EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR;
+		}
+	}
+	
+	FlowItem EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99150015_fail_TPI_EDM_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98150015_fail_TPI_EDM_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n10900008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_0;
+			SetBin b10900008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15900008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_2;
+			SetBin b15900008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_2;
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15990008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_3;
+			SetBin b15990008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_3;
+			Return 3;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_EDM::n15530008_fail_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_4;
+			SetBin b15530008_fail_TPI_EDM_EDM_X_DC_K_START_X_X_7UA_X_EDMSOC_CHAR_4;
+			Return 4;
+		}
+	}
+
+}
+
 Flow TPI_EDM_START @START_SubFlow
 {
+
+	FlowItem EDM_CHARACTERIZATION EDM_CHARACTERIZATION 
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			#SetBin b98150009_fail_TPI_EDM_CONT_X_DC_E_START_X_X_X_X_CHAR_HC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+	}
 	
 	FlowItem EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME
 	{
@@ -150,3 +661,7 @@ Flow TPI_EDM_START @START_SubFlow
 		}
 	}
 }
+
+
+
+
