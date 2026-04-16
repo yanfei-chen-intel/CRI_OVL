@@ -860,14 +860,14 @@ Counters
 	n21000874_fail_ALL_X_VMIN_E_PREHVQK_X_X_NOM_X_DDR19_7,
 	n21000875_fail_ALL_X_VMIN_E_PREHVQK_X_X_NOM_X_DDR19_8,
 	n21000876_fail_CTRL_X_SCREEN_K_PREHVQK_X_X_NOM_X_RECOVERPCIEPHY1_2,
-	n21000880_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_0,
-	n21000881_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_2,
-	n21000882_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_3,
-	n21000883_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_4,
-	n21000884_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_5,
-	n21000885_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_6,
-	n21000886_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_7,
-	n21000887_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_8,
+	n21000880_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_0,
+	n21000881_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_2,
+	n21000882_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_3,
+	n21000883_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_4,
+	n21000884_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_5,
+	n21000885_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_6,
+	n21000886_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_7,
+	n21000887_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_8,
 	n21000898_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3,
 	n21000899_fail_ALL_X_VMIN_E_END_X_X_NOM_X_DDR1_0,
 	n21000900_fail_ALL_X_VMIN_E_END_X_X_NOM_X_DDR1_2,
@@ -1290,14 +1290,15 @@ Counters
 	n90210106_fail_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_0,
 	n90210107_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_DDR12_0,
 	n90210108_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_DDR8_0,
-	n90210109_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy_0,
+	n90210109_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_0,
 	n90210110_fail_CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET_DDR16_0,
 	n90210111_fail_CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET_DDR12_0,
 	n90210116_fail_CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET_DDR8_0,
 	n90210117_fail_PCIE_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
 	n21000050_fail_PCIE_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3,
 	n90210118_fail_DDR_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
-	n21000051_fail_DDR_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3
+	n21000051_fail_DDR_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3,
+	n90210020_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU_0
 	# TODO add counters here
 } # End of Test Counter Definition
 
@@ -4411,7 +4412,7 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_PREHVQK_X_X_NOM_X_DDR15
 	ScreenTestSet = "ARR_SOC_END_RECOVER_Combine";
 }
 
-CSharpTest VminTC DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM
+CSharpTest VminTC DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM
 {
 	# LogLevel = "Enabled";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
@@ -4421,13 +4422,13 @@ CSharpTest VminTC DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM
 	TestMode = "SingleVmin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	VminResult = "DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM";
+	VminResult = "DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM";
 	StartVoltagesForRetry = "0.5";
 	BaseNumbers = "2625";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 	EndVoltageLimits = "0.77";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM --tname_suf _vmin)";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM --tname_suf _vmin)";
 }
 
 CSharpTest VminTC ALL_X_VMIN_E_PREHVQK_X_X_NOM_X_PCIEPHY0
@@ -4613,7 +4614,7 @@ CSharpTest VminTC DDR_PCIE_VMIN_K_POSTHVQK_TAP_SA_MIN_LFM
 	# LogLevel = "Enabled";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Patlist = "arr_mbist_x_x_tap_x_prepost_all_pcie_rom_perbistportallsteps_list";
-	StartVoltages = "DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM";
+	StartVoltages = "DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM";
 	StepSize = 0.02;
 	TestMode = "SingleVmin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5337,7 +5338,7 @@ CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFY
 	SetPoint = "PHY_DELAY";
 }
 
-CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK
 {
 	BypassPort = 1;
 	Expression = "Substring([G.U.S.SOC_GDDR_BEGIN_SKU], 4, 1)"; # USER TODO: define value
@@ -5386,6 +5387,13 @@ CSharpTest PrimeHvqkTestMethod DDR_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
+	SetPoint = "PHY_DELAY";
 }
 
 Flow RASTER
@@ -9508,12 +9516,12 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000006_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_0;
 			SetBin b21000006_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_0;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9522,7 +9530,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000562_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_2;
 			SetBin b21000562_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_2;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9531,7 +9539,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000563_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_3;
 			SetBin b21000563_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_3;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9540,7 +9548,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000564_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_4;
 			SetBin b21000564_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_4;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9549,7 +9557,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000007_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_5;
 			SetBin b21000007_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_5;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9558,7 +9566,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000008_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_6;
 			SetBin b21000008_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_6;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9567,7 +9575,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000009_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_7;
 			SetBin b21000009_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_7;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9576,7 +9584,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000010_fail_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_8;
 			SetBin b21000010_fail_ARR_SOC_ROM_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_8;
-			GoTo DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM;
+			GoTo DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -9630,24 +9638,24 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		}
 	}
 	
-	FlowItem DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM @EDC
+	FlowItem DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210219_fail_ARR_SOC_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_n2;
+			SetBin b99210219_fail_ARR_SOC_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210218_fail_ARR_SOC_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_n1;
+			SetBin b98210218_fail_ARR_SOC_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000880_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_0;
+			IncrementCounters ARR_SOC::n21000880_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_0;
 			GoTo LPDDR_PRE;
 		}
 		Result 1
@@ -9660,7 +9668,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000881_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_2;
+			IncrementCounters ARR_SOC::n21000881_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_2;
 			GoTo LPDDR_PRE;
 			# SetBin
 			# IncrementCounters
@@ -9668,7 +9676,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000882_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_3;
+			IncrementCounters ARR_SOC::n21000882_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_3;
 			GoTo LPDDR_PRE;
 			# SetBin
 			# IncrementCounters
@@ -9676,7 +9684,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000883_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_4;
+			IncrementCounters ARR_SOC::n21000883_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_4;
 			GoTo LPDDR_PRE;
 			# SetBin
 			# IncrementCounters
@@ -9684,7 +9692,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 5
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000884_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_5;
+			IncrementCounters ARR_SOC::n21000884_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_5;
 			GoTo LPDDR_PRE;
 			# SetBin
 			# IncrementCounters
@@ -9692,7 +9700,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 6
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000885_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_6;
+			IncrementCounters ARR_SOC::n21000885_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_6;
 			GoTo LPDDR_PRE;
 			# SetBin
 			# IncrementCounters
@@ -9700,7 +9708,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 7
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000886_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_7;
+			IncrementCounters ARR_SOC::n21000886_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_7;
 			GoTo LPDDR_PRE;
 			# SetBin
 			# IncrementCounters
@@ -9708,7 +9716,7 @@ Flow ARR_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 8
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000887_fail_DDR_PCIE_VMIN_E_PREHVQK_TAP_SA_MIN_LFM_8;
+			IncrementCounters ARR_SOC::n21000887_fail_DDR_PCIE_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_8;
 			GoTo LPDDR_PRE;
 			# SetBin
 			# IncrementCounters
@@ -11440,12 +11448,12 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210092_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0;
 			SetBin b90210012_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0;
-			GoTo CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy;
+			GoTo CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy;
+			GoTo CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK;
 		}
 	}
 	FlowItem LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS @EDC
@@ -11585,25 +11593,25 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Return 1;
 		}
 	}
-	FlowItem CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy
+	FlowItem CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210241_fail_ARR_SOC_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy_n2;
+			SetBin b99210241_fail_ARR_SOC_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210240_fail_ARR_SOC_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy_n1;
+			SetBin b98210240_fail_ARR_SOC_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210109_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy_0;
-			SetBin b90210031_fail_ARR_SOC_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_copy_0;
+			IncrementCounters ARR_SOC::n90210109_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_0;
+			SetBin b90210031_fail_ARR_SOC_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_0;
 			Return 1;
 		}
 		Result 1
@@ -19496,12 +19504,12 @@ Flow ARR_SOC_END @END_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210105_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE_0;
 			SetBin b90210013_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_POSAFE_0;
-			GoTo LSA_ROM_VMIN_E_END_TAP_X_X_LFM_LPSS_PARALLEL;
+			GoTo CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo LSA_ROM_VMIN_E_END_TAP_X_X_LFM_LPSS_PARALLEL;
+			GoTo CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU;
 		}
 	}
 	
@@ -20032,6 +20040,34 @@ Flow ARR_SOC_END @END_SubFlow
 		{
 			Property PassFail = "Pass";
 			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210123_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210123_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210020_fail_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU_0;
+			SetBin b90210020_fail_ARR_SOC_CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU_0;
+			GoTo LSA_ROM_VMIN_E_END_TAP_X_X_LFM_LPSS_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_ROM_VMIN_E_END_TAP_X_X_LFM_LPSS_PARALLEL;
 		}
 	}
 }
