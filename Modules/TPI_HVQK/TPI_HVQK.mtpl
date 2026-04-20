@@ -62,7 +62,7 @@ CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_PWRDWN_E_BIN_X_X_X_X_ALARM_P
 
 CSharpTest PrimeHvqkManagerTestMethod CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	HvqkMode = "END";
 	LogLevel = "Enabled";
 }
@@ -259,13 +259,6 @@ CSharpTest PrimeHvqkManagerTestMethod CTRL_X_UF_K_START_X_X_X_X_HVQKTOKENSINIT_S
 	BypassPort = -1;
 }
 
-CSharpTest PrimeHvqkManagerTestMethod CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX
-{
-	BypassPort = -1;
-	HvqkMode = "END";
-	LogLevel = "Enabled";
-}
-
 CSharpTest PrimeSortCheckpointTestMethod CTRL_X_UB_K_END_X_X_X_X_SKIPEND
 {
 	BypassPort = -1;
@@ -274,33 +267,6 @@ CSharpTest PrimeSortCheckpointTestMethod CTRL_X_UB_K_END_X_X_X_X_SKIPEND
 
 Flow TPI_HVQK_END @END_SubFlow
 {
-	FlowItem CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99170001_fail_TPI_HVQK_CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98170001_fail_TPI_HVQK_CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_HVQK::n17900009_fail_CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX_0;
-			SetBin b17900009_fail_TPI_HVQK_CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG_SPEX_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_K_END_X_X_X_X_VMINSHIFT;
-		}
-	}
 	
 	FlowItem CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG CTRL_X_UF_K_END_X_X_X_X_HVQKTOKENSLOG
 	{
