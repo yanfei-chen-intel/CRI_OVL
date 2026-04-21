@@ -1,4 +1,4 @@
-<Cake OriginalMD5="ec19cf8a90e1c5fb12d95f98616293ae" CurrentMD5="46fd2eb1a379534e47011b84852890da" SaveUser="qinsilin" LastSaveTime="2/9/2026 6:24:13 AM">
+<Cake OriginalMD5="4e5fe07466ca41f01448933a0ff46dfd" CurrentMD5="0a2ca7e7b2abecb7a9607994683ee673" SaveUser="qinsilin" LastSaveTime="4/21/2026 6:18:19 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -945,9 +945,15 @@ namespace Scripting
                             {
                                 int location = paths.IndexOf(path);
                                 paths.Remove(path);
-                                paths.Insert(location, path.Replace(@"indv_bin", "013e5750")); //soc hash from product env in pattern path directory (after generation), ex. a1234567
+                                paths.Insert(location, path.Replace(@"indv_bin", "5ff535d0")); //soc hash from product env in pattern path directory (after generation), ex. a1234567
                                 count++;
                             }
+                         	if (path.Contains("common_files"))
+                           {
+                               int location = paths.IndexOf(path);
+                               paths.Remove(path);
+                               count++;
+                           }
                         }
                     }
 
