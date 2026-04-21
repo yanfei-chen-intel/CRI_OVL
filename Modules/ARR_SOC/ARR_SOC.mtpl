@@ -4927,6 +4927,13 @@ CSharpTest VminTC PCIE_X_VMAX_E_END_X_X_X_X_PARALLEL
 	VminResult = "MBIST_PCIE_PRIME_E_END_GPU_VCCSA_X_X_SORTPARALLEL";
 }
 
+CSharpTest RunCallback SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL
+{
+	BypassPort = 1;
+	Callback = "JsonRun";
+	Parameters = "./Modules/ARR_SOC/InputFiles/Raster.json";
+}
+
 # TODO add content here
 Flow ARR_SOC_INIT @INIT
 {
@@ -5035,6 +5042,86 @@ Flow ARR_SOC_INIT @INIT
 	}
 }
 
+Flow RASTER
+{
+	FlowItem SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210000_fail_ARR_SOC_SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210000_fail_ARR_SOC_SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210182_fail_ARR_SOC_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210182_fail_ARR_SOC_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000715_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000716_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000717_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000718_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000719_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_5;
+			Return 1;
+		}
+	}
+}
+
 # TODO add content here
 Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 {
@@ -5089,33 +5176,33 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210040_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_0;
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 4
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
@@ -5123,7 +5210,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000801_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_5;
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
@@ -5131,7 +5218,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000802_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_6;
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
@@ -5139,7 +5226,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000803_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_7;
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
@@ -5147,7 +5234,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000804_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_8;
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
 		}
@@ -5155,60 +5242,9 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000805_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_9;
-			GoTo SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR;
+			GoTo RASTER;
 			# SetBin
 			# IncrementCounters
-		}
-	}
-	
-	FlowItem SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210182_fail_ARR_SOC_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210182_fail_ARR_SOC_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000715_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_0;
-			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000716_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_2;
-			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000717_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_3;
-			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000718_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_4;
-			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000719_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_5;
-			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
 		}
 	}
 	
@@ -5709,6 +5745,30 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Pass";
 			Return 1;
+		}
+	}
+	
+	FlowItem RASTER RASTER
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA;
 		}
 	}
 }
@@ -10430,13 +10490,13 @@ Flow LPDDR
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210000_fail_ARR_SOC_ALL_X_VMIN_E_END_X_X_NOM_X_DDR1_n2;
+			SetBin b99210031_fail_ARR_SOC_ALL_X_VMIN_E_END_X_X_NOM_X_DDR1_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210000_fail_ARR_SOC_ALL_X_VMIN_E_END_X_X_NOM_X_DDR1_n1;
+			SetBin b98210031_fail_ARR_SOC_ALL_X_VMIN_E_END_X_X_NOM_X_DDR1_n1;
 			Return -1;
 		}
 		Result 0
