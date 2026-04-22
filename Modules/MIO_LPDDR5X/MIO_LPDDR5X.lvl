@@ -13,7 +13,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.600V;
+		VForce = 0.375V;
 		#IForce = 0.010A;
 
 	}
@@ -26,7 +26,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_rdq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -37,12 +37,36 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.600V;
+		VForce = 0.375V;
 		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_rdq
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.375V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -61,7 +85,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.600V;
+		VForce = 0.375V;
 		#IForce = 0.010A;
 
 	}
@@ -74,7 +98,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_t
+	ddr_clk
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -85,12 +109,12 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.600V;
+		VForce = 0.375V;
 		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_t
+	ddr_clk
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -98,7 +122,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_c
+	ddr_cs
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -109,36 +133,12 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 1.250V;
-		##IForce = -0.002A;
-
-	}
-	SequenceBreak 0.001S;
-	ddr_clk_c
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_rst
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 0.600V;
+		VForce = 0.7875V;
 		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_rst
+	ddr_cs
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -157,8 +157,8 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.900V;
-		#IForce = 0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
@@ -170,7 +170,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_rdq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -181,12 +181,36 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.900V;
-		#IForce = 0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_rdq
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.25V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -205,8 +229,8 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.900V;
-		#IForce = 0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
@@ -218,7 +242,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_t
+	ddr_clk
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -229,12 +253,12 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.900V;
-		#IForce = 0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_t
+	ddr_clk
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -242,7 +266,7 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_c
+	ddr_cs
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -253,36 +277,12 @@ Levels measure_txrterm_pd_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		##IForce = -0.008A;
+		VForce = 0.525V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_c
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_rst
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 0.900V;
-		#IForce = 0.008A;
-
-	}
-	SequenceBreak 0.001S;
-	ddr_rst
+	ddr_cs
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -305,155 +305,11 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
-
-	}
-	SequenceBreak 0.001S;
-	ddr_dq
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_inv
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
-
-	}
-	SequenceBreak 0.001S;
-	ddr_inv
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_ca
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
-
-	}
-	SequenceBreak 0.001S;
-	ddr_ca
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_clk_t
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
-
-	}
-	SequenceBreak 0.001S;
-	ddr_clk_t
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_clk_c
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 0.600V;
+		VForce = 0.375V;
 		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_c
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_rst
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
-
-	}
-	SequenceBreak 0.001S;
-	ddr_rst
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "Off";
-		IForce = 0A;
-	}
-	SequenceBreak 0.001S;
-	ddr_dq
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 5ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 3.3V;
-		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
-
-	}
-	SequenceBreak 0.001S;
 	ddr_dq
 	{
 		IRange = "IR40mA";
@@ -462,7 +318,7 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_rdq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -473,12 +329,36 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
+		VForce = 0.375V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_rdq
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.375V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -497,8 +377,8 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
+		VForce = 0.375V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
@@ -510,7 +390,7 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_t
+	ddr_clk
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -521,12 +401,12 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
+		VForce = 0.375V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_t
+	ddr_clk
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -534,7 +414,7 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_c
+	ddr_cs
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -545,12 +425,12 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.900V;
-		#IForce = 0.008A;
+		VForce = 0.7875V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_clk_c
+	ddr_cs
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -558,7 +438,7 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_rst
+	ddr_dq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -569,12 +449,132 @@ Levels measure_txrterm_pu_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_rst
+	ddr_dq
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_rdq
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.25V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_rdq
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.25V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_dmi
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_ca
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.25V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_ca
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_clk
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.25V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_clk
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "Off";
+		IForce = 0A;
+	}
+	SequenceBreak 0.001S;
+	ddr_cs
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 5ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 3.3V;
+		VClampLo = -0.3V;
+		VForce = 0.525V;
+		#IForce = 0.010A;
+
+	}
+	SequenceBreak 0.001S;
+	ddr_cs
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -597,8 +597,8 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
+		VForce = 0.375V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
@@ -607,10 +607,10 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IRange = "IR40mA";
 		OPMode = "VSIM";
 		PinModeSel = "Off";
-		IForce = 0A;		
+		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_edc
+	ddr_rdq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -621,20 +621,20 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
+		VForce = 0.375V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_edc
+	ddr_rdq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
 		PinModeSel = "Off";
-		IForce = 0A;		
+		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_dmi
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -645,17 +645,17 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 1.250V;
-		#IForce = -0.002A;
+		VForce = 0.375V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_dmi
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
 		PinModeSel = "Off";
-		IForce = 0A;		
+		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
 	ddr_dq
@@ -669,8 +669,8 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
@@ -679,10 +679,10 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IRange = "IR40mA";
 		OPMode = "VSIM";
 		PinModeSel = "Off";
-		IForce = 0A;		
+		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_edc
+	ddr_rdq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -693,20 +693,20 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_edc
+	ddr_rdq
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
 		PinModeSel = "Off";
-		IForce = 0A;		
+		IForce = 0A;
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_dmi
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -717,16 +717,16 @@ Levels measure_rxrterm_odt_vsim_dc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 3.3V;
 		VClampLo = -0.3V;
-		VForce = 0.950V;
-		#IForce = -0.008A;
+		VForce = 0.25V;
+		#IForce = 0.010A;
 
 	}
 	SequenceBreak 0.001S;
-	ddr_inv
+	ddr_dmi
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
 		PinModeSel = "Off";
-		IForce = 0A;		
+		IForce = 0A;
 	}
 }
