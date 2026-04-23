@@ -7,7 +7,6 @@ SpecificationSet imeasure_setdc_lvl_PARAMS (dc_curve)
 	Voltage vforce = SIO_LEAKAGE.Ovrd_Voltage;
 }
 
-
 TestConditionGroup imeasureddr_setdc_lvl_TCG
 {
 	SpecificationSet = imeasure_setdc_lvl_PARAMS;
@@ -18,20 +17,6 @@ TestConditionGroup imeasureddr_setdc_lvl_TCG
 TestCondition imeasureddr_setdc_lvl_dccurve #Add TestCondition block here 
 {
 	TestConditionGroup = imeasureddr_setdc_lvl_TCG;
-	Selector = dc_curve;
-}
-
-
-TestConditionGroup imeasureddi_setdc_lvl_TCG
-{
-	SpecificationSet = imeasure_setdc_lvl_PARAMS;
-	Level= SIO_LEAKAGE::imeasureddi_setdc_lvl;
-
-}
-
-TestCondition imeasureddi_setdc_lvl_dccurve #Add TestCondition block here 
-{
-	TestConditionGroup = imeasureddi_setdc_lvl_TCG;
 	Selector = dc_curve;
 }
 
