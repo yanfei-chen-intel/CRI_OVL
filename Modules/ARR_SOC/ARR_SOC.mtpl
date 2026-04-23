@@ -292,7 +292,6 @@ Counters
 	n90210052_fail_ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY_9,
 	n90210053_fail_CTRL_MBIST_GFXTAG_K_BEGIN_X_X_X_X_ARRLPDDRSKU_0,
 	n90210057_fail_CTRL_X_SCREEN_K_BEGIN_X_X_NOM_X_ARRSOCSKUINIT_0,
-	n90210058_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_0,
 	n90210077_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
 	n90210091_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_POSAFE_0,
 	n90210100_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0,
@@ -819,7 +818,10 @@ Counters
 	p21001168_pass_ALL_X_SHMOO_K_END_X_X_X_X_DDR19_10GBPS_3,
 	n21001109_fail_ALL_X_SHMOO_K_END_X_X_X_X_DDR0_10GBPS_0,
 	p21001129_pass_ALL_X_SHMOO_K_END_X_X_X_X_DDR0_10GBPS_2,
-	p21001149_pass_ALL_X_SHMOO_K_END_X_X_X_X_DDR0_10GBPS_3
+	p21001149_pass_ALL_X_SHMOO_K_END_X_X_X_X_DDR0_10GBPS_3,
+	n90210005_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_0,
+	n90210004_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0,
+	n90210007_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU_0
 	# TODO add counters here
 } # End of Test Counter Definition
 
@@ -3339,7 +3341,7 @@ CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_
 CSharpTest PatConfigTC CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
-	Tags = "[G.U.S.LPDDR_SKU]"; # use TOP SKU
+	Tags = "'LPDDR20'"; # use TOP SKU
 	BypassPort = 1;
 }
 
@@ -4132,15 +4134,8 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_NOM_X_ARRSOCSKUIN
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
-	Tags = "[G.U.S.LPDDR_SKU]";
+	Tags = "[G.U.S.LPDDR_FRG]";
 	BypassPort = 1;
-}
-
-CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU
-{
-	BypassPort = 1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
-	SetPoint = "PHY_DELAY";
 }
 
 CSharpTest VminTC SOC_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM
@@ -4219,21 +4214,42 @@ CSharpTest VminTC PCIE_X_VMIN_E_BEGIN_X_X_X_X_PARALLEL
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
-	Tags = "[G.U.S.LPDDR_SKU]"; # use TOP SKU
+	Tags = "'LPDDR20'"; # use TOP SKU
 	BypassPort = 1;
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
-	Tags = "[G.U.S.LPDDR_SKU]";
+	Tags = "[G.U.S.LPDDR_FRG]";
 	BypassPort = 1;
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
-	Tags = "[G.U.S.LPDDR_SKU]"; # use TOP SKU
+	Tags = "'LPDDR20'"; # use TOP SKU
+	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
+	Tags = "'LPDDR20'"; # use TOP SKU
+	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
+	Tags = "[G.U.S.LPDDR_FRG]";
+	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
+	Tags = "'LPDDR20'"; # use TOP SKU
 	BypassPort = 1;
 }
 
@@ -5919,25 +5935,26 @@ Flow PCIE_BEGIN
 # TODO add content here
 Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 {
+	
 	FlowItem CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210308_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_n2;
+			SetBin b99210106_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210307_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_n1;
+			SetBin b98210106_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210058_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_0;
-			SetBin b90210058_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_0;
+			IncrementCounters ARR_SOC::n90210005_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_0;
+			SetBin b90210019_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFYSET_RESETSKU_0;
 			GoTo CTRL_X_SCREEN_K_BEGIN_X_X_NOM_X_ARRSOCSKUINIT;
 		}
 		Result 1
@@ -8319,6 +8336,33 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210100_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0;
 			SetBin b90210100_fail_ARR_SOC_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN;
+		}
+	}
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650399_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650399_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210004_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
+			SetBin b90210024_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
 			GoTo SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
 		}
 		Result 1
@@ -8422,23 +8466,23 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210611_fail_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0;
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000612_fail_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3;
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU;
 		}
 	}
 	
@@ -8514,6 +8558,33 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000069_fail_SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_5;
 			GoTo LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+		}
+	}
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650400_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650400_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210007_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU_0;
+			SetBin b90210030_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
 		}
 	}
 }
