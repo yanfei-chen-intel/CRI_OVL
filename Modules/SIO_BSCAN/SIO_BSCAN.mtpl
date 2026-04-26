@@ -539,24 +539,6 @@ CSharpTest PrimeFunctionalTestMethod BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN
 	MaxFailuresToItuff = 1;
 }
 
-CSharpTest PrimeFunctionalTestMethod BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX
-{
-	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "bscan_pulsetx_list"; # USER TODO: define value
-	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
-	FailuresToCaptureTotal = 5;
-	MaxFailuresToItuff = 1;
-}
-
-CSharpTest PrimeFunctionalTestMethod BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX
-{
-	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "bscan_traintx_s_list"; # USER TODO: define value
-	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
-	FailuresToCaptureTotal = 5;
-	MaxFailuresToItuff = 1;
-}
-
 CSharpTest PrimeVixVoxTestMethod BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB
 {
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -1310,14 +1292,14 @@ Flow MIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25001000_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_CHAIN_0;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
 			# SetBin
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_BSCAN::p25001100_pass_BSCAN_X_FUNC_E_END_X_X_MIN_X_CHAIN_1;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1325,7 +1307,7 @@ Flow MIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25001200_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_CHAIN_2;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1333,7 +1315,7 @@ Flow MIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25001300_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_CHAIN_3;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1341,7 +1323,7 @@ Flow MIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25001400_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_CHAIN_4;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1349,134 +1331,6 @@ Flow MIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25001500_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_CHAIN_5;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99250021_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98250021_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25001600_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_0;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_BSCAN::p25001700_pass_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_1;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25001800_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_2;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25001900_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_3;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25002000_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_4;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25002100_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_PULSETX_5;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99250022_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98250022_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25002200_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_0;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_BSCAN::p25002300_pass_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_1;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25002400_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_2;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25002500_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_3;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25002600_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_4;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25002700_fail_BSCAN_X_FUNC_E_END_X_X_MIN_X_TRAINTX_5;
 			GoTo BSCAN_X_VIXVOX_E_END_X_X_MIN_X_PULSELB;
 			# SetBin
 			# IncrementCounters
@@ -1600,14 +1454,14 @@ Flow MAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25004400_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_CHAIN_0;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
 			# SetBin
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_BSCAN::p25004500_pass_BSCAN_X_FUNC_E_END_X_X_MAX_X_CHAIN_1;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1615,7 +1469,7 @@ Flow MAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25004600_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_CHAIN_2;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1623,7 +1477,7 @@ Flow MAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25007700_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_CHAIN_3;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1631,7 +1485,7 @@ Flow MAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25004700_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_CHAIN_4;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1639,132 +1493,6 @@ Flow MAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25004800_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_CHAIN_5;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99250026_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98250026_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25004900_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_0;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX;
-			# SetBin
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_BSCAN::p25005000_pass_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_1;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005100_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_2;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005200_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_3;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005300_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_4;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005400_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_PULSETX_5;
-			GoTo BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99250027_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98250027_fail_SIO_BSCAN_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005500_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_0;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
-			# SetBin
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_BSCAN::p25005600_pass_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_1;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005700_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_2;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005800_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_3;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25005900_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_4;
-			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25006000_fail_BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINTX_5;
 			GoTo BSCAN_X_VIXVOX_E_END_X_X_MAX_X_PULSELB;
 			# SetBin
 			# IncrementCounters
@@ -1889,14 +1617,14 @@ Flow NOM
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25000027_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_0;
 			SetBin b25000027_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_0;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
 			# SetBin
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_BSCAN::p25000002_pass_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_1;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1905,7 +1633,7 @@ Flow NOM
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25000028_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_2;
 			SetBin b25000028_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_2;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1914,7 +1642,7 @@ Flow NOM
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25000029_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_3;
 			SetBin b25000029_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_3;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1923,7 +1651,7 @@ Flow NOM
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25000030_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_4;
 			SetBin b25000030_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_4;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX;
+			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1932,143 +1660,6 @@ Flow NOM
 			Property PassFail = "Fail";
 			IncrementCounters SIO_BSCAN::n25000031_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_5;
 			SetBin b25000031_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_CHAIN_5;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99250031_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98250031_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000032_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_0;
-			SetBin b25000032_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_0;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX;
-			# SetBin
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_BSCAN::p25000008_pass_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_1;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000033_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_2;
-			SetBin b25000033_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_2;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000034_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_3;
-			SetBin b25000034_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_3;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000035_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_4;
-			SetBin b25000035_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_4;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000036_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_5;
-			SetBin b25000036_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_PULSETX_5;
-			GoTo BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99250032_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98250032_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000037_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_0;
-			SetBin b25000037_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_0;
-			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_BSCAN::p25000014_pass_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_1;
-			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000038_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_2;
-			SetBin b25000038_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_2;
-			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000039_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_3;
-			SetBin b25000039_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_3;
-			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000040_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_4;
-			SetBin b25000040_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_4;
-			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_BSCAN::n25000041_fail_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_5;
-			SetBin b25000041_fail_SIO_BSCAN_BSCAN_X_FUNC_K_END_X_X_NOM_X_TRAINTX_5;
 			GoTo BSCAN_X_VIXVOX_K_END_X_X_NOM_X_PULSELB;
 			# SetBin
 			# IncrementCounters
