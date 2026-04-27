@@ -200,6 +200,23 @@ CSharpTest PrimeScreenTestTestMethod BSCAN_X_SCREEN_K_END_X_X_X_X_BSCAN
 	ScreenTestSet = "MV_OR_HVM"; # USER TODO: define value
 }
 
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_X_X_SHMOO
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_BSCAN/InputFiles/DEDC_BSCAN.json";
+}
+
+CSharpTest PrimeShmooTestMethod BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO
+{
+	LevelsTc = "BASE::bscan_lvl_defaultExact ";
+	Patlist = "bscan_chain_soc_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	LogLevel = "Disabled";
+	BypassPort = 1;
+	XAxisParam = "psbper_prog";
+	XAxisParamType = "TimingTestCondition";
+}
+
 CSharpTest PrimeShmooTestMethod BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN
 {
 	LevelsTc = "BASE::bscan_lvl_defaultMin"; # USER TODO: define value
@@ -591,8 +608,32 @@ CSharpTest PrimeFunctionalTestMethod BSCAN_X_FUNC_E_END_X_X_MAX_X_TRAINRX
 	MaxFailuresToItuff = 1;
 }
 
-Flow SHMOO_VMIN
+Flow SHMOO
 {
+   FlowItem BSCAN_X_RUNCB_E_END_X_X_X_X_SHMOO BSCAN_X_RUNCB_E_END_X_X_X_X_SHMOO @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; Return -2; }
+		Result -1 { Property PassFail = "Fail"; Return -1; }
+		Result 0 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO; }
+		Result 1 { Property PassFail = "Pass"; GoTo BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO; }
+		Result 2 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO; }
+		Result 3 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO; }
+		Result 4 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO; }
+		Result 5 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO; }
+	}
+
+	FlowItem BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO BSCAN_X_SHMOO_E_END_X_X_X_X_SHMOO @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; Return -2; }
+		Result -1 { Property PassFail = "Fail"; Return -1; }
+		Result 0 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
+		Result 1 { Property PassFail = "Pass"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
+		Result 2 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
+		Result 3 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
+		Result 4 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
+		Result 5 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
+	}
+
 	FlowItem BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN @EDC
 	{
 		Result -2
@@ -930,7 +971,7 @@ Flow SHMOO_VMIN
 	}
 }
 
-Flow IP_CHAIN
+Flow DEBUG
 {
 	FlowItem BSCAN_X_FUNC_E_END_X_X_NOM_X_IP_CHAINTSMC BSCAN_X_FUNC_E_END_X_X_NOM_X_IP_CHAINTSMC @EDC
 	{
@@ -1223,7 +1264,7 @@ Flow IP_CHAIN
 
 Flow MV
 {
-	FlowItem DEBUG IP_CHAIN
+	FlowItem DEBUG DEBUG
 	{
 		Result -2
 		{
@@ -1247,7 +1288,7 @@ Flow MV
 		}
 	}
 	
-	FlowItem SHMOO SHMOO_VMIN
+	FlowItem SHMOO SHMOO
 	{
 		Result -2
 		{
