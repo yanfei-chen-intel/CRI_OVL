@@ -626,12 +626,18 @@ Flow SHMOO
 	{
 		Result -2 { Property PassFail = "Fail"; Return -2; }
 		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 0 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
-		Result 1 { Property PassFail = "Pass"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
-		Result 2 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
-		Result 3 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
-		Result 4 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
-		Result 5 { Property PassFail = "Fail"; GoTo BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN; }
+		Result 0 { Property PassFail = "Fail";
+			Return 1; }
+		Result 1 { Property PassFail = "Pass";
+			Return 1; }
+		Result 2 { Property PassFail = "Fail";
+			Return 1; }
+		Result 3 { Property PassFail = "Fail";
+			Return 1; }
+		Result 4 { Property PassFail = "Fail";
+			Return 1; }
+		Result 5 { Property PassFail = "Fail";
+			Return 1; }
 	}
 
 	FlowItem BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN BSCAN_X_SHMOO_E_END_X_X_MIN_X_CHAIN @EDC
