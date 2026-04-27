@@ -1,6 +1,32 @@
 {
   "JsonScreenConfig": [
+	{
+      "TestName": "ARR_SOC_BEGIN_PCIE_PHY0",
+      "TestConfig": [
+        [ "Set_ARR_SOC_PCIE_PHY0", "String", "SharedStorage", "DUT.ARR_SOC_PCIE_PHY0", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
 
+    {
+      "TestName": "ARR_SOC_BEGIN_PCIE_PHY1",
+      "TestConfig": [
+        [ "Set_ARR_SOC_PCIE_PHY1", "String", "SharedStorage", "DUT.ARR_SOC_PCIE_PHY1", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+
+    {
+      "TestName": "ARR_SOC_BEGIN_PCIE_PHY2",
+      "TestConfig": [
+        [ "Set_ARR_SOC_PCIE_PHY2", "String", "SharedStorage", "DUT.ARR_SOC_PCIE_PHY2", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
+
+    {
+      "TestName": "ARR_SOC_BEGIN_PCIE_PHY3",
+      "TestConfig": [
+        [ "Set_ARR_SOC_PCIE_PHY3", "String", "SharedStorage", "DUT.ARR_SOC_PCIE_PHY3", "SET", "Literal", "1", "1", "2" ]
+      ]
+    },
     {
       "TestName": "ARR_SOC_END_PCIE_PHY0",
       "TestConfig": [
@@ -36,6 +62,13 @@
       ]
     },
 
+	{
+      "TestName": "ARR_SOC_BEGIN_RECOVER_Combine",
+      "TestConfig": [
+        [ "Combine_ARR_SOC_PHY", "String", "SharedStorage", "DUT.ARR_SOC_PHY", "SET", "EXPRESSION", "[G.U.S.ARR_SOC_PCIE_PHY0] + [G.U.S.ARR_SOC_PCIE_PHY1] + [G.U.S.ARR_SOC_PCIE_PHY2] + [G.U.S.ARR_SOC_PCIE_PHY3]", "Print_ARR_SOC_PHY", "2" ],
+        [ "Print_ARR_SOC_PHY", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _ARR_SOC_PHY --body_type strgval --body_data G.DUT.ARR_SOC_PHY')", "1", "2" ]
+      ]
+    },
 
     {
       "TestName": "ARR_SOC_END_RECOVER_Combine",
