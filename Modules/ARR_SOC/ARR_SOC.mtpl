@@ -607,7 +607,6 @@ Counters
 	n90210077_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
 	n90210100_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0,
 	n90210102_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R3_0,
-	n90210108_fail_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_0,
 	n90210110_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_6,
 	n90210111_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_7,
 	n90210112_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_8,
@@ -3270,13 +3269,6 @@ CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFY
 	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
 	SetPoint = "SOC_STRESS_DEFAULT";
-}
-
-CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE
-{
-	BypassPort = 1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/arr_soc_PatConfigSetpoints.json";
-	SetPoint = "SADUL_DEFAULT";
 }
 
 CSharpTest PatConfigTC CTRL_ALL_PATMOD_K_END_X_X_X_X_PATMODIFYSET_RESETSKU
@@ -15682,34 +15674,6 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210713_fail_PCIE_PHY3_VMIN_E_DEDC_TAP_SA_MIN_LFM_5;
 			Return 1;
-		}
-	}
-	
-	FlowItem CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210235_fail_ARR_SOC_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210234_fail_ARR_SOC_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210108_fail_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_0;
-			SetBin b90210108_fail_ARR_SOC_CTRL_ALL_PATMOD_K_DEDC_X_X_X_X_PATMODIFYSET_POSAFE_0;
-			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RX;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RX;
 		}
 	}
 }
