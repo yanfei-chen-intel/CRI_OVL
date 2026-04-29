@@ -332,13 +332,11 @@ Counters
 	n21000593_fail_DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL_5,
 	n21000597_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0,
 	n21000598_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2,
-	n21000602_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R0_0,
-	n21000603_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R1_0,
-	n21000604_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R2_0,
+	n21000602_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA_0,
+	n21000603_fail_CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA_0,
+	n21000604_fail_CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA_0,
 	n21000605_fail_CTRL_MBIST_GFXAGG_K_END_X_X_X_X_X_ARRLPDDRSKU_4,
 	n21000606_fail_ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET_0,
-	n21000607_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R5_0,
-	n21000608_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R4_0,
 	n21000610_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3,
 	n21000612_fail_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3,
 	n21000614_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR8_3,
@@ -606,7 +604,7 @@ Counters
 	n90210057_fail_CTRL_X_SCREEN_K_BEGIN_X_X_NOM_X_ARRSOCSKUINIT_0,
 	n90210077_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
 	n90210100_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0,
-	n90210102_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R3_0,
+	n90210102_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_0,
 	n90210110_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_6,
 	n90210111_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_7,
 	n90210112_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_8,
@@ -745,7 +743,17 @@ Counters
 	n21019914_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR18_2,
 	n90219915_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR19_0,
 	n21019915_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR19_2,
-	n90210002_fail_CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET_POSAFE_0
+	n90210002_fail_CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET_POSAFE_0,
+	n90210013_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_0,
+	n21000021_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_2,
+	n90210037_fail_LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_4,
+	n90210038_fail_LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_5,
+	n90210039_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY_0,
+	n21000022_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_0,
+	n21000023_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_2,
+	n21000024_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_3,
+	n21000025_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_4,
+	n21000031_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_5
 	# TODO add counters here
 }
 
@@ -943,25 +951,25 @@ CSharpTest PrimeSampleRateTestMethod CTRL_X_SAMPLE_E_DEDC_X_X_X_X
 	SamplingRateValue = "1";
 }
 
-CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_R0
+CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA
 {
 	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_RM0.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_RWA_LSA.json";
 }
 
-CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_R1
+CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA
 {
 	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_RM1.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_RWA_SSA.json";
 }
 
-CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_R2
+CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA
 {
 	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_RM2.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_RWA_ROM.json";
 }
 
-CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_R3
+CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA
 {
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_RM3.json";
@@ -969,8 +977,8 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_R3
 
 CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET
 {
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/RM_PatConfigSetpoints.json";
-	SetPoint = "RM4";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
+	SetPoint = "SADUL_DEFAULT";
 	BypassPort = -1;
 }
 
@@ -979,7 +987,7 @@ CSharpTest VminTC LSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_x_x_tap_x_ks_all_lsa_perbistportallsteps_list";
+	Patlist = "arr_mbist_x_x_tap_x_ks_all_lsa_perbistportallsteps_list"; # this plist contain LPDDR LSA.
 	StartVoltages = "0.5";
 	StepSize = 0.02;
 	TestMode = "SingleVmin";
@@ -995,7 +1003,7 @@ CSharpTest VminTC SSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_x_x_tap_x_ks_all_ssa_perbistportallsteps_list";
+	Patlist = "arr_mbist_x_x_tap_x_ks_all_ssa_perbistportallsteps_list"; # this plist contain LPDDR SSA.
 	StartVoltages = "0.5";
 	StepSize = 0.02;
 	TestMode = "SingleVmin";
@@ -1344,28 +1352,9 @@ CSharpTest VminTC DDR_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_DDR19
 
 CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RX
 {
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/RM_PatConfigSetpoints.json";
-	SetPoint = "RM0";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
+	SetPoint = "SADUL_DEFAULT";
 	BypassPort = -1;
-}
-
-CSharpTest PrimePatConfigTestMethod ALL_PCIE_PATMOD_E_DEDC_X_X_X_X_RX
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/RM_PatConfigSetpoints.json";
-	SetPoint = "PCIE_RM0";
-	BypassPort = -1;
-}
-
-CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_R4
-{
-	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_RM4.json";
-}
-
-CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_R5
-{
-	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_RM5.json";
 }
 
 CSharpTest PrimeGetDffTestMethod ALL_X_REPAIR_K_BEGIN_X_X_X_X_GETDFF
@@ -4136,6 +4125,54 @@ CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSE
 	SetPoint = "SADUL_DEFAULT";
 }
 
+CSharpTest AuxiliaryTC DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3
+{
+	BypassPort = -1;
+	DataType = "String";
+	Expression = "1";
+	ResultPort = "1";
+	ResultToken = "G.U.S.ARR_SOC_LPDDR3";
+	Storage = "SharedStorage";
+}
+
+CSharpTest VminTC LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_x_x_tap_x_ks_all_ssa_perbistportallsteps_list"; # lpss contain both SSA and LSA
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2101";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_LPDDR_PERPHY.json";
+}
+
+CSharpTest VminTC ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_x_x_tap_x_ks_all_vccsa_perbistportallsteps_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2501";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
 # TODO add content here
 Flow ARR_SOC_INIT @INIT
 {
@@ -4326,7 +4363,7 @@ Flow RASTER
 
 Flow LPDDR_BEGIN
 {
-	FlowItem ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3 ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3
+	FlowItem ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3 ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3 @EDC
 	{
 		Result -2
 		{
@@ -4344,8 +4381,8 @@ Flow LPDDR_BEGIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000008_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_0;
-			SetBin b21000008_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_0;
-			GoTo ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0;
+			##EDC## SetBin b21000008_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_0;
+			GoTo DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3;
 		}
 		Result 1
 		{
@@ -4356,29 +4393,29 @@ Flow LPDDR_BEGIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000009_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_2;
-			SetBin b21000009_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_2;
-			GoTo ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0;
+			##EDC## SetBin b21000009_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_2;
+			GoTo DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000010_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_3;
-			SetBin b21000010_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_3;
-			GoTo ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0;
+			##EDC## SetBin b21000010_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_3;
+			GoTo DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210028_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_4;
-			SetBin b90210028_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_4;
-			GoTo ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0;
+			##EDC## SetBin b90210028_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_4;
+			GoTo DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210034_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_5;
-			SetBin b90210034_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_5;
-			GoTo ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0;
+			##EDC## SetBin b90210034_fail_ARR_SOC_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_5;
+			GoTo DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3;
 		}
 	}
 	
@@ -6012,6 +6049,41 @@ Flow LPDDR_BEGIN
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000020_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR0_2;
 			SetBin b21000005_fail_ARR_SOC_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR0_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3 DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210024_fail_ARR_SOC_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210024_fail_ARR_SOC_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210013_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_0;
+			SetBin b90210014_fail_ARR_SOC_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000021_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_2;
+			SetBin b21000013_fail_ARR_SOC_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_2;
 			Return 1;
 		}
 	}
@@ -13483,7 +13555,7 @@ Flow ARR_SOC_END @END_SubFlow
 		}
 	}
 	
-	FlowItem SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL
+	FlowItem SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL @EDC
 	{
 		Result -2
 		{
@@ -13501,7 +13573,7 @@ Flow ARR_SOC_END @END_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000496_fail_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_0;
-			SetBin b21000496_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_0;
+			##EDC## SetBin b21000496_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_0;
 			GoTo DDR_ALL_VMIN_K_END_X_X_X_X_PARALLEL;
 		}
 		Result 1
@@ -13515,7 +13587,7 @@ Flow ARR_SOC_END @END_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000497_fail_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_2;
-			SetBin b21000497_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_2;
+			##EDC## SetBin b21000497_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_2;
 			GoTo DDR_ALL_VMIN_K_END_X_X_X_X_PARALLEL;
 			# SetBin
 			# IncrementCounters
@@ -13524,7 +13596,7 @@ Flow ARR_SOC_END @END_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000498_fail_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_3;
-			SetBin b21000498_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_3;
+			##EDC## SetBin b21000498_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_3;
 			GoTo DDR_ALL_VMIN_K_END_X_X_X_X_PARALLEL;
 			# SetBin
 			# IncrementCounters
@@ -13533,7 +13605,7 @@ Flow ARR_SOC_END @END_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000007_fail_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_4;
-			SetBin b21000007_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_4;
+			##EDC## SetBin b21000007_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_4;
 			GoTo DDR_ALL_VMIN_K_END_X_X_X_X_PARALLEL;
 			# SetBin
 			# IncrementCounters
@@ -13542,7 +13614,7 @@ Flow ARR_SOC_END @END_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000011_fail_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_5;
-			SetBin b21000011_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_5;
+			##EDC## SetBin b21000011_fail_ARR_SOC_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_5;
 			GoTo DDR_ALL_VMIN_K_END_X_X_X_X_PARALLEL;
 			# SetBin
 			# IncrementCounters
@@ -13718,7 +13790,7 @@ Flow ARR_SOC_END @END_SubFlow
 		}
 	}
 	
-	FlowItem LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL
+	FlowItem LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL @EDC
 	{
 		Result -2
 		{
@@ -13736,41 +13808,36 @@ Flow ARR_SOC_END @END_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000012_fail_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0;
-			SetBin b21000012_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0;
-			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+			GoTo ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+			GoTo ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000027_fail_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2;
-			SetBin b21000027_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2;
-			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+			GoTo ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000045_fail_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3;
-			SetBin b21000045_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3;
-			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+			GoTo ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000047_fail_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4;
-			SetBin b21000047_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4;
-			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+			GoTo ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000048_fail_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5;
-			SetBin b21000048_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5;
-			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+			GoTo ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL;
 		}
 	}
 	
@@ -13920,6 +13987,62 @@ Flow ARR_SOC_END @END_SubFlow
 			GoTo PCIE;
 		}
 	}
+	
+	FlowItem ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210043_fail_ARR_SOC_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210043_fail_ARR_SOC_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000022_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_0;
+			##EDC## SetBin b21000012_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0;
+			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000023_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_2;
+			##EDC## SetBin b21000027_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2;
+			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000024_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_3;
+			##EDC## SetBin b21000045_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3;
+			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000025_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_4;
+			##EDC## SetBin b21000047_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4;
+			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000031_fail_ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_5;
+			##EDC## SetBin b21000048_fail_ARR_SOC_LSA_ROM_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5;
+			GoTo SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL;
+		}
+	}
 }
 
 Flow ARR_SOC_DEDC @DEDC_SubFlow
@@ -13950,7 +14073,7 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		{
 			Property PassFail = "Pass";
 			IncrementCounters ARR_SOC::p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R0;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA;
 			# SetBin
 			# IncrementCounters
 		}
@@ -13958,159 +14081,159 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		{
 			Property PassFail = "Pass";
 			IncrementCounters ARR_SOC::p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R0;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 	}
 	
-	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_R0 CTRL_X_UF_E_DEDC_X_X_X_X_R0 @EDC
+	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210156_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R0_n2;
+			SetBin b99210156_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210156_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R0_n1;
+			SetBin b98210156_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000602_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R0_0;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R1;
+			IncrementCounters ARR_SOC::n21000602_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA_0;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R1;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R1;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 	}
 	
-	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_R1 CTRL_X_UF_E_DEDC_X_X_X_X_R1 @EDC
+	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210157_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R1_n2;
+			SetBin b99210157_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210157_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R1_n1;
+			SetBin b98210157_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000603_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R1_0;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R2;
+			IncrementCounters ARR_SOC::n21000603_fail_CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA_0;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R2;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R2;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 	}
 	
-	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_R2 CTRL_X_UF_E_DEDC_X_X_X_X_R2 @EDC
+	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210158_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R2_n2;
+			SetBin b99210158_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210158_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R2_n1;
+			SetBin b98210158_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000604_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R2_0;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R3;
+			IncrementCounters ARR_SOC::n21000604_fail_CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA_0;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R3;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R3;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA;
 			# SetBin
 			# IncrementCounters
 		}
 	}
 	
-	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_R3 CTRL_X_UF_E_DEDC_X_X_X_X_R3 @EDC
+	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210159_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R3_n2;
+			SetBin b99210159_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210159_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R3_n1;
+			SetBin b98210159_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210102_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R3_0;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R4;
+			IncrementCounters ARR_SOC::n90210102_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_0;
+			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R4;
+			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R4;
+			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET;
 			# SetBin
 			# IncrementCounters
 		}
@@ -14134,14 +14257,14 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000606_fail_ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET_0;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_DEDC_SHMOO;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_DEDC_SHMOO;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY;
 			# SetBin
 			# IncrementCounters
 		}
@@ -14231,7 +14354,7 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ROM_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM;
+			GoTo LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -14352,112 +14475,6 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo LSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_R5 CTRL_X_UF_E_DEDC_X_X_X_X_R5 @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210165_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R5_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210165_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R5_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000607_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R5_0;
-			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_R4 CTRL_X_UF_E_DEDC_X_X_X_X_R4 @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210166_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R4_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210166_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_R4_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000608_fail_CTRL_X_UF_E_DEDC_X_X_X_X_R4_0;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R5;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R5;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_R5;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem ALL_PCIE_PATMOD_E_DEDC_X_X_X_X_RX ALL_PCIE_PATMOD_E_DEDC_X_X_X_X_RX @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210167_fail_ARR_SOC_ALL_PCIE_PATMOD_E_DEDC_X_X_X_X_RX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210167_fail_ARR_SOC_ALL_PCIE_PATMOD_E_DEDC_X_X_X_X_RX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
@@ -15674,6 +15691,104 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210713_fail_PCIE_PHY3_VMIN_E_DEDC_TAP_SA_MIN_LFM_5;
 			Return 1;
+		}
+	}
+	
+	FlowItem LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210025_fail_ARR_SOC_LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210025_fail_ARR_SOC_LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210037_fail_LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_4;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210038_fail_LPSS_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_5;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210027_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210027_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210039_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY_0;
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_DEDC_SHMOO;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_DEDC_SHMOO;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_DEDC_SHMOO;
+			# SetBin
+			# IncrementCounters
 		}
 	}
 }
