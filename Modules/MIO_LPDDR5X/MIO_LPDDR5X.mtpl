@@ -446,7 +446,7 @@ CSharpTest PrimePatConfigTestMethod LPDDR5X_X_PATCONFIG_K_INIT_X_X_X_X_PRBS
 CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE
 {
 	BypassPort = -1;
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "phy_reg_write_read";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
@@ -495,7 +495,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMRXODT
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_rxrterm_odt_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	LowLimits = "-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_rx_comp";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi";
@@ -528,7 +528,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPD
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pd_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_tx_comp_static_0";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi,ddr_ca,ddr_clk,ddr_cs";
@@ -561,7 +561,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPU
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pu_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_tx_comp_static_1";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi,ddr_ca,ddr_clk,ddr_cs";
@@ -595,7 +595,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_CALCODEREADOUT_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -605,7 +605,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -615,7 +615,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -625,7 +625,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -643,7 +643,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_RED_2PHY_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -653,7 +653,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_PURPLE_19PHY_9
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -663,7 +663,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_GREEN_19PHY_9P
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -681,7 +681,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_CALCODEREADOUT_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -691,7 +691,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_PLLCHECK_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -701,7 +701,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_DDL_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -711,7 +711,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -729,7 +729,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_RED_2PHY_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -739,7 +739,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_PURPLE_19PHY_1
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -749,7 +749,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_GREEN_19PHY_10
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioExact";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -764,7 +764,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_NOM_X_EXTLPBK_AL
 CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_MIN_X_REGISTERREADWRITE
 {
 	BypassPort = -1;
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	Patlist = "phy_reg_write_read";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
@@ -777,7 +777,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -787,7 +787,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_PLLCHECK_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -797,7 +797,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_DDL_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -807,7 +807,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_INTLPBK_ALLPHY_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -825,7 +825,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_RED_2PHY_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -835,7 +835,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_PURPLE_19PHY_9
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -845,7 +845,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_GREEN_19PHY_9P
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -863,7 +863,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMRXODT
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_rxrterm_odt_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	LowLimits = "-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_rx_comp";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi";
@@ -896,7 +896,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMTXDSPD
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pd_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_tx_comp_static_0";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi,ddr_ca,ddr_clk,ddr_cs";
@@ -929,7 +929,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMTXDSPU
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pu_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_tx_comp_static_1";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi,ddr_ca,ddr_clk,ddr_cs";
@@ -963,7 +963,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -973,7 +973,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_PLLCHECK_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -983,7 +983,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_DDL_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -993,7 +993,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1011,7 +1011,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1021,7 +1021,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_PURPLE_19PHY_1
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1031,7 +1031,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_GREEN_19PHY_10
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMin";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1046,7 +1046,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_EXTLPBK_AL
 CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREADWRITE
 {
 	BypassPort = -1;
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	Patlist = "phy_reg_write_read";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
@@ -1059,7 +1059,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1069,7 +1069,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_PLLCHECK_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1079,7 +1079,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_DDL_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1089,7 +1089,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_INTLPBK_ALLPHY_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1107,7 +1107,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_RED_2PHY_9P6G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1117,7 +1117,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_PURPLE_19PHY_9
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1127,7 +1127,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_GREEN_19PHY_9P
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1145,7 +1145,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMRXODT
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_rxrterm_odt_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	LowLimits = "-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_rx_comp";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi";
@@ -1178,7 +1178,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMTXDSPD
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pd_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_tx_comp_static_0";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi,ddr_ca,ddr_clk,ddr_cs";
@@ -1211,7 +1211,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMTXDSPU
 	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pu_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
 	Patlist = "sort_phy_red_tx_comp_static_1";
 	Pins = "ddr_dq,ddr_rdq,ddr_dmi,ddr_ca,ddr_clk,ddr_cs";
@@ -1245,7 +1245,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1255,7 +1255,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_PLLCHECK_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1265,7 +1265,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_DDL_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1275,7 +1275,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1293,7 +1293,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1303,7 +1303,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_PURPLE_19PHY_1
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -1313,7 +1313,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_GREEN_19PHY_10
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_CalCode_Readout.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7";
-	LevelsTc = "BASE::mio_wterm_lvl_hmioMax";
+	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
