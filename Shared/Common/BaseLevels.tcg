@@ -3495,7 +3495,6 @@ SpecificationSet mio_wterm_lvl_PARAMS (hmioExact,hmioMax,hmioMin)
 	Double ddr_rdqvih_offset = 0.0;
 	Double ddr_rdqvil_offset = 0.0;
 	Double ddr_rdqvox_offset = 0.0;
-	Double ddroffset = 0.0;
 	Double fuse_vih_coeff = 1.0;
 	Double fuse_vil_coeff = 0.0;
 	Double fuse_vox_coeff = 0.5;
@@ -3781,7 +3780,7 @@ SpecificationSet mio_wterm_lvl_PARAMS (hmioExact,hmioMax,hmioMin)
 	Voltage therm_vil_prog = vil_cmos_tight*(therm_vil)+thermvil_offset;
 	Voltage therm_vox = therm_vox_coeff*VCC1P8GPIO_prog;
 	Voltage therm_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(therm_vox))+thermvox_offset;
-	Voltage ddr_vterm = VDDQ_prog-ddroffset;
+	Voltage ddr_vterm = 0V;
 	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
 	Voltage gpio1p8_vterm = VCC1P8GPIO_prog/2-gpio1p8offset;
 	Voltage noab_vterm = VCC1P2GPIO_prog/2-noaboffset;
@@ -4306,7 +4305,6 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Double ddr_rdqvih_offset = 0.0;
 	Double ddr_rdqvil_offset = 0.0;
 	Double ddr_rdqvox_offset = 0.0;
-	Double ddroffset = 0.0;
 	Double fuse_vih_coeff = 1.0;
 	Double fuse_vil_coeff = 0.0;
 	Double fuse_vox_coeff = 0.5;
@@ -4592,7 +4590,7 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Voltage therm_vil_prog = vil_cmos_tight*(therm_vil)+thermvil_offset;
 	Voltage therm_vox = therm_vox_coeff*VCC1P8GPIO_prog;
 	Voltage therm_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(therm_vox))+thermvox_offset;
-	Voltage ddr_vterm = VDDQ_prog-ddroffset;
+	Voltage ddr_vterm = 0V;
 	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
 	Voltage gpio1p8_vterm = VCC1P8GPIO_prog/2-gpio1p8offset;
 	Voltage noab_vterm = VCC1P2GPIO_prog/2-noaboffset;
