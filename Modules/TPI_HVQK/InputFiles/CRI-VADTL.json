@@ -1,0 +1,97 @@
+{
+  "MBIT_name": "HVQK_MBIT",
+  "IPDomains": [
+    {
+      "name": "CACHE_GT",
+      "threshold": 0.95, // will eventually change this to 0.1V for everything
+      "extended_datalog": true,
+      "shift": [
+        {
+          "name": "CACHE_GT_VCCGT_MEDIA_ALL",
+          "pre": "ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM",
+          "post": "ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM"
+        },
+        {
+          "name": "CACHE_GT_VCCGT_RENDER_ALL",
+          "pre": "ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM",
+          "post": "ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM"
+        }
+      ]
+    },
+    {
+      "name": "CACHE_SOC",
+      "threshold": 0.95,
+      "extended_datalog": true,
+      "shift": [
+        {
+          "name": "CACHE_SOC_VCCSA_ALL",
+          "pre": "SOC_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM",
+          "post": "SOC_ALL_VMIN_K_POSTHVQK_TAP_SA_MIN_LFM"
+        }
+      ]
+    },
+    {
+      "name": "SCAN_SOC",
+      "threshold": 0.95,
+      "extended_datalog": true,
+      "shift": [
+        {
+          "name": "SCN_SOC_VCCGT_MEMHASH",
+          "pre": "STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM",
+          "post": "STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM"
+        },
+        {
+          "name": "SCN_SOC_VCCSA_ALL",
+          "pre": "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM",
+          "post": "STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM"
+        }
+
+      ]
+    },
+    {
+      "name": "SCAN_GT",
+      "threshold": 0.95,
+      "extended_datalog": true,
+      "shift": [
+        {
+          "name": "SCAN_GT_VCCGT_STUCKAT_RENDER_ALL",
+          "pre": "STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM",
+          "post": "STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM"
+        },
+        {
+          "name": "SCAN_GT_VCCGT_STUCKAT_MEDIA_ALL",
+          "pre": "STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_GT_X_X_LFM",
+          "post": "STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM"
+        },
+        {
+          "name": "SCAN_GT_VCCSA_STUCKAT_RENDER_ALL",
+          "pre": "STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM",
+          "post": "STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM"
+        },
+        {
+          "name": "SCAN_GT_VCCSA_STUCKAT_MEDIA_ALL",
+          "pre": "STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_SA_X_X_LFM",
+          "post": "STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM"
+        }
+      ]
+    },
+
+    {
+      "name": "RESET",
+      "threshold": 0.95,
+      "extended_datalog": true,
+      "shift": [
+        {
+          "name": "RESET_VCCSA",
+          "pre": "RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM",
+          "post": "RESET_FC_VMIN_K_POSTHVQK_X_SA_X_LFM"
+        },
+        {
+          "name": "RESET_VCCGT",
+          "pre": "RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM",
+          "post": "RESET_FC_VMIN_K_POSTHVQK_X_GT_X_LFM"
+        }
+      ]
+    }
+  ]
+}
