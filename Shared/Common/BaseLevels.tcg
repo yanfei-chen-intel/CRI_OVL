@@ -2,384 +2,7 @@ Version 1.0;
 
 Import "UservarDefinitions.usrv";
 
-SpecificationSet bf_lvl_PARAMS (defaultExact,defaultExactSAMin,defaultMax,defaultMin,g100Exact,g100Max,g100Min)
-{
-	Voltage hcdps_hdmt = 0.00075V;
-	Voltage hvdps_hdmt = 0.0007V;
-	Voltage lcdps_hdmt = 0.00097V;
-	Double v1p2spec_tol = 0.05,0.0325,0.1,0.0325,0.05,0.1,0.0325;
-	Double v1p8spec_tol = 0.05,0.07,0.05,0.07,0.05,0.05,0.07;
-	Integer vcc_gbtype = 0,-1,1,-1,0,1,-1;
-	Double vccsaspec_tol = 0.05;
-	Double vccspec_gb = 0.05;
-	Integer vih_cmos_tight = 0;
-	Integer vil_cmos_tight = 0;
-	Integer vox_cmos_tight = 0,0,0,0,1,1,1;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_spec = 1.2V;
-	Voltage VCC1P2GPIO_spec = 1.2V;
-	Voltage VCC1P8GPIO_spec = 1.8V;
-	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
-	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
-	Voltage VCCGT_spec = 0.9V,0.9V,0.9V,0.9V,1.0V,1.0V,1.0V;
-	Voltage VCCPCIEVPH_spec = 1.2V;
-	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
-	Voltage VCCSA_spec = 0.75V;
-	Voltage VCCSAPCIE_spec = 0.75V;
-	Voltage VCC1P2XTAL_spec = 1.2V;
-	Voltage VDDQ_spec = 0.5V;
-	Voltage VDDQX_spec = 1.05V;
-	Double bclk_vih_coeff = 1.0;
-	Double bclk_vil_coeff = 0.0;
-	Double bclk_vox_coeff = 0.5;
-	Double bclkvih_offset = 0.0;
-	Double bclkvil_offset = 0.0;
-	Double bclkvox_offset = 0.0;
-	Double ddr_ca_vih_coeff = 1.0;
-	Double ddr_ca_vil_coeff = 0.0;
-	Double ddr_ca_vox_coeff = 0.5;
-	Double ddr_cavih_offset = 0.0;
-	Double ddr_cavil_offset = 0.0;
-	Double ddr_cavox_offset = 0.0;
-	Double ddr_clk_vih_coeff = 1.0;
-	Double ddr_clk_vil_coeff = 0.0;
-	Double ddr_clk_vox_coeff = 0.5;
-	Double ddr_clkvih_offset = 0.0;
-	Double ddr_clkvil_offset = 0.0;
-	Double ddr_clkvox_offset = 0.0;
-	Double ddr_dq_vih_coeff = 1.0;
-	Double ddr_dq_vil_coeff = 0.0;
-	Double ddr_dq_vox_coeff = 0.5;
-	Double ddr_dqvih_offset = 0.0;
-	Double ddr_dqvil_offset = 0.0;
-	Double ddr_dqvox_offset = 0.0;
-	Double ddr_dmi_vih_coeff = 1.0;
-	Double ddr_dmi_vil_coeff = 0.0;
-	Double ddr_dmi_vox_coeff = 0.5;
-	Double ddr_dmivih_offset = 0.0;
-	Double ddr_dmivil_offset = 0.0;
-	Double ddr_dmivox_offset = 0.0;
-	Double ddr_cs_vih_coeff = 1.0;
-	Double ddr_cs_vil_coeff = 0.0;
-	Double ddr_cs_vox_coeff = 0.5;
-	Double ddr_csvih_offset = 0.0;
-	Double ddr_csvil_offset = 0.0;
-	Double ddr_csvox_offset = 0.0;
-	Double ddr_mon_vih_coeff = 1.0;
-	Double ddr_mon_vil_coeff = 0.0;
-	Double ddr_mon_vox_coeff = 0.5;
-	Double ddr_monvih_offset = 0.0;
-	Double ddr_monvil_offset = 0.0;
-	Double ddr_monvox_offset = 0.0;
-	Double ddr_rst_vih_coeff = 1.0;
-	Double ddr_rst_vil_coeff = 0.0;
-	Double ddr_rst_vox_coeff = 0.5;
-	Double ddr_rstvih_offset = 0.0;
-	Double ddr_rstvil_offset = 0.0;
-	Double ddr_rstvox_offset = 0.0;
-	Double ddr_rdq_vih_coeff = 1.0;
-	Double ddr_rdq_vil_coeff = 0.0;
-	Double ddr_rdq_vox_coeff = 0.5;
-	Double ddr_rdqvih_offset = 0.0;
-	Double ddr_rdqvil_offset = 0.0;
-	Double ddr_rdqvox_offset = 0.0;
-	Double ddroffset = 0.0;
-	Double fuse_vih_coeff = 1.0;
-	Double fuse_vil_coeff = 0.0;
-	Double fuse_vox_coeff = 0.5;
-	Double fusevih_offset = 0.0;
-	Double fusevil_offset = 0.0;
-	Double fusevox_offset = 0.0;
-	Double gpio1p2_vih_coeff = 1.0;
-	Double gpio1p2_vil_coeff = 0.0;
-	Double gpio1p2_vox_coeff = 0.5;
-	Double gpio1p2offset = 0.0;
-	Double gpio1p2vih_offset = 0.0;
-	Double gpio1p2vil_offset = 0.0;
-	Double gpio1p2vox_offset = 0.0;
-	Double gpio1p8_od_vih_coeff = 1.0;
-	Double gpio1p8_od_vil_coeff = 0.0;
-	Double gpio1p8_od_vox_coeff = 0.5;
-	Double gpio1p8_odvih_offset = 0.0;
-	Double gpio1p8_odvil_offset = 0.0;
-	Double gpio1p8_odvox_offset = 0.0;
-	Double gpio1p8_vih_coeff = 1.0;
-	Double gpio1p8_vil_coeff = 0.0;
-	Double gpio1p8_vox_coeff = 0.5;
-	Double gpio1p8offset = 0.0;
-	Double gpio1p8vih_offset = 0.0;
-	Double gpio1p8vil_offset = 0.0;
-	Double gpio1p8vox_offset = 0.0;
-	Double noab_vih_coeff = 1.0;
-	Double noab_vil_coeff = 0.0;
-	Double noab_vox_coeff = 0.5;
-	Double noaboffset = 0.0;
-	Double noabvih_offset = 0.0;
-	Double noabvil_offset = 0.0;
-	Double noabvox_offset = 0.0;
-	Double pcie_clk_vih_coeff = 1.0;
-	Double pcie_clk_vil_coeff = 0.0;
-	Double pcie_clk_vox_coeff = 0.5;
-	Double pcie_clkvih_offset = 0.0;
-	Double pcie_clkvil_offset = 0.0;
-	Double pcie_clkvox_offset = 0.0;
-	Double pcie_rx_vih_coeff = 1.0;
-	Double pcie_rx_vil_coeff = 0.0;
-	Double pcie_rx_vox_coeff = 0.5;
-	Double pcie_rxvih_offset = 0.0;
-	Double pcie_rxvil_offset = 0.0;
-	Double pcie_rxvox_offset = 0.0;
-	Double pcie_tx_vih_coeff = 1.0;
-	Double pcie_tx_vil_coeff = 0.0;
-	Double pcie_tx_vox_coeff = 0.5;
-	Double pcie_txvih_offset = 0.0;
-	Double pcie_txvil_offset = 0.0;
-	Double pcie_txvox_offset = 0.0;
-	Double pcieoffset = 0.0;
-	Double pec_vih_coeff = 1.0;
-	Double pec_vil_coeff = 0.0;
-	Double pec_vox_coeff = 0.5;
-	Double pecvih_offset = 0.0;
-	Double pecvil_offset = 0.0;
-	Double pecvox_offset = 0.0;
-	Double pwrgd_vih_coeff = 1.0;
-	Double pwrgd_vil_coeff = 0.0;
-	Double pwrgd_vox_coeff = 0.5;
-	Double pwrgd1p2_vih_coeff = 1.0;
-	Double pwrgd1p2_vil_coeff = 0.0;
-	Double pwrgd1p2_vox_coeff = 0.5;
-	Double pwrgd1p2offset = 0.0;
-	Double pwrgd1p2vih_offset = 0.0;
-	Double pwrgd1p2vil_offset = 0.0;
-	Double pwrgd1p2vox_offset = 0.0;
-	Double pwrgdoffset = 0.0;
-	Double pwrgdvih_offset = 0.0;
-	Double pwrgdvil_offset = 0.0;
-	Double pwrgdvox_offset = 0.0;
-	Double spi_vih_coeff = 1.0;
-	Double spi_vil_coeff = 0.0;
-	Double spi_vox_coeff = 0.5;
-	Double spioffset = 0.0;
-	Double spivih_offset = 0.0;
-	Double spivil_offset = 0.0;
-	Double spivox_offset = 0.0;
-	Double strap_vih_coeff = 1.0;
-	Double strap_vil_coeff = 0.0;
-	Double strap_vox_coeff = 0.5;
-	Double strapvih_offset = 0.0;
-	Double strapvil_offset = 0.0;
-	Double strapvox_offset = 0.0;
-	Double tap_vih_coeff = 1.0;
-	Double tap_vil_coeff = 0.0;
-	Double tap_vox_coeff = 0.5;
-	Double tapvih_offset = 0.0;
-	Double tapvil_offset = 0.0;
-	Double tapvox_offset = 0.0;
-	Double therm_vih_coeff = 1.0;
-	Double therm_vil_coeff = 0.0;
-	Double therm_vox_coeff = 0.5;
-	Double thermoffset = 0.0;
-	Double thermvih_offset = 0.0;
-	Double thermvil_offset = 0.0;
-	Double thermvox_offset = 0.0;
-	Double Vih_latchup_coef = 0.0;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_test = VCC1P2FABMISC1_SOCDTS_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage lcdps_gb = lcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_prog = VCC1P2FABMISC1_SOCDTS_LC_test+VCC1P2FABMISC1_SOCDTS_LC_tester_gb;
-	Voltage VCC1P2GPIO_test = VCC1P2GPIO_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P2GPIO_prog = VCC1P2GPIO_test+VCC1P2GPIO_tester_gb;
-	Voltage VCC1P8GPIO_test = VCC1P8GPIO_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P8GPIO_prog = VCC1P8GPIO_test+VCC1P8GPIO_tester_gb;
-	Voltage VCC1P8TOPFUSEHVM_test = VCC1P8TOPFUSEHVM_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEHVM_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEHVM_prog = VCC1P8TOPFUSEHVM_test+VCC1P8TOPFUSEHVM_tester_gb;
-	Voltage VCC1P8TOPFUSEIFP_test = VCC1P8TOPFUSEIFP_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEIFP_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEIFP_prog = VCC1P8TOPFUSEIFP_test+VCC1P8TOPFUSEIFP_tester_gb;
-	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
-	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCGT_tester_gb = hcdps_gb;
-	Voltage VCCGT_prog = VCCGT_test+VCCGT_tester_gb;
-	Voltage VCCPCIEVPH_test = VCCPCIEVPH_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage hvdps_gb = hvdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCPCIEVPH_tester_gb = hvdps_gb;
-	Voltage VCCPCIEVPH_prog = VCCPCIEVPH_test+VCCPCIEVPH_tester_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_test = VCC1P2GTMISC_PLL_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GTMISC_PLL_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_prog = VCC1P2GTMISC_PLL_LC_test+VCC1P2GTMISC_PLL_LC_tester_gb;
-	Voltage VCCSA_test = VCCSA_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSA_tester_gb = hcdps_gb;
-	Voltage VCCSA_prog = VCCSA_test+VCCSA_tester_gb;
-	Voltage VCCSAPCIE_test = VCCSAPCIE_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSAPCIE_tester_gb = hvdps_gb;
-	Voltage VCCSAPCIE_prog = VCCSAPCIE_test+VCCSAPCIE_tester_gb;
-	Voltage VCC1P2XTAL_test = VCC1P2XTAL_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2XTAL_tester_gb = lcdps_gb;
-	Voltage VCC1P2XTAL_prog = VCC1P2XTAL_test+VCC1P2XTAL_tester_gb;
-	Voltage VDDQ_test = VDDQ_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQ_tester_gb = hvdps_gb;
-	Voltage VDDQ_prog = VDDQ_test+VDDQ_tester_gb;
-	Voltage VDDQX_test = VDDQX_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQX_tester_gb = hvdps_gb;
-	Voltage VDDQX_prog = VDDQX_test+VDDQX_tester_gb;
-	Voltage bclk_vih = bclk_vih_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vih_prog = ((vih_cmos_tight==0)?(VCC1P2XTAL_prog-Vih_latchup_coef):(bclk_vih))+bclkvih_offset;
-	Voltage bclk_vil = bclk_vil_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vil_prog = vil_cmos_tight*(bclk_vil)+bclkvil_offset;
-	Voltage bclk_vox = bclk_vox_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vox_prog = ((vox_cmos_tight==0)?(VCC1P2XTAL_prog/2):(bclk_vox))+bclkvox_offset;
-	Voltage ddr_ca_vih = ddr_ca_vih_coeff*VDDQ_prog;
-	Voltage ddr_ca_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_ca_vih))+ddr_cavih_offset;
-	Voltage ddr_ca_vil = ddr_ca_vil_coeff*VDDQ_prog;
-	Voltage ddr_ca_vil_prog = vil_cmos_tight*(ddr_ca_vil)+ddr_cavil_offset;
-	Voltage ddr_ca_vox = ddr_ca_vox_coeff*VDDQ_prog;
-	Voltage ddr_ca_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_ca_vox))+ddr_cavox_offset;
-	Voltage ddr_clk_vih = ddr_clk_vih_coeff*VDDQ_prog;
-	Voltage ddr_clk_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_clk_vih))+ddr_clkvih_offset;
-	Voltage ddr_clk_vil = ddr_clk_vil_coeff*VDDQ_prog;
-	Voltage ddr_clk_vil_prog = vil_cmos_tight*(ddr_clk_vil)+ddr_clkvil_offset;
-	Voltage ddr_clk_vox = ddr_clk_vox_coeff*VDDQ_prog;
-	Voltage ddr_clk_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_clk_vox))+ddr_clkvox_offset;
-	Voltage ddr_dq_vih = ddr_dq_vih_coeff*VDDQ_prog;
-	Voltage ddr_dq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dq_vih))+ddr_dqvih_offset;
-	Voltage ddr_dq_vil = ddr_dq_vil_coeff*VDDQ_prog;
-	Voltage ddr_dq_vil_prog = vil_cmos_tight*(ddr_dq_vil)+ddr_dqvil_offset;
-	Voltage ddr_dq_vox = ddr_dq_vox_coeff*VDDQ_prog;
-	Voltage ddr_dq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dq_vox))+ddr_dqvox_offset;
-	Voltage ddr_dmi_vih = ddr_dmi_vih_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dmi_vih))+ddr_dmivih_offset;
-	Voltage ddr_dmi_vil = ddr_dmi_vil_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vil_prog = vil_cmos_tight*(ddr_dmi_vil)+ddr_dmivil_offset;
-	Voltage ddr_dmi_vox = ddr_dmi_vox_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dmi_vox))+ddr_dmivox_offset;
-	Voltage ddr_cs_vih = ddr_cs_vih_coeff*VDDQX_prog;
-	Voltage ddr_cs_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_cs_vih))+ddr_csvih_offset;
-	Voltage ddr_cs_vil = ddr_cs_vil_coeff*VDDQX_prog;
-	Voltage ddr_cs_vil_prog = vil_cmos_tight*(ddr_cs_vil)+ddr_csvil_offset;
-	Voltage ddr_cs_vox = ddr_cs_vox_coeff*VDDQX_prog;
-	Voltage ddr_cs_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_cs_vox))+ddr_csvox_offset;
-	Voltage ddr_mon_vih = ddr_mon_vih_coeff*VDDQX_prog;
-	Voltage ddr_mon_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_mon_vih))+ddr_monvih_offset;
-	Voltage ddr_mon_vil = ddr_mon_vil_coeff*VDDQX_prog;
-	Voltage ddr_mon_vil_prog = vil_cmos_tight*(ddr_mon_vil)+ddr_monvil_offset;
-	Voltage ddr_mon_vox = ddr_mon_vox_coeff*VDDQX_prog;
-	Voltage ddr_mon_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_mon_vox))+ddr_monvox_offset;
-	Voltage ddr_rst_vih = ddr_rst_vih_coeff*VDDQX_prog;
-	Voltage ddr_rst_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_rst_vih))+ddr_rstvih_offset;
-	Voltage ddr_rst_vil = ddr_rst_vil_coeff*VDDQX_prog;
-	Voltage ddr_rst_vil_prog = vil_cmos_tight*(ddr_rst_vil)+ddr_rstvil_offset;
-	Voltage ddr_rst_vox = ddr_rst_vox_coeff*VDDQX_prog;
-	Voltage ddr_rst_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_rst_vox))+ddr_rstvox_offset;
-	Voltage ddr_rdq_vih = ddr_rdq_vih_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_rdq_vih))+ddr_rdqvih_offset;
-	Voltage ddr_rdq_vil = ddr_rdq_vil_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vil_prog = vil_cmos_tight*(ddr_rdq_vil)+ddr_rdqvil_offset;
-	Voltage ddr_rdq_vox = ddr_rdq_vox_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_rdq_vox))+ddr_rdqvox_offset;
-	Voltage fuse_vih = fuse_vih_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(fuse_vih))+fusevih_offset;
-	Voltage fuse_vil = fuse_vil_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vil_prog = vil_cmos_tight*(fuse_vil)+fusevil_offset;
-	Voltage fuse_vox = fuse_vox_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(fuse_vox))+fusevox_offset;
-	Voltage gpio1p2_vih = gpio1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(gpio1p2_vih))+gpio1p2vih_offset;
-	Voltage gpio1p2_vil = gpio1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vil_prog = vil_cmos_tight*(gpio1p2_vil)+gpio1p2vil_offset;
-	Voltage gpio1p2_vox = gpio1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(gpio1p2_vox))+gpio1p2vox_offset;
-	Voltage gpio1p8_od_vih = gpio1p8_od_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_od_vih))+gpio1p8_odvih_offset;
-	Voltage gpio1p8_od_vil = gpio1p8_od_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vil_prog = vil_cmos_tight*(gpio1p8_od_vil)+gpio1p8_odvil_offset;
-	Voltage gpio1p8_od_vox = gpio1p8_od_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_od_vox))+gpio1p8_odvox_offset;
-	Voltage gpio1p8_vih = gpio1p8_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_vih))+gpio1p8vih_offset;
-	Voltage gpio1p8_vil = gpio1p8_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vil_prog = vil_cmos_tight*(gpio1p8_vil)+gpio1p8vil_offset;
-	Voltage gpio1p8_vox = gpio1p8_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_vox))+gpio1p8vox_offset;
-	Voltage noab_vih = noab_vih_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(noab_vih))+noabvih_offset;
-	Voltage noab_vil = noab_vil_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vil_prog = vil_cmos_tight*(noab_vil)+noabvil_offset;
-	Voltage noab_vox = noab_vox_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(noab_vox))+noabvox_offset;
-	Voltage pcie_clk_vih = pcie_clk_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_clk_vih))+pcie_clkvih_offset;
-	Voltage pcie_clk_vil = pcie_clk_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vil_prog = vil_cmos_tight*(pcie_clk_vil)+pcie_clkvil_offset;
-	Voltage pcie_clk_vox = pcie_clk_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_clk_vox))+pcie_clkvox_offset;
-	Voltage pcie_rx_vih = pcie_rx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_rx_vih))+pcie_rxvih_offset;
-	Voltage pcie_rx_vil = pcie_rx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vil_prog = vil_cmos_tight*(pcie_rx_vil)+pcie_rxvil_offset;
-	Voltage pcie_rx_vox = pcie_rx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_rx_vox))+pcie_rxvox_offset;
-	Voltage pcie_tx_vih = pcie_tx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_tx_vih))+pcie_txvih_offset;
-	Voltage pcie_tx_vil = pcie_tx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vil_prog = vil_cmos_tight*(pcie_tx_vil)+pcie_txvil_offset;
-	Voltage pcie_tx_vox = pcie_tx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_tx_vox))+pcie_txvox_offset;
-	Voltage pec_vih = pec_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pec_vih))+pecvih_offset;
-	Voltage pec_vil = pec_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vil_prog = vil_cmos_tight*(pec_vil)+pecvil_offset;
-	Voltage pec_vox = pec_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pec_vox))+pecvox_offset;
-	Voltage pwrgd_vih = pwrgd_vih_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(pwrgd_vih))+pwrgdvih_offset;
-	Voltage pwrgd_vil = pwrgd_vil_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vil_prog = vil_cmos_tight*(pwrgd_vil)+pwrgdvil_offset;
-	Voltage pwrgd_vox = pwrgd_vox_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(pwrgd_vox))+pwrgdvox_offset;
-	Voltage pwrgd1p2_vih = pwrgd1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pwrgd1p2_vih))+pwrgd1p2vih_offset;
-	Voltage pwrgd1p2_vil = pwrgd1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vil_prog = vil_cmos_tight*(pwrgd1p2_vil)+pwrgd1p2vil_offset;
-	Voltage pwrgd1p2_vox = pwrgd1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pwrgd1p2_vox))+pwrgd1p2vox_offset;
-	Voltage spi_vih = spi_vih_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(spi_vih))+spivih_offset;
-	Voltage spi_vil = spi_vil_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vil_prog = vil_cmos_tight*(spi_vil)+spivil_offset;
-	Voltage spi_vox = spi_vox_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(spi_vox))+spivox_offset;
-	Voltage strap_vih = strap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(strap_vih))+strapvih_offset;
-	Voltage strap_vil = strap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vil_prog = vil_cmos_tight*(strap_vil)+strapvil_offset;
-	Voltage strap_vox = strap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(strap_vox))+strapvox_offset;
-	Voltage tap_vih = tap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(tap_vih))+tapvih_offset;
-	Voltage tap_vil = tap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vil_prog = vil_cmos_tight*(tap_vil)+tapvil_offset;
-	Voltage tap_vox = tap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(tap_vox))+tapvox_offset;
-	Voltage therm_vih = therm_vih_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(therm_vih))+thermvih_offset;
-	Voltage therm_vil = therm_vil_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vil_prog = vil_cmos_tight*(therm_vil)+thermvil_offset;
-	Voltage therm_vox = therm_vox_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(therm_vox))+thermvox_offset;
-	Voltage ddr_vterm = VDDQ_prog/2-ddroffset;
-	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
-	Voltage gpio1p8_vterm = VCC1P8GPIO_prog/2-gpio1p8offset;
-	Voltage noab_vterm = VCC1P2GPIO_prog/2-noaboffset;
-	Voltage pcie_vterm = VCCSAPCIE_prog/2-pcieoffset;
-	Voltage pwrgd_vterm = VCC1P8GPIO_prog/2-pwrgdoffset;
-	Voltage pwrgd1p2_vterm = VCC1P2GPIO_prog/2-pwrgd1p2offset;
-	Voltage spi_vterm = VCC1P8GPIO_prog/2-spioffset;
-	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
-}
-
-SpecificationSet bf_shmoo_lvl_PARAMS (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min)
+SpecificationSet bf_lvl_PARAMS (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min)
 {
 	Voltage hcdps_hdmt = 0.00075V;
 	Voltage hvdps_hdmt = 0.0007V;
@@ -405,6 +28,7 @@ SpecificationSet bf_shmoo_lvl_PARAMS (defaultExact,defaultMax,defaultMin,g100Exa
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
+	Current VCCGT_HC_IClampHi = 240A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -1510,383 +1134,6 @@ SpecificationSet bf_stress_lvl_PARAMS (defaultExact)
 	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
 }
 
-SpecificationSet bf_vmin_exvf_lvl_PARAMS (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min)
-{
-	Voltage hcdps_hdmt = 0.00075V;
-	Voltage hvdps_hdmt = 0.0007V;
-	Voltage lcdps_hdmt = 0.00097V;
-	Double v1p2spec_tol = 0.05,0.1,0.0325,0.05,0.1,0.0325;
-	Double v1p8spec_tol = 0.05,0.05,0.07,0.05,0.05,0.07;
-	Integer vcc_gbtype = 0,1,-1,0,1,-1;
-	Double vccsaspec_tol = 0.05;
-	Double vccspec_gb = 0.05;
-	Integer vih_cmos_tight = 0;
-	Integer vil_cmos_tight = 0;
-	Integer vox_cmos_tight = 0,0,0,1,1,1;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_spec = 1.2V;
-	Voltage VCC1P2GPIO_spec = 1.2V;
-	Voltage VCC1P8GPIO_spec = 1.8V;
-	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
-	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
-	Voltage VCCGT_spec = 0.9V,0.9V,0.9V,1.0V,1.0V,1.0V;
-	Voltage VCCPCIEVPH_spec = 1.2V;
-	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
-	Voltage VCCSA_spec = 0.75V;
-	Voltage VCCSAPCIE_spec = 0.75V;
-	Voltage VCC1P2XTAL_spec = 1.2V;
-	Voltage VDDQ_spec = 0.5V;
-	Voltage VDDQX_spec = 1.05V;
-	Double bclk_vih_coeff = 1.0;
-	Double bclk_vil_coeff = 0.0;
-	Double bclk_vox_coeff = 0.5;
-	Double bclkvih_offset = 0.0;
-	Double bclkvil_offset = 0.0;
-	Double bclkvox_offset = 0.0;
-	Double ddr_ca_vih_coeff = 1.0;
-	Double ddr_ca_vil_coeff = 0.0;
-	Double ddr_ca_vox_coeff = 0.5;
-	Double ddr_cavih_offset = 0.0;
-	Double ddr_cavil_offset = 0.0;
-	Double ddr_cavox_offset = 0.0;
-	Double ddr_clk_vih_coeff = 1.0;
-	Double ddr_clk_vil_coeff = 0.0;
-	Double ddr_clk_vox_coeff = 0.5;
-	Double ddr_clkvih_offset = 0.0;
-	Double ddr_clkvil_offset = 0.0;
-	Double ddr_clkvox_offset = 0.0;
-	Double ddr_dq_vih_coeff = 1.0;
-	Double ddr_dq_vil_coeff = 0.0;
-	Double ddr_dq_vox_coeff = 0.5;
-	Double ddr_dqvih_offset = 0.0;
-	Double ddr_dqvil_offset = 0.0;
-	Double ddr_dqvox_offset = 0.0;
-	Double ddr_dmi_vih_coeff = 1.0;
-	Double ddr_dmi_vil_coeff = 0.0;
-	Double ddr_dmi_vox_coeff = 0.5;
-	Double ddr_dmivih_offset = 0.0;
-	Double ddr_dmivil_offset = 0.0;
-	Double ddr_dmivox_offset = 0.0;
-	Double ddr_cs_vih_coeff = 1.0;
-	Double ddr_cs_vil_coeff = 0.0;
-	Double ddr_cs_vox_coeff = 0.5;
-	Double ddr_csvih_offset = 0.0;
-	Double ddr_csvil_offset = 0.0;
-	Double ddr_csvox_offset = 0.0;
-	Double ddr_mon_vih_coeff = 1.0;
-	Double ddr_mon_vil_coeff = 0.0;
-	Double ddr_mon_vox_coeff = 0.5;
-	Double ddr_monvih_offset = 0.0;
-	Double ddr_monvil_offset = 0.0;
-	Double ddr_monvox_offset = 0.0;
-	Double ddr_rst_vih_coeff = 1.0;
-	Double ddr_rst_vil_coeff = 0.0;
-	Double ddr_rst_vox_coeff = 0.5;
-	Double ddr_rstvih_offset = 0.0;
-	Double ddr_rstvil_offset = 0.0;
-	Double ddr_rstvox_offset = 0.0;
-	Double ddr_rdq_vih_coeff = 1.0;
-	Double ddr_rdq_vil_coeff = 0.0;
-	Double ddr_rdq_vox_coeff = 0.5;
-	Double ddr_rdqvih_offset = 0.0;
-	Double ddr_rdqvil_offset = 0.0;
-	Double ddr_rdqvox_offset = 0.0;
-	Double ddroffset = 0.0;
-	Double fuse_vih_coeff = 1.0;
-	Double fuse_vil_coeff = 0.0;
-	Double fuse_vox_coeff = 0.5;
-	Double fusevih_offset = 0.0;
-	Double fusevil_offset = 0.0;
-	Double fusevox_offset = 0.0;
-	Double gpio1p2_vih_coeff = 1.0;
-	Double gpio1p2_vil_coeff = 0.0;
-	Double gpio1p2_vox_coeff = 0.5;
-	Double gpio1p2offset = 0.0;
-	Double gpio1p2vih_offset = 0.0;
-	Double gpio1p2vil_offset = 0.0;
-	Double gpio1p2vox_offset = 0.0;
-	Double gpio1p8_od_vih_coeff = 1.0;
-	Double gpio1p8_od_vil_coeff = 0.0;
-	Double gpio1p8_od_vox_coeff = 0.5;
-	Double gpio1p8_odvih_offset = 0.0;
-	Double gpio1p8_odvil_offset = 0.0;
-	Double gpio1p8_odvox_offset = 0.0;
-	Double gpio1p8_vih_coeff = 1.0;
-	Double gpio1p8_vil_coeff = 0.0;
-	Double gpio1p8_vox_coeff = 0.5;
-	Double gpio1p8offset = 0.0;
-	Double gpio1p8vih_offset = 0.0;
-	Double gpio1p8vil_offset = 0.0;
-	Double gpio1p8vox_offset = 0.0;
-	Double noab_vih_coeff = 1.0;
-	Double noab_vil_coeff = 0.0;
-	Double noab_vox_coeff = 0.5;
-	Double noaboffset = 0.0;
-	Double noabvih_offset = 0.0;
-	Double noabvil_offset = 0.0;
-	Double noabvox_offset = 0.0;
-	Double pcie_clk_vih_coeff = 1.0;
-	Double pcie_clk_vil_coeff = 0.0;
-	Double pcie_clk_vox_coeff = 0.5;
-	Double pcie_clkvih_offset = 0.0;
-	Double pcie_clkvil_offset = 0.0;
-	Double pcie_clkvox_offset = 0.0;
-	Double pcie_rx_vih_coeff = 1.0;
-	Double pcie_rx_vil_coeff = 0.0;
-	Double pcie_rx_vox_coeff = 0.5;
-	Double pcie_rxvih_offset = 0.0;
-	Double pcie_rxvil_offset = 0.0;
-	Double pcie_rxvox_offset = 0.0;
-	Double pcie_tx_vih_coeff = 1.0;
-	Double pcie_tx_vil_coeff = 0.0;
-	Double pcie_tx_vox_coeff = 0.5;
-	Double pcie_txvih_offset = 0.0;
-	Double pcie_txvil_offset = 0.0;
-	Double pcie_txvox_offset = 0.0;
-	Double pcieoffset = 0.0;
-	Double pec_vih_coeff = 1.0;
-	Double pec_vil_coeff = 0.0;
-	Double pec_vox_coeff = 0.5;
-	Double pecvih_offset = 0.0;
-	Double pecvil_offset = 0.0;
-	Double pecvox_offset = 0.0;
-	Double pwrgd_vih_coeff = 1.0;
-	Double pwrgd_vil_coeff = 0.0;
-	Double pwrgd_vox_coeff = 0.5;
-	Double pwrgd1p2_vih_coeff = 1.0;
-	Double pwrgd1p2_vil_coeff = 0.0;
-	Double pwrgd1p2_vox_coeff = 0.5;
-	Double pwrgd1p2offset = 0.0;
-	Double pwrgd1p2vih_offset = 0.0;
-	Double pwrgd1p2vil_offset = 0.0;
-	Double pwrgd1p2vox_offset = 0.0;
-	Double pwrgdoffset = 0.0;
-	Double pwrgdvih_offset = 0.0;
-	Double pwrgdvil_offset = 0.0;
-	Double pwrgdvox_offset = 0.0;
-	Double spi_vih_coeff = 1.0;
-	Double spi_vil_coeff = 0.0;
-	Double spi_vox_coeff = 0.5;
-	Double spioffset = 0.0;
-	Double spivih_offset = 0.0;
-	Double spivil_offset = 0.0;
-	Double spivox_offset = 0.0;
-	Double strap_vih_coeff = 1.0;
-	Double strap_vil_coeff = 0.0;
-	Double strap_vox_coeff = 0.5;
-	Double strapvih_offset = 0.0;
-	Double strapvil_offset = 0.0;
-	Double strapvox_offset = 0.0;
-	Double tap_vih_coeff = 1.0;
-	Double tap_vil_coeff = 0.0;
-	Double tap_vox_coeff = 0.5;
-	Double tapvih_offset = 0.0;
-	Double tapvil_offset = 0.0;
-	Double tapvox_offset = 0.0;
-	Double therm_vih_coeff = 1.0;
-	Double therm_vil_coeff = 0.0;
-	Double therm_vox_coeff = 0.5;
-	Double thermoffset = 0.0;
-	Double thermvih_offset = 0.0;
-	Double thermvil_offset = 0.0;
-	Double thermvox_offset = 0.0;
-	Double Vih_latchup_coef = 0.0;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_test = VCC1P2FABMISC1_SOCDTS_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage lcdps_gb = lcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_prog = VCC1P2FABMISC1_SOCDTS_LC_test+VCC1P2FABMISC1_SOCDTS_LC_tester_gb;
-	Voltage VCC1P2GPIO_test = VCC1P2GPIO_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P2GPIO_prog = VCC1P2GPIO_test+VCC1P2GPIO_tester_gb;
-	Voltage VCC1P8GPIO_test = VCC1P8GPIO_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P8GPIO_prog = VCC1P8GPIO_test+VCC1P8GPIO_tester_gb;
-	Voltage VCC1P8TOPFUSEHVM_test = VCC1P8TOPFUSEHVM_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEHVM_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEHVM_prog = VCC1P8TOPFUSEHVM_test+VCC1P8TOPFUSEHVM_tester_gb;
-	Voltage VCC1P8TOPFUSEIFP_test = VCC1P8TOPFUSEIFP_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEIFP_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEIFP_prog = VCC1P8TOPFUSEIFP_test+VCC1P8TOPFUSEIFP_tester_gb;
-	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
-	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCGT_tester_gb = hcdps_gb;
-	Voltage VCCGT_prog = VCCGT_test+VCCGT_tester_gb;
-	Voltage VCCPCIEVPH_test = VCCPCIEVPH_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage hvdps_gb = hvdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCPCIEVPH_tester_gb = hvdps_gb;
-	Voltage VCCPCIEVPH_prog = VCCPCIEVPH_test+VCCPCIEVPH_tester_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_test = VCC1P2GTMISC_PLL_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GTMISC_PLL_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_prog = VCC1P2GTMISC_PLL_LC_test+VCC1P2GTMISC_PLL_LC_tester_gb;
-	Voltage VCCSA_test = VCCSA_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSA_tester_gb = hcdps_gb;
-	Voltage VCCSA_prog = VCCSA_test+VCCSA_tester_gb;
-	Voltage VCCSAPCIE_test = VCCSAPCIE_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSAPCIE_tester_gb = hvdps_gb;
-	Voltage VCCSAPCIE_prog = VCCSAPCIE_test+VCCSAPCIE_tester_gb;
-	Voltage VCC1P2XTAL_test = VCC1P2XTAL_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2XTAL_tester_gb = lcdps_gb;
-	Voltage VCC1P2XTAL_prog = VCC1P2XTAL_test+VCC1P2XTAL_tester_gb;
-	Voltage VDDQ_test = VDDQ_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQ_tester_gb = hvdps_gb;
-	Voltage VDDQ_prog = VDDQ_test+VDDQ_tester_gb;
-	Voltage VDDQX_test = VDDQX_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQX_tester_gb = hvdps_gb;
-	Voltage VDDQX_prog = VDDQX_test+VDDQX_tester_gb;
-	Voltage bclk_vih = bclk_vih_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vih_prog = ((vih_cmos_tight==0)?(VCC1P2XTAL_prog-Vih_latchup_coef):(bclk_vih))+bclkvih_offset;
-	Voltage bclk_vil = bclk_vil_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vil_prog = vil_cmos_tight*(bclk_vil)+bclkvil_offset;
-	Voltage bclk_vox = bclk_vox_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vox_prog = ((vox_cmos_tight==0)?(VCC1P2XTAL_prog/2):(bclk_vox))+bclkvox_offset;
-	Voltage ddr_ca_vih = ddr_ca_vih_coeff*VDDQ_prog;
-	Voltage ddr_ca_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_ca_vih))+ddr_cavih_offset;
-	Voltage ddr_ca_vil = ddr_ca_vil_coeff*VDDQ_prog;
-	Voltage ddr_ca_vil_prog = vil_cmos_tight*(ddr_ca_vil)+ddr_cavil_offset;
-	Voltage ddr_ca_vox = ddr_ca_vox_coeff*VDDQ_prog;
-	Voltage ddr_ca_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_ca_vox))+ddr_cavox_offset;
-	Voltage ddr_clk_vih = ddr_clk_vih_coeff*VDDQ_prog;
-	Voltage ddr_clk_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_clk_vih))+ddr_clkvih_offset;
-	Voltage ddr_clk_vil = ddr_clk_vil_coeff*VDDQ_prog;
-	Voltage ddr_clk_vil_prog = vil_cmos_tight*(ddr_clk_vil)+ddr_clkvil_offset;
-	Voltage ddr_clk_vox = ddr_clk_vox_coeff*VDDQ_prog;
-	Voltage ddr_clk_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_clk_vox))+ddr_clkvox_offset;
-	Voltage ddr_dq_vih = ddr_dq_vih_coeff*VDDQ_prog;
-	Voltage ddr_dq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dq_vih))+ddr_dqvih_offset;
-	Voltage ddr_dq_vil = ddr_dq_vil_coeff*VDDQ_prog;
-	Voltage ddr_dq_vil_prog = vil_cmos_tight*(ddr_dq_vil)+ddr_dqvil_offset;
-	Voltage ddr_dq_vox = ddr_dq_vox_coeff*VDDQ_prog;
-	Voltage ddr_dq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dq_vox))+ddr_dqvox_offset;
-	Voltage ddr_dmi_vih = ddr_dmi_vih_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dmi_vih))+ddr_dmivih_offset;
-	Voltage ddr_dmi_vil = ddr_dmi_vil_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vil_prog = vil_cmos_tight*(ddr_dmi_vil)+ddr_dmivil_offset;
-	Voltage ddr_dmi_vox = ddr_dmi_vox_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dmi_vox))+ddr_dmivox_offset;
-	Voltage ddr_cs_vih = ddr_cs_vih_coeff*VDDQX_prog;
-	Voltage ddr_cs_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_cs_vih))+ddr_csvih_offset;
-	Voltage ddr_cs_vil = ddr_cs_vil_coeff*VDDQX_prog;
-	Voltage ddr_cs_vil_prog = vil_cmos_tight*(ddr_cs_vil)+ddr_csvil_offset;
-	Voltage ddr_cs_vox = ddr_cs_vox_coeff*VDDQX_prog;
-	Voltage ddr_cs_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_cs_vox))+ddr_csvox_offset;
-	Voltage ddr_mon_vih = ddr_mon_vih_coeff*VDDQX_prog;
-	Voltage ddr_mon_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_mon_vih))+ddr_monvih_offset;
-	Voltage ddr_mon_vil = ddr_mon_vil_coeff*VDDQX_prog;
-	Voltage ddr_mon_vil_prog = vil_cmos_tight*(ddr_mon_vil)+ddr_monvil_offset;
-	Voltage ddr_mon_vox = ddr_mon_vox_coeff*VDDQX_prog;
-	Voltage ddr_mon_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_mon_vox))+ddr_monvox_offset;
-	Voltage ddr_rst_vih = ddr_rst_vih_coeff*VDDQX_prog;
-	Voltage ddr_rst_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_rst_vih))+ddr_rstvih_offset;
-	Voltage ddr_rst_vil = ddr_rst_vil_coeff*VDDQX_prog;
-	Voltage ddr_rst_vil_prog = vil_cmos_tight*(ddr_rst_vil)+ddr_rstvil_offset;
-	Voltage ddr_rst_vox = ddr_rst_vox_coeff*VDDQX_prog;
-	Voltage ddr_rst_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_rst_vox))+ddr_rstvox_offset;
-	Voltage ddr_rdq_vih = ddr_rdq_vih_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_rdq_vih))+ddr_rdqvih_offset;
-	Voltage ddr_rdq_vil = ddr_rdq_vil_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vil_prog = vil_cmos_tight*(ddr_rdq_vil)+ddr_rdqvil_offset;
-	Voltage ddr_rdq_vox = ddr_rdq_vox_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_rdq_vox))+ddr_rdqvox_offset;
-	Voltage fuse_vih = fuse_vih_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(fuse_vih))+fusevih_offset;
-	Voltage fuse_vil = fuse_vil_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vil_prog = vil_cmos_tight*(fuse_vil)+fusevil_offset;
-	Voltage fuse_vox = fuse_vox_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(fuse_vox))+fusevox_offset;
-	Voltage gpio1p2_vih = gpio1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(gpio1p2_vih))+gpio1p2vih_offset;
-	Voltage gpio1p2_vil = gpio1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vil_prog = vil_cmos_tight*(gpio1p2_vil)+gpio1p2vil_offset;
-	Voltage gpio1p2_vox = gpio1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(gpio1p2_vox))+gpio1p2vox_offset;
-	Voltage gpio1p8_od_vih = gpio1p8_od_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_od_vih))+gpio1p8_odvih_offset;
-	Voltage gpio1p8_od_vil = gpio1p8_od_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vil_prog = vil_cmos_tight*(gpio1p8_od_vil)+gpio1p8_odvil_offset;
-	Voltage gpio1p8_od_vox = gpio1p8_od_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_od_vox))+gpio1p8_odvox_offset;
-	Voltage gpio1p8_vih = gpio1p8_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_vih))+gpio1p8vih_offset;
-	Voltage gpio1p8_vil = gpio1p8_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vil_prog = vil_cmos_tight*(gpio1p8_vil)+gpio1p8vil_offset;
-	Voltage gpio1p8_vox = gpio1p8_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_vox))+gpio1p8vox_offset;
-	Voltage noab_vih = noab_vih_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(noab_vih))+noabvih_offset;
-	Voltage noab_vil = noab_vil_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vil_prog = vil_cmos_tight*(noab_vil)+noabvil_offset;
-	Voltage noab_vox = noab_vox_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(noab_vox))+noabvox_offset;
-	Voltage pcie_clk_vih = pcie_clk_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_clk_vih))+pcie_clkvih_offset;
-	Voltage pcie_clk_vil = pcie_clk_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vil_prog = vil_cmos_tight*(pcie_clk_vil)+pcie_clkvil_offset;
-	Voltage pcie_clk_vox = pcie_clk_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_clk_vox))+pcie_clkvox_offset;
-	Voltage pcie_rx_vih = pcie_rx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_rx_vih))+pcie_rxvih_offset;
-	Voltage pcie_rx_vil = pcie_rx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vil_prog = vil_cmos_tight*(pcie_rx_vil)+pcie_rxvil_offset;
-	Voltage pcie_rx_vox = pcie_rx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_rx_vox))+pcie_rxvox_offset;
-	Voltage pcie_tx_vih = pcie_tx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_tx_vih))+pcie_txvih_offset;
-	Voltage pcie_tx_vil = pcie_tx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vil_prog = vil_cmos_tight*(pcie_tx_vil)+pcie_txvil_offset;
-	Voltage pcie_tx_vox = pcie_tx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_tx_vox))+pcie_txvox_offset;
-	Voltage pec_vih = pec_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pec_vih))+pecvih_offset;
-	Voltage pec_vil = pec_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vil_prog = vil_cmos_tight*(pec_vil)+pecvil_offset;
-	Voltage pec_vox = pec_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pec_vox))+pecvox_offset;
-	Voltage pwrgd_vih = pwrgd_vih_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(pwrgd_vih))+pwrgdvih_offset;
-	Voltage pwrgd_vil = pwrgd_vil_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vil_prog = vil_cmos_tight*(pwrgd_vil)+pwrgdvil_offset;
-	Voltage pwrgd_vox = pwrgd_vox_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(pwrgd_vox))+pwrgdvox_offset;
-	Voltage pwrgd1p2_vih = pwrgd1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pwrgd1p2_vih))+pwrgd1p2vih_offset;
-	Voltage pwrgd1p2_vil = pwrgd1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vil_prog = vil_cmos_tight*(pwrgd1p2_vil)+pwrgd1p2vil_offset;
-	Voltage pwrgd1p2_vox = pwrgd1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pwrgd1p2_vox))+pwrgd1p2vox_offset;
-	Voltage spi_vih = spi_vih_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(spi_vih))+spivih_offset;
-	Voltage spi_vil = spi_vil_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vil_prog = vil_cmos_tight*(spi_vil)+spivil_offset;
-	Voltage spi_vox = spi_vox_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(spi_vox))+spivox_offset;
-	Voltage strap_vih = strap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(strap_vih))+strapvih_offset;
-	Voltage strap_vil = strap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vil_prog = vil_cmos_tight*(strap_vil)+strapvil_offset;
-	Voltage strap_vox = strap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(strap_vox))+strapvox_offset;
-	Voltage tap_vih = tap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(tap_vih))+tapvih_offset;
-	Voltage tap_vil = tap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vil_prog = vil_cmos_tight*(tap_vil)+tapvil_offset;
-	Voltage tap_vox = tap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(tap_vox))+tapvox_offset;
-	Voltage therm_vih = therm_vih_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(therm_vih))+thermvih_offset;
-	Voltage therm_vil = therm_vil_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vil_prog = vil_cmos_tight*(therm_vil)+thermvil_offset;
-	Voltage therm_vox = therm_vox_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(therm_vox))+thermvox_offset;
-	Voltage ddr_vterm = VDDQ_prog/2-ddroffset;
-	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
-	Voltage gpio1p8_vterm = VCC1P8GPIO_prog/2-gpio1p8offset;
-	Voltage noab_vterm = VCC1P2GPIO_prog/2-noaboffset;
-	Voltage pcie_vterm = VCCSAPCIE_prog/2-pcieoffset;
-	Voltage pwrgd_vterm = VCC1P8GPIO_prog/2-pwrgdoffset;
-	Voltage pwrgd1p2_vterm = VCC1P2GPIO_prog/2-pwrgd1p2offset;
-	Voltage spi_vterm = VCC1P8GPIO_prog/2-spioffset;
-	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
-}
-
 SpecificationSet bf_vmin_lvl_PARAMS (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min)
 {
 	Voltage hcdps_hdmt = 0.00075V;
@@ -2290,6 +1537,7 @@ SpecificationSet bscan_lvl_PARAMS (defaultExact,defaultMax,defaultMin)
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
+	Current VCCGT_HC_IClampHi = 240A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -2651,6 +1899,7 @@ SpecificationSet bscan_vix_lvl_PARAMS (tightExact,tightMax,tightMin)
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
+	Current VCCGT_HC_IClampHi = 240A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -3014,6 +2263,7 @@ SpecificationSet bscan_vox_lvl_PARAMS (tightExact,tightMax,tightMin)
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
+	Current VCCGT_HC_IClampHi = 240A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -3411,762 +2661,12 @@ SpecificationSet iccmeas_trig_pth_lvl_PARAMS (cat0,sam30,sam35)
 	Time sdelay = 0.01s,0.001s,0.01s;
 }
 
+SpecificationSet init_flow_lvl_PARAMS (cat0)
+{
+}
+
 SpecificationSet lbcal_lvl_PARAMS (VSIM)
 {
-}
-
-SpecificationSet mio_wterm_lvl_PARAMS (hmioExact,hmioMax,hmioMin)
-{
-	Voltage hcdps_hdmt = 0.00075V;
-	Voltage hvdps_hdmt = 0.0007V;
-	Voltage lcdps_hdmt = 0.00097V;
-	Double v1p2spec_tol = 0.05,0.1,0.0325;
-	Double v1p8spec_tol = 0.05,0.05,0.07;
-	Integer vcc_gbtype = 0,1,-1;
-	Double vccsaspec_tol = 0.05;
-	Double vccspec_gb = 0.05;
-	Integer vih_cmos_tight = 0;
-	Integer vil_cmos_tight = 0;
-	Integer vox_cmos_tight = 1;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_spec = 1.2V;
-	Voltage VCC1P2GPIO_spec = 1.2V;
-	Voltage VCC1P8GPIO_spec = 1.8V;
-	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
-	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
-	Voltage VCCGT_spec = 0.9V;
-	Voltage VCCPCIEVPH_spec = 1.2V;
-	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
-	Voltage VCCSA_spec = 0.75V;
-	Voltage VCCSAPCIE_spec = 0.75V;
-	Voltage VCC1P2XTAL_spec = 1.2V;
-	Voltage VDDQ_spec = 0.5V;
-	Voltage VDDQX_spec = 1.05V;
-	Double bclk_vih_coeff = 1.0;
-	Double bclk_vil_coeff = 0.0;
-	Double bclk_vox_coeff = 0.5;
-	Double bclkvih_offset = 0.0;
-	Double bclkvil_offset = 0.0;
-	Double bclkvox_offset = 0.0;
-	Double ddr_ca_vih_coeff = 1.0;
-	Double ddr_ca_vil_coeff = 0.0;
-	Double ddr_ca_vox_coeff = 0.5;
-	Double ddr_cavih_offset = 0.0;
-	Double ddr_cavil_offset = 0.0;
-	Double ddr_cavox_offset = 0.0;
-	Double ddr_clk_vih_coeff = 1.0;
-	Double ddr_clk_vil_coeff = 0.0;
-	Double ddr_clk_vox_coeff = 0.5;
-	Double ddr_clkvih_offset = 0.0;
-	Double ddr_clkvil_offset = 0.0;
-	Double ddr_clkvox_offset = 0.0;
-	Double ddr_dq_vih_coeff = 1.0;
-	Double ddr_dq_vil_coeff = 0.0;
-	Double ddr_dq_vox_coeff = 0.5;
-	Double ddr_dqvih_offset = 0.0;
-	Double ddr_dqvil_offset = 0.0;
-	Double ddr_dqvox_offset = 0.0;
-	Double ddr_dmi_vih_coeff = 1.0;
-	Double ddr_dmi_vil_coeff = 0.0;
-	Double ddr_dmi_vox_coeff = 0.5;
-	Double ddr_dmivih_offset = 0.0;
-	Double ddr_dmivil_offset = 0.0;
-	Double ddr_dmivox_offset = 0.0;
-	Double ddr_cs_vih_coeff = 1.0;
-	Double ddr_cs_vil_coeff = 0.0;
-	Double ddr_cs_vox_coeff = 0.5;
-	Double ddr_csvih_offset = 0.0;
-	Double ddr_csvil_offset = 0.0;
-	Double ddr_csvox_offset = 0.0;
-	Double ddr_mon_vih_coeff = 1.0;
-	Double ddr_mon_vil_coeff = 0.0;
-	Double ddr_mon_vox_coeff = 0.5;
-	Double ddr_monvih_offset = 0.0;
-	Double ddr_monvil_offset = 0.0;
-	Double ddr_monvox_offset = 0.0;
-	Double ddr_rst_vih_coeff = 1.0;
-	Double ddr_rst_vil_coeff = 0.0;
-	Double ddr_rst_vox_coeff = 0.5;
-	Double ddr_rstvih_offset = 0.0;
-	Double ddr_rstvil_offset = 0.0;
-	Double ddr_rstvox_offset = 0.0;
-	Double ddr_rdq_vih_coeff = 1.0;
-	Double ddr_rdq_vil_coeff = 0.0;
-	Double ddr_rdq_vox_coeff = 0.5;
-	Double ddr_rdqvih_offset = 0.0;
-	Double ddr_rdqvil_offset = 0.0;
-	Double ddr_rdqvox_offset = 0.0;
-	Double ddroffset = 0.0;
-	Double fuse_vih_coeff = 1.0;
-	Double fuse_vil_coeff = 0.0;
-	Double fuse_vox_coeff = 0.5;
-	Double fusevih_offset = 0.0;
-	Double fusevil_offset = 0.0;
-	Double fusevox_offset = 0.0;
-	Double gpio1p2_vih_coeff = 1.0;
-	Double gpio1p2_vil_coeff = 0.0;
-	Double gpio1p2_vox_coeff = 0.5;
-	Double gpio1p2offset = 0.0;
-	Double gpio1p2vih_offset = 0.0;
-	Double gpio1p2vil_offset = 0.0;
-	Double gpio1p2vox_offset = 0.0;
-	Double gpio1p8_od_vih_coeff = 1.0;
-	Double gpio1p8_od_vil_coeff = 0.0;
-	Double gpio1p8_od_vox_coeff = 0.5;
-	Double gpio1p8_odvih_offset = 0.0;
-	Double gpio1p8_odvil_offset = 0.0;
-	Double gpio1p8_odvox_offset = 0.0;
-	Double gpio1p8_vih_coeff = 1.0;
-	Double gpio1p8_vil_coeff = 0.0;
-	Double gpio1p8_vox_coeff = 0.5;
-	Double gpio1p8offset = 0.0;
-	Double gpio1p8vih_offset = 0.0;
-	Double gpio1p8vil_offset = 0.0;
-	Double gpio1p8vox_offset = 0.0;
-	Double noab_vih_coeff = 1.0;
-	Double noab_vil_coeff = 0.0;
-	Double noab_vox_coeff = 0.5;
-	Double noaboffset = 0.0;
-	Double noabvih_offset = 0.0;
-	Double noabvil_offset = 0.0;
-	Double noabvox_offset = 0.0;
-	Double pcie_clk_vih_coeff = 1.0;
-	Double pcie_clk_vil_coeff = 0.0;
-	Double pcie_clk_vox_coeff = 0.5;
-	Double pcie_clkvih_offset = 0.0;
-	Double pcie_clkvil_offset = 0.0;
-	Double pcie_clkvox_offset = 0.0;
-	Double pcie_rx_vih_coeff = 1.0;
-	Double pcie_rx_vil_coeff = 0.0;
-	Double pcie_rx_vox_coeff = 0.5;
-	Double pcie_rxvih_offset = 0.0;
-	Double pcie_rxvil_offset = 0.0;
-	Double pcie_rxvox_offset = 0.0;
-	Double pcie_tx_vih_coeff = 1.0;
-	Double pcie_tx_vil_coeff = 0.0;
-	Double pcie_tx_vox_coeff = 0.5;
-	Double pcie_txvih_offset = 0.0;
-	Double pcie_txvil_offset = 0.0;
-	Double pcie_txvox_offset = 0.0;
-	Double pcieoffset = 0.0;
-	Double pec_vih_coeff = 1.0;
-	Double pec_vil_coeff = 0.0;
-	Double pec_vox_coeff = 0.5;
-	Double pecvih_offset = 0.0;
-	Double pecvil_offset = 0.0;
-	Double pecvox_offset = 0.0;
-	Double pwrgd_vih_coeff = 1.0;
-	Double pwrgd_vil_coeff = 0.0;
-	Double pwrgd_vox_coeff = 0.5;
-	Double pwrgd1p2_vih_coeff = 1.0;
-	Double pwrgd1p2_vil_coeff = 0.0;
-	Double pwrgd1p2_vox_coeff = 0.5;
-	Double pwrgd1p2offset = 0.0;
-	Double pwrgd1p2vih_offset = 0.0;
-	Double pwrgd1p2vil_offset = 0.0;
-	Double pwrgd1p2vox_offset = 0.0;
-	Double pwrgdoffset = 0.0;
-	Double pwrgdvih_offset = 0.0;
-	Double pwrgdvil_offset = 0.0;
-	Double pwrgdvox_offset = 0.0;
-	Double spi_vih_coeff = 1.0;
-	Double spi_vil_coeff = 0.0;
-	Double spi_vox_coeff = 0.5;
-	Double spioffset = 0.0;
-	Double spivih_offset = 0.0;
-	Double spivil_offset = 0.0;
-	Double spivox_offset = 0.0;
-	Double strap_vih_coeff = 1.0;
-	Double strap_vil_coeff = 0.0;
-	Double strap_vox_coeff = 0.5;
-	Double strapvih_offset = 0.0;
-	Double strapvil_offset = 0.0;
-	Double strapvox_offset = 0.0;
-	Double tap_vih_coeff = 1.0;
-	Double tap_vil_coeff = 0.0;
-	Double tap_vox_coeff = 0.5;
-	Double tapvih_offset = 0.0;
-	Double tapvil_offset = 0.0;
-	Double tapvox_offset = 0.0;
-	Double therm_vih_coeff = 1.0;
-	Double therm_vil_coeff = 0.0;
-	Double therm_vox_coeff = 0.5;
-	Double thermoffset = 0.0;
-	Double thermvih_offset = 0.0;
-	Double thermvil_offset = 0.0;
-	Double thermvox_offset = 0.0;
-	Double Vih_latchup_coef = 0.0;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_test = VCC1P2FABMISC1_SOCDTS_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage lcdps_gb = lcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_prog = VCC1P2FABMISC1_SOCDTS_LC_test+VCC1P2FABMISC1_SOCDTS_LC_tester_gb;
-	Voltage VCC1P2GPIO_test = VCC1P2GPIO_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P2GPIO_prog = VCC1P2GPIO_test+VCC1P2GPIO_tester_gb;
-	Voltage VCC1P8GPIO_test = VCC1P8GPIO_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P8GPIO_prog = VCC1P8GPIO_test+VCC1P8GPIO_tester_gb;
-	Voltage VCC1P8TOPFUSEHVM_test = VCC1P8TOPFUSEHVM_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEHVM_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEHVM_prog = VCC1P8TOPFUSEHVM_test+VCC1P8TOPFUSEHVM_tester_gb;
-	Voltage VCC1P8TOPFUSEIFP_test = VCC1P8TOPFUSEIFP_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEIFP_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEIFP_prog = VCC1P8TOPFUSEIFP_test+VCC1P8TOPFUSEIFP_tester_gb;
-	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
-	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCGT_tester_gb = hcdps_gb;
-	Voltage VCCGT_prog = VCCGT_test+VCCGT_tester_gb;
-	Voltage VCCPCIEVPH_test = VCCPCIEVPH_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage hvdps_gb = hvdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCPCIEVPH_tester_gb = hvdps_gb;
-	Voltage VCCPCIEVPH_prog = VCCPCIEVPH_test+VCCPCIEVPH_tester_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_test = VCC1P2GTMISC_PLL_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GTMISC_PLL_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_prog = VCC1P2GTMISC_PLL_LC_test+VCC1P2GTMISC_PLL_LC_tester_gb;
-	Voltage VCCSA_test = VCCSA_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSA_tester_gb = hcdps_gb;
-	Voltage VCCSA_prog = VCCSA_test+VCCSA_tester_gb;
-	Voltage VCCSAPCIE_test = VCCSAPCIE_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSAPCIE_tester_gb = hvdps_gb;
-	Voltage VCCSAPCIE_prog = VCCSAPCIE_test+VCCSAPCIE_tester_gb;
-	Voltage VCC1P2XTAL_test = VCC1P2XTAL_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2XTAL_tester_gb = lcdps_gb;
-	Voltage VCC1P2XTAL_prog = VCC1P2XTAL_test+VCC1P2XTAL_tester_gb;
-	Voltage VDDQ_test = VDDQ_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQ_tester_gb = hvdps_gb;
-	Voltage VDDQ_prog = VDDQ_test+VDDQ_tester_gb;
-	Voltage VDDQX_test = VDDQX_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQX_tester_gb = hvdps_gb;
-	Voltage VDDQX_prog = VDDQX_test+VDDQX_tester_gb;
-	Voltage bclk_vih = bclk_vih_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vih_prog = ((vih_cmos_tight==0)?(VCC1P2XTAL_prog-Vih_latchup_coef):(bclk_vih))+bclkvih_offset;
-	Voltage bclk_vil = bclk_vil_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vil_prog = vil_cmos_tight*(bclk_vil)+bclkvil_offset;
-	Voltage bclk_vox = bclk_vox_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vox_prog = ((vox_cmos_tight==0)?(VCC1P2XTAL_prog/2):(bclk_vox))+bclkvox_offset;
-	Voltage ddr_ca_vih = ddr_ca_vih_coeff*VDDQ_prog;
-	Voltage ddr_ca_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_ca_vih))+ddr_cavih_offset;
-	Voltage ddr_ca_vil = ddr_ca_vil_coeff*VDDQ_prog;
-	Voltage ddr_ca_vil_prog = vil_cmos_tight*(ddr_ca_vil)+ddr_cavil_offset;
-	Voltage ddr_ca_vox = ddr_ca_vox_coeff*VDDQ_prog;
-	Voltage ddr_ca_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_ca_vox))+ddr_cavox_offset;
-	Voltage ddr_clk_vih = ddr_clk_vih_coeff*VDDQ_prog;
-	Voltage ddr_clk_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_clk_vih))+ddr_clkvih_offset;
-	Voltage ddr_clk_vil = ddr_clk_vil_coeff*VDDQ_prog;
-	Voltage ddr_clk_vil_prog = vil_cmos_tight*(ddr_clk_vil)+ddr_clkvil_offset;
-	Voltage ddr_clk_vox = ddr_clk_vox_coeff*VDDQ_prog;
-	Voltage ddr_clk_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_clk_vox))+ddr_clkvox_offset;
-	Voltage ddr_dq_vih = ddr_dq_vih_coeff*VDDQ_prog;
-	Voltage ddr_dq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dq_vih))+ddr_dqvih_offset;
-	Voltage ddr_dq_vil = ddr_dq_vil_coeff*VDDQ_prog;
-	Voltage ddr_dq_vil_prog = vil_cmos_tight*(ddr_dq_vil)+ddr_dqvil_offset;
-	Voltage ddr_dq_vox = ddr_dq_vox_coeff*VDDQ_prog;
-	Voltage ddr_dq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dq_vox))+ddr_dqvox_offset;
-	Voltage ddr_dmi_vih = ddr_dmi_vih_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dmi_vih))+ddr_dmivih_offset;
-	Voltage ddr_dmi_vil = ddr_dmi_vil_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vil_prog = vil_cmos_tight*(ddr_dmi_vil)+ddr_dmivil_offset;
-	Voltage ddr_dmi_vox = ddr_dmi_vox_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dmi_vox))+ddr_dmivox_offset;
-	Voltage ddr_cs_vih = ddr_cs_vih_coeff*VDDQX_prog;
-	Voltage ddr_cs_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_cs_vih))+ddr_csvih_offset;
-	Voltage ddr_cs_vil = ddr_cs_vil_coeff*VDDQX_prog;
-	Voltage ddr_cs_vil_prog = vil_cmos_tight*(ddr_cs_vil)+ddr_csvil_offset;
-	Voltage ddr_cs_vox = ddr_cs_vox_coeff*VDDQX_prog;
-	Voltage ddr_cs_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_cs_vox))+ddr_csvox_offset;
-	Voltage ddr_mon_vih = ddr_mon_vih_coeff*VDDQX_prog;
-	Voltage ddr_mon_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_mon_vih))+ddr_monvih_offset;
-	Voltage ddr_mon_vil = ddr_mon_vil_coeff*VDDQX_prog;
-	Voltage ddr_mon_vil_prog = vil_cmos_tight*(ddr_mon_vil)+ddr_monvil_offset;
-	Voltage ddr_mon_vox = ddr_mon_vox_coeff*VDDQX_prog;
-	Voltage ddr_mon_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_mon_vox))+ddr_monvox_offset;
-	Voltage ddr_rst_vih = ddr_rst_vih_coeff*VDDQX_prog;
-	Voltage ddr_rst_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_rst_vih))+ddr_rstvih_offset;
-	Voltage ddr_rst_vil = ddr_rst_vil_coeff*VDDQX_prog;
-	Voltage ddr_rst_vil_prog = vil_cmos_tight*(ddr_rst_vil)+ddr_rstvil_offset;
-	Voltage ddr_rst_vox = ddr_rst_vox_coeff*VDDQX_prog;
-	Voltage ddr_rst_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_rst_vox))+ddr_rstvox_offset;
-	Voltage ddr_rdq_vih = ddr_rdq_vih_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_rdq_vih))+ddr_rdqvih_offset;
-	Voltage ddr_rdq_vil = ddr_rdq_vil_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vil_prog = vil_cmos_tight*(ddr_rdq_vil)+ddr_rdqvil_offset;
-	Voltage ddr_rdq_vox = ddr_rdq_vox_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_rdq_vox))+ddr_rdqvox_offset;
-	Voltage fuse_vih = fuse_vih_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(fuse_vih))+fusevih_offset;
-	Voltage fuse_vil = fuse_vil_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vil_prog = vil_cmos_tight*(fuse_vil)+fusevil_offset;
-	Voltage fuse_vox = fuse_vox_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(fuse_vox))+fusevox_offset;
-	Voltage gpio1p2_vih = gpio1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(gpio1p2_vih))+gpio1p2vih_offset;
-	Voltage gpio1p2_vil = gpio1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vil_prog = vil_cmos_tight*(gpio1p2_vil)+gpio1p2vil_offset;
-	Voltage gpio1p2_vox = gpio1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(gpio1p2_vox))+gpio1p2vox_offset;
-	Voltage gpio1p8_od_vih = gpio1p8_od_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_od_vih))+gpio1p8_odvih_offset;
-	Voltage gpio1p8_od_vil = gpio1p8_od_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vil_prog = vil_cmos_tight*(gpio1p8_od_vil)+gpio1p8_odvil_offset;
-	Voltage gpio1p8_od_vox = gpio1p8_od_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_od_vox))+gpio1p8_odvox_offset;
-	Voltage gpio1p8_vih = gpio1p8_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_vih))+gpio1p8vih_offset;
-	Voltage gpio1p8_vil = gpio1p8_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vil_prog = vil_cmos_tight*(gpio1p8_vil)+gpio1p8vil_offset;
-	Voltage gpio1p8_vox = gpio1p8_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_vox))+gpio1p8vox_offset;
-	Voltage noab_vih = noab_vih_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(noab_vih))+noabvih_offset;
-	Voltage noab_vil = noab_vil_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vil_prog = vil_cmos_tight*(noab_vil)+noabvil_offset;
-	Voltage noab_vox = noab_vox_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(noab_vox))+noabvox_offset;
-	Voltage pcie_clk_vih = pcie_clk_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_clk_vih))+pcie_clkvih_offset;
-	Voltage pcie_clk_vil = pcie_clk_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vil_prog = vil_cmos_tight*(pcie_clk_vil)+pcie_clkvil_offset;
-	Voltage pcie_clk_vox = pcie_clk_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_clk_vox))+pcie_clkvox_offset;
-	Voltage pcie_rx_vih = pcie_rx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_rx_vih))+pcie_rxvih_offset;
-	Voltage pcie_rx_vil = pcie_rx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vil_prog = vil_cmos_tight*(pcie_rx_vil)+pcie_rxvil_offset;
-	Voltage pcie_rx_vox = pcie_rx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_rx_vox))+pcie_rxvox_offset;
-	Voltage pcie_tx_vih = pcie_tx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_tx_vih))+pcie_txvih_offset;
-	Voltage pcie_tx_vil = pcie_tx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vil_prog = vil_cmos_tight*(pcie_tx_vil)+pcie_txvil_offset;
-	Voltage pcie_tx_vox = pcie_tx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_tx_vox))+pcie_txvox_offset;
-	Voltage pec_vih = pec_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pec_vih))+pecvih_offset;
-	Voltage pec_vil = pec_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vil_prog = vil_cmos_tight*(pec_vil)+pecvil_offset;
-	Voltage pec_vox = pec_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pec_vox))+pecvox_offset;
-	Voltage pwrgd_vih = pwrgd_vih_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(pwrgd_vih))+pwrgdvih_offset;
-	Voltage pwrgd_vil = pwrgd_vil_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vil_prog = vil_cmos_tight*(pwrgd_vil)+pwrgdvil_offset;
-	Voltage pwrgd_vox = pwrgd_vox_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(pwrgd_vox))+pwrgdvox_offset;
-	Voltage pwrgd1p2_vih = pwrgd1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pwrgd1p2_vih))+pwrgd1p2vih_offset;
-	Voltage pwrgd1p2_vil = pwrgd1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vil_prog = vil_cmos_tight*(pwrgd1p2_vil)+pwrgd1p2vil_offset;
-	Voltage pwrgd1p2_vox = pwrgd1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pwrgd1p2_vox))+pwrgd1p2vox_offset;
-	Voltage spi_vih = spi_vih_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(spi_vih))+spivih_offset;
-	Voltage spi_vil = spi_vil_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vil_prog = vil_cmos_tight*(spi_vil)+spivil_offset;
-	Voltage spi_vox = spi_vox_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(spi_vox))+spivox_offset;
-	Voltage strap_vih = strap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(strap_vih))+strapvih_offset;
-	Voltage strap_vil = strap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vil_prog = vil_cmos_tight*(strap_vil)+strapvil_offset;
-	Voltage strap_vox = strap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(strap_vox))+strapvox_offset;
-	Voltage tap_vih = tap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(tap_vih))+tapvih_offset;
-	Voltage tap_vil = tap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vil_prog = vil_cmos_tight*(tap_vil)+tapvil_offset;
-	Voltage tap_vox = tap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(tap_vox))+tapvox_offset;
-	Voltage therm_vih = therm_vih_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(therm_vih))+thermvih_offset;
-	Voltage therm_vil = therm_vil_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vil_prog = vil_cmos_tight*(therm_vil)+thermvil_offset;
-	Voltage therm_vox = therm_vox_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(therm_vox))+thermvox_offset;
-	Voltage ddr_vterm = VDDQ_prog-ddroffset;
-	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
-	Voltage gpio1p8_vterm = VCC1P8GPIO_prog/2-gpio1p8offset;
-	Voltage noab_vterm = VCC1P2GPIO_prog/2-noaboffset;
-	Voltage pcie_vterm = VCCSAPCIE_prog/2-pcieoffset;
-	Voltage pwrgd_vterm = VCC1P8GPIO_prog/2-pwrgdoffset;
-	Voltage pwrgd1p2_vterm = VCC1P2GPIO_prog/2-pwrgd1p2offset;
-	Voltage spi_vterm = VCC1P8GPIO_prog/2-spioffset;
-	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
-}
-
-SpecificationSet pth_lvl_PARAMS (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min)
-{
-	Voltage hcdps_hdmt = 0.00075V;
-	Voltage hvdps_hdmt = 0.0007V;
-	Voltage lcdps_hdmt = 0.00097V;
-	Double v1p2spec_tol = 0.05,0.1,0.0325,0.05,0.1,0.0325;
-	Double v1p8spec_tol = 0.05,0.05,0.07,0.05,0.05,0.07;
-	Integer vcc_gbtype = 0,1,-1,0,1,-1;
-	Double vccsaspec_tol = 0.05;
-	Double vccspec_gb = 0.05;
-	Integer vih_cmos_tight = 0;
-	Integer vil_cmos_tight = 0;
-	Integer vox_cmos_tight = 0,0,0,1,1,1;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_spec = 1.2V;
-	Voltage VCC1P2GPIO_spec = 1.2V;
-	Voltage VCC1P8GPIO_spec = 1.8V;
-	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
-	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
-	Voltage VCCGT_spec = 0.9V,0.9V,0.9V,1.0V,1.0V,1.0V;
-	Voltage VCCPCIEVPH_spec = 1.2V;
-	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
-	Voltage VCCSA_spec = 0.75V;
-	Voltage VCCSAPCIE_spec = 0.75V;
-	Voltage VCC1P2XTAL_spec = 1.2V;
-	Voltage VDDQ_spec = 0.5V;
-	Voltage VDDQX_spec = 1.05V;
-	Double bclk_vih_coeff = 1.0;
-	Double bclk_vil_coeff = 0.0;
-	Double bclk_vox_coeff = 0.5;
-	Double bclkvih_offset = 0.0;
-	Double bclkvil_offset = 0.0;
-	Double bclkvox_offset = 0.0;
-	Double ddr_ca_vih_coeff = 1.0;
-	Double ddr_ca_vil_coeff = 0.0;
-	Double ddr_ca_vox_coeff = 0.5;
-	Double ddr_cavih_offset = 0.0;
-	Double ddr_cavil_offset = 0.0;
-	Double ddr_cavox_offset = 0.0;
-	Double ddr_clk_vih_coeff = 1.0;
-	Double ddr_clk_vil_coeff = 0.0;
-	Double ddr_clk_vox_coeff = 0.5;
-	Double ddr_clkvih_offset = 0.0;
-	Double ddr_clkvil_offset = 0.0;
-	Double ddr_clkvox_offset = 0.0;
-	Double ddr_dq_vih_coeff = 1.0;
-	Double ddr_dq_vil_coeff = 0.0;
-	Double ddr_dq_vox_coeff = 0.5;
-	Double ddr_dqvih_offset = 0.0;
-	Double ddr_dqvil_offset = 0.0;
-	Double ddr_dqvox_offset = 0.0;
-	Double ddr_dmi_vih_coeff = 1.0;
-	Double ddr_dmi_vil_coeff = 0.0;
-	Double ddr_dmi_vox_coeff = 0.5;
-	Double ddr_dmivih_offset = 0.0;
-	Double ddr_dmivil_offset = 0.0;
-	Double ddr_dmivox_offset = 0.0;
-	Double ddr_cs_vih_coeff = 1.0;
-	Double ddr_cs_vil_coeff = 0.0;
-	Double ddr_cs_vox_coeff = 0.5;
-	Double ddr_csvih_offset = 0.0;
-	Double ddr_csvil_offset = 0.0;
-	Double ddr_csvox_offset = 0.0;
-	Double ddr_mon_vih_coeff = 1.0;
-	Double ddr_mon_vil_coeff = 0.0;
-	Double ddr_mon_vox_coeff = 0.5;
-	Double ddr_monvih_offset = 0.0;
-	Double ddr_monvil_offset = 0.0;
-	Double ddr_monvox_offset = 0.0;
-	Double ddr_rst_vih_coeff = 1.0;
-	Double ddr_rst_vil_coeff = 0.0;
-	Double ddr_rst_vox_coeff = 0.5;
-	Double ddr_rstvih_offset = 0.0;
-	Double ddr_rstvil_offset = 0.0;
-	Double ddr_rstvox_offset = 0.0;
-	Double ddr_rdq_vih_coeff = 1.0;
-	Double ddr_rdq_vil_coeff = 0.0;
-	Double ddr_rdq_vox_coeff = 0.5;
-	Double ddr_rdqvih_offset = 0.0;
-	Double ddr_rdqvil_offset = 0.0;
-	Double ddr_rdqvox_offset = 0.0;
-	Double ddroffset = 0.0;
-	Double fuse_vih_coeff = 1.0;
-	Double fuse_vil_coeff = 0.0;
-	Double fuse_vox_coeff = 0.5;
-	Double fusevih_offset = 0.0;
-	Double fusevil_offset = 0.0;
-	Double fusevox_offset = 0.0;
-	Double gpio1p2_vih_coeff = 1.0;
-	Double gpio1p2_vil_coeff = 0.0;
-	Double gpio1p2_vox_coeff = 0.5;
-	Double gpio1p2offset = 0.0;
-	Double gpio1p2vih_offset = 0.0;
-	Double gpio1p2vil_offset = 0.0;
-	Double gpio1p2vox_offset = 0.0;
-	Double gpio1p8_od_vih_coeff = 1.0;
-	Double gpio1p8_od_vil_coeff = 0.0;
-	Double gpio1p8_od_vox_coeff = 0.5;
-	Double gpio1p8_odvih_offset = 0.0;
-	Double gpio1p8_odvil_offset = 0.0;
-	Double gpio1p8_odvox_offset = 0.0;
-	Double gpio1p8_vih_coeff = 1.0;
-	Double gpio1p8_vil_coeff = 0.0;
-	Double gpio1p8_vox_coeff = 0.5;
-	Double gpio1p8offset = 0.0;
-	Double gpio1p8vih_offset = 0.0;
-	Double gpio1p8vil_offset = 0.0;
-	Double gpio1p8vox_offset = 0.0;
-	Double noab_vih_coeff = 1.0;
-	Double noab_vil_coeff = 0.0;
-	Double noab_vox_coeff = 0.5;
-	Double noaboffset = 0.0;
-	Double noabvih_offset = 0.0;
-	Double noabvil_offset = 0.0;
-	Double noabvox_offset = 0.0;
-	Double pcie_clk_vih_coeff = 1.0;
-	Double pcie_clk_vil_coeff = 0.0;
-	Double pcie_clk_vox_coeff = 0.5;
-	Double pcie_clkvih_offset = 0.0;
-	Double pcie_clkvil_offset = 0.0;
-	Double pcie_clkvox_offset = 0.0;
-	Double pcie_rx_vih_coeff = 1.0;
-	Double pcie_rx_vil_coeff = 0.0;
-	Double pcie_rx_vox_coeff = 0.5;
-	Double pcie_rxvih_offset = 0.0;
-	Double pcie_rxvil_offset = 0.0;
-	Double pcie_rxvox_offset = 0.0;
-	Double pcie_tx_vih_coeff = 1.0;
-	Double pcie_tx_vil_coeff = 0.0;
-	Double pcie_tx_vox_coeff = 0.5;
-	Double pcie_txvih_offset = 0.0;
-	Double pcie_txvil_offset = 0.0;
-	Double pcie_txvox_offset = 0.0;
-	Double pcieoffset = 0.0;
-	Double pec_vih_coeff = 1.0;
-	Double pec_vil_coeff = 0.0;
-	Double pec_vox_coeff = 0.5;
-	Double pecvih_offset = 0.0;
-	Double pecvil_offset = 0.0;
-	Double pecvox_offset = 0.0;
-	Double pwrgd_vih_coeff = 1.0;
-	Double pwrgd_vil_coeff = 0.0;
-	Double pwrgd_vox_coeff = 0.5;
-	Double pwrgd1p2_vih_coeff = 1.0;
-	Double pwrgd1p2_vil_coeff = 0.0;
-	Double pwrgd1p2_vox_coeff = 0.5;
-	Double pwrgd1p2offset = 0.0;
-	Double pwrgd1p2vih_offset = 0.0;
-	Double pwrgd1p2vil_offset = 0.0;
-	Double pwrgd1p2vox_offset = 0.0;
-	Double pwrgdoffset = 0.0;
-	Double pwrgdvih_offset = 0.0;
-	Double pwrgdvil_offset = 0.0;
-	Double pwrgdvox_offset = 0.0;
-	Double spi_vih_coeff = 1.0;
-	Double spi_vil_coeff = 0.0;
-	Double spi_vox_coeff = 0.5;
-	Double spioffset = 0.0;
-	Double spivih_offset = 0.0;
-	Double spivil_offset = 0.0;
-	Double spivox_offset = 0.0;
-	Double strap_vih_coeff = 1.0;
-	Double strap_vil_coeff = 0.0;
-	Double strap_vox_coeff = 0.5;
-	Double strapvih_offset = 0.0;
-	Double strapvil_offset = 0.0;
-	Double strapvox_offset = 0.0;
-	Double tap_vih_coeff = 1.0;
-	Double tap_vil_coeff = 0.0;
-	Double tap_vox_coeff = 0.5;
-	Double tapvih_offset = 0.0;
-	Double tapvil_offset = 0.0;
-	Double tapvox_offset = 0.0;
-	Double therm_vih_coeff = 1.0;
-	Double therm_vil_coeff = 0.0;
-	Double therm_vox_coeff = 0.5;
-	Double thermoffset = 0.0;
-	Double thermvih_offset = 0.0;
-	Double thermvil_offset = 0.0;
-	Double thermvox_offset = 0.0;
-	Double Vih_latchup_coef = 0.0;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_test = VCC1P2FABMISC1_SOCDTS_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage lcdps_gb = lcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2FABMISC1_SOCDTS_LC_prog = VCC1P2FABMISC1_SOCDTS_LC_test+VCC1P2FABMISC1_SOCDTS_LC_tester_gb;
-	Voltage VCC1P2GPIO_test = VCC1P2GPIO_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P2GPIO_prog = VCC1P2GPIO_test+VCC1P2GPIO_tester_gb;
-	Voltage VCC1P8GPIO_test = VCC1P8GPIO_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8GPIO_tester_gb = lcdps_gb;
-	Voltage VCC1P8GPIO_prog = VCC1P8GPIO_test+VCC1P8GPIO_tester_gb;
-	Voltage VCC1P8TOPFUSEHVM_test = VCC1P8TOPFUSEHVM_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEHVM_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEHVM_prog = VCC1P8TOPFUSEHVM_test+VCC1P8TOPFUSEHVM_tester_gb;
-	Voltage VCC1P8TOPFUSEIFP_test = VCC1P8TOPFUSEIFP_spec*(1+vcc_gbtype*v1p8spec_tol);
-	Voltage VCC1P8TOPFUSEIFP_tester_gb = lcdps_gb;
-	Voltage VCC1P8TOPFUSEIFP_prog = VCC1P8TOPFUSEIFP_test+VCC1P8TOPFUSEIFP_tester_gb;
-	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
-	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCGT_tester_gb = hcdps_gb;
-	Voltage VCCGT_prog = VCCGT_test+VCCGT_tester_gb;
-	Voltage VCCPCIEVPH_test = VCCPCIEVPH_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage hvdps_gb = hvdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
-	Voltage VCCPCIEVPH_tester_gb = hvdps_gb;
-	Voltage VCCPCIEVPH_prog = VCCPCIEVPH_test+VCCPCIEVPH_tester_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_test = VCC1P2GTMISC_PLL_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2GTMISC_PLL_LC_tester_gb = lcdps_gb;
-	Voltage VCC1P2GTMISC_PLL_LC_prog = VCC1P2GTMISC_PLL_LC_test+VCC1P2GTMISC_PLL_LC_tester_gb;
-	Voltage VCCSA_test = VCCSA_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSA_tester_gb = hcdps_gb;
-	Voltage VCCSA_prog = VCCSA_test+VCCSA_tester_gb;
-	Voltage VCCSAPCIE_test = VCCSAPCIE_spec*(1+vcc_gbtype*vccsaspec_tol);
-	Voltage VCCSAPCIE_tester_gb = hvdps_gb;
-	Voltage VCCSAPCIE_prog = VCCSAPCIE_test+VCCSAPCIE_tester_gb;
-	Voltage VCC1P2XTAL_test = VCC1P2XTAL_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VCC1P2XTAL_tester_gb = lcdps_gb;
-	Voltage VCC1P2XTAL_prog = VCC1P2XTAL_test+VCC1P2XTAL_tester_gb;
-	Voltage VDDQ_test = VDDQ_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQ_tester_gb = hvdps_gb;
-	Voltage VDDQ_prog = VDDQ_test+VDDQ_tester_gb;
-	Voltage VDDQX_test = VDDQX_spec*(1+vcc_gbtype*v1p2spec_tol);
-	Voltage VDDQX_tester_gb = hvdps_gb;
-	Voltage VDDQX_prog = VDDQX_test+VDDQX_tester_gb;
-	Voltage bclk_vih = bclk_vih_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vih_prog = ((vih_cmos_tight==0)?(VCC1P2XTAL_prog-Vih_latchup_coef):(bclk_vih))+bclkvih_offset;
-	Voltage bclk_vil = bclk_vil_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vil_prog = vil_cmos_tight*(bclk_vil)+bclkvil_offset;
-	Voltage bclk_vox = bclk_vox_coeff*VCC1P2XTAL_prog;
-	Voltage bclk_vox_prog = ((vox_cmos_tight==0)?(VCC1P2XTAL_prog/2):(bclk_vox))+bclkvox_offset;
-	Voltage ddr_ca_vih = ddr_ca_vih_coeff*VDDQ_prog;
-	Voltage ddr_ca_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_ca_vih))+ddr_cavih_offset;
-	Voltage ddr_ca_vil = ddr_ca_vil_coeff*VDDQ_prog;
-	Voltage ddr_ca_vil_prog = vil_cmos_tight*(ddr_ca_vil)+ddr_cavil_offset;
-	Voltage ddr_ca_vox = ddr_ca_vox_coeff*VDDQ_prog;
-	Voltage ddr_ca_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_ca_vox))+ddr_cavox_offset;
-	Voltage ddr_clk_vih = ddr_clk_vih_coeff*VDDQ_prog;
-	Voltage ddr_clk_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_clk_vih))+ddr_clkvih_offset;
-	Voltage ddr_clk_vil = ddr_clk_vil_coeff*VDDQ_prog;
-	Voltage ddr_clk_vil_prog = vil_cmos_tight*(ddr_clk_vil)+ddr_clkvil_offset;
-	Voltage ddr_clk_vox = ddr_clk_vox_coeff*VDDQ_prog;
-	Voltage ddr_clk_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_clk_vox))+ddr_clkvox_offset;
-	Voltage ddr_dq_vih = ddr_dq_vih_coeff*VDDQ_prog;
-	Voltage ddr_dq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dq_vih))+ddr_dqvih_offset;
-	Voltage ddr_dq_vil = ddr_dq_vil_coeff*VDDQ_prog;
-	Voltage ddr_dq_vil_prog = vil_cmos_tight*(ddr_dq_vil)+ddr_dqvil_offset;
-	Voltage ddr_dq_vox = ddr_dq_vox_coeff*VDDQ_prog;
-	Voltage ddr_dq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dq_vox))+ddr_dqvox_offset;
-	Voltage ddr_dmi_vih = ddr_dmi_vih_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_dmi_vih))+ddr_dmivih_offset;
-	Voltage ddr_dmi_vil = ddr_dmi_vil_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vil_prog = vil_cmos_tight*(ddr_dmi_vil)+ddr_dmivil_offset;
-	Voltage ddr_dmi_vox = ddr_dmi_vox_coeff*VDDQ_prog;
-	Voltage ddr_dmi_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_dmi_vox))+ddr_dmivox_offset;
-	Voltage ddr_cs_vih = ddr_cs_vih_coeff*VDDQX_prog;
-	Voltage ddr_cs_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_cs_vih))+ddr_csvih_offset;
-	Voltage ddr_cs_vil = ddr_cs_vil_coeff*VDDQX_prog;
-	Voltage ddr_cs_vil_prog = vil_cmos_tight*(ddr_cs_vil)+ddr_csvil_offset;
-	Voltage ddr_cs_vox = ddr_cs_vox_coeff*VDDQX_prog;
-	Voltage ddr_cs_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_cs_vox))+ddr_csvox_offset;
-	Voltage ddr_mon_vih = ddr_mon_vih_coeff*VDDQX_prog;
-	Voltage ddr_mon_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_mon_vih))+ddr_monvih_offset;
-	Voltage ddr_mon_vil = ddr_mon_vil_coeff*VDDQX_prog;
-	Voltage ddr_mon_vil_prog = vil_cmos_tight*(ddr_mon_vil)+ddr_monvil_offset;
-	Voltage ddr_mon_vox = ddr_mon_vox_coeff*VDDQX_prog;
-	Voltage ddr_mon_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_mon_vox))+ddr_monvox_offset;
-	Voltage ddr_rst_vih = ddr_rst_vih_coeff*VDDQX_prog;
-	Voltage ddr_rst_vih_prog = ((vih_cmos_tight==0)?(VDDQX_prog-Vih_latchup_coef):(ddr_rst_vih))+ddr_rstvih_offset;
-	Voltage ddr_rst_vil = ddr_rst_vil_coeff*VDDQX_prog;
-	Voltage ddr_rst_vil_prog = vil_cmos_tight*(ddr_rst_vil)+ddr_rstvil_offset;
-	Voltage ddr_rst_vox = ddr_rst_vox_coeff*VDDQX_prog;
-	Voltage ddr_rst_vox_prog = ((vox_cmos_tight==0)?(VDDQX_prog/2):(ddr_rst_vox))+ddr_rstvox_offset;
-	Voltage ddr_rdq_vih = ddr_rdq_vih_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vih_prog = ((vih_cmos_tight==0)?(VDDQ_prog-Vih_latchup_coef):(ddr_rdq_vih))+ddr_rdqvih_offset;
-	Voltage ddr_rdq_vil = ddr_rdq_vil_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vil_prog = vil_cmos_tight*(ddr_rdq_vil)+ddr_rdqvil_offset;
-	Voltage ddr_rdq_vox = ddr_rdq_vox_coeff*VDDQ_prog;
-	Voltage ddr_rdq_vox_prog = ((vox_cmos_tight==0)?(VDDQ_prog/2):(ddr_rdq_vox))+ddr_rdqvox_offset;
-	Voltage fuse_vih = fuse_vih_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(fuse_vih))+fusevih_offset;
-	Voltage fuse_vil = fuse_vil_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vil_prog = vil_cmos_tight*(fuse_vil)+fusevil_offset;
-	Voltage fuse_vox = fuse_vox_coeff*VCC1P2GPIO_prog;
-	Voltage fuse_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(fuse_vox))+fusevox_offset;
-	Voltage gpio1p2_vih = gpio1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(gpio1p2_vih))+gpio1p2vih_offset;
-	Voltage gpio1p2_vil = gpio1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vil_prog = vil_cmos_tight*(gpio1p2_vil)+gpio1p2vil_offset;
-	Voltage gpio1p2_vox = gpio1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage gpio1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(gpio1p2_vox))+gpio1p2vox_offset;
-	Voltage gpio1p8_od_vih = gpio1p8_od_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_od_vih))+gpio1p8_odvih_offset;
-	Voltage gpio1p8_od_vil = gpio1p8_od_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vil_prog = vil_cmos_tight*(gpio1p8_od_vil)+gpio1p8_odvil_offset;
-	Voltage gpio1p8_od_vox = gpio1p8_od_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_od_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_od_vox))+gpio1p8_odvox_offset;
-	Voltage gpio1p8_vih = gpio1p8_vih_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(gpio1p8_vih))+gpio1p8vih_offset;
-	Voltage gpio1p8_vil = gpio1p8_vil_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vil_prog = vil_cmos_tight*(gpio1p8_vil)+gpio1p8vil_offset;
-	Voltage gpio1p8_vox = gpio1p8_vox_coeff*VCC1P8GPIO_prog;
-	Voltage gpio1p8_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(gpio1p8_vox))+gpio1p8vox_offset;
-	Voltage noab_vih = noab_vih_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(noab_vih))+noabvih_offset;
-	Voltage noab_vil = noab_vil_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vil_prog = vil_cmos_tight*(noab_vil)+noabvil_offset;
-	Voltage noab_vox = noab_vox_coeff*VCC1P2GPIO_prog;
-	Voltage noab_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(noab_vox))+noabvox_offset;
-	Voltage pcie_clk_vih = pcie_clk_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_clk_vih))+pcie_clkvih_offset;
-	Voltage pcie_clk_vil = pcie_clk_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vil_prog = vil_cmos_tight*(pcie_clk_vil)+pcie_clkvil_offset;
-	Voltage pcie_clk_vox = pcie_clk_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_clk_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_clk_vox))+pcie_clkvox_offset;
-	Voltage pcie_rx_vih = pcie_rx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_rx_vih))+pcie_rxvih_offset;
-	Voltage pcie_rx_vil = pcie_rx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vil_prog = vil_cmos_tight*(pcie_rx_vil)+pcie_rxvil_offset;
-	Voltage pcie_rx_vox = pcie_rx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_rx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_rx_vox))+pcie_rxvox_offset;
-	Voltage pcie_tx_vih = pcie_tx_vih_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vih_prog = ((vih_cmos_tight==0)?(VCCSAPCIE_prog-Vih_latchup_coef):(pcie_tx_vih))+pcie_txvih_offset;
-	Voltage pcie_tx_vil = pcie_tx_vil_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vil_prog = vil_cmos_tight*(pcie_tx_vil)+pcie_txvil_offset;
-	Voltage pcie_tx_vox = pcie_tx_vox_coeff*VCCSAPCIE_prog;
-	Voltage pcie_tx_vox_prog = ((vox_cmos_tight==0)?(VCCSAPCIE_prog/2):(pcie_tx_vox))+pcie_txvox_offset;
-	Voltage pec_vih = pec_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pec_vih))+pecvih_offset;
-	Voltage pec_vil = pec_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vil_prog = vil_cmos_tight*(pec_vil)+pecvil_offset;
-	Voltage pec_vox = pec_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pec_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pec_vox))+pecvox_offset;
-	Voltage pwrgd_vih = pwrgd_vih_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(pwrgd_vih))+pwrgdvih_offset;
-	Voltage pwrgd_vil = pwrgd_vil_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vil_prog = vil_cmos_tight*(pwrgd_vil)+pwrgdvil_offset;
-	Voltage pwrgd_vox = pwrgd_vox_coeff*VCC1P8GPIO_prog;
-	Voltage pwrgd_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(pwrgd_vox))+pwrgdvox_offset;
-	Voltage pwrgd1p2_vih = pwrgd1p2_vih_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(pwrgd1p2_vih))+pwrgd1p2vih_offset;
-	Voltage pwrgd1p2_vil = pwrgd1p2_vil_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vil_prog = vil_cmos_tight*(pwrgd1p2_vil)+pwrgd1p2vil_offset;
-	Voltage pwrgd1p2_vox = pwrgd1p2_vox_coeff*VCC1P2GPIO_prog;
-	Voltage pwrgd1p2_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(pwrgd1p2_vox))+pwrgd1p2vox_offset;
-	Voltage spi_vih = spi_vih_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(spi_vih))+spivih_offset;
-	Voltage spi_vil = spi_vil_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vil_prog = vil_cmos_tight*(spi_vil)+spivil_offset;
-	Voltage spi_vox = spi_vox_coeff*VCC1P8GPIO_prog;
-	Voltage spi_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(spi_vox))+spivox_offset;
-	Voltage strap_vih = strap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(strap_vih))+strapvih_offset;
-	Voltage strap_vil = strap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vil_prog = vil_cmos_tight*(strap_vil)+strapvil_offset;
-	Voltage strap_vox = strap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage strap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(strap_vox))+strapvox_offset;
-	Voltage tap_vih = tap_vih_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vih_prog = ((vih_cmos_tight==0)?(VCC1P2GPIO_prog-Vih_latchup_coef):(tap_vih))+tapvih_offset;
-	Voltage tap_vil = tap_vil_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vil_prog = vil_cmos_tight*(tap_vil)+tapvil_offset;
-	Voltage tap_vox = tap_vox_coeff*VCC1P2GPIO_prog;
-	Voltage tap_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(tap_vox))+tapvox_offset;
-	Voltage therm_vih = therm_vih_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vih_prog = ((vih_cmos_tight==0)?(VCC1P8GPIO_prog-Vih_latchup_coef):(therm_vih))+thermvih_offset;
-	Voltage therm_vil = therm_vil_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vil_prog = vil_cmos_tight*(therm_vil)+thermvil_offset;
-	Voltage therm_vox = therm_vox_coeff*VCC1P8GPIO_prog;
-	Voltage therm_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(therm_vox))+thermvox_offset;
-	Voltage ddr_vterm = VDDQ_prog/2-ddroffset;
-	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
-	Voltage gpio1p8_vterm = VCC1P8GPIO_prog/2-gpio1p8offset;
-	Voltage noab_vterm = VCC1P2GPIO_prog/2-noaboffset;
-	Voltage pcie_vterm = VCCSAPCIE_prog/2-pcieoffset;
-	Voltage pwrgd_vterm = VCC1P8GPIO_prog/2-pwrgdoffset;
-	Voltage pwrgd1p2_vterm = VCC1P2GPIO_prog/2-pwrgd1p2offset;
-	Voltage spi_vterm = VCC1P8GPIO_prog/2-spioffset;
-	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
 }
 
 SpecificationSet pwrdn_lvl_PARAMS (cat0)
@@ -4252,6 +2752,7 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
+	Current VCCGT_HC_IClampHi = 240A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -4306,7 +2807,6 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Double ddr_rdqvih_offset = 0.0;
 	Double ddr_rdqvil_offset = 0.0;
 	Double ddr_rdqvox_offset = 0.0;
-	Double ddroffset = 0.0;
 	Double fuse_vih_coeff = 1.0;
 	Double fuse_vil_coeff = 0.0;
 	Double fuse_vox_coeff = 0.5;
@@ -4592,7 +3092,7 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Voltage therm_vil_prog = vil_cmos_tight*(therm_vil)+thermvil_offset;
 	Voltage therm_vox = therm_vox_coeff*VCC1P8GPIO_prog;
 	Voltage therm_vox_prog = ((vox_cmos_tight==0)?(VCC1P8GPIO_prog/2):(therm_vox))+thermvox_offset;
-	Voltage ddr_vterm = VDDQ_prog-ddroffset;
+	Voltage ddr_vterm = 0V;
 	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
 	Voltage gpio1p8_vterm = VCC1P8GPIO_prog/2-gpio1p8offset;
 	Voltage noab_vterm = VCC1P2GPIO_prog/2-noaboffset;
@@ -4629,8 +3129,8 @@ SpecificationSet siup_shmoo_stress_lvl_PARAMS (vccgt_1p2,vccgt_1p3,vccgt_1p4,vcc
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
-	Current VCCGT_HC_IClampHi = 100A,100A,120A,170A;
-	Current VCCSA_HC_IClampHi = 20A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,320A;
+	Current VCCSA_HC_IClampHi = 40A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -5367,8 +3867,8 @@ SpecificationSet vbump_gt_trig_lvl_PARAMS (defaultExact,gt0500Exact,gt0550Exact,
 	Double vccspec_gb = 0.05;
 	Voltage VCCGT_spec = 0.9V,0.5V,0.55V,0.6V,0.7V,0.8V,0.9V,1.0V,1.1V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
 	Voltage VCCSA_spec = 0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V;
-	Current VCCGT_HC_IClampHi = 2A,2A,2A,2A,2A,2A,2A,2A,2A,40A,80A,120A,160A,220A,220A,2A;
-	Current VCCSA_HC_IClampHi = 2A,2A,2A,2A,2A,2A,2A,2A,2A,20A,20A,20A,20A,20A,20A,2A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,320A,320A,320A,240A;
+	Current VCCSA_HC_IClampHi = 40A;
 	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
 	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
 	Voltage VCCGT_tester_gb = hcdps_gb;
@@ -5386,8 +3886,8 @@ SpecificationSet vbump_gtsa_trig_lvl_PARAMS (defaultExact,gtsa0700Exact,gtsa0950
 	Double vccspec_gb = 0.05;
 	Voltage VCCGT_spec = 0.9V,0.7V,0.95V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
 	Voltage VCCSA_spec = 0.75V,0.7V,0.95V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
-	Current VCCGT_HC_IClampHi = 2A,2A,2A,80A,120A,120A,170A,220A,220A,2A;
-	Current VCCSA_HC_IClampHi = 2A,2A,2A,20A,20A,20A,20A,20A,20A,2A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,240A,320A,320A,320A,240A;
+	Current VCCSA_HC_IClampHi = 40A,40A,40A,40A,40A,60A,60A,60A,60A,40A;
 	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
 	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
 	Voltage VCCGT_tester_gb = hcdps_gb;
@@ -5405,8 +3905,8 @@ SpecificationSet vbump_sa_trig_lvl_PARAMS (defaultExact,hvqk1p2,hvqk1p3,hvqk1p4,
 	Double vccspec_gb = 0.05;
 	Voltage VCCGT_spec = 0.9V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V;
 	Voltage VCCSA_spec = 0.75V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
-	Current VCCGT_HC_IClampHi = 2A,80A,120A,120A,170A,220A,220A,2A;
-	Current VCCSA_HC_IClampHi = 2A,20A,20A,20A,20A,20A,20A,2A;
+	Current VCCGT_HC_IClampHi = 240A;
+	Current VCCSA_HC_IClampHi = 40A,40A,40A,60A,60A,60A,60A,40A;
 	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
 	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
 	Voltage VCCGT_tester_gb = hcdps_gb;
@@ -5442,8 +3942,8 @@ SpecificationSet vbump_siup_trig_lvl_PARAMS (defaultExact,force_nom_exact,hvqk1p
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
-	Current VCCGT_HC_IClampHi = 2A,2A,80A,120A,120A,170A,220A,220A,120A,160A,210A,300A,320A,120A,160A,200A;
-	Current VCCSA_HC_IClampHi = 2A,2A,20A,20A,20A,20A,20A,20A,20A,20A,20A,20A,20A,20A,30A,36A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,320A,320A,320A,240A,240A,320A,320A,320A,240A,320A,320A;
+	Current VCCSA_HC_IClampHi = 40A,40A,40A,40A,60A,60A,60A,60A,40A,40A,40A,40A,40A,60A,60A,60A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -5795,6 +4295,77 @@ SpecificationSet vbump_siup_trig_lvl_PARAMS (defaultExact,force_nom_exact,hvqk1p
 	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
 }
 
+SpecificationSet vbump_trig_lvl_PARAMS (defaultExact,gt0950Exact,hvqk1p2,hvqk1p3,hvqk1p4,hvqk1p5,hvqk1p6)
+{
+	Voltage hcdps_hdmt = 0.00075V;
+	Voltage hvdps_hdmt = 0.0007V;
+	Voltage lcdps_hdmt = 0.00097V;
+	Double v1p2spec_tol = 0.05;
+	Double v1p8spec_tol = 0.05;
+	Integer vcc_gbtype = 0;
+	Double vccsaspec_tol = 0.05;
+	Double vccspec_gb = 0.05;
+	Voltage VCC1P2FABMISC1_SOCDTS_LC_spec = 1.2V,1.2V,1.2V,1.3V,1.4V,1.5V,1.6V;
+	Voltage VCC1P2GPIO_spec = 1.2V;
+	Voltage VCC1P8GPIO_spec = 1.8V;
+	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
+	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
+	Voltage VCCGT_spec = 0.9V,0.95V,1.2V,1.3V,1.4V,1.5V,1.6V;
+	Voltage VCCPCIEVPH_spec = 1.2V;
+	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
+	Voltage VCCSA_spec = 0.75V,0.75V,1.2V,1.3V,1.4V,1.5V,1.6V;
+	Voltage VCC1P2XTAL_spec = 1.2V;
+	Voltage VDDQ_spec = 0.5V;
+	Voltage VDDQX_spec = 1.05V;
+	Voltage VCC1P2FABMISC1_SOCDTS_LC_test = VCC1P2FABMISC1_SOCDTS_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
+	Voltage lcdps_gb = lcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
+	Voltage VCC1P2FABMISC1_SOCDTS_LC_tester_gb = lcdps_gb;
+	Voltage VCC1P2FABMISC1_SOCDTS_LC_prog = VCC1P2FABMISC1_SOCDTS_LC_test+VCC1P2FABMISC1_SOCDTS_LC_tester_gb;
+	Voltage VCC1P2GPIO_test = VCC1P2GPIO_spec*(1+vcc_gbtype*v1p2spec_tol);
+	Voltage VCC1P2GPIO_tester_gb = lcdps_gb;
+	Voltage VCC1P2GPIO_prog = VCC1P2GPIO_test+VCC1P2GPIO_tester_gb;
+	Voltage VCC1P8GPIO_test = VCC1P8GPIO_spec*(1+vcc_gbtype*v1p8spec_tol);
+	Voltage VCC1P8GPIO_tester_gb = lcdps_gb;
+	Voltage VCC1P8GPIO_prog = VCC1P8GPIO_test+VCC1P8GPIO_tester_gb;
+	Voltage VCC1P8TOPFUSEHVM_test = VCC1P8TOPFUSEHVM_spec*(1+vcc_gbtype*v1p8spec_tol);
+	Voltage VCC1P8TOPFUSEHVM_tester_gb = lcdps_gb;
+	Voltage VCC1P8TOPFUSEHVM_prog = VCC1P8TOPFUSEHVM_test+VCC1P8TOPFUSEHVM_tester_gb;
+	Voltage VCC1P8TOPFUSEIFP_test = VCC1P8TOPFUSEIFP_spec*(1+vcc_gbtype*v1p8spec_tol);
+	Voltage VCC1P8TOPFUSEIFP_tester_gb = lcdps_gb;
+	Voltage VCC1P8TOPFUSEIFP_prog = VCC1P8TOPFUSEIFP_test+VCC1P8TOPFUSEIFP_tester_gb;
+	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
+	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
+	Voltage VCCGT_tester_gb = hcdps_gb;
+	Voltage VCCGT_prog = VCCGT_test+VCCGT_tester_gb;
+	Voltage VCCPCIEVPH_test = VCCPCIEVPH_spec*(1+vcc_gbtype*v1p2spec_tol);
+	Voltage hvdps_gb = hvdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
+	Voltage VCCPCIEVPH_tester_gb = hvdps_gb;
+	Voltage VCCPCIEVPH_prog = VCCPCIEVPH_test+VCCPCIEVPH_tester_gb;
+	Voltage VCC1P2GTMISC_PLL_LC_test = VCC1P2GTMISC_PLL_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
+	Voltage VCC1P2GTMISC_PLL_LC_tester_gb = lcdps_gb;
+	Voltage VCC1P2GTMISC_PLL_LC_prog = VCC1P2GTMISC_PLL_LC_test+VCC1P2GTMISC_PLL_LC_tester_gb;
+	Voltage VCCSA_test = VCCSA_spec*(1+vcc_gbtype*vccsaspec_tol);
+	Voltage VCCSA_tester_gb = hcdps_gb;
+	Voltage VCCSA_prog = VCCSA_test+VCCSA_tester_gb;
+	Voltage VCC1P2XTAL_test = VCC1P2XTAL_spec*(1+vcc_gbtype*v1p2spec_tol);
+	Voltage VCC1P2XTAL_tester_gb = lcdps_gb;
+	Voltage VCC1P2XTAL_prog = VCC1P2XTAL_test+VCC1P2XTAL_tester_gb;
+	Voltage VDDQ_test = VDDQ_spec*(1+vcc_gbtype*v1p2spec_tol);
+	Voltage VDDQ_tester_gb = hvdps_gb;
+	Voltage VDDQ_prog = VDDQ_test+VDDQ_tester_gb;
+	Voltage VDDQX_test = VDDQX_spec*(1+vcc_gbtype*v1p2spec_tol);
+	Voltage VDDQX_tester_gb = hvdps_gb;
+	Voltage VDDQX_prog = VDDQX_test+VDDQX_tester_gb;
+}
+
+SpecificationSet vcc_cont_ir500m_lvl_PARAMS (cat0)
+{
+}
+
+SpecificationSet vcc_cont_lvl_PARAMS (cat0)
+{
+}
+
 SpecificationSet vcc_spex_levelmode_lvl_PARAMS (pwrdown)
 {
 }
@@ -5838,6 +4409,7 @@ SpecificationSet vox_lvl_PARAMS (defaultExact,defaultMax,defaultMin)
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
+	Current VCCGT_HC_IClampHi = 240A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -6195,12 +4767,6 @@ TestConditionGroup bf_lvl_TCG
 	Level = __main__::bf_lvl;
 }
 
-TestConditionGroup bf_shmoo_lvl_TCG
-{
-	SpecificationSet = bf_shmoo_lvl_PARAMS;
-	Level = __main__::bf_shmoo_lvl;
-}
-
 TestConditionGroup bf_siup_lvl_TCG
 {
 	SpecificationSet = bf_siup_lvl_PARAMS;
@@ -6211,12 +4777,6 @@ TestConditionGroup bf_stress_lvl_TCG
 {
 	SpecificationSet = bf_stress_lvl_PARAMS;
 	Level = __main__::bf_stress_lvl;
-}
-
-TestConditionGroup bf_vmin_exvf_lvl_TCG
-{
-	SpecificationSet = bf_vmin_exvf_lvl_PARAMS;
-	Level = __main__::bf_vmin_exvf_lvl;
 }
 
 TestConditionGroup bf_vmin_lvl_TCG
@@ -6321,22 +4881,16 @@ TestConditionGroup iccmeas_trig_pth_lvl_TCG
 	Level = __main__::iccmeas_trig_pth_lvl;
 }
 
+TestConditionGroup init_flow_lvl_TCG
+{
+	SpecificationSet = init_flow_lvl_PARAMS;
+	Level = __main__::init_flow_lvl;
+}
+
 TestConditionGroup lbcal_lvl_TCG
 {
 	SpecificationSet = lbcal_lvl_PARAMS;
 	Level = __main__::lbcal_lvl;
-}
-
-TestConditionGroup mio_wterm_lvl_TCG
-{
-	SpecificationSet = mio_wterm_lvl_PARAMS;
-	Level = __main__::mio_wterm_lvl;
-}
-
-TestConditionGroup pth_lvl_TCG
-{
-	SpecificationSet = pth_lvl_PARAMS;
-	Level = __main__::pth_lvl;
 }
 
 TestConditionGroup pwrdn_lvl_TCG
@@ -6417,6 +4971,24 @@ TestConditionGroup vbump_siup_trig_lvl_TCG
 	Level = __main__::vbump_siup_trig_lvl;
 }
 
+TestConditionGroup vbump_trig_lvl_TCG
+{
+	SpecificationSet = vbump_trig_lvl_PARAMS;
+	Level = __main__::vbump_trig_lvl;
+}
+
+TestConditionGroup vcc_cont_ir500m_lvl_TCG
+{
+	SpecificationSet = vcc_cont_ir500m_lvl_PARAMS;
+	Level = __main__::vcc_cont_ir500m_lvl;
+}
+
+TestConditionGroup vcc_cont_lvl_TCG
+{
+	SpecificationSet = vcc_cont_lvl_PARAMS;
+	Level = __main__::vcc_cont_lvl;
+}
+
 TestConditionGroup vcc_spex_levelmode_lvl_TCG
 {
 	SpecificationSet = vcc_spex_levelmode_lvl_PARAMS;
@@ -6453,12 +5025,6 @@ TestCondition bf_lvl_defaultExact
 	Selector = defaultExact;
 }
 
-TestCondition bf_lvl_defaultExactSAMin
-{
-	TestConditionGroup = bf_lvl_TCG;
-	Selector = defaultExactSAMin;
-}
-
 TestCondition bf_lvl_defaultMax
 {
 	TestConditionGroup = bf_lvl_TCG;
@@ -6489,42 +5055,6 @@ TestCondition bf_lvl_g100Min
 	Selector = g100Min;
 }
 
-TestCondition bf_shmoo_lvl_defaultExact
-{
-	TestConditionGroup = bf_shmoo_lvl_TCG;
-	Selector = defaultExact;
-}
-
-TestCondition bf_shmoo_lvl_defaultMax
-{
-	TestConditionGroup = bf_shmoo_lvl_TCG;
-	Selector = defaultMax;
-}
-
-TestCondition bf_shmoo_lvl_defaultMin
-{
-	TestConditionGroup = bf_shmoo_lvl_TCG;
-	Selector = defaultMin;
-}
-
-TestCondition bf_shmoo_lvl_g100Exact
-{
-	TestConditionGroup = bf_shmoo_lvl_TCG;
-	Selector = g100Exact;
-}
-
-TestCondition bf_shmoo_lvl_g100Max
-{
-	TestConditionGroup = bf_shmoo_lvl_TCG;
-	Selector = g100Max;
-}
-
-TestCondition bf_shmoo_lvl_g100Min
-{
-	TestConditionGroup = bf_shmoo_lvl_TCG;
-	Selector = g100Min;
-}
-
 TestCondition bf_siup_lvl_defaultExact
 {
 	TestConditionGroup = bf_siup_lvl_TCG;
@@ -6547,42 +5077,6 @@ TestCondition bf_stress_lvl_defaultExact
 {
 	TestConditionGroup = bf_stress_lvl_TCG;
 	Selector = defaultExact;
-}
-
-TestCondition bf_vmin_exvf_lvl_defaultExact
-{
-	TestConditionGroup = bf_vmin_exvf_lvl_TCG;
-	Selector = defaultExact;
-}
-
-TestCondition bf_vmin_exvf_lvl_defaultMax
-{
-	TestConditionGroup = bf_vmin_exvf_lvl_TCG;
-	Selector = defaultMax;
-}
-
-TestCondition bf_vmin_exvf_lvl_defaultMin
-{
-	TestConditionGroup = bf_vmin_exvf_lvl_TCG;
-	Selector = defaultMin;
-}
-
-TestCondition bf_vmin_exvf_lvl_g100Exact
-{
-	TestConditionGroup = bf_vmin_exvf_lvl_TCG;
-	Selector = g100Exact;
-}
-
-TestCondition bf_vmin_exvf_lvl_g100Max
-{
-	TestConditionGroup = bf_vmin_exvf_lvl_TCG;
-	Selector = g100Max;
-}
-
-TestCondition bf_vmin_exvf_lvl_g100Min
-{
-	TestConditionGroup = bf_vmin_exvf_lvl_TCG;
-	Selector = g100Min;
 }
 
 TestCondition bf_vmin_lvl_defaultExact
@@ -6807,64 +5301,16 @@ TestCondition iccmeas_trig_pth_lvl_sam35
 	Selector = sam35;
 }
 
+TestCondition init_flow_lvl_cat0
+{
+	TestConditionGroup = init_flow_lvl_TCG;
+	Selector = cat0;
+}
+
 TestCondition lbcal_lvl_VSIM
 {
 	TestConditionGroup = lbcal_lvl_TCG;
 	Selector = VSIM;
-}
-
-TestCondition mio_wterm_lvl_hmioExact
-{
-	TestConditionGroup = mio_wterm_lvl_TCG;
-	Selector = hmioExact;
-}
-
-TestCondition mio_wterm_lvl_hmioMax
-{
-	TestConditionGroup = mio_wterm_lvl_TCG;
-	Selector = hmioMax;
-}
-
-TestCondition mio_wterm_lvl_hmioMin
-{
-	TestConditionGroup = mio_wterm_lvl_TCG;
-	Selector = hmioMin;
-}
-
-TestCondition pth_lvl_defaultExact
-{
-	TestConditionGroup = pth_lvl_TCG;
-	Selector = defaultExact;
-}
-
-TestCondition pth_lvl_defaultMax
-{
-	TestConditionGroup = pth_lvl_TCG;
-	Selector = defaultMax;
-}
-
-TestCondition pth_lvl_defaultMin
-{
-	TestConditionGroup = pth_lvl_TCG;
-	Selector = defaultMin;
-}
-
-TestCondition pth_lvl_g100Exact
-{
-	TestConditionGroup = pth_lvl_TCG;
-	Selector = g100Exact;
-}
-
-TestCondition pth_lvl_g100Max
-{
-	TestConditionGroup = pth_lvl_TCG;
-	Selector = g100Max;
-}
-
-TestCondition pth_lvl_g100Min
-{
-	TestConditionGroup = pth_lvl_TCG;
-	Selector = g100Min;
 }
 
 TestCondition pwrdn_lvl_cat0
@@ -7279,6 +5725,60 @@ TestCondition vbump_siup_trig_lvl_sa1p6_gt1p55
 {
 	TestConditionGroup = vbump_siup_trig_lvl_TCG;
 	Selector = sa1p6_gt1p55;
+}
+
+TestCondition vbump_trig_lvl_defaultExact
+{
+	TestConditionGroup = vbump_trig_lvl_TCG;
+	Selector = defaultExact;
+}
+
+TestCondition vbump_trig_lvl_gt0950Exact
+{
+	TestConditionGroup = vbump_trig_lvl_TCG;
+	Selector = gt0950Exact;
+}
+
+TestCondition vbump_trig_lvl_hvqk1p2
+{
+	TestConditionGroup = vbump_trig_lvl_TCG;
+	Selector = hvqk1p2;
+}
+
+TestCondition vbump_trig_lvl_hvqk1p3
+{
+	TestConditionGroup = vbump_trig_lvl_TCG;
+	Selector = hvqk1p3;
+}
+
+TestCondition vbump_trig_lvl_hvqk1p4
+{
+	TestConditionGroup = vbump_trig_lvl_TCG;
+	Selector = hvqk1p4;
+}
+
+TestCondition vbump_trig_lvl_hvqk1p5
+{
+	TestConditionGroup = vbump_trig_lvl_TCG;
+	Selector = hvqk1p5;
+}
+
+TestCondition vbump_trig_lvl_hvqk1p6
+{
+	TestConditionGroup = vbump_trig_lvl_TCG;
+	Selector = hvqk1p6;
+}
+
+TestCondition vcc_cont_ir500m_lvl_cat0
+{
+	TestConditionGroup = vcc_cont_ir500m_lvl_TCG;
+	Selector = cat0;
+}
+
+TestCondition vcc_cont_lvl_cat0
+{
+	TestConditionGroup = vcc_cont_lvl_TCG;
+	Selector = cat0;
 }
 
 TestCondition vcc_spex_levelmode_lvl_pwrdown
