@@ -61,7 +61,7 @@ SpecificationSet sdr1_timing_PARAMS (bclk_100,bclk_38p4)
 	Time tap_out_stb = (tap_clk_ec_drv+(tper*tapdmn_co*tap_out_stb_co)+tap_out_stb_offset);
 }
 
-SpecificationSet sdr2_timing_PARAMS (ssnclk_200,ssnclk_250,ssnclk_400)
+SpecificationSet sdr2_timing_PARAMS (ssnclk_200,ssnclk_400)
 {
 	Integer f_tfall = 0;
 	Time bclk_hpc_offset = 0.00nS;
@@ -72,7 +72,7 @@ SpecificationSet sdr2_timing_PARAMS (ssnclk_200,ssnclk_250,ssnclk_400)
 	Integer hpc_dmn = 1;
 	Time hpcper = 10nS;
 	Double lpddr7_drv_co = 0;
-	Time lpddr7_drv_offset = 0.00nS;
+	Time lpddr7_drv_offset = 5.0nS,2.5nS;
 	Double lpddr7_stb_co = 0.9;
 	Time lpddr7_stb_offset = 0.00nS;
 	Double misc_ssn_drv_co = 0;
@@ -83,16 +83,16 @@ SpecificationSet sdr2_timing_PARAMS (ssnclk_200,ssnclk_250,ssnclk_400)
 	Time misc_tap_drv_offset = 0.00nS;
 	Double misc_tap_stb_co = 0.9;
 	Time misc_tap_stb_offset = 0.00nS;
-	Time psbper = 5nS,2nS,2.5nS;
+	Time psbper = 5nS,2.5nS;
 	Time refclk_hpc_offset = 0.00nS;
-	Double refclk_hpc_ratio = 2.0,2.5,4;
+	Double refclk_hpc_ratio = 2.0,4;
 	Double rel_gb = 0.0;
 	Time ssn1_clk_ec_offset = 0.00nS;
 	Integer ssn1_clk_ec_ratio = 1;
 	Time ssn0_clk_ec_offset = 0.00nS;
 	Integer ssn0_clk_ec_ratio = 1;
 	Integer ssndmn_div = 1;
-	Integer ssndmn_mul = 1,2,1;
+	Integer ssndmn_mul = 1;
 	Double system_gb = 0.0;
 	Time tap_clk_ec_offset = 0.00nS;
 	Integer tap_clk_ec_ratio = 1;
@@ -105,7 +105,7 @@ SpecificationSet sdr2_timing_PARAMS (ssnclk_200,ssnclk_250,ssnclk_400)
 	Double tap_out_stb_co = 0.9;
 	Time tap_out_stb_offset = 0.00nS;
 	Integer tapdmn_div = 1;
-	Integer tapdmn_mul = 2,5,4;
+	Integer tapdmn_mul = 2,4;
 	Time Refclk_os_calc = (global_skew);
 	Double class_gb = (QA_Enable==0)?(system_gb+rel_gb):0.0;
 	Time psbper_prog = psbper/(1+class_gb);
@@ -178,12 +178,6 @@ TestCondition sdr2_timing_ssnclk_200
 {
 	TestConditionGroup = sdr2_timing_TCG;
 	Selector = ssnclk_200;
-}
-
-TestCondition sdr2_timing_ssnclk_250
-{
-	TestConditionGroup = sdr2_timing_TCG;
-	Selector = ssnclk_250;
 }
 
 TestCondition sdr2_timing_ssnclk_400
