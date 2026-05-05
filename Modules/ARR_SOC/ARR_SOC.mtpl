@@ -1027,7 +1027,7 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA
 CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
-	SetPoint = "SADUL_DEFAULT";
+	SetPoint = "SOC_DEFAULT";
 	BypassPort = -1;
 }
 
@@ -1402,7 +1402,7 @@ CSharpTest VminTC DDR_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_DDR19
 CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RX
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
-	SetPoint = "SADUL_DEFAULT";
+	SetPoint = "SOC_DEFAULT";
 	BypassPort = -1;
 }
 
@@ -1541,7 +1541,7 @@ CSharpTest PrimeHvqkTestMethod LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "arr_mbist_x_x_tap_x_hry_stress_all_ddr_split_perbistportallsteps_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC.hvqk.config.json";
+	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_LSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
@@ -1552,7 +1552,7 @@ CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "arr_mbist_x_x_tap_x_hry_stress_all_noddr_split_perbistportallsteps_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC.hvqk.config.json";
+	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_SSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
@@ -1563,7 +1563,7 @@ CSharpTest PrimeHvqkTestMethod ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "arr_mbist_x_x_tap_x_hry_stress_all_rom_split_perbistportallsteps_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC.hvqk.config.json";
+	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_ROM.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
@@ -4171,7 +4171,7 @@ CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSE
 {
 	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
-	SetPoint = "SADUL_DEFAULT";
+	SetPoint = "SOC_DEFAULT";
 }
 
 CSharpTest AuxiliaryTC DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3
