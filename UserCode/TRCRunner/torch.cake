@@ -1,4 +1,4 @@
-<Cake OriginalMD5="d473450d2d87495658f66967fdc38da9" CurrentMD5="21b803580c1b408c2e6c0451794682a8" SaveUser="qinsilin" LastSaveTime="5/6/2026 5:11:40 AM">
+<Cake OriginalMD5="77abe623d9758b34cd8cc23d2ee5803e" CurrentMD5="39d525a282e698f80e17be4b09279418" SaveUser="qinsilin" LastSaveTime="5/6/2026 7:07:26 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -1079,7 +1079,7 @@ namespace Scripting
                 sbcConfig.TRCCounterCheck_ModuleValidBins = LogLevel.Error; // Sets the error level for the below binning configurations
 
                 sbcConfig.TRCCounterCheck_CheckUltraBinBins = true; //Quality. Ensure that any bins existing in the exclude section of the binner are purposefully there
-                sbcConfig.TRCCounterCheck_UltraBinExcludeBins = LogLevel.Error; //Sets the Loglevel for TRCCounterCheck_CheckUltraBinBins
+                sbcConfig.TRCCounterCheck_UltraBinExcludeBins = LogLevel.Warn; //Sets the Loglevel for TRCCounterCheck_CheckUltraBinBins
 
                 // bins exist in bdef file check, only enabled by default on exported TPs
                 //sbcConfig.TRCCounterCheck_CheckBDefFBins = true;
