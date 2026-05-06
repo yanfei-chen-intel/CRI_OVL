@@ -1561,7 +1561,7 @@ FlowItem PTH_POWER_END PTH_POWER::PTH_POWER_END
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo FUN_GT_END;
+			GoTo FUN_AXFBIST_END;
 		}
 	}
 	
@@ -1587,14 +1587,6 @@ FlowItem PTH_POWER_END PTH_POWER::PTH_POWER_END
 			Property PassFail = "Pass";
 			GoTo PTH_POWER_END;
 		}
-	}
-	FlowItem FUN_GT_END FUN_GT::FUN_GT_END
-	{
-		Result -2 { Property PassFail = "Fail"; Return -2; }
-		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 0 { Property PassFail = "Fail";
-			Return 0; }
-		Result 1 { Property PassFail = "Pass"; GoTo FUN_AXFBIST_END; }
 	}
 	FlowItem FUN_AXFBIST_END FUN_AXFBIST::FUN_AXFBIST_END
 	{
@@ -1675,18 +1667,7 @@ Flow EXVF_SubFlow
 			Return 0;
 		}
 		Result 1 { Property PassFail = "Pass";
-			GoTo FUN_GT_EXVF; }
-	}
-	FlowItem FUN_GT_EXVF FUN_GT::FUN_GT_EXVF
-	{
-		Result -2 { Property PassFail = "Fail"; Return -2; }
-		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1 { Property PassFail = "Pass"; GoTo TPI_ADTL_EXVF; }
+			GoTo TPI_ADTL_EXVF; }
 	}
 	FlowItem TPI_ADTL_EXVF TPI_ADTL::TPI_ADTL_EXVF
 	{
