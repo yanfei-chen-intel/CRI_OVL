@@ -1,4 +1,4 @@
-<Cake OriginalMD5="23d8d0ba6486302dae4aa0a93e2e70b5" CurrentMD5="14d096584e4eb3b5b49a69b46f76e533" SaveUser="qinsilin" LastSaveTime="3/5/2026 6:14:18 AM">
+<Cake OriginalMD5="d473450d2d87495658f66967fdc38da9" CurrentMD5="21b803580c1b408c2e6c0451794682a8" SaveUser="qinsilin" LastSaveTime="5/6/2026 5:11:40 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -1022,6 +1022,7 @@ namespace Scripting
  *      - ww12'25 - Removing all the *s from the regex filters. They are too wild
  * v1.2 - ww20'25 - Add CounterMatchSoftBin log level
  *      - ww21'25 - Removed b78 from SIO_HPTP. Updated comment that b78 can be added for TOS3 if needed for alarm binning.
+ * v1.3 - ww12'25 - Added BinHierarchy
 */
 
 using System;
@@ -1056,7 +1057,7 @@ namespace Scripting
         }
 
         //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
-        public override string Description { get { return "-:TorchTP:-Standard:1.2 TRCSoftBinCounterChecks verifies all things binning &amp; counter related. See https://wiki.ith.intel.com/x/m_tngw for the full description."; } }
+        public override string Description { get { return "-:TorchTP:-Standard:1.3 TRCSoftBinCounterChecks verifies all things binning &amp; counter related. See https://wiki.ith.intel.com/x/m_tngw for the full description."; } }
 
         //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
         static string currentFolder = Environment.CurrentDirectory;
@@ -1078,8 +1079,18 @@ namespace Scripting
                 sbcConfig.TRCCounterCheck_ModuleValidBins = LogLevel.Error; // Sets the error level for the below binning configurations
 
                 sbcConfig.TRCCounterCheck_CheckUltraBinBins = true; //Quality. Ensure that any bins existing in the exclude section of the binner are purposefully there
-                sbcConfig.TRCCounterCheck_UltraBinExcludeBins = LogLevel.Warn; //Sets the Loglevel for TRCCounterCheck_CheckUltraBinBins
-				
+                sbcConfig.TRCCounterCheck_UltraBinExcludeBins = LogLevel.Error; //Sets the Loglevel for TRCCounterCheck_CheckUltraBinBins
+
+                // bins exist in bdef file check, only enabled by default on exported TPs
+                //sbcConfig.TRCCounterCheck_CheckBDefFBins = true;
+                //sbcConfig.TRCCounterCheck_CheckBDefDBins = true;
+
+                // Bin hierarchy from https://wiki.ith.intel.com/pages/viewpage.action?pageId=751928210#BinningAssignment-BadDieBinningHierarchy
+                // Binning hierarchy is integral to TP flow and binning management.
+                // Any deviations from the standard should be thoroughly reviewed and impacts to the bin management understood by a binning expert and the Sort WG chair
+                // Client BinHierarchy:
+                sbcConfig.BinHierarchy = "8,87,88,90,98,99,53,10,15,30,35,19,31,26,28,52,23,33,60,62,65,20,22,81,82,41,42,47,12,44,61,63,21,24,66,43,27,64,39,32,25,11,13,9,51,16,54,18,14,17,38,97,34,36,37,40,45,46,48,49,50,55,56,57,58,59,67,68,70,71,72,73,74,75,76,77,78,79,83,84,85,86,80,89,91,92,93,94,95,96,69,29,7";
+                // other hierarcies are WIP (PCH/Server)
 				sbcConfig.TRCCounterCheck_ModuleValidCounters = false;
 				//sbcConfig.TRCCounterCheck_CounterMatchSoftBin = LogLevel.Caution;
                 /******************************************************************************/
