@@ -3,13 +3,11 @@
 	"DiePinDefinitions": {
 		"CPU0": {
 			"CtvPinMapping": {
-				"xx_cpu_hvm_tap_tdo": "CPU_TDO"
+				"TDO": "TDO"
 			},
       "DpsPinToDomains": {
-        "vccring": "HV01_08_0P85_VCCR",
-        "vcccore": "HV04_04_0P85_VCCIA",
-        "vccmlc": "HV04_04_0P85_VCCIA",
-        "vnnaon":  "HV03_02_0P77_VNNAON"
+        "VCCGT_HC": "VCCGT_HC",
+        "VCCSA_HC": "VCCSA_HC",
       }
 		}
 	},
@@ -27,10 +25,10 @@
 				"Ituff": ""
 			}
 		},
-    //"Recovery": {
-    //  "SharedStorage": "ArrCoreRecovery",
-    //  "Dff": ""
-    //},
+		"Recovery": {
+		"SharedStorage": "SOCRecovery",
+		"Dff": "{'ALL': 'SOCREC'}"
+		},
 		"Vmin": {
 			"SharedStorage": "MbistVminPerMem",
 			"Ituff": "PER_MEM_VMIN"
@@ -40,738 +38,306 @@
 			"FDS": "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap"
 		},
         "BisrChains": {
-            "CPU_BP176": {
-                "SharedStorage": "S2BTDAT",
-                "Dff": { "ALL": "S2BTDAT" },
+            "GT_BP554": {
+                "SharedStorage": "RGT554",
+                "Dff": { "ALL": "RGT554" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_2/bisr_fuse_bisr_bottom_llc_data"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_gtsagce"
                 }
             },
-            "CPU_BP177": {
-                "SharedStorage": "S2BTRF",
-                "Dff": { "ALL": "S2BTRF" },
+            "GT_BP555": {
+                "SharedStorage": "RGT555",
+                "Dff": { "ALL": "RGT555" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_2/bisr_fuse_bisr_bottom_llc_rf"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node0"
                 }
             },
-            "CPU_BP178": {
-                "SharedStorage": "S2BTTAG",
-                "Dff": { "ALL": "S2BTTAG" },
+            "GT_BP556": {
+                "SharedStorage": "RGT556",
+                "Dff": { "ALL": "RGT556" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_2/bisr_fuse_bisr_bottom_llc_tag"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node1"
                 }
             },
-            "CPU_BP179": {
-                "SharedStorage": "S2TPDAT",
-                "Dff": { "ALL": "S2TPDAT" },
+            "GT_BP557": {
+                "SharedStorage": "RGT557",
+                "Dff": { "ALL": "RGT557" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_2/bisr_fuse_bisr_top_llc_data"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node2"
                 }
             },
-            "CPU_BP180": {
-                "SharedStorage": "S2TPRF",
-                "Dff": { "ALL": "S2TPRF" },
+            "GT_BP558": {
+                "SharedStorage": "RGT558",
+                "Dff": { "ALL": "RGT558" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_2/bisr_fuse_bisr_top_llc_rf"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node3"
                 }
             },
-            "CPU_BP181": {
-                "SharedStorage": "S2TPTAG",
-                "Dff": { "ALL": "S2TPTAG" },
+            "GT_BP559": {
+                "SharedStorage": "RGT559",
+                "Dff": { "ALL": "RGT559" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_2/bisr_fuse_bisr_top_llc_tag"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node4"
                 }
             },
-            "CPU_BP182": {
-                "SharedStorage": "S5BTDAT",
-                "Dff": { "ALL": "S5BTDAT" },
+            "GT_BP560": {
+                "SharedStorage": "BP560",
+                "Dff": { "ALL": "BP560" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_5/bisr_fuse_bisr_bottom_llc_data"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node5"
                 }
             },
-            "CPU_BP183": {
-                "SharedStorage": "S5BTRF",
-                "Dff": { "ALL": "S5BTRF" },
+            "GT_BP561": {
+                "SharedStorage": "RGT561",
+                "Dff": { "ALL": "RGT561" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_5/bisr_fuse_bisr_bottom_llc_rf"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node6"
                 }
             },
-            "CPU_BP184": {
-                "SharedStorage": "S5BTTAG",
-                "Dff": { "ALL": "S5BTTAG" },
+            "GT_BP562": {
+                "SharedStorage": "RGT562",
+                "Dff": { "ALL": "RGT562" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_5/bisr_fuse_bisr_bottom_llc_tag"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_l2node7"
                 }
             },
-            "CPU_BP185": {
-                "SharedStorage": "S5TPDAT",
-                "Dff": { "ALL": "S5TPDAT" },
+            "GT_BP563": {
+                "SharedStorage": "RGT563",
+                "Dff": { "ALL": "RGT563" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_5/bisr_fuse_bisr_top_llc_data"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_slice0"
                 }
             },
-            "CPU_BP186": {
-                "SharedStorage": "S5TPRF",
-                "Dff": { "ALL": "S5TPRF" },
+            "GT_BP564": {
+                "SharedStorage": "RGT564",
+                "Dff": { "ALL": "RGT564" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_5/bisr_fuse_bisr_top_llc_rf"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_slice1"
                 }
             },
-            "CPU_BP187": {
-                "SharedStorage": "S5TPTAG",
-                "Dff": { "ALL": "S5TPTAG" },
+            "GT_BP565": {
+                "SharedStorage": "RGT565",
+                "Dff": { "ALL": "RGT565" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_5/bisr_fuse_bisr_top_llc_tag"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_slice2"
                 }
             },
-            "CPU_BP188": {
-                "SharedStorage": "C0B5PMS",
-                "Dff": { "ALL": "C0B5PMS" },
+            "GT_BP566": {
+                "SharedStorage": "RGT566",
+                "Dff": { "ALL": "RGT566" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core0_fuse/core_fuse_core_fuse_pma_BISR5_PMUCS_VCCSA"
+                    "FUSENAME": "GT_bisr_fuses/bisr_repair_fuse_slice3"
                 }
             },
-            "CPU_BP189": {
-                "SharedStorage": "C0B4RF0",
-                "Dff": { "ALL": "C0B4RF0" },
+            "GT_BP567": {
+                "SharedStorage": "MGT567",
+                "Dff": { "ALL": "MGT567" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core0_fuse/core_fuse_core_fuse_misc_core0_BISR4_OTHER_RF"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_sagscmi"
                 }
             },
-            "CPU_BP190": {
-                "SharedStorage": "C0B4RF1",
-                "Dff": { "ALL": "C0B4RF1" },
+            "GT_BP568": {
+                "SharedStorage": "MGT568",
+                "Dff": { "ALL": "MGT568" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core0_fuse/core_fuse_core_fuse_misc_core1_BISR4_OTHER_RF"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi0smvpp"
                 }
             },
-            "CPU_BP191": {
-                "SharedStorage": "C0B1MRF",
-                "Dff": { "ALL": "C0B1MRF" },
+            "GT_BP569": {
+                "SharedStorage": "MGT569",
+                "Dff": { "ALL": "MGT569" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core0_fuse/core_fuse_core_fuse_misc_bisr1_mlc_rf"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi1smvpp"
                 }
             },
-            "CPU_BP192": {
-                "SharedStorage": "C0B2MLC",
-                "Dff": { "ALL": "C0B2MLC" },
+            "GT_BP570": {
+                "SharedStorage": "MGT570",
+                "Dff": { "ALL": "MGT570" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core0_fuse/core_fuse_core_fuse_misc_bisr2_mlc_sram"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi0smencoder0"
                 }
             },
-            "CPU_BP193": {
-                "SharedStorage": "C0B3MLC",
-                "Dff": { "ALL": "C0B3MLC" },
+            "GT_BP571": {
+                "SharedStorage": "MGT571",
+                "Dff": { "ALL": "MGT571" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core0_fuse/core_fuse_core_fuse_misc_bisr3_mlc_sram"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi0smencoder1"
                 }
             },
-            "CPU_BP194": {
-                "SharedStorage": "C1B5PMS",
-                "Dff": { "ALL": "C1B5PMS" },
+            "GT_BP572": {
+                "SharedStorage": "MGT572",
+                "Dff": { "ALL": "MGT572" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core1_fuse/core_fuse_core_fuse_pma_BISR5_PMUCS_VCCSA"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi1smencoder0"
                 }
             },
-            "CPU_BP195": {
-                "SharedStorage": "C1B4RF0",
-                "Dff": { "ALL": "C1B4RF0" },
+            "GT_BP573": {
+                "SharedStorage": "MGT573",
+                "Dff": { "ALL": "MGT573" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core1_fuse/core_fuse_core_fuse_misc_core0_BISR4_OTHER_RF"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi1smencoder1"
                 }
             },
-            "CPU_BP196": {
-                "SharedStorage": "C1B4RF1",
-                "Dff": { "ALL": "C1B4RF1" },
+            "GT_BP574": {
+                "SharedStorage": "MGT574",
+                "Dff": { "ALL": "MGT574" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core1_fuse/core_fuse_core_fuse_misc_core1_BISR4_OTHER_RF"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi0smdecoder0"
                 }
             },
-            "CPU_BP197": {
-                "SharedStorage": "C1B1MRF",
-                "Dff": { "ALL": "C1B1MRF" },
+            "GT_BP575": {
+                "SharedStorage": "MGT575",
+                "Dff": { "ALL": "MGT575" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core1_fuse/core_fuse_core_fuse_misc_bisr1_mlc_rf"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi0smdecoder1"
                 }
             },
-            "CPU_BP198": {
-                "SharedStorage": "C1B2MLC",
-                "Dff": { "ALL": "C1B2MLC" },
+            "GT_BP576": {
+                "SharedStorage": "MGT576",
+                "Dff": { "ALL": "MGT576" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core1_fuse/core_fuse_core_fuse_misc_bisr2_mlc_sram"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi1smdecoder0"
                 }
             },
-            "CPU_BP199": {
-                "SharedStorage": "C1B3MLC",
-                "Dff": { "ALL": "C1B3MLC" },
+            "GT_BP577": {
+                "SharedStorage": "MGT577",
+                "Dff": { "ALL": "MGT577" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "core1_fuse/core_fuse_core_fuse_misc_bisr3_mlc_sram"
+                    "FUSENAME": "bisr_fuses_media/bisr_repair_fuse_smscmi1smdecoder1"
                 }
             },
-            "CPU_BP200": {
-                "SharedStorage": "S0BTDAT",
-                "Dff": { "ALL": "S0BTDAT" },
+            "SOC_BP674": {
+                "SharedStorage": "MBISR",
+                "Dff": { "ALL": "MBISR" },
                 "PaddingChar": "0",
                 "Ituff": "",
                 "VfdmReverse":true,
                 "BisrVirtualFuse": {
                     "NAMESPACE": "CPU0",
                     "TAG": "",
-                    "FUSENAME": "cbopair_fuse_0/bisr_fuse_bisr_bottom_llc_data"
+                    "FUSENAME": "bisr_fuses/bisr_repair_fuse_soc"
                 }
-            },
-            "CPU_BP201": {
-                "SharedStorage": "S0BTRF",
-                "Dff": { "ALL": "S0BTRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_0/bisr_fuse_bisr_bottom_llc_rf"
-                }
-            },
-            "CPU_BP202": {
-                "SharedStorage": "S0BTTAG",
-                "Dff": { "ALL": "S0BTTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_0/bisr_fuse_bisr_bottom_llc_tag"
-                }
-            },
-            "CPU_BP203": {
-                "SharedStorage": "S0TPDAT",
-                "Dff": { "ALL": "S0TPDAT" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_0/bisr_fuse_bisr_top_llc_data"
-                }
-            },
-            "CPU_BP204": {
-                "SharedStorage": "S0TPRF",
-                "Dff": { "ALL": "S0TPRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_0/bisr_fuse_bisr_top_llc_rf"
-                }
-            },
-            "CPU_BP205": {
-                "SharedStorage": "S0TPTAG",
-                "Dff": { "ALL": "S0TPTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_0/bisr_fuse_bisr_top_llc_tag"
-                }
-            },
-            "CPU_BP206": {
-                "SharedStorage": "S1BTDAT",
-                "Dff": { "ALL": "S1BTDAT" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_1/bisr_fuse_bisr_bottom_llc_data"
-                }
-            },
-            "CPU_BP207": {
-                "SharedStorage": "S1BTRF",
-                "Dff": { "ALL": "S1BTRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_1/bisr_fuse_bisr_bottom_llc_rf"
-                }
-            },
-            "CPU_BP208": {
-                "SharedStorage": "S1BTTAG",
-                "Dff": { "ALL": "S1BTTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_1/bisr_fuse_bisr_bottom_llc_tag"
-                }
-            },
-            "CPU_BP209": {
-                "SharedStorage": "S1TPDAT",
-                "Dff": { "ALL": "S1TPDAT" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_1/bisr_fuse_bisr_top_llc_data"
-                }
-            },
-            "CPU_BP210": {
-                "SharedStorage": "S1TPRF",
-                "Dff": { "ALL": "S1TPRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_1/bisr_fuse_bisr_top_llc_rf"
-                }
-            },
-            "CPU_BP211": {
-                "SharedStorage": "S1TPTAG",
-                "Dff": { "ALL": "S1TPTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_1/bisr_fuse_bisr_top_llc_tag"
-                }
-            },
-            "CPU_BP212": {
-                "SharedStorage": "C2B5PMS",
-                "Dff": { "ALL": "C2B5PMS" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core2_fuse/core_fuse_core_fuse_pma_BISR5_PMUCS_VCCSA"
-                }
-            },
-            "CPU_BP213": {
-                "SharedStorage": "C2B4RF0",
-                "Dff": { "ALL": "C2B4RF0" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core2_fuse/core_fuse_core_fuse_misc_core0_BISR4_OTHER_RF"
-                }
-            },
-            "CPU_BP214": {
-                "SharedStorage": "C2B4RF1",
-                "Dff": { "ALL": "C2B4RF1" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core2_fuse/core_fuse_core_fuse_misc_core1_BISR4_OTHER_RF"
-                }
-            },
-            "CPU_BP215": {
-                "SharedStorage": "C2B1MRF",
-                "Dff": { "ALL": "C2B1MRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core2_fuse/core_fuse_core_fuse_misc_bisr1_mlc_rf"
-                }
-            },
-            "CPU_BP216": {
-                "SharedStorage": "C2B2MLC",
-                "Dff": { "ALL": "C2B2MLC" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core2_fuse/core_fuse_core_fuse_misc_bisr2_mlc_sram"
-                }
-            },
-            "CPU_BP217": {
-                "SharedStorage": "C2B3MLC",
-                "Dff": { "ALL": "C2B3MLC" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core2_fuse/core_fuse_core_fuse_misc_bisr3_mlc_sram"
-                }
-            },
-            "CPU_BP218": {
-                "SharedStorage": "C3B5PMS",
-                "Dff": { "ALL": "C3B5PMS" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core3_fuse/core_fuse_core_fuse_pma_BISR5_PMUCS_VCCSA"
-                }
-            },
-            "CPU_BP219": {
-                "SharedStorage": "C3B4RF0",
-                "Dff": { "ALL": "C3B4RF0" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core3_fuse/core_fuse_core_fuse_misc_core0_BISR4_OTHER_RF"
-                }
-            },
-            "CPU_BP220": {
-                "SharedStorage": "C3B4RF1",
-                "Dff": { "ALL": "C3B4RF1" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core3_fuse/core_fuse_core_fuse_misc_core1_BISR4_OTHER_RF"
-                }
-            },
-            "CPU_BP221": {
-                "SharedStorage": "C3B1MRF",
-                "Dff": { "ALL": "C3B1MRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core3_fuse/core_fuse_core_fuse_misc_bisr1_mlc_rf"
-                }
-            },
-            "CPU_BP222": {
-                "SharedStorage": "C3B2MLC",
-                "Dff": { "ALL": "C3B2MLC" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core3_fuse/core_fuse_core_fuse_misc_bisr2_mlc_sram"
-                }
-            },
-            "CPU_BP223": {
-                "SharedStorage": "C3B3MLC",
-                "Dff": { "ALL": "C3B3MLC" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "core3_fuse/core_fuse_core_fuse_misc_bisr3_mlc_sram"
-                }
-            },
-            "CPU_BP224": {
-                "SharedStorage": "S3BTDAT",
-                "Dff": { "ALL": "S3BTDAT" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_3/bisr_fuse_bisr_bottom_llc_data"
-                }
-            },
-            "CPU_BP225": {
-                "SharedStorage": "S3BTRF",
-                "Dff": { "ALL": "S3BTRF"},
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_3/bisr_fuse_bisr_bottom_llc_rf"
-                }
-            },
-            "CPU_BP226": {
-                "SharedStorage": "S3BTTAG",
-                "Dff": { "ALL": "S3BTTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_3/bisr_fuse_bisr_bottom_llc_tag"
-                }
-            },
-            "CPU_BP227": {
-                "SharedStorage": "S3TPDAT",
-                "Dff": { "ALL": "S3TPDAT" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_3/bisr_fuse_bisr_top_llc_data"
-                }
-            },
-            "CPU_BP228": {
-                "SharedStorage": "S3TPRF",
-                "Dff": { "ALL": "S3TPRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_3/bisr_fuse_bisr_top_llc_rf"
-                }
-            },
-            "CPU_BP229": {
-                "SharedStorage": "S3TPTAG",
-                "Dff": { "ALL": "S3TPTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_3/bisr_fuse_bisr_top_llc_tag"
-                }
-            },
-            "CPU_BP230": {
-                "SharedStorage": "S4BTDAT",
-                "Dff": { "ALL": "S4BTDAT" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_4/bisr_fuse_bisr_bottom_llc_data"
-                }
-            },
-            "CPU_BP231": {
-                "SharedStorage": "S4BTRF",
-                "Dff": { "ALL": "S4BTRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_4/bisr_fuse_bisr_bottom_llc_rf"
-                }
-            },
-            "CPU_BP232": {
-                "SharedStorage": "S4BTTAG",
-                "Dff": { "ALL": "S4BTTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_4/bisr_fuse_bisr_bottom_llc_tag"
-                }
-            },
-            "CPU_BP233": {
-                "SharedStorage": "S4TPDAT",
-                "Dff": { "ALL": "S4TPDAT" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_4/bisr_fuse_bisr_top_llc_data"
-                }
-            },
-            "CPU_BP234": {
-                "SharedStorage": "S4TPRF",
-                "Dff": { "ALL": "S4TPRF" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_4/bisr_fuse_bisr_top_llc_rf"
-                }
-            },
-            "CPU_BP235": {
-                "SharedStorage": "S4TPTAG",
-                "Dff": { "ALL": "S4TPTAG" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NAMESPACE": "CPU0",
-                    "TAG": "",
-                    "FUSENAME": "cbopair_fuse_4/bisr_fuse_bisr_top_llc_tag"
-                }
-            },
-            "CPU_BP236": {
-                "SharedStorage": "MBDMU0",
-                "Dff": { "ALL": "MBDMU0" },
-                "PaddingChar": "0",
-                "Ituff": "",
-                "VfdmReverse":true,
-                "BisrVirtualFuse": {
-                    "NameSpace": "CPU0",
-                    "Tag": "",
-                    "FuseName": "dmu_fuse/dmu_fuses_SSA_REDUNDANCY2,dmu_fuse/dmu_fuses_SSA_REDUNDANCY1,dmu_fuse/dmu_fuses_SSA_REDUNDANCY0"
-                }                
-            }
+            },            
         }
     }
 }
