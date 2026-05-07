@@ -10,35 +10,35 @@ SpecificationSet Basic_Thermal_SpecSet 		(core,     		io,      		graphics,		outo
 # ideality set for room 25,cold -10
 SpecificationSet Basic_Thermal_SpecSet_TDAU 		(SDT, SDS)
 {
-	String SCOCAL_Method_GPU	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
-	String MeasurementMode_GPU = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
-	Double Ideality_GPU = 1.0166,1.0217;
-	Double D_Slope_GPU = -663.7,-663.7;
-	Current IC1_GPU = 0.000150,0.000150;
-	Current IC2_GPU = 0.000120,0.000110;
-	Current IC3_GPU = 0.000030,0.000030;
-	Boolean BaseLeakage_GPU = True,True;
-	Temperature Offset_GPU = 0,0;
+	String SCOCAL_Method_TDIODE0	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
+	String MeasurementMode_TDIODE0 = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
+	Double Ideality_TDIODE0 = 1.012,1.0147;
+	Double D_Slope_TDIODE0 = -698.93,-699.05;
+	Current IC1_TDIODE0 = 0.000170,0.000170;
+	Current IC2_TDIODE0 = 0.000090,0.000110;
+	Current IC3_TDIODE0 = 0.000030,0.000050;
+	Boolean BaseLeakage_TDIODE0 = True,True;
+	Temperature Offset_TDIODE0 = 0,0;
 
-    String SCOCAL_Method_GPU1	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
-	String MeasurementMode_GPU1 = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
-	Double Ideality_GPU1 = 1.0173,1.0206;
-	Double D_Slope_GPU1 = -663.57,-663.57;
-	Current IC1_GPU1 = 0.000150,0.000150;
-	Current IC2_GPU1 = 0.000110,0.000120;
-	Current IC3_GPU1 = 0.000040,0.000030;
-	Boolean BaseLeakage_GPU1 = True,True;
-	Temperature Offset_GPU1 = 0,0;
+    String SCOCAL_Method_TDIODE1	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
+	String MeasurementMode_TDIODE1 = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
+	Double Ideality_TDIODE1 = 1.012,1.0147;
+	Double D_Slope_TDIODE1 = -698.93,-699.05;
+	Current IC1_TDIODE1 = 0.000170,0.000170;
+	Current IC2_TDIODE1 = 0.000090,0.000110;
+	Current IC3_TDIODE1 = 0.000030,0.000050;
+	Boolean BaseLeakage_TDIODE1 = True,True;
+	Temperature Offset_TDIODE1 = 0,0;
 
-    String SCOCAL_Method_GPU2	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
-	String MeasurementMode_GPU2 = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
-	Double Ideality_GPU2 = 1.016,1.0223;
-	Double D_Slope_GPU2 = -663.48,-663.48;
-	Current IC1_GPU2 = 0.000150,0.000150;
-	Current IC2_GPU2 = 0.000110,0.000100;
-	Current IC3_GPU2 = 0.000030,0.000040;
-	Boolean BaseLeakage_GPU2 = True,True;
-	Temperature Offset_GPU2 = 0,0;
+    String SCOCAL_Method_TDIODE2	= "ThreeCurrentIdealityWithLeakage", "ThreeCurrentIdealityWithLeakage";
+	String MeasurementMode_TDIODE2 = "SingleCurrentSCOCalMode", "SingleCurrentSCOCalMode";
+	Double Ideality_TDIODE2 = 1.012,1.0147;
+	Double D_Slope_TDIODE2 = -698.93,-699.05;
+	Current IC1_TDIODE2 = 0.000170,0.000170;
+	Current IC2_TDIODE2 = 0.000090,0.000110;
+	Current IC3_TDIODE2 = 0.000030,0.000050;
+	Boolean BaseLeakage_TDIODE2 = True,True;
+	Temperature Offset_TDIODE2 = 0,0;
 }
 
 
@@ -71,22 +71,22 @@ TestConditionGroup TDAU_SCOC_TDIODE_M
 	SpecificationSet = Basic_Thermal_SpecSet_TDAU;
 	ThermalMeasure = __main__::ThermalBlock_TDAU_SOT;
 }
-TestCondition TDAU_TDIODE_SA_HOT
+TestCondition TDAU_TDIODE_HOT
 {
 	TestConditionGroup = TDAU_TDIODE_M;
 	Selector = SDT;
 }
-TestCondition TDAU_TDIODE_SA_COLD
+TestCondition TDAU_TDIODE_COLD
 {
 	TestConditionGroup = TDAU_TDIODE_M;
 	Selector = SDS;
 }
-TestCondition TDAU_SCOC_TDIODE_SA_HOT
+TestCondition TDAU_SCOC_TDIODE_HOT
 {
 	TestConditionGroup = TDAU_SCOC_TDIODE_M;
 	Selector = SDT;
 }
-TestCondition TDAU_SCOC_TDIODE_SA_COLD
+TestCondition TDAU_SCOC_TDIODE_COLD
 {
 	TestConditionGroup = TDAU_SCOC_TDIODE_M;
 	Selector = SDS;
