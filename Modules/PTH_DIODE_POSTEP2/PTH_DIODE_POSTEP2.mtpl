@@ -46,58 +46,58 @@ Counters
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod TDIODE_X_PRIME_E_STRESS_X_X_X_X_TJ
 {
-	BypassPort = TPRules.SDS_SDT(-1,-1);
+	BypassPort = -1;
 	LowerTolerance = "99";
-	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
+	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	UpperTolerance = "99";
 	MeasurementType = "TJ";
-	UserVarStoreNames = "PTH_DIODE_POSTEP2::PTH_DIODE.EOT_SA_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.EOT_SA1_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.EOT_SA2_POSTSTRESS";
+	UserVarStoreNames = "PTH_DIODE_POSTEP2::PTH_DIODE.EOT0_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.EOT1_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.EOT2_POSTSTRESS";
 }
 
 CSharpTest PrimeThermalControlSetTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK
 {
-	BypassPort = TPRules.SDS_SDT(-1,-1);
-	ControlSet = TPRules.SDS_SDT("DESOAK", "ROOMSOAK");
+	BypassPort = -1;
+	ControlSet = "DESOAK";
 	UeiPinName = "UEISLAVE_100";
 }
 
 CSharpTest PrimeThermalEndOfTestTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_EOT
 {
-	BypassPort = TPRules.SDS_SDT(-1,-1);
-	LowerTolerance = TPRules.SDS_SDT("30","30");
-	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
-	UpperTolerance = TPRules.SDS_SDT("35","30");
+	BypassPort = -1;
+	LowerTolerance = "30";
+	PinNames = "TDIODE0,TDIODE1,TDIODE2";
+	UpperTolerance = "35";
 	PcsDatalogSelector = "10,11,12";
 }
 
 CSharpTest PrimeThermalRampTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_INSOCSOAK
 {
-	BypassPort = TPRules.SDS_SDT(-1,-1);
-	LowerTolerance = TPRules.SDS_SDT("5","5");
-	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
+	BypassPort = -1;
+	LowerTolerance = "5";
+	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	RampMode = "Soak";
 	SetPoints = SCVars.SC_TEMPERATURE;
 	Timeout = 30000;
-	UpperTolerance = TPRules.SDS_SDT("5","5");
+	UpperTolerance = "5";
 }
 
 CSharpTest PowerSequenceHandler TDIODE_X_PRIME_E_STRESS_X_X_X_X_BEGINPWRDWN
 {
-	BypassPort = TPRules.SDS_SDT(-1,-1);
+	BypassPort = -1;
 	ApplyPowerDown = "Always";
 	PowerDownTc = "BASE::eotpwrdn_lvl_cat0";
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_SOTCOM
 {
-	BypassPort = TPRules.SDS_SDT(-1,-1);
+	BypassPort = -1;
 	IntegrityHighLimit = 200;
 	IntegrityLowLimit = 130;
-	LowerTolerance = TPRules.SDS_SDT("10","7");
+	LowerTolerance = "10";
 	MeasurementType = "SOT";
-	PinNames = "TDIODE_SA,TDIODE_SA1,TDIODE_SA2";
-	UpperTolerance = TPRules.SDS_SDT("10","7");
-	UserVarStoreNames = "PTH_DIODE_POSTEP2::PTH_DIODE.SOT_SA_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.SOT_SA1_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.SOT_SA2_POSTSTRESS";
+	PinNames = "TDIODE0,TDIODE1,TDIODE2";
+	UpperTolerance = "10";
+	UserVarStoreNames = "PTH_DIODE_POSTEP2::PTH_DIODE.SOT0_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.SOT1_POSTSTRESS,PTH_DIODE_POSTEP2::PTH_DIODE.SOT2_POSTSTRESS";
 	ContinuousRead = "Enabled";
 	ContinuousReadSampleRate = 20;
 }

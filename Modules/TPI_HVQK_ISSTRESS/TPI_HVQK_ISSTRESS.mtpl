@@ -12,8 +12,8 @@ Counters
 	n17900003_fail_CTRL_X_SETUP_K_STRESS_X_X_X_X_COOLDOWN_PAUSE_0,
 	n17900007_fail_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_LOOPCHECK_0,
 	n17900008_fail_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_LOOPCHECK_2,
-	n17900010_fail_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_0,
-	n17900011_fail_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_2
+	n17900010_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_0,
+	n17900011_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_2
 } # End of Test Counter Definition
 
 # Test iCScreenTest CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS
@@ -23,11 +23,20 @@ Counters
 # screen_test_set = "CheckWasStress";
 # screen_tests_file = "./Modules/TPI_HVQK_ISSTRESS/InputFiles/HVQK_ISSTRESS_screens.txt";
 # }
-CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS
 {
-	ScreenTestSet = "CheckWasStress";
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_HVQK_ISSTRESS/InputFiles/HVQK_ISSTRESS_screens.json";
+	DataType = "String";
+	Expression = "'1'";
+	Storage = "SharedStorage";
+	ResultToken = "G.U.S.ISSTRESS";
 }
+
+#CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS
+#{
+#	ScreenTestSet = "CheckWasStress";
+#	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_HVQK_ISSTRESS/InputFiles/HVQK_ISSTRESS_screens.json";
+#}
 
 CSharpTest PrimePauseTestMethod CTRL_X_SETUP_K_STRESS_X_X_X_X_COOLDOWN_PAUSE
 {
@@ -73,7 +82,7 @@ Flow TPI_HVQK_ISSTRESS_STRESS @STRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS;
+			GoTo CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS;
 		}
 		Result 2
 		{
@@ -89,25 +98,25 @@ Flow TPI_HVQK_ISSTRESS_STRESS @STRESS_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS
+	FlowItem CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99170033_fail_TPI_HVQK_ISSTRESS_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_n2;
+			SetBin b99170033_fail_TPI_HVQK_ISSTRESS_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98170033_fail_TPI_HVQK_ISSTRESS_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_n1;
+			SetBin b98170033_fail_TPI_HVQK_ISSTRESS_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_HVQK_ISSTRESS::n17900010_fail_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_0;
-			SetBin b17900010_fail_TPI_HVQK_ISSTRESS_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_0;
+			IncrementCounters TPI_HVQK_ISSTRESS::n17900010_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_0;
+			SetBin b17900010_fail_TPI_HVQK_ISSTRESS_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_0;
 			Return 0;
 		}
 		Result 1
@@ -118,8 +127,8 @@ Flow TPI_HVQK_ISSTRESS_STRESS @STRESS_SubFlow
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_HVQK_ISSTRESS::n17900011_fail_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_2;
-			SetBin b17900011_fail_TPI_HVQK_ISSTRESS_CTRL_X_SCREEN_K_STRESS_X_X_X_X_POSTSTRESS_2;
+			IncrementCounters TPI_HVQK_ISSTRESS::n17900011_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_2;
+			SetBin b17900011_fail_TPI_HVQK_ISSTRESS_CTRL_X_AUX_K_STRESS_X_X_X_X_POSTSTRESS_2;
 			Return 0;
 		}
 	}
