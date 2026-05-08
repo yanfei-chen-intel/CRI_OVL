@@ -1,12 +1,10 @@
-[![Pull Request](https://github.com/intel-restricted/applications.manufacturing.ate-test.torch.graphics.bmg.sort.bmg-g21/actions/workflows/pull_request.yml/badge.svg)](https://github.com/intel-restricted/applications.manufacturing.ate-test.torch.graphics.bmg.sort.bmg-g21/actions/workflows/pull_request.yml)
-[![Clean Up](https://github.com/intel-restricted/applications.manufacturing.ate-test.torch.graphics.bmg.sort.bmg-g21/actions/workflows/cleanup.yml/badge.svg)](https://github.com/intel-restricted/applications.manufacturing.ate-test.torch.graphics.bmg.sort.bmg-g21/actions/workflows/cleanup.yml)
 
-# BMG Sort Test Program (BMG G21)
-***Torch Sort Test program for BMG for both Hot and Cold temperatures.***
+# Crescent Island Sort Test Program (CRI)
+***Torch Sort Test program for CRI for both Hot and Cold temperatures With TOS 4.0.2.4.***
 
 # Test Program Change
 ## Workflow
-BMG team is using native git workflow with release tags.
+CRI team is using blankie workflow with release tags.
 
 All Pull Request to main branch must pass Branch Protection criteria which include:
 1. Github action checks which include Torch build, TRCRunner, Blankie export, Load, Init
@@ -19,23 +17,24 @@ All Pull Request to main branch must pass Branch Protection criteria which inclu
 In order to make a Test Program change proposal please complete the following steps:
 
 1. `git clone`
-2. `git checkout -b your-branch-name`
-3. Make your edits and commit them to `your-branch-name` and validate them
-4. `git push -u origin your-branch-name`
-5. Create a pull request and fill out details of why you want this change, the target branch should be `main`
-6. Select `Merge when ready` on the pull request web form
-7. Wait for pull request checks and approvals to complete and then your merge will complete.  If any changes are requested you will need to address first.
+2. `blankie sync`
+3. `blankie team.branch`
+4. Make your edits and commit them to `your-branch-name` and validate them
+5. `blankie release`
+6. Create a pull request and fill out details of why you want this change, the target branch should be `TP/MAIN/CRI`
+7. Select `Merge when ready` on the pull request web form
+8. Wait for pull request checks and approvals to complete and then your merge will complete.  If any changes are requested you will need to address first.
 
 # Test Program Paths and Environment Setup
 
 ## I Drive mapping
 
- - `\\s46file1.cd.intel.com\sdx`  (Chengdu Die Sort)
+ - `\\s33file1.kssm.intel.com\sdx`  (Kulim Die Sort)
 
 ## Prog and Patterns paths
 
- - `I:\program\1001\eng\hdmtpats\bmg\`
- - `I:\program\1001\eng\hdmtprogs\bmg_sds\`
+ - `I:\program\1001\eng\hdmtpats\cri_cri\`
+ - `I:\program\1001\eng\hdmtprogs\cri_cri_sds\`
 
 ## Permissions Information
 
@@ -50,26 +49,6 @@ In order to make a Test Program change proposal please complete the following st
 ### Torch Wiki
  - https://goto.intel.com/torch
  
-## Nuget Prime Setup
-
-Visual Studio setup for Nuget packages is only required if you are doing Prime Nuget code work.
-
-https://wiki.ith.intel.com/display/IntelTPWiki/Prime+Install+and+Setup+for+NuGet
-
-#
-### Install Nuget and Prime SPEX support in Visual Studio
-
-[Prime extenstion instructions](https://dev.azure.com/mit-us/PrimeWiki/_wiki/wikis/PrimeWiki.wiki/28921/Install-PRIME-User-Code-Template-Extension)
-
-The following VS vsconfig needs to be installed:
-`\\amr.corp.intel.com\ec\proj\mdl\jf\intel\engineering\dev\SCI\TMM\Public\Prime\VisualStudioExtensions\VS.vsconfig`
-
-The following need to be added to Package Sources in VS options:
-
- - `I:\tpapps\tmmlibs\prime\prime_v11.00.00-evg5040602-tos31000\lib\NuGets`
- - `https://pkgs.dev.azure.com/mit-us/_packaging/ATE_TestMethods/nuget/v3/index.json`
- - `\\al4file1.ra.intel.com\sdx\tpapps\tmmlibs\spex\nugets`
- - `\\amr.corp.intel.com\ec\proj\mpe\MIT_ATE_TM\NuGets`
 
 # High Level SDS Subflow Overview
 
@@ -85,21 +64,11 @@ E --> F[POSTHVQK]
 F --> G[END]
 G --> H[EXVF]
 H --> I[FINAL]
-I --> X1{IB26?}
+I --> J[BIN]
+J --> X1{IB26?}
 X1 --> |No| Y([STOP])
 X1 --> |Yes - intradie retest| B[START] 
 ```
 
-# What is New in BMG vs DG2
 
-|Item|BMG|DG2|
-|---|---|---|
-|Process|N5|N7p|
-|Assembly|Foveros|Monolithic|
-|eDRAM|Supported for X3|No|
-|Parallelism|Tap isolation for several networks|No|
-|Reset|Pcodeless Reset|FW based Reset|
-|FBIST|Yes|No|
-|Pattern Gen|FLASH|VEP|
-
-## applications.manufacturing.ate-test.torch.graphics.bmg.sort.bmg-g21
+## applications.manufacturing.ate-test.torch.graphics.cri.sort.cri
