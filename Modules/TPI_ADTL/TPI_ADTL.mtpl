@@ -19,18 +19,10 @@ Counters
 }
 
 # eventually put in kill
-CSharpTest ADTL CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_PGM
-{
-	ConfigFile = TPRules.SDS_SDT("./Modules/TPI_ADTL/InputFiles/SDS_VminPrediction.json","./Modules/TPI_ADTL/InputFiles/SDT_VminPrediction.json");
-	Mode = "PREDICT";
-	LogLevel = "Enabled";
-	Resolution = 2;
-	BypassPort = 1;
-}
 
 CSharpTest PrimeSortVminPredictTestMethod CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN
 {
-	ConfigFile = TPRules.SDS_SDT("../../Modules/TPI_ADTL/InputFiles/SDS_VminPrediction_G31.json","../../Modules/TPI_ADTL/InputFiles/SDS_VminPrediction_G31.json");
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") +"/Modules/TPI_ADTL/InputFiles/SDS_VminPrediction_CRI.json";
 	# Mode = "PREDICT";
 	LogLevel = "Enabled";
 	# Resolution = 2;
