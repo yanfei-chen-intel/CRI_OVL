@@ -3,65 +3,29 @@
 		{
 			"TestName": "Initialize_PRE_vmin_GSDSTOKEN",
 			"TestConfig": [
-				[ "Test1", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM", "SET", "Literal", "99999", "Test2", "2" ],
+				[ "Test1", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20", "SET", "Literal", "99999", "Test2", "2" ],
 				[ "Test2", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM", "SET", "Literal", "99999", "Test3", "2" ],
 				[ "Test3", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_DISP_LFM", "SET", "Literal", "99999", "Test4", "2" ],
 				[ "Test4", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_PCIEX8_LFM", "SET", "Literal", "99999", "Test5", "2" ],
 				[ "Test5", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_PCIEX16_LFM", "SET", "Literal", "99999", "Test6", "2" ],
-				[ "Test6", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_DDRA_LFM", "SET", "Literal", "99999", "Test7", "2" ],
-				[ "Test7", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_DDRB_LFM", "SET", "Literal", "99999", "Test8", "2" ],
-				[ "Test8", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_DDRC_LFM", "SET", "Literal", "99999", "Test9", "2" ],
-				[ "Test9", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_DDRD_LFM", "SET", "Literal", "99999", "Test10", "2" ],
-				[ "Test10", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_DDRE_LFM", "SET", "Literal", "99999", "Test11", "2" ],
-				[ "Test11", "String", "SharedStorage", "G.U.S.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_SPOFI", "SET", "Literal", "0", "Test12", "2" ],
-				[ "Test12", "String", "SharedStorage", "G.U.S.SOC_SCN_PCIE_RESULT", "SET", "Literal", "0", "Test13", "2" ],
-				[ "Test13", "String", "SharedStorage", "G.U.S.SOC_SCN_DISP_RESULT", "SET", "Literal", "0", "1", "2" ]
-			]
-		},
-		{
-			"TestName": "PRE_SA_RESULT_UPDATE",
-			"TestConfig": [
-				[ "Test1", "String", "SharedStorage", "G.U.S.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_SPOFI", "SET", "Literal", "1", "1", "2" ]
-			]
-		},
-		{
-			"TestName": "PRE_PCIE_RESULT_UPDATE",
-			"TestConfig": [
-				[ "Test1", "String", "SharedStorage", "G.U.S.SOC_SCN_PCIE_RESULT", "SET", "Literal", "1", "1", "2" ]
-			]
-		},
-		{
-			"TestName": "PRE_DISP_RESULT_UPDATE",
-			"TestConfig": [
-				[ "Test1", "String", "SharedStorage", "G.U.S.SOC_SCN_DISP_RESULT", "SET", "Literal", "1", "1", "2" ]
-			]
-		},
-		{
-			"TestName": "PRE_ALL_RESULT_UPDATE",
-			"TestConfig": [
-				[ "EXTRACT_GDDR", "String", "SharedStorage", "G.U.S.SOC_SCN_GDDR_SKU", "SET", "EXPRESSION", "Substring([G.U.S.SOC_GDDR_BEGIN_SKU], 4, 1) ", "CHECK_GDDR_SKU", "2" ],
-				[ "CHECK_GDDR_SKU", "String", "SharedStorage", "G.U.S.SOC_SCN_GDDR_SKU", "==", "Literal", "A", "BUILD_GDDR_PASS", "BUILD_GDDR_FAIL" ],
-				[ "BUILD_GDDR_PASS", "String", "SharedStorage", "G.U.S.SOC_SCN_GDDR_RESULT", "SET", "Literal", "0", "UPDATE_ALL_1", "2" ],
-				[ "BUILD_GDDR_FAIL", "String", "SharedStorage", "G.U.S.SOC_SCN_GDDR_RESULT", "SET", "Literal", "0", "UPDATE_ALL_1", "2" ],
-				[ "UPDATE_ALL_1", "String", "SharedStorage", "G.U.S.SOC_SCN_ALL_RESULT", "SET", "EXPRESSION", "OrBitWise([G.U.S.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_SPOFI],[G.U.S.SOC_SCN_GDDR_RESULT])", "UPDATE_ALL_2", "2" ],
-				[ "UPDATE_ALL_2", "String", "SharedStorage", "G.U.S.SOC_SCN_ALL_RESULT", "SET", "EXPRESSION", "OrBitWise([G.U.S.SOC_SCN_ALL_RESULT], [G.U.S.SOC_SCN_PCIE_RESULT])", "UPDATE_ALL_3", "2" ],
-				[ "UPDATE_ALL_3", "String", "SharedStorage", "G.U.S.SOC_SCN_ALL_RESULT", "SET", "EXPRESSION", "OrBitWise([G.U.S.SOC_SCN_ALL_RESULT], [G.U.S.SOC_SCN_DISP_RESULT])", "COLLECT_SPOFI", "2" ],
-				[ "COLLECT_SPOFI", "String", "SharedStorage", "G.U.S.SOC_SCN_ALL_RESULT", "==", "Literal", "1", "1", "2" ]
+				[ "Test6", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16A", "SET", "Literal", "99999", "Test7", "2" ],
+				[ "Test7", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16B", "SET", "Literal", "99999", "Test8", "2" ],
+				[ "Test8", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16C", "SET", "Literal", "99999", "Test9", "2" ],
+				[ "Test9", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR12A", "SET", "Literal", "99999", "1", "2" ]
 			]
 		},
 		{
 			"TestName": "Initialize_POST_vmin_GSDSTOKEN",
 			"TestConfig": [
-				[ "Test1", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM", "SET", "Literal", "99999", "Test2", "2" ],
+				[ "Test1", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20", "SET", "Literal", "99999", "Test2", "2" ],
 				[ "Test2", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM", "SET", "Literal", "99999", "Test3", "2" ],
 				[ "Test3", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_DISP_LFM", "SET", "Literal", "99999", "Test4", "2" ],
 				[ "Test4", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_PCIEX8_LFM", "SET", "Literal", "99999", "Test5", "2" ],
 				[ "Test5", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_PCIEX16_LFM", "SET", "Literal", "99999", "Test6", "2" ],
-				[ "Test6", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_DDRA_LFM", "SET", "Literal", "99999", "Test7", "2" ],
-				[ "Test7", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_DDRB_LFM", "SET", "Literal", "99999", "Test8", "2" ],
-				[ "Test8", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_DDRC_LFM", "SET", "Literal", "99999", "Test9", "2" ],
-				[ "Test9", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_DDRD_LFM", "SET", "Literal", "99999", "Test10", "2" ],
-				[ "Test10", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_DDRE_LFM", "SET", "Literal", "99999", "1", "2" ]
+				[ "Test6", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16A", "SET", "Literal", "99999", "Test7", "2" ],
+				[ "Test7", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16B", "SET", "Literal", "99999", "Test8", "2" ],
+				[ "Test8", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16C", "SET", "Literal", "99999", "Test9", "2" ],
+				[ "Test9", "String", "SharedStorage", "DUT.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A", "SET", "Literal", "99999", "1", "2" ]
 			]
 		}
 	]
