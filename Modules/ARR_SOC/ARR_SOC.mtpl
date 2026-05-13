@@ -2464,20 +2464,20 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3
 CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM
 {
 	BypassPort = 1;
-	FdsSharedStorageKey = "GCD_FUSE_EMB_VFDM_FDS_BINARY";
-	FuseDataGap = "GCD.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
-	FuseDescriptorGap = "GCD.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
-	HcsSharedStorageKey = "GCD_FUSE_EMB_VFDM_HCS_BINARY"; # PENDING  fuse  collaterals
-	Namespace = "GCD";
+	FdsSharedStorageKey = "FUSE_EMB_VFDM_FDS_BINARY";
+	FuseDataGap = "CPU0.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
+	FuseDescriptorGap = "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
+	HcsSharedStorageKey = "FUSE_EMB_VFDM_HCS_BINARY";
+	Namespace = "CPU0";
 	Tags = "";
 }
 
 CSharpTest PrimePatConfigTestMethod SOC_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAIR_NOM
 {
 	BypassPort = 1;
-	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_perunit.PatConfigSetpoints.json"; # pending fuse patconfig
+	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
 	RegEx = ".*fuseoverride.*(MGarr|MGfun|MGscn)"; # check scn preamble precat regex
-	SetPoint = "GCD_APPLY_VFDM";
+	SetPoint = "CPU_APPLY_VFDM";
 }
 
 CSharpTest PrimeMbistTestMethod ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY
