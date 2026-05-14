@@ -866,6 +866,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY
 	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\MOD_MBIST_HRY_list_updated.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\SharedStortoDFFMap.json";
 	BypassPort = ARR_SOC.BYPASS_MBIST_TC;
+	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST)";
 }
 
 CSharpTest VminTC LSA_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM
@@ -6427,7 +6428,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCORE;
+			GoTo SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6441,7 +6442,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		Result 4
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCORE;
+			GoTo SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6534,7 +6535,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210022_fail_SOC_X_AUX_K_BEGIN_X_X_X_X_SETBIN2_0;
 			SetBin b90210022_fail_ARR_SOC_SOC_X_AUX_K_BEGIN_X_X_X_X_SETBIN2_0;
-			Return 1;
+			Return 0;
 		}
 		Result 1
 		{
@@ -6657,17 +6658,17 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210042_fail_SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCORE_0;
 			SetBin b90210042_fail_ARR_SOC_SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCORE_0;
-			Return 1;
+			Return 0;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM;
+			GoTo ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM;
+			GoTo ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY;
 		}
 	}
 	
@@ -6695,7 +6696,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_WRITEDFF;
 		}
 		Result 2
 		{
@@ -6707,7 +6708,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000521_fail_SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM_3;
 			SetBin b21000521_fail_ARR_SOC_SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM_3;
-			Return 0;
+			GoTo ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_WRITEDFF;
 		}
 	}
 	
@@ -6735,7 +6736,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY;
+			GoTo SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCORE;
 		}
 	}
 	
@@ -6848,7 +6849,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210009_fail_SOC_X_AUX_K_BEGIN_X_X_X_X_FLOWFORK_0;
 			SetBin b90210009_fail_ARR_SOC_SOC_X_AUX_K_BEGIN_X_X_X_X_FLOWFORK_0;
-			Return 1;
+			Return 0;
 		}
 		Result 1
 		{
@@ -6941,7 +6942,7 @@ Flow ARR_SOC_BEGIN @BEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000026_fail_SOC_X_SCREEN_K_BEGIN_X_X_NOM_X_COMBINE_2;
 			SetBin b21000026_fail_ARR_SOC_SOC_X_SCREEN_K_BEGIN_X_X_NOM_X_COMBINE_2;
-			Return 1;
+			Return 0;
 		}
 	}
 	
