@@ -1,4 +1,3 @@
-
 Version 1.0;
 
 ProgramStyle = Modular;
@@ -2654,12 +2653,12 @@ Counters
 	p54060044_pass_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN5_P2P3_INTLPBK_1,
 	p99540787_pass_PCIE_X_RUNCB_E_END_X_X_NOM_X_SHMOO_1,
 	p99545465_pass_PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO_1
-} # End of Test Counter Definition
+}
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN1
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
-	Patlist = "bert_all_gen1_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen1_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -2670,7 +2669,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_SIGDET_THRES
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "thres_3";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_TXEQ_P0_G1
@@ -2761,7 +2760,7 @@ CSharpTest CtvDecoderSpm PCIE_X_CTVCAPTURE_E_END_X_X_MIN_X_VCM_GEN1
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN2
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
-	Patlist = "bert_all_gen2_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen2_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -2846,7 +2845,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_PLL_CHECK_GEN4
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_REGRW
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	Patlist = "wrrd_nofwp_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3247,7 +3246,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN2_P10
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN3_XP3L3
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
-	Patlist = "bert_all_gen3_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen3_xP3L3_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -3562,7 +3561,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN3_P3L3_
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN4_XP3L3
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
-	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
+	Patlist = "bert_all_gen4_xP3L3_nofwp_b_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -3877,7 +3876,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN4_P3L3_
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN1
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
-	Patlist = "bert_all_gen1_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen1_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -3888,7 +3887,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MAX_X_SIGDET_THRES
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "thres_3";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MAX_X_TXEQ_P0_G1
@@ -3979,7 +3978,7 @@ CSharpTest CtvDecoderSpm PCIE_X_CTVCAPTURE_E_END_X_X_MAX_X_VCM_GEN1
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN2
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
-	Patlist = "bert_all_gen2_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen2_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -4064,7 +4063,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_PLL_CHECK_GEN4
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_REGRW
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	Patlist = "wrrd_nofwp_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4459,7 +4458,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN2_P10
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN3_XP3L3
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
-	Patlist = "bert_all_gen3_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen3_xP3L3_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -4774,7 +4773,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN3_P3L3_
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN4_XP3L3
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
-	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
+	Patlist = "bert_all_gen4_xP3L3_nofwp_b_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -5089,7 +5088,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN4_P3L3_
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN1
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
-	Patlist = "bert_all_gen1_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen1_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -5100,7 +5099,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_SIGDET_THRES
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "thres_3";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P4_G1
@@ -5191,7 +5190,7 @@ CSharpTest CtvDecoderSpm PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN2
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
-	Patlist = "bert_all_gen2_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen2_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -5200,7 +5199,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN2
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen1_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5210,7 +5209,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen2_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5220,7 +5219,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen3_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5230,7 +5229,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen4_nofwp_b_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5240,7 +5239,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_REGRW
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "wrrd_nofwp_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5644,7 +5643,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_BERT_GEN2_P0P1_
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN3_XP3L3
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
-	Patlist = "bert_all_gen3_xP3L3_nofwp_bcc_bypassCDRVco_list";
+	Patlist = "bert_all_gen3_xP3L3_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -5850,7 +5849,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_BERT_GEN3_P0P1_
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3
 {
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
-	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
+	Patlist = "bert_all_gen4_xP3L3_nofwp_b_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
@@ -7829,7 +7828,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_INTLPBK_GEN5_P0
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -7856,7 +7855,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P0
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -7903,7 +7902,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_P3L3_
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN5_XP3L3
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	Patlist = "APhy0123_Gen5_F23_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -7930,7 +7929,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_MIN_X_G5_TXEQ_P0
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN5_XP3L3_P0
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	Patlist = "APhy0123_Gen5_F23_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -7950,7 +7949,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN5_P3L3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN5_XP3L3
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	Patlist = "APhy0123_Gen5_F23_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -7977,7 +7976,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_MAX_X_G5_TXEQ_P0
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN5_XP3L3_P0
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	Patlist = "APhy0123_Gen5_F23_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
