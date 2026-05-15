@@ -45,7 +45,7 @@ CSharpTest PrimeScreenTestTestMethod ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_
 
 CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT
 {
-	Patlist = "arr_mbist_x_x_tap_x_socp_rasterautoinc_all_pcie_ssa_bp101__perbistportallsteps_list";
+	Patlist = "arr_mbist_render_x_tap_x_rasterautoinc_all_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BypassPort = 1;
@@ -56,21 +56,21 @@ CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INI
 	FuseFunctionality = "initialize";
 	MaxFailuresPerPatternToItuff = 0;
 	MaxFailuresToItuff = 0;
-	RasterInputFile = GetEnvironmentVariable("MARRMBIST_PATMODIFY_PATH") + "/BMG_A/G31/RASTER/MBIST/MBIST_RASTER_list.json";
-	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/RASTER_REPAIR_CONFIG.json";
+	RasterInputFile = GetEnvironmentVariable("MARRMBIST_PATMODIFY_PATH") + "/BMG_A/G31/RASTER/MBIST/MBIST_RASTER_list.json"; # need update in CRI
+	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/RASTER_REPAIR_CONFIG.json";
 }
 
 CSharpTest PrimePatConfigTestMethod ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE
 {
 	BypassPort = 1;
-	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_perunit.PatConfigSetpoints.json"; # need update in CRI
+	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
 	RegEx = ".*fuseoverride.*(MGarr|MGfun|MGscn)"; # need update in CRI
-	SetPoint = "CPU0_APPLY_VFDM";
+	SetPoint = "CPU_APPLY_VFDM";
 }
 
 CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT
 {
-	Patlist = "arr_mbist_x_x_tap_x_hry_all_socp_lsa_perbistportallsteps_list";
+	Patlist = "arr_mbist_render_x_tap_x_hry_all_vccgt_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
