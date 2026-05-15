@@ -2,13 +2,15 @@ Version 1.0;
  
 SpecificationSet sdr2_timing_PARAMS_SSN_unc_alt (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
 {
-	Time bclk_hpc_ratio = 0.50nS,0.50nS;
+	Double bclk_hpc_ratio = 0.50, 0.50;
 	Time psbper = 10.00nS,5.00nS;
-	Time refclk_hpc_ratio = 1.00nS,2.00nS;
-	Time lpddr7_drv_offset = 10.00nS,5.00nS;
-	Time ssn0_clk_ec_offset = 0.00nS,0.00nS;
-	Time ssn1_clk_ec_offset = 0.00nS,0.00nS;
-	Time lpddr7_stb_offset = 0.00nS,0.00nS;
+	Double refclk_hpc_ratio = 1.0, 2.0;
+	Time lpddr7_drv_offset = 10.00nS, 5.00nS;
+	Time ssn0_clk_ec_offset =  0.00nS, 0.00nS;
+	Time ssn1_clk_ec_offset = 0.00nS, 0.00nS;
+	Time lpddr7_stb_offset = 0.00nS, 0.00nS;	
+	Integer tapdmn_mul = 2, 4;
+
 }
  
 TestConditionGroup sdr2_timing_PARAMS_SSN_unc_alt
@@ -27,6 +29,38 @@ TestCondition sdr2_timing_PARAMS_SSN100_TAP50_unc_alt
 TestCondition sdr2_timing_PARAMS_SSN200_TAP50_unc_alt
 {
 	TestConditionGroup  = sdr2_timing_PARAMS_SSN_unc_alt;
+	Selector = ssnclk_400;
+}
+ 
+SpecificationSet sdr2_timing_PARAMS_SSN_unc_base_alt (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
+{
+	Double bclk_hpc_ratio = 1,1;
+	Time psbper = 5nS, 2.5nS;
+	Double refclk_hpc_ratio = 2.0, 4;
+	Time lpddr7_drv_offset = 5nS, 2.5nS;
+	Time ssn0_clk_ec_offset = 0.00nS, 0.00nS;
+	Time ssn1_clk_ec_offset = 0.00nS,0.00nS;
+	Time lpddr7_stb_offset = 0.00nS,0.00nS;	
+	Integer tapdmn_mul = 2, 4;
+
+}
+ 
+TestConditionGroup sdr2_timing_PARAMS_SSN_unc_base_alt
+{
+	SpecificationSet = sdr2_timing_PARAMS_SSN_unc_base_alt;
+	Timing = __main__::sdr2_timing;
+}
+ 
+ 
+TestCondition sdr2_timing_PARAMS_SSN200_TAP100_unc_alt
+{
+	TestConditionGroup  = sdr2_timing_PARAMS_SSN_unc_base_alt;
+	Selector = ssnclk_200;
+}
+ 
+TestCondition sdr2_timing_PARAMS_SSN400_TAP100_unc_alt
+{
+	TestConditionGroup  = sdr2_timing_PARAMS_SSN_unc_base_alt;
 	Selector = ssnclk_400;
 }
  
