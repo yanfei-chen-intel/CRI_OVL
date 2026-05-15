@@ -816,7 +816,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\MOD_MBIST_HRY_list_updated.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = ARR_SOC.BYPASS_MBIST_TC;
+	BypassPort = 1;
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST)";
 }
 
@@ -949,23 +949,27 @@ CSharpTest VminTC SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL
 
 CSharpTest PrimeSampleRateTestMethod CTRL_X_SAMPLE_E_DEDC_X_X_X_X
 {
+	BypassPort = 1;
 	SamplingRateValue = "1";
 }
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA
 {
+	BypassPort = 1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_RWA_LSA.json";
 }
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA
 {
+	BypassPort = 1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_RWA_SSA.json";
 }
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA
 {
+	BypassPort = 1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_RWA_ROM.json";
 }
@@ -981,7 +985,7 @@ CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
 	SetPoint = "SOC_DEFAULT";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest VminTC SOC_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM
@@ -997,14 +1001,14 @@ CSharpTest VminTC SOC_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2350";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RX
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
 	SetPoint = "SOC_DEFAULT";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeGetDffTestMethod ALL_X_REPAIR_K_BEGIN_X_X_X_X_GETDFF
@@ -1031,6 +1035,7 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_DEDC_SHMOO
 
 CSharpTest PrimeShmooTestMethod ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME
 {
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems0_all_vccsa_list";
@@ -1140,7 +1145,7 @@ CSharpTest PrimeHvqkTestMethod ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 
 CSharpTest MbistRasterRepairTC SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_rasterautoinc_all_list";
 	RasterInputFile = GetEnvironmentVariable("MARRMBIST_PATMODIFY_PATH") + "/BMG_A/G31/RASTER/MBIST/MBIST_RASTER_list.json";
@@ -2886,7 +2891,7 @@ CSharpTest VminTC PCIE_X_VMIN_K_END_X_X_X_X_PARALLEL
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "0";
 	ResultPort = "1";
@@ -2915,7 +2920,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_HRY
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\MOD_MBIST_HRY_list_updated.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = ARR_SOC.BYPASS_MBIST_TC;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeMbistTestMethod SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_BIRA
@@ -2932,7 +2937,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_BIRA
 	PrintToItuff = "";
 	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\MOD_MBIST_HRY_list_updated.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = ARR_SOC.BYPASS_MBIST_TC;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeGetDffTestMethod ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF
@@ -2960,7 +2965,7 @@ CSharpTest PrimeMbistTestMethod ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3001,12 +3006,12 @@ CSharpTest PrimeMbistTestMethod ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\MOD_MBIST_HRY_list_updated.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_SOC\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = ARR_SOC.BYPASS_MBIST_TC;
+	BypassPort = 1;
 }
 
 CSharpTest MbistRasterRepairTC SOC_ALL_VMAX_E_STRESS_TAP_SA_MAX_LFM_RASTER_REPAIR
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_rasterautoinc_all_list";
 	RasterInputFile = GetEnvironmentVariable("MARRMBIST_PATMODIFY_PATH") + "/BMG_A/G31/RASTER/MBIST/MBIST_RASTER_list.json";
@@ -3723,6 +3728,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY
 {
+	BypassPort = 1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_LPDDR_PERPHY.json";
 }
@@ -7385,7 +7391,7 @@ Flow VMAX_REPAIR
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE;
+			GoTo SOC_X_VFDM_K_STRESS_X_X_X_X_MBIST_VFDM_MAX;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7399,7 +7405,7 @@ Flow VMAX_REPAIR
 		Result 4
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE;
+			GoTo SOC_X_VFDM_K_STRESS_X_X_X_X_MBIST_VFDM_MAX;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7587,12 +7593,12 @@ Flow VMAX_REPAIR
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_VFDM_K_STRESS_X_X_X_X_MBIST_VFDM_MAX;
+			GoTo SOC_X_FUSECONFIG_K_STRESS_X_X_X_X_APPLY_REPAIR_MAX;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_VFDM_K_STRESS_X_X_X_X_MBIST_VFDM_MAX;
+			GoTo SOC_X_FUSECONFIG_K_STRESS_X_X_X_X_APPLY_REPAIR_MAX;
 		}
 	}
 	
@@ -7625,7 +7631,7 @@ Flow VMAX_REPAIR
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_FUSECONFIG_K_STRESS_X_X_X_X_APPLY_REPAIR_MAX;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE;
 		}
 		Result 3
 		{
