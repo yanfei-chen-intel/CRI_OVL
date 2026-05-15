@@ -353,8 +353,8 @@ Counters
 	n21000587_fail_CTRL_MBIST_GFXAGG_K_END_X_X_X_X_X_ARRLPDDRSKU_6,
 	n21000592_fail_DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL_0,
 	n21000593_fail_DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL_5,
-	n21000597_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0,
-	n21000598_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2,
+	n21000597_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0,
+	n21000598_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2,
 	n21000602_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LSA_RWA_0,
 	n21000603_fail_CTRL_X_UF_E_DEDC_X_X_X_X_SSA_RWA_0,
 	n21000604_fail_CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA_0,
@@ -373,9 +373,9 @@ Counters
 	n21000636_fail_DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL_2,
 	n21000637_fail_DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL_3,
 	n21000638_fail_DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL_4,
-	n21000639_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3,
-	n21000640_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4,
-	n21000641_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5,
+	n21000639_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3,
+	n21000640_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4,
+	n21000641_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5,
 	n21000642_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR9_0,
 	n21000643_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR9_2,
 	n21000644_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR9_3,
@@ -753,7 +753,17 @@ Counters
 	n90219938_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR18_0,
 	n90219939_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR19_0,
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
-	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2
+	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
+	n21000071_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0,
+	n21000077_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2,
+	n21000078_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3,
+	n21000079_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4,
+	n21000080_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5,
+	n21000084_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_0,
+	n21000085_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_2,
+	n21000086_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_3,
+	n21000097_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_4,
+	n21000098_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_5
 	# TODO add counters here
 }
 
@@ -790,7 +800,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA
 	# LogLevel = "Enabled";
 	FailCaptureCount = 1000000;
 	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
-	Patlist = "arr_mbist_soc_x_tap_x_hry_all_vccsa_list"; # pending bira all plist
+	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_all_vccgt_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
 	ClearVariables = "";
@@ -1099,7 +1109,7 @@ CSharpTest VminTC LSA_X_VMIN_K_END_TAP_X_X_LFM_LPSS_PARALLEL
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_soc_x_tap_x_ks_lsa_rom_vccsa_list";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_lsa_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -2042,7 +2052,7 @@ CSharpTest VminTC SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_ssa_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2060,7 +2070,7 @@ CSharpTest VminTC DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2074,12 +2084,12 @@ CSharpTest VminTC DDR_ALL_VMAX_K_END_X_X_X_X_PARALLEL
 	VminResult = "MBIST_PCIE_PRIME_E_END_GPU_VCCSA_X_X_SORTPARALLEL";
 }
 
-CSharpTest VminTC LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL
+CSharpTest VminTC LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact"; # update to Vmax lvl
-	Patlist = "arr_mbist_soc_x_tap_x_ks_max_lsa_rom_vccsa_list";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_max_lsa_rom_vccsa_list"; # UPDATE plist
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -2096,7 +2106,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR0
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems0_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2112,7 +2122,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR1
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems1_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2128,7 +2138,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR2
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems2_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2144,7 +2154,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR3
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems3_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2160,7 +2170,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR4
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems4_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2176,7 +2186,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR5
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems5_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2192,7 +2202,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR6
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems6_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2208,7 +2218,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR7
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems7_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2224,7 +2234,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR8
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems8_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2240,7 +2250,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR9
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems9_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2256,7 +2266,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR10
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems10_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2272,7 +2282,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR11
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems11_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2288,7 +2298,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR12
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems12_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2304,7 +2314,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR13
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems13_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2320,7 +2330,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR14
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems14_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2336,7 +2346,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR15
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems15_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2352,7 +2362,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR16
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems16_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2368,7 +2378,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR17
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems17_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2384,7 +2394,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR18
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems18_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2400,7 +2410,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_DDR19
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems19_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -2416,8 +2426,8 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_PCIEPHY0
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_x_x_tap_x_ks_phy0_rec_vccsa_perbistportallsteps_list";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_max_pcie_phy0_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -2434,8 +2444,8 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_PCIEPHY1
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_x_x_tap_x_ks_phy1_rec_vccsa_perbistportallsteps_list";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_max_pcie_phy1_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -2452,8 +2462,8 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_PCIEPHY2
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_x_x_tap_x_ks_phy2_rec_vccsa_perbistportallsteps_list";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_max_pcie_phy2_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -2470,8 +2480,8 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_PCIEPHY3
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_x_x_tap_x_ks_phy3_rec_vccsa_perbistportallsteps_list";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_max_pcie_phy3_all_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -2928,7 +2938,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_BIRA
 	# LogLevel = "Enabled";
 	FailCaptureCount = 1000000;
 	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
-	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_lsa_vccgt_list"; # need all
+	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_all_vccgt_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
 	ClearVariables = "";
@@ -3041,7 +3051,7 @@ CSharpTest VminTC PCIE_X_VMAX_K_END_X_X_X_X_PARALLEL
 {
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_pcie_phy_ssa_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
@@ -3588,7 +3598,7 @@ CSharpTest VminTC SOC_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM
 {
 	# LogLevel = "Enabled";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "arr_mbist_soc_x_tap_x_prepost_lsa_vccsa_list"; # pending all prepost plist
+	Patlist = "arr_mbist_soc_x_tap_x_prepost_all_all_vccsa_list"; # pending all prepost plist
 	StepSize = 0.02;
 	TestMode = "SingleVmin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3607,7 +3617,7 @@ CSharpTest VminTC SOC_ALL_VMIN_K_POSTHVQK_TAP_SA_MIN_LFM
 {
 	# LogLevel = "Enabled";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "arr_mbist_soc_x_tap_x_prepost_lsa_vccsa_list"; # pending all prepost plist
+	Patlist = "arr_mbist_soc_x_tap_x_prepost_all_all_vccsa_list"; # pending all prepost plist
 	StartVoltages = "SOC_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM";
 	StepSize = 0.02;
 	TestMode = "SingleVmin";
@@ -3738,7 +3748,7 @@ CSharpTest VminTC ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_soc_x_tap_x_ks_lsa_rom_vccsa_list"; # missing rom special handling plist
+	Patlist = "arr_mbist_soc_x_tap_x_ks_rom_tdomask_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -3823,7 +3833,7 @@ CSharpTest VminTC ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_DOE
 	# LogLevel = "Enabled";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "arr_mbist_soc_x_tap_x_ks_lsa_rom_vccsa_list"; # missing rom special handling plist
+	Patlist = "arr_mbist_soc_x_tap_x_hryks_rom_vccsa_list";
 	StartVoltages = "0.68";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -3831,6 +3841,42 @@ CSharpTest VminTC ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_DOE
 	VoltageTargets = "2571";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
+}
+
+CSharpTest VminTC ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax"; # update to Vmax lvl
+	Patlist = "arr_mbist_soc_x_tap_x_ks_max_rom_tdomask_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2402";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_END_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
+	VminResult = "CTRL_ALL_VMIN_E_END_TAP_SA_MIN_LFM_COMBINE";
+}
+
+CSharpTest VminTC ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax"; # update to Vmax lvl
+	Patlist = "arr_mbist_soc_x_tap_x_hryks_max_rom_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2402";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_END_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
+	VminResult = "CTRL_ALL_VMIN_E_END_TAP_SA_MIN_LFM_COMBINE";
 }
 
 # TODO add content here
@@ -12101,54 +12147,54 @@ Flow LPDDR_MAX
 
 Flow VMAX_SCREEN
 {
-	FlowItem LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL @EDC
+	FlowItem LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210154_fail_ARR_SOC_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_n2;
+			SetBin b99210154_fail_ARR_SOC_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210154_fail_ARR_SOC_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_n1;
+			SetBin b98210154_fail_ARR_SOC_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000597_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0;
-			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+			IncrementCounters ARR_SOC::n21000597_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000598_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2;
-			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+			IncrementCounters ARR_SOC::n21000598_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000639_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3;
-			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+			IncrementCounters ARR_SOC::n21000639_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000640_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4;
-			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+			IncrementCounters ARR_SOC::n21000640_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000641_fail_LSA_ROM_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5;
-			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+			IncrementCounters ARR_SOC::n21000641_fail_LSA_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL;
 		}
 	}
 	
@@ -12365,6 +12411,106 @@ Flow VMAX_SCREEN
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000228_fail_PCIE_X_VMAX_K_END_X_X_X_X_PARALLEL_5;
 			GoTo PCIE_VMAX;
+		}
+	}
+	FlowItem ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210127_fail_ARR_SOC_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210127_fail_ARR_SOC_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000071_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_0;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000077_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_2;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000078_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_3;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000079_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_4;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000080_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_5;
+			GoTo ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE;
+		}
+	}
+	FlowItem ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210128_fail_ARR_SOC_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210128_fail_ARR_SOC_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000084_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_0;
+			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000085_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_2;
+			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000086_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_3;
+			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000097_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_4;
+			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000098_fail_ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE_5;
+			GoTo SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL;
 		}
 	}
 }
