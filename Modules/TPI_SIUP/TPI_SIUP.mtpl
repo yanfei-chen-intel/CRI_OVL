@@ -119,7 +119,8 @@ Counters
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME
 {
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
-	Patlist = "drv_siup_pwrgood_trigger_list";
+	# Patlist = "drv_siup_pwrgood_trigger_list";
+	Patlist = "drv_cltap_check_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
@@ -133,7 +134,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME
 {
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
-	Patlist = "drv_siup_ph1a_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
@@ -147,7 +149,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GTSA_1600MV"; # TODO: check PTM
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
@@ -161,7 +164,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1600MV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GTSA_1500MV"; # TODO: check PTM
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
@@ -175,7 +179,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # TODO: define. DG2 had sdr4_timing_refclk_100
 	TriggerMapName = "HVQK_SIUP_GTSA_1400MV"; # TODO: check PTM
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
@@ -189,7 +194,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1400MV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GTSA_1300MV"; # TODO: check PTM
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
@@ -203,7 +209,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1300MV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIME
 {
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
-	Patlist = "drv_siup_pwrgood_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
@@ -216,7 +223,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTSTART_X_X_X_X_PWRGD_NOMV_PRIM
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME
 {
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
-	Patlist = "drv_siup_ph1a_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
@@ -229,7 +237,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME
 {
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
-	Patlist = "drv_siup_pwrgood_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
@@ -242,7 +251,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTEND_X_X_X_X_PWRGD_NOMV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME
 {
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
-	Patlist = "drv_siup_ph1a_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # pins are >1A
@@ -288,7 +298,8 @@ CSharpTest AuxiliaryTC SIUP_X_DC_K_STRESS_X_X_X_X_VOLTAGE_SELECT_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PREALARM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GT1400MV_SA1P6";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
@@ -302,7 +313,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1400MV_PRIME_PR
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PREALARM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GT1500MV_SA1P6";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
@@ -316,7 +328,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1500MV_PRIME_PR
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GTSA_1550MV";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
@@ -330,7 +343,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1550MV_PRIME
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PREALARM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GT1550MV_SA1P6";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
@@ -344,7 +358,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_GT_1550MV_PRIME_PR
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GT1500MV_SA1P2"; # TODO: check PTM
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
@@ -358,7 +373,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # TODO: define. DG2 had sdr4_timing_refclk_100
 	TriggerMapName = "HVQK_SIUP_GT1400MV_SA1P2"; # TODO: check PTM
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
@@ -372,7 +388,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P4_SPEX
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list"; # TODO: define. DG2 had drv_siup_ph1a_stress_trigger_list
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GT1300MV_SA1P2"; # TODO: check PTM
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json"; # TODO: update json file with correct values
@@ -386,7 +403,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GT1550MV_SA1P2";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
@@ -400,7 +418,8 @@ CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX
 CSharpTest PrimeSortSiupTestMethod SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	TriggerMapName = "HVQK_SIUP_GT1600MV_SA1P2";
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_g31_all.json";
@@ -417,7 +436,8 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p3"; # clamp is same as 52H, FDT is 0ms
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	Patlist = "drv_siup_ph1a_trigger_list"; # it's SIUP_START ph1a plist, no vbump, only measure
+		# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.3:0.025:4"; # search to 1.375v
 	XAxisParamType = "LevelsTestCondition";
@@ -429,7 +449,8 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p4";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	Patlist = "drv_siup_ph1a_trigger_list";
+		# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.4:0.025:4"; # 1.4 to 1.475
 	XAxisParamType = "LevelsTestCondition";
@@ -441,7 +462,8 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	Patlist = "drv_siup_ph1a_trigger_list";
+		# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.1:0.025:4"; # 1.1 to 1.175
 	XAxisParamType = "LevelsTestCondition";
@@ -453,7 +475,8 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p5";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	Patlist = "drv_siup_ph1a_trigger_list";
+		# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.5:0.025:4"; # 1.5 to 1.575
 	XAxisParamType = "LevelsTestCondition";
@@ -465,7 +488,8 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p2";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	Patlist = "drv_siup_ph1a_trigger_list";
+		# Patlist = "drv_siup_ph1a_trigger_list";
+	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.2:0.025:4"; # 1.2 to 1.275
 	XAxisParamType = "LevelsTestCondition";
