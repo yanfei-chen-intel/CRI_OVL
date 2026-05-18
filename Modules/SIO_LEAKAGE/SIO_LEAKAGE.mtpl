@@ -847,11 +847,11 @@ CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_SNPSRX
 CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDR
 {
 	DcLevels = "SIO_LEAKAGE::imeasureddr_setdc_lvl_dccurve";
-	HighLimits = "0.04A,0.04A,0.04A,0.04A";
+	HighLimits = "0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::bscan_lvl_defaultMax";
-    LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A";
+	LowLimits = "-0.04A,-0.04A,-0.04A";
 	Patlist = "bscan_highz_list";
-	Pins = "ddr_cs,ddr_rs,io_ddr7,io_ddr32";
+	Pins = "ddr_cs,io_ddr7,io_ddr32";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	MeasurementTypes = "Current";
 	DatalogLevel = "COMPRESS";
@@ -860,11 +860,11 @@ CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDR
 CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO
 {
 	DcLevels = "SIO_LEAKAGE::imeasurelgcio_setdc_lvl_dccurve";
-	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
+	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::bscan_lvl_defaultMax";
-	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
+	LowLimits = "-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A,-0.04A";
 	Patlist = "bscan_highz_list";
-	Pins = "io_tsmc1p2_1,io_tsmc1p2_3,noab,io_syn1p8_1,io_syn1p8_3,gpio1p8_od";
+	Pins = "io_tsmc1p2_1,io_tsmc1p2_3,noab,io_syn1p8_1,io_syn1p8_3,io_syn1p8_i3c,SVID_CLK";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	MeasurementTypes = "Current";
 	DatalogLevel = "COMPRESS";
@@ -893,6 +893,40 @@ CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO
 {
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunLGCIO.json";
+}
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRRSTN
+{
+	DcLevels = "SIO_LEAKAGE::imeasureddr_setdc_lvl_dccurve";
+	HighLimits = "0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A";
+	Patlist = "bscan_highz_resetn_list";
+	Pins = "ddr_rs";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRRSTN
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunDDRRSTN.json";
+}
+CSharpTest PrimeFuncDcTestMethod BSCAN_X_FUNCDC_E_END_X_X_MAX_X_I2C
+{
+	DcLevels = "SIO_LEAKAGE::imeasurelgcio_setdc_lvl_dccurve";
+	HighLimits = "0.04A,0.04A";
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	LowLimits = "-0.04A,-0.04A";
+	Patlist = "bscan_highz_i2c_list";
+	Pins = "io_syn1p8_i2c,SVID_DATA";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	MeasurementTypes = "Current";
+	DatalogLevel = "COMPRESS";
+}
+CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_I2C
+{
+	Callback = "JsonRun";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/JsonRunI2C.json";
 }
 
 CSharpTest RunCallback BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE
@@ -1058,6 +1092,110 @@ Flow PRIME_IVCURVE
 		}
 	}
 	
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDR BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDR @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002100_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000001_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRRSTN BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRRSTN @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090001_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090001_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9001100_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9000000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_DDRPHY01_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRRSTN BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRRSTN @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002100_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9000001_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
 	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO @EDC
 	{
 		Result -2
@@ -1097,7 +1235,111 @@ Flow PRIME_IVCURVE
 			# IncrementCounters
 		}
 	}
-	
+
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002400_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9002500_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_I2C BSCAN_X_FUNCDC_E_END_X_X_MAX_X_I2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090004_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090004_fail_SIO_LEAKAGE_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001500_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_0;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9001600_pass_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_1;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9001700_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO_2;
+			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_I2C BSCAN_X_RUNCB_E_END_X_X_MAX_X_I2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n9002400_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_0;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9002500_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_1;
+			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
 	FlowItem BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE @EDC
 	{
 		Result -2
@@ -1133,70 +1375,6 @@ Flow PRIME_IVCURVE
 			Property PassFail = "Fail";
 			IncrementCounters SIO_LEAKAGE::n9002000_fail_BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE_2;
 			GoTo BSCAN_X_RUNCB_E_END_X_X_MAX_X_PCIE;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDR BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDR @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98090006_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_LEAKAGE::n9002100_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_0;
-			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_LEAKAGE::p9000001_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_DDRPHY01_1;
-			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_LGCIO;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98090010_fail_SIO_LEAKAGE_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_LEAKAGE::n9002400_fail_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_0;
-			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_LEAKAGE::p9002500_pass_BSCAN_X_RUNCB_E_END_X_X_MAX_X_LGCIO_1;
-			GoTo BSCAN_X_FUNCDC_E_END_X_X_MAX_X_PCIE;
 			# SetBin
 			# IncrementCounters
 		}
