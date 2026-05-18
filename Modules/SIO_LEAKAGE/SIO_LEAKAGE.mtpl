@@ -800,6 +800,50 @@ CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ
 	LkgLoPlist = "bscan_highz_list";
 }
 
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMax/LKGHI_DDRRSTN_COLD_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::DdrRstnHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_resetn_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMax/LKGLO_DDRRSTN_COLD_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::DdrRstnLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_resetn_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_K_END_X_X_MAX_X_I2C
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmHiMax/LKGHI_I2C_COLD_K.dcleak.json";
+	Configuration = "LKGHI";
+	TestType = "VSS";
+	LkgHiLevels = "SIO_LEAKAGE::I2CHi_Cold_lvl";
+	LkgHiPlist = "bscan_highz_i2c_list";
+}
+
+CSharpTest PrimeDcLeakageTestMethod LKGLO_X_DCLKG_K_END_X_X_MAX_X_I2C
+{
+	LevelsTc = "BASE::bscan_lvl_defaultMax";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_LEAKAGE/InputFiles/HvmLoMax/LKGLO_I2C_COLD_K.dcleak.json";
+	Configuration = "LKGLO";
+	TestType = "VCC";
+	LkgLoLevels = "SIO_LEAKAGE::I2CLo_Cold_lvl";
+	LkgLoPlist = "bscan_highz_i2c_list";
+}
+
 CSharpTest PrimeDcLeakageTestMethod LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX
 {
 	LevelsTc = "BASE::bscan_lvl_defaultMax";
@@ -3619,8 +3663,212 @@ Flow VMAX_HVM
 			# IncrementCounters
 		}
 	}
-	
+
 	FlowItem LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090057_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090057_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			SetBin b09040003_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9039100_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			SetBin b09040004_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			SetBin b09040005_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem LKGHI_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN LKGHI_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090056_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090056_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			SetBin b09030003_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9038700_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			SetBin b09030004_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			SetBin b09030005_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem LKGLO_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN LKGLO_X_DCLKG_K_END_X_X_MAX_X_DDRRSTN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090057_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090057_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040003_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			SetBin b09040003_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9039100_pass_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040004_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			SetBin b09040004_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09040005_fail_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			SetBin b09040005_fail_SIO_LEAKAGE_LKGLO_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			GoTo LKGHI_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem LKGHI_X_DCLKG_K_END_X_X_MAX_X_I2C LKGHI_X_DCLKG_K_END_X_X_MAX_X_I2C
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99090056_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98090056_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030003_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			SetBin b09030003_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_0;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_LEAKAGE::p9038700_pass_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_1;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030004_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			SetBin b09030004_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_2;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_LEAKAGE::n09030005_fail_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			SetBin b09030005_fail_SIO_LEAKAGE_LKGHI_X_DCLKG_K_END_X_X_MAX_X_HIGHZ_3;
+			GoTo LKGLO_X_DCLKG_K_END_X_X_MAX_X_I2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+
+	FlowItem LKGLO_X_DCLKG_K_END_X_X_MAX_X_I2C LKGLO_X_DCLKG_K_END_X_X_MAX_X_I2C
 	{
 		Result -2
 		{
@@ -3670,7 +3918,7 @@ Flow VMAX_HVM
 			# IncrementCounters
 		}
 	}
-	
+
 	FlowItem LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX LKGHI_X_DCLKG_K_END_X_X_MAX_X_SNPSTX
 	{
 		Result -2
