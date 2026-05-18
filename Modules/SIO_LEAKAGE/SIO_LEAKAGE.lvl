@@ -21,25 +21,6 @@ Levels imeasureddr_setdc_lvl
 		PinModeSel = "Off";
 	}
 	SequenceBreak 0.001S;
-	ddr_rst
-	{
-		IRange = "IR40mA";
-		OPMode = "VSIM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-		VForce = vforce;
-	}
-	SequenceBreak 0.001S;
-	ddr_rst
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
 	io_ddr7
 	{
 		IRange = "IR40mA";
@@ -74,6 +55,28 @@ Levels imeasureddr_setdc_lvl
 	}
 	SequenceBreak 0.001S;
 	io_ddr32
+	{
+		PinModeSel = "Off";
+	}
+}
+
+Levels imeasureddrrstn_setdc_lvl
+{
+	ddr_rst
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		VForce = vforce;
+	}
+	SequenceBreak 0.001S;
+	ddr_rst
 	{
 		PinModeSel = "Off";
 	}
@@ -176,7 +179,7 @@ Levels imeasurelgcio_setdc_lvl
 		PinModeSel = "Off";
 	}
 	SequenceBreak 0.001S;
-	gpio1p8_od
+	io_syn1p8_i3c
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -190,7 +193,48 @@ Levels imeasurelgcio_setdc_lvl
 		VForce = vforce;
 	}
 	SequenceBreak 0.001S;
-	gpio1p8_od
+	io_syn1p8_i3c
+	{
+		PinModeSel = "Off";
+	}
+}
+
+Levels imeasurei2c_setdc_lvl
+{
+	io_syn1p8_i2c
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		VForce = vforce;
+	}
+	SequenceBreak 0.001S;
+	io_syn1p8_i2c
+	{
+		PinModeSel = "Off";
+	}
+	SequenceBreak 0.001S;
+	io_syn1p8_svid
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		VForce = vforce;
+	}
+	SequenceBreak 0.001S;
+	io_syn1p8_svid
 	{
 		PinModeSel = "Off";
 	}
@@ -802,21 +846,6 @@ LevelsTestCondition SurvivabilityLo_Cold_lvl
 
 LevelsTestCondition HighzHi_Cold_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.89097V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 1ms;
-    }
-    SequenceBreak 0;
 	io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -847,7 +876,7 @@ LevelsTestCondition HighzHi_Cold_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_syn1p8_svid
+    SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -964,39 +993,10 @@ LevelsTestCondition HighzHi_Cold_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
-    ddr_rst
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.1557V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 0.5ms;
-    }
 }
 
 LevelsTestCondition HighzLo_Cold_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 0.0V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 0.5ms;
-    }
-    SequenceBreak 0;
     io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -1027,7 +1027,7 @@ LevelsTestCondition HighzLo_Cold_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-	io_syn1p8_svid
+	SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -1144,6 +1144,94 @@ LevelsTestCondition HighzLo_Cold_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
+}
+
+LevelsTestCondition I2CHi_Cold_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+	SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+}
+
+LevelsTestCondition I2CLo_Cold_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    SequenceBreak 0;
+    SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnHi_Cold_lvl
+{
+    ddr_rst
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.1557V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnLo_Cold_lvl
+{
     ddr_rst
     {
         StartMeasurement = True;
@@ -1662,21 +1750,6 @@ LevelsTestCondition SurvivabilityLo_Cold_2UA_lvl
 
 LevelsTestCondition HighzHi_Cold_2UA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.89097V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 1ms;
-    }
-    SequenceBreak 0;
 	io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -1707,7 +1780,7 @@ LevelsTestCondition HighzHi_Cold_2UA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_syn1p8_svid
+    SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -1824,39 +1897,10 @@ LevelsTestCondition HighzHi_Cold_2UA_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
-    ddr_rst
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.1557V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 0.5ms;
-    }
 }
 
 LevelsTestCondition HighzLo_Cold_2UA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 0.0V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 0.5ms;
-    }
-    SequenceBreak 0;
     io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -1887,7 +1931,7 @@ LevelsTestCondition HighzLo_Cold_2UA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-	io_syn1p8_svid
+	SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -2004,6 +2048,94 @@ LevelsTestCondition HighzLo_Cold_2UA_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
+}
+
+LevelsTestCondition I2CHi_Cold_2UA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+    SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+}
+
+LevelsTestCondition I2CLo_Cold_2UA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    SequenceBreak 0;
+	SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnHi_Cold_2UA_lvl
+{
+    ddr_rst
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.1557V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnLo_Cold_2UA_lvl
+{
     ddr_rst
     {
         StartMeasurement = True;
@@ -2522,21 +2654,6 @@ LevelsTestCondition SurvivabilityLo_Cold_10UA_lvl
 
 LevelsTestCondition HighzHi_Cold_10UA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.89097V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
-        PreMeasurementDelay = 1ms;
-    }
-    SequenceBreak 0;
 	io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -2567,7 +2684,7 @@ LevelsTestCondition HighzHi_Cold_10UA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_syn1p8_svid
+    SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -2684,39 +2801,10 @@ LevelsTestCondition HighzHi_Cold_10UA_lvl
         IClampLo = -1e-05A;
         PreMeasurementDelay = 0.5ms;
     }
-    ddr_rst
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.1557V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
-        PreMeasurementDelay = 0.5ms;
-    }
 }
 
 LevelsTestCondition HighzLo_Cold_10UA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 0.0V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
-        PreMeasurementDelay = 0.5ms;
-    }
-    SequenceBreak 0;
     io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -2747,7 +2835,7 @@ LevelsTestCondition HighzLo_Cold_10UA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-	io_syn1p8_svid
+	SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -2864,6 +2952,94 @@ LevelsTestCondition HighzLo_Cold_10UA_lvl
         IClampLo = -1e-05A;
         PreMeasurementDelay = 0.5ms;
     }
+}
+
+LevelsTestCondition I2CHi_Cold_10UA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR10uA";
+        IClampHi = 1e-05A;
+        IClampLo = -1e-05A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+    SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR10uA";
+        IClampHi = 1e-05A;
+        IClampLo = -1e-05A;
+        PreMeasurementDelay = 1ms;
+    }
+}
+
+LevelsTestCondition I2CLo_Cold_10UA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR10uA";
+        IClampHi = 1e-05A;
+        IClampLo = -1e-05A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    SequenceBreak 0;
+	SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR10uA";
+        IClampHi = 1e-05A;
+        IClampLo = -1e-05A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnHi_Cold_10UA_lvl
+{
+    ddr_rst
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.1557V;
+        IRange = "IR10uA";
+        IClampHi = 1e-05A;
+        IClampLo = -1e-05A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnLo_Cold_10UA_lvl
+{
     ddr_rst
     {
         StartMeasurement = True;
@@ -3382,21 +3558,6 @@ LevelsTestCondition SurvivabilityLo_Cold_100UA_lvl
 
 LevelsTestCondition HighzHi_Cold_100UA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.89097V;
-        IRange = "IR100uA";
-        IClampHi = 0.0001A;
-        IClampLo = -0.0001A;
-        PreMeasurementDelay = 1ms;
-    }
-    SequenceBreak 0;
 	io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -3427,7 +3588,7 @@ LevelsTestCondition HighzHi_Cold_100UA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_syn1p8_svid
+    SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -3544,39 +3705,10 @@ LevelsTestCondition HighzHi_Cold_100UA_lvl
         IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
-    ddr_rst
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.1557V;
-        IRange = "IR100uA";
-        IClampHi = 0.0001A;
-        IClampLo = -0.0001A;
-        PreMeasurementDelay = 0.5ms;
-    }
 }
 
 LevelsTestCondition HighzLo_Cold_100UA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 0.0V;
-        IRange = "IR100uA";
-        IClampHi = 0.0001A;
-        IClampLo = -0.0001A;
-        PreMeasurementDelay = 0.5ms;
-    }
-    SequenceBreak 0;
     io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -3607,7 +3739,7 @@ LevelsTestCondition HighzLo_Cold_100UA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-	io_syn1p8_svid
+	SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -3724,6 +3856,94 @@ LevelsTestCondition HighzLo_Cold_100UA_lvl
         IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
+}
+
+LevelsTestCondition I2CHi_Cold_100UA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+    SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
+        PreMeasurementDelay = 1ms;
+    }
+}
+
+LevelsTestCondition I2CLo_Cold_100UA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    SequenceBreak 0;
+	SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnHi_Cold_100UA_lvl
+{
+    ddr_rst
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.1557V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnLo_Cold_100UA_lvl
+{
     ddr_rst
     {
         StartMeasurement = True;
@@ -4242,21 +4462,6 @@ LevelsTestCondition SurvivabilityLo_Cold_1MA_lvl
 
 LevelsTestCondition HighzHi_Cold_1MA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.89097V;
-        IRange = "IR1mA";
-        IClampHi = 0.001A;
-        IClampLo = -0.001A;
-        PreMeasurementDelay = 1ms;
-    }
-    SequenceBreak 0;
 	io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -4287,7 +4492,7 @@ LevelsTestCondition HighzHi_Cold_1MA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_syn1p8_svid
+    SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -4404,39 +4609,10 @@ LevelsTestCondition HighzHi_Cold_1MA_lvl
         IClampLo = -0.001A;
         PreMeasurementDelay = 0.5ms;
     }
-    ddr_rst
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.1557V;
-        IRange = "IR1mA";
-        IClampHi = 0.001A;
-        IClampLo = -0.001A;
-        PreMeasurementDelay = 0.5ms;
-    }
 }
 
 LevelsTestCondition HighzLo_Cold_1MA_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 0.0V;
-        IRange = "IR1mA";
-        IClampHi = 0.001A;
-        IClampLo = -0.001A;
-        PreMeasurementDelay = 0.5ms;
-    }
-    SequenceBreak 0;
     io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -4467,7 +4643,7 @@ LevelsTestCondition HighzLo_Cold_1MA_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-	io_syn1p8_svid
+	SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -4584,6 +4760,94 @@ LevelsTestCondition HighzLo_Cold_1MA_lvl
         IClampLo = -0.001A;
         PreMeasurementDelay = 0.5ms;
     }
+}
+
+LevelsTestCondition I2CHi_Cold_1MA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR1mA";
+        IClampHi = 0.001A;
+        IClampLo = -0.001A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+    SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.89097V;
+        IRange = "IR1mA";
+        IClampHi = 0.001A;
+        IClampLo = -0.001A;
+        PreMeasurementDelay = 1ms;
+    }
+}
+
+LevelsTestCondition I2CLo_Cold_1MA_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR1mA";
+        IClampHi = 0.001A;
+        IClampLo = -0.001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    SequenceBreak 0;
+	SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR1mA";
+        IClampHi = 0.001A;
+        IClampLo = -0.001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnHi_Cold_1MA_lvl
+{
+    ddr_rst
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.1557V;
+        IRange = "IR1mA";
+        IClampHi = 0.001A;
+        IClampLo = -0.001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnLo_Cold_1MA_lvl
+{
     ddr_rst
     {
         StartMeasurement = True;
@@ -5102,21 +5366,6 @@ LevelsTestCondition SurvivabilityLo_Cold_VMin_lvl
 
 LevelsTestCondition HighzHi_Cold_VMin_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.67303V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 1ms;
-    }
-    SequenceBreak 0;
 	io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -5147,7 +5396,7 @@ LevelsTestCondition HighzHi_Cold_VMin_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_syn1p8_svid
+    SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -5264,39 +5513,10 @@ LevelsTestCondition HighzHi_Cold_VMin_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
-    ddr_rst
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 1.01518V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 0.5ms;
-    }
 }
 
 LevelsTestCondition HighzLo_Cold_VMin_lvl
 {
-    io_syn1p8_i2c
-    {
-        StartMeasurement = True;
-        OPMode = "VSIM";
-        PinModeSel = "PMU";
-        SamplingCount = 1;
-        SamplingRatio = 1;
-        SamplingMode = "Average";
-        VForce = 0.0V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
-        PreMeasurementDelay = 0.5ms;
-    }
-    SequenceBreak 0;
     io_syn1p8_i3c
     {
         StartMeasurement = True;
@@ -5327,7 +5547,7 @@ LevelsTestCondition HighzLo_Cold_VMin_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-	io_syn1p8_svid
+	SVID_CLK
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -5444,6 +5664,94 @@ LevelsTestCondition HighzLo_Cold_VMin_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
+}
+
+LevelsTestCondition I2CHi_Cold_VMin_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.67303V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+    SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.67303V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+}
+
+LevelsTestCondition I2CLo_Cold_VMin_lvl
+{
+    io_syn1p8_i2c
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    SequenceBreak 0;
+	SVID_DATA
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnHi_Cold_VMin_lvl
+{
+    ddr_rst
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.01518V;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+}
+
+LevelsTestCondition DdrRstnLo_Cold_VMin_lvl
+{
     ddr_rst
     {
         StartMeasurement = True;

@@ -20,6 +20,19 @@ TestCondition imeasureddr_setdc_lvl_dccurve #Add TestCondition block here
 	Selector = dc_curve;
 }
 
+TestConditionGroup imeasureddrrstn_setdc_lvl_TCG
+{
+	SpecificationSet = imeasure_setdc_lvl_PARAMS;
+	Level= SIO_LEAKAGE::imeasureddrrstn_setdc_lvl;
+
+}
+
+TestCondition imeasureddrrstn_setdc_lvl_dccurve #Add TestCondition block here 
+{
+	TestConditionGroup = imeasureddrrstn_setdc_lvl_TCG;
+	Selector = dc_curve;
+}
+
 TestConditionGroup imeasurelgcio_setdc_lvl_TCG
 {
 	SpecificationSet = imeasure_setdc_lvl_PARAMS;
@@ -30,6 +43,19 @@ TestConditionGroup imeasurelgcio_setdc_lvl_TCG
 TestCondition imeasurelgcio_setdc_lvl_dccurve #Add TestCondition block here 
 {
 	TestConditionGroup = imeasurelgcio_setdc_lvl_TCG;
+	Selector = dc_curve;
+}
+
+TestConditionGroup imeasurei2c_setdc_lvl_TCG
+{
+	SpecificationSet = imeasure_setdc_lvl_PARAMS;
+	Level= SIO_LEAKAGE::imeasurei2c_setdc_lvl;
+
+}
+
+TestCondition imeasurei2c_setdc_lvl_dccurve #Add TestCondition block here 
+{
+	TestConditionGroup = imeasurei2c_setdc_lvl_TCG;
 	Selector = dc_curve;
 }
 
