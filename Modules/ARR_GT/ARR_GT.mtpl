@@ -206,11 +206,11 @@ Counters
 	n65000128_fail_SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP557_0,
 	n65000129_fail_SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP557_5,
 	n65000130_fail_SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP557_6,
-	n65000131_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_0,
-	n65000132_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_2,
-	n65000133_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_3,
-	n65000134_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_4,
-	n65000135_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_5,
+	n65000131_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_0,
+	n65000132_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_2,
+	n65000133_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_3,
+	n65000134_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_4,
+	n65000135_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_5,
 	n65000136_fail_LSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY_0,
 	n65000137_fail_LSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY_5,
 	n65000138_fail_LSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY_6,
@@ -1111,11 +1111,6 @@ Counters
 	n65001034_fail_LSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_POSTHRY_7,
 	n65001035_fail_LSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_POSTHRY_8,
 	n65001036_fail_LSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_POSTHRY_9,
-	n65001037_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_0,
-	n65001038_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_2,
-	n65001039_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_3,
-	n65001040_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_4,
-	n65001041_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_5,
 	n65001042_fail_ALL_MEDIA_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM_5,
 	n65001043_fail_ALL_MEDIA_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM_6,
 	n65001044_fail_ALL_MEDIA_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM_7,
@@ -1505,7 +1500,9 @@ Counters
 	p99850026_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_1,
 	p99850027_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_2,
 	p99850028_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_1,
-	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2
+	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2,
+	n90650372_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK_0,
+	n90650424_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK_0
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
@@ -1701,7 +1698,7 @@ CSharpTest VminTC ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
@@ -1719,7 +1716,7 @@ CSharpTest VminTC ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0
@@ -1728,7 +1725,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_POSTHVQK_X_X
 	Content = "ARRAY";
 	UserInput = "GT0";
 	Tag = "GT_ARR_POSTHVQK_RENDER";
-	BypassPort = 1;
+	BypassPort = -1;
 	UserInputType = "SkuName";
 }
 
@@ -1738,7 +1735,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_POSTHVQK_X_X
 	Content = "ARRAY";
 	UserInput = "GT0";
 	Tag = "GT_ARR_POSTHVQK_MEDIA";
-	BypassPort = 1;
+	BypassPort = -1;
 	UserInputType = "SkuName";
 }
 
@@ -2279,7 +2276,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY
 	MbistTestMode = "Hry";
 }
 
-CSharpTest MbistRasterRepairTC RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X
+CSharpTest MbistRasterRepairTC RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X
 {
 	Patlist = "arr_mbist_media_x_tap_x_rasterautoinc_all_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
@@ -4763,7 +4760,7 @@ CSharpTest VminTC LSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_hvqk_prepost_render_tito_lfm_Flat_pmovi_fullring_list";
+	Patlist = "arr_mbist_render_x_tap_x_prepost_lsa_vccgt_list";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.LSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
 	StartVoltages = "LSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StepSize = 0.02;
@@ -4791,7 +4788,7 @@ CSharpTest VminTC SSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_hvqk_prepost_render_tito_lfm_Flat_pmovi_fullring_list";
+	Patlist = "arr_mbist_render_x_tap_x_prepost_ssa_vccgt_list";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.SSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
 	StartVoltages = "SSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StepSize = 0.02;
@@ -4819,7 +4816,7 @@ CSharpTest VminTC VRF_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_hvqk_prepost_render_tito_lfm_Flat_pmovi_fullring_list";
+	Patlist = "arr_mbist_render_x_tap_x_prepost_vrf_vccgt_list";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.VRF_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
 	StartVoltages = "VRF_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StepSize = 0.02;
@@ -4847,7 +4844,7 @@ CSharpTest VminTC LSA_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_hvqk_prepost_media_lfm_Flat_pmovi_fullring_list";
+	Patlist = "arr_mbist_media_x_tap_x_prepost_lsa_vccgt_list";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.LSA_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
 	StartVoltages = "LSA_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StepSize = 0.02;
@@ -4875,7 +4872,7 @@ CSharpTest VminTC SSA_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_hvqk_prepost_media_lfm_Flat_pmovi_fullring_list";
+	Patlist = "arr_mbist_media_x_tap_x_prepost_ssa_vccgt_list";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.SSA_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
 	StartVoltages = "SSA_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StepSize = 0.02;
@@ -6082,24 +6079,6 @@ CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
 	BypassPort = 1;
 }
 
-CSharpTest MbistRasterRepairTC RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X
-{
-	Patlist = "arr_mbist_render_x_tap_x_rasterautoinc_all_list";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
-	CtvCapturePins = "TDO"; # need update in CRI
-	EnableRepair = "FALSE";
-	FailuresToCapturePerPattern = 100;
-	FailuresToCaptureTotal = 1000;
-	MaxFailuresPerPatternToItuff = 0;
-	MaxFailuresToItuff = 0;
-	# RasterInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_GT\\InputFiles\\MBIST_RASTER_sort.json";
-	RasterInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/RASTER_REPAIR_CONFIG.json"; # need update in CRI
-	RasterOffHry = "0,F,N,P";
-	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_GT\\InputFiles\\RASTER_REPAIR_CONFIG.json";
-}
-
 CSharpTest PrimeHvqkTestMethod ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
@@ -6124,14 +6103,14 @@ CSharpTest PrimeHvqkTestMethod ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json";
 	SetPoint = "GT_STRESS_DEFAULT";
 }
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json";
 	SetPoint = "GT_DEFAULT";
 }
@@ -17329,57 +17308,57 @@ Flow NOM_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65001049_fail_VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY_0;
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 4
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000111_fail_VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY_5;
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000112_fail_VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY_6;
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000113_fail_VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY_7;
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 8
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000114_fail_VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY_8;
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 		Result 9
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000115_fail_VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY_9;
-			GoTo RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 	}
 	
@@ -17401,78 +17380,78 @@ Flow NOM_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65001050_fail_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY_0;
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 4
 		{
 			Property PassFail = "Pass";
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65001051_fail_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY_5;
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000117_fail_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY_6;
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000118_fail_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY_7;
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 8
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000119_fail_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY_8;
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 		Result 9
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000120_fail_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY_9;
-			GoTo RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X;
+			GoTo RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X;
 		}
 	}
 	
-	FlowItem RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X @EDC
+	FlowItem RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99650015_fail_ARR_GT_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_n2;
+			SetBin b99650015_fail_ARR_GT_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98650015_fail_ARR_GT_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_n1;
+			SetBin b98650015_fail_ARR_GT_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65000131_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_0;
+			IncrementCounters ARR_GT::n65000131_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_0;
 			GoTo BIRA_NOM_REPAIR;
 		}
 		Result 1
@@ -17483,25 +17462,25 @@ Flow NOM_REPAIR
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65000132_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_2;
+			IncrementCounters ARR_GT::n65000132_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_2;
 			GoTo BIRA_NOM_REPAIR;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65000133_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_3;
+			IncrementCounters ARR_GT::n65000133_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_3;
 			GoTo BIRA_NOM_REPAIR;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65000134_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_4;
+			IncrementCounters ARR_GT::n65000134_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_4;
 			GoTo BIRA_NOM_REPAIR;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65000135_fail_RAM_MEDIA_RASTER_E_BEGIN_X_X_NOM_X_5;
+			IncrementCounters ARR_GT::n65000135_fail_RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X_5;
 			GoTo BIRA_NOM_REPAIR;
 		}
 	}
@@ -17725,57 +17704,6 @@ Flow NOM_REPAIR
 			IncrementCounters ARR_GT::n65000153_fail_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_POSTHRY_9;
 			##EDC## SetBin b65000153_fail_ARR_GT_LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_POSTHRY_9;
 			Return 1;
-		}
-	}
-	
-	FlowItem RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99650372_fail_ARR_GT_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98650372_fail_ARR_GT_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65001037_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_0;
-			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65001038_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_2;
-			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65001039_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_3;
-			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65001040_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_4;
-			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65001041_fail_RAM_RENDER_RASTER_E_BEGIN_X_X_NOM_X_5;
-			GoTo SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY;
 		}
 	}
 }
@@ -30243,7 +30171,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK @EDC
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK
 	{
 		Result -2
 		{
@@ -30260,6 +30188,8 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650372_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK_0;
+			SetBin b90650372_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK_0;
 			Return 0;
 		}
 		Result 1
@@ -30269,7 +30199,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK @EDC
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK
 	{
 		Result -2
 		{
@@ -30286,6 +30216,8 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650424_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK_0;
+			SetBin b90650424_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK_0;
 			Return 0;
 		}
 		Result 1
