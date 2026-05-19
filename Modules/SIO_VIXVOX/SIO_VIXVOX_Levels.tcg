@@ -10,6 +10,11 @@ SpecificationSet vmeasurevol_setdc_lvl_PARAMS (isvm)
 
 }
 
+SpecificationSet vmeasurevoli2c_setdc_lvl_PARAMS (isvm)
+{
+
+}
+
 SpecificationSet bscan_vox_lvl_PARAMS_vol (tightExact,tightMax,tightMin) Inherits __main__::bscan_vox_lvl_PARAMS
 {
 	Double ddi_i2cvox_offset = -0.5,-0.545485,-0.437485;
@@ -183,5 +188,18 @@ TestConditionGroup vmeasurevol_setdc_lvl_TCG #isvmvol
 TestCondition vmeasurevol_setdc_lvl_isvm 
 {
 	TestConditionGroup = vmeasurevol_setdc_lvl_TCG;
+	Selector = isvm;
+}
+
+TestConditionGroup vmeasurevoli2c_setdc_lvl_TCG #isvmvol
+{
+	SpecificationSet = vmeasurevoli2c_setdc_lvl_PARAMS;
+	Level= SIO_VIXVOX::vmeasurevoli2c_setdc_lvl;
+
+}
+
+TestCondition vmeasurevoli2c_setdc_lvl_isvm 
+{
+	TestConditionGroup = vmeasurevoli2c_setdc_lvl_TCG;
 	Selector = isvm;
 }

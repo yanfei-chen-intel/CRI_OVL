@@ -2,51 +2,6 @@ Version 1.0;
 
 Levels vmeasurevox_setdc_lvl
 {
-	io_syn1p8_i2c
-	{
-		OPMode = "VM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-	}	
-	SequenceBreak 0.001S;
-	io_syn1p8_i2c
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
-	noab
-	{
-		OPMode = "VM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-	}	
-	SequenceBreak 0.001S;
-	noab
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
-	io_syn1p8_i3c
-	{
-		OPMode = "VM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-	}	
-	SequenceBreak 0.001S;
-	io_syn1p8_i3c
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
 	io_syn1p8_1
 	{
 		OPMode = "VM";
@@ -92,7 +47,7 @@ Levels vmeasurevox_setdc_lvl
 		PinModeSel = "Off";
 	}
 	SequenceBreak 0.001S;	
-	io_syn1p8_svid
+	io_syn1p8_i3c
 	{
 		OPMode = "VM";
 		PinModeSel = "PMU";
@@ -102,7 +57,7 @@ Levels vmeasurevox_setdc_lvl
 		VClampLo = -1.5V;
 	}	
 	SequenceBreak 0.001S;
-	io_syn1p8_svid
+	io_syn1p8_i3c
 	{
 		PinModeSel = "Off";
 	}
@@ -152,7 +107,7 @@ Levels vmeasurevox_setdc_lvl
 		PinModeSel = "Off";
 	}
 	SequenceBreak 0.001S;
-	ddr_cs
+	noab
 	{
 		OPMode = "VM";
 		PinModeSel = "PMU";
@@ -162,11 +117,11 @@ Levels vmeasurevox_setdc_lvl
 		VClampLo = -1.5V;
 	}	
 	SequenceBreak 0.001S;
-	ddr_cs
+	noab
 	{
 		PinModeSel = "Off";
 	}
-	SequenceBreak 0.001S;
+	SequenceBreak 0.001S;	
 	io_ddr7
 	{
 		OPMode = "VM";
@@ -193,6 +148,21 @@ Levels vmeasurevox_setdc_lvl
 	}	
 	SequenceBreak 0.001S;
 	io_ddr32
+	{
+		PinModeSel = "Off";
+	}
+	SequenceBreak 0.001S;
+	ddr_cs
+	{
+		OPMode = "VM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+	}	
+	SequenceBreak 0.001S;
+	ddr_cs
 	{
 		PinModeSel = "Off";
 	}
@@ -215,26 +185,7 @@ Levels vmeasurevox_setdc_lvl
 
 Levels vmeasurevol_setdc_lvl
 {	
-	io_syn1p8_i2c
-	{
-		IRange = "IR40mA";
-		OPMode = "ISVM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-		IForce = 5mA;
-	}	
-	SequenceBreak 0.001S;
-	io_syn1p8_i2c
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
-	noab
+	io_syn1p8_1
 	{
 		OPMode = "VM";
 		PinModeSel = "PMU";
@@ -244,11 +195,41 @@ Levels vmeasurevol_setdc_lvl
 		VClampLo = -1.5V;
 	}	
 	SequenceBreak 0.001S;
-	noab
+	io_syn1p8_1
 	{
 		PinModeSel = "Off";
 	}
 	SequenceBreak 0.001S;
+	io_syn1p8_2
+	{
+		OPMode = "VM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+	}	
+	SequenceBreak 0.001S;
+	io_syn1p8_2
+	{
+		PinModeSel = "Off";
+	}
+	SequenceBreak 0.001S;
+	io_syn1p8_3
+	{
+		OPMode = "VM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+	}	
+	SequenceBreak 0.001S;
+	io_syn1p8_3
+	{
+		PinModeSel = "Off";
+	}
+	SequenceBreak 0.001S;	
 	io_syn1p8_i3c
 	{
 		IRange = "IR40mA";
@@ -268,71 +249,6 @@ Levels vmeasurevol_setdc_lvl
 		PinModeSel = "Off";
 	}	
 	SequenceBreak 0.001S;
-	io_syn1p8_1
-	{
-		OPMode = "VM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-	}	
-	SequenceBreak 0.001S;
-	io_syn1p8_1
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
-	io_syn1p8_2
-	{
-		OPMode = "VM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-	}	
-	SequenceBreak 0.001S;
-	io_syn1p8_2
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
-	io_syn1p8_3
-	{
-		OPMode = "VM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-	}	
-	SequenceBreak 0.001S;
-	io_syn1p8_3
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
-	
-	io_syn1p8_svid
-	{
-		IRange = "IR40mA";
-		OPMode = "ISVM";
-		PinModeSel = "PMU";
-		StartMeasurement = True;
-		PreMeasurementDelay = 2ms;
-		IClampLo = -0.04A;
-		IClampHi = 0.04A;
-		VClampHi = 4.5V;
-		VClampLo = -1.5V;
-		IForce = 4mA;
-	}	
-	SequenceBreak 0.001S;
-	io_syn1p8_svid
-	{
-		PinModeSel = "Off";
-	}
-	SequenceBreak 0.001S;
 	io_tsmc1p2_1
 	{
 		OPMode = "VM";
@@ -378,7 +294,7 @@ Levels vmeasurevol_setdc_lvl
 		PinModeSel = "Off";
 	}	
 	SequenceBreak 0.001S;
-	ddr_cs
+	noab
 	{
 		OPMode = "VM";
 		PinModeSel = "PMU";
@@ -388,11 +304,11 @@ Levels vmeasurevol_setdc_lvl
 		VClampLo = -1.5V;
 	}	
 	SequenceBreak 0.001S;
-	ddr_cs
+	noab
 	{
 		PinModeSel = "Off";
 	}
-	SequenceBreak 0.001S;
+	SequenceBreak 0.001S;	
 	io_ddr7
 	{
 		OPMode = "VM";
@@ -419,6 +335,21 @@ Levels vmeasurevol_setdc_lvl
 	}	
 	SequenceBreak 0.001S;
 	io_ddr32
+	{
+		PinModeSel = "Off";
+	}
+	SequenceBreak 0.001S;
+	ddr_cs
+	{
+		OPMode = "VM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+	}	
+	SequenceBreak 0.001S;
+	ddr_cs
 	{
 		PinModeSel = "Off";
 	}
@@ -439,3 +370,43 @@ Levels vmeasurevol_setdc_lvl
 	}
 }
 
+Levels vmeasurevoli2c_setdc_lvl
+{	
+	io_syn1p8_i2c
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 5mA;
+	}	
+	SequenceBreak 0.001S;
+	io_syn1p8_i2c
+	{
+		PinModeSel = "Off";
+	}
+	SequenceBreak 0.001S;	
+	io_syn1p8_svid
+	{
+		IRange = "IR40mA";
+		OPMode = "ISVM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		IForce = 4mA;
+	}	
+	SequenceBreak 0.001S;
+	io_syn1p8_svid
+	{
+		PinModeSel = "Off";
+	}
+}
