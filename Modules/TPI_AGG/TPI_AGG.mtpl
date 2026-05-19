@@ -183,48 +183,28 @@ Counters
 	p90860095_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_SKU_2,
 	p90860096_pass_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_2,
 	p90860097_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_SKU_2,
-	p99861081_pass_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_1
-} # End of Test Counter Definition
-
-CSharpTest PrimeGfxEvaluateTestMethod CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
-{
-	BypassPort = 1;
-	Tag = "DE_SKU";
-	Area = "DE";
-	Content = "SCAN";
-	OptionalTagsForEvaluation = "DE_SKU_START_UPDATE_SDT";
-	RequiredTagsForEvaluation = "DE_SKU";
-	ResultSkuKey = "DE_SKU";
-}
-
-CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
-{
-	BypassPort = 1;
-	UserInput = "TPIAGG_RGSTRING_DE";
-	UserInputType = "RecoveryStringSharedStorageKey";
-	Tag = "DE_SKU_START_UPDATE_SDT";
-	Area = "DE";
-	Content = "SCAN";
+	p99861081_pass_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_1,
+	n90860014_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_LPDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
 {
 	BypassPort = 1;
-	Tag = "GDDR_SKU";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GDDR_SKU_START_UPDATE_SDT";
-	RequiredTagsForEvaluation = "GDDR_SKU";
-	ResultSkuKey = "GDDR_SKU";
+	OptionalTagsForEvaluation = "LPDDR_SKU_START_UPDATE_SDT";
+	RequiredTagsForEvaluation = "LPDDR_SKU";
+	ResultSkuKey = "LPDDR_SKU";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
 {
 	BypassPort = 1;
-	UserInput = "TPIAGG_RGSTRING_GDDR";
+	UserInput = "TPIAGG_RGSTRING_LPDDR";
 	UserInputType = "RecoveryStringSharedStorageKey";
-	Tag = "GDDR_SKU_START_UPDATE_SDT";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU_START_UPDATE_SDT";
+	Area = "LPDDR";
 	Content = "SCAN";
 }
 
@@ -251,12 +231,12 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_SDTSTART_X_
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_LPDDR_SKU
 {
-	Tag = "GDDR_SKU";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
-	RequiredTagsForEvaluation = "GDDR_SCN_SKU,GDDR_MIO_SKU,GDDR_SKU";
-	ResultSkuKey = "GDDR_SKU";
-	FailRecoveryGroupsKey = "GDDR_FRG";
+	RequiredTagsForEvaluation = "LPDDR_SCN_SKU,LPDDR_ARR_SKU,LPDDR_MIO_SKU,LPDDR_SKU";
+	ResultSkuKey = "LPDDR_SKU";
+	FailRecoveryGroupsKey = "LPDDR_FRG";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_GT_SKU
@@ -282,13 +262,13 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_SOC
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_LPDDR_SKU
 {
-	Tag = "GDDR_SKU";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GDDR_SKU_BEGIN_UPDATE";
-	RequiredTagsForEvaluation = "GDDR_SKU";
-	ResultSkuKey = "GDDR_SKU";
-	FailRecoveryGroupsKey = "GDDR_FRG";
+	OptionalTagsForEvaluation = "LPDDR_SKU_BEGIN_UPDATE";
+	RequiredTagsForEvaluation = "LPDDR_SKU";
+	ResultSkuKey = "LPDDR_SKU";
+	FailRecoveryGroupsKey = "LPDDR_FRG";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_GT_SKU
@@ -304,11 +284,11 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPD
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_LPDDR_SKU
 {
-	Tag = "GDDR_SKU";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
-	RequiredTagsForEvaluation = "GDDR_SCN_SKU,GDDR_MIO_SKU,GDDR_SKU";
-	ResultSkuKey = "GDDR_SKU";
+	RequiredTagsForEvaluation = "LPDDR_SCN_SKU,LPDDR_ARR_SKU,LPDDR_MIO_SKU,LPDDR_SKU";
+	ResultSkuKey = "LPDDR_SKU";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_GT_SKU
@@ -333,13 +313,13 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_SOC
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_LPDDR_SKU
 {
-	Tag = "GDDR_SKU";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GDDR_SKU_END_UPDATE";
-	RequiredTagsForEvaluation = "GDDR_SKU";
-	ResultSkuKey = "GDDR_SKU";
-	FailRecoveryGroupsKey = "GDDR_FRG";
+	OptionalTagsForEvaluation = "LPDDR_SKU_END_UPDATE";
+	RequiredTagsForEvaluation = "LPDDR_SKU";
+	ResultSkuKey = "LPDDR_SKU";
+	FailRecoveryGroupsKey = "LPDDR_FRG";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_GT_SKU
@@ -403,10 +383,10 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_LPDDR_TAG
 {
-	UserInput = "TPIAGG_RGSTRING_GDDR";
+	UserInput = "TPIAGG_RGSTRING_LPDDR";
 	UserInputType = "RecoveryStringSharedStorageKey";
-	Tag = "GDDR_SKU_BEGIN_UPDATE";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU_BEGIN_UPDATE";
+	Area = "LPDDR";
 	Content = "SCAN";
 }
 
@@ -430,10 +410,10 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_LPDDR_TAG
 {
-	UserInput = "TPIAGG_RGSTRING_GDDR";
+	UserInput = "TPIAGG_RGSTRING_LPDDR";
 	UserInputType = "RecoveryStringSharedStorageKey";
-	Tag = "GDDR_SKU_END_UPDATE";
-	Area = "GDDR";
+	Tag = "LPDDR_SKU_END_UPDATE";
+	Area = "LPDDR";
 	Content = "SCAN";
 }
 
@@ -508,7 +488,7 @@ CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_GT_GFXAGG_K_START_X_X_X_X_INITIA
 
 CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_LPDDR_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
 {
-	Area = "GDDR";
+	Area = "LPDDR";
 }
 
 CSharpTest PrimeGfxStartOfDeviceTestMethod CTRL_PCIE_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME
@@ -542,14 +522,14 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS
 
 CSharpTest PrimeSetDffTestMethod CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDS
 {
-	TokenName = "GTSKU,DESKU,GDDRSKU,PCIESKU,DISPSKU,SOCSKU";
-	TokenValue = "Storage.GT_SKU,Storage.DE_SKU,Storage.GDDR_SKU,Storage.PCIE_SKU,Storage.DISP_SKU,Storage.SOC_SKU";
+	TokenName = "GTSKU,LPDDRSKU,PCIESKU,SOCSKU";
+	TokenValue = "Storage.GT_SKU,Storage.LPDDR_SKU,Storage.PCIE_SKU,Storage.SOC_SKU";
 }
 
 CSharpTest PrimeSetDffTestMethod CTRL_X_SETDFF_K_FINAL_X_X_X_X_SDT
 {
-	TokenName = "GTSKU,DESKU,GDDRSKU,PCIESKU,DISPSKU,SOCSKU";
-	TokenValue = "Storage.GT_SKU,Storage.DE_SKU,Storage.GDDR_SKU,Storage.PCIE_SKU,Storage.DISP_SKU,Storage.SOC_SKU";
+	TokenName = "GTSKU,LPDDRSKU,PCIESKU,SOCSKU";
+	TokenValue = "Storage.GT_SKU,Storage.LPDDR_SKU,Storage.PCIE_SKU,Storage.SOC_SKU";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG
@@ -564,7 +544,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	UserInput = "DSS32";
 	Tag = "GT_SCN_SKU";
 	Area = "GT";
@@ -575,9 +555,9 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG
 {
 	BypassPort = -1;
-	UserInput = "GDDRA";
-	Tag = "GDDR_SCN_SKU";
-	Area = "GDDR";
+	UserInput = "LPDDR20";
+	Tag = "LPDDR_SCN_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
 	UserInputType = "SkuName";
 }
@@ -585,16 +565,16 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_START_X_
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG
 {
 	BypassPort = -1;
-	UserInput = "GDDRA";
-	Tag = "GDDR_MIO_SKU";
-	Area = "GDDR";
+	UserInput = "LPDDR20";
+	Tag = "LPDDR_MIO_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
 	UserInputType = "SkuName";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG
 {
-	UserInput = "DSS32_MEDall_POR_GDDRA_PCIEX16_DISPFULL";
+	UserInput = "DSS32_LPDDR20_PCIEX16";
 	Tag = "SOC_SKU";
 	Area = "SOC";
 	Content = "SCAN";
@@ -612,9 +592,9 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_GT_GFXTAG_K_START_X_X_X
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_LPDDR_TAG
 {
-	UserInput = "GDDRA";
-	Tag = "GDDR_SKU";
-	Area = "GDDR";
+	UserInput = "LPDDR20";
+	Tag = "LPDDR_SKU";
+	Area = "LPDDR";
 	Content = "SCAN";
 	UserInputType = "SkuName";
 }
@@ -681,7 +661,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_PCI
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Tag = "PCIE_SKU";
 	Area = "PCIE";
 	Content = "SCAN";
@@ -693,7 +673,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_EVALUATE_UPD
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_PCIE_TAG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	UserInput = "TPIAGG_RGSTRING_PCIE";
 	UserInputType = "RecoveryStringSharedStorageKey";
 	Tag = "PCIE_SKU_BEGIN_UPDATE";
@@ -703,7 +683,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_PCIE_RECSTRINGS
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
 	ScreenTestSet = "COMPARE_PCIE_RECSTRINGS";
 }
@@ -719,7 +699,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_PCIE_
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDATED_PCIE_SKU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Tag = "PCIE_SKU";
 	Area = "PCIE";
 	Content = "SCAN";
@@ -731,7 +711,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_EVALUATE_UPDAT
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_SET_UPDATED_PCIE_TAG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	UserInput = "TPIAGG_RGSTRING_PCIE";
 	UserInputType = "RecoveryStringSharedStorageKey";
 	Tag = "PCIE_SKU_END_UPDATE";
@@ -741,7 +721,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_END_X_X_X_X_
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_PCIE_RECSTRINGS
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
 	ScreenTestSet = "COMPARE_PCIE_RECSTRINGS";
 }
@@ -784,6 +764,16 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_AGG/InputFiles/TPI_AGG_SCREEN.json";
 	ScreenTestSet = "CHECK_MATCH_SKU";
+}
+
+CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG
+{
+	BypassPort = -1;
+	UserInput = "LPDDR20";
+	Tag = "LPDDR_ARR_SKU";
+	Area = "LPDDR";
+	Content = "SCAN";
+	UserInputType = "SkuName";
 }
 
 Flow TPI_AGG_INIT @INIT @SDTINIT
@@ -2794,95 +2784,6 @@ Flow TPI_AGG_START_SDT
 		}
 	}
 	
-	FlowItem CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99860067_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98860067_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_AGG::n90860580_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
-			SetBin b90860580_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_LPDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_LPDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_AGG::n86860583_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
-			SetBin b86860583_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
-			GoTo CTRL_LPDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_AGG::n90860584_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
-			SetBin b90860584_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_4;
-			Return 0;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_AGG::n90860585_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
-			SetBin b90860585_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_5;
-			Return 0;
-		}
-		Result 6
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_AGG::n90860586_fail_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
-			SetBin b90860586_fail_TPI_AGG_CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_6;
-			Return 0;
-		}
-	}
-	
-	FlowItem CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99860068_fail_TPI_AGG_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98860068_fail_TPI_AGG_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_AGG::n90860570_fail_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
-			SetBin b90860570_fail_TPI_AGG_CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_DE_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE;
-		}
-	}
-	
 	FlowItem CTRL_LPDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE CTRL_LPDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
 	{
 		Result -2
@@ -2996,19 +2897,19 @@ Flow TPI_AGG_START_SDT
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+			GoTo CTRL_LPDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+			GoTo CTRL_LPDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_AGG::n86860563_fail_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
 			SetBin b86860563_fail_TPI_AGG_CTRL_GT_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE_3;
-			GoTo CTRL_DE_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
+			GoTo CTRL_LPDDR_GFXTAG_K_SDTSTART_X_X_X_X_UPDATE_SKU;
 		}
 		Result 4
 		{
@@ -3453,7 +3354,7 @@ Flow TPI_AGG_START @START_SubFlow @SDTSTART_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG;
+			GoTo CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG;
 		}
 	}
 	
@@ -3509,7 +3410,7 @@ Flow TPI_AGG_START @START_SubFlow @SDTSTART_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_SCREEN_K_START_X_X_X_X_CHECK_SDT;
+			Return 1;
 		}
 	}
 	
@@ -3594,6 +3495,34 @@ Flow TPI_AGG_START @START_SubFlow @SDTSTART_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo CTRL_SOC_GFXAGG_K_START_X_X_X_X_INITIALIZE_PRIME;
+		}
+	}
+	
+	FlowItem CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860006_fail_TPI_AGG_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860006_fail_TPI_AGG_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860014_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			SetBin b90860011_fail_TPI_AGG_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG;
 		}
 	}
 }
