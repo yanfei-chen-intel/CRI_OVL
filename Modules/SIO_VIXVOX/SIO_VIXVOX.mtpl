@@ -35,9 +35,9 @@ Counters
 	n11002600_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_0,
 	n11003000_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_0,
 	n11003400_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_0,
-	n11003800_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_0,
-	n11004200_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_0,
-	n11004600_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_0,
+	n11003800_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_0,
+	n11004200_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_0,
+	n11004600_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_0,
 	n11005000_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIL_1DSHMOO_DDII2C_0,
 	n11005400_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIL_1DSHMOO_GPIO1P8ODI2C_0,
 	n11006200_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIL_1DSHMOO_NOAB_0,
@@ -255,15 +255,15 @@ Counters
 	p11003500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_1,
 	p11003600_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_2,
 	p11003700_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_3,
-	p11003900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_1,
-	p11004000_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_2,
-	p11004100_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_3,
-	p11004300_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_1,
-	p11004400_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_2,
-	p11004500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_3,
-	p11004700_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_1,
-	p11004800_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_2,
-	p11004900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_3,
+	p11003900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_1,
+	p11004000_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_2,
+	p11004100_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_3,
+	p11004300_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_1,
+	p11004400_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_2,
+	p11004500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_3,
+	p11004700_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_1,
+	p11004800_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_2,
+	p11004900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_3,
 	p11005100_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIL_1DSHMOO_DDII2C_1,
 	p11005200_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIL_1DSHMOO_DDII2C_2,
 	p11005300_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIL_1DSHMOO_DDII2C_3,
@@ -469,85 +469,85 @@ CSharpTest PrimeScreenTestTestMethod BSCAN_X_SCREEN_K_END_X_X_X_X_VIXVOX
 CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX
 {
 	LevelsTc = "BASE::bscan_vix_lvl_tightMin"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	SetPointsPlistParamName = "Patlist";
 	XAxisRange = "5e-9:0.5e-9:16";
 	XAxisParam = "psbper_prog";
 	XAxisParamType = "TimingTestCondition";
 	YAxisParam = "VCC1P2GPIO_prog";
-	YAxisRange = "0.5:0.05:18";
+	YAxisRange = "0.9:0.05:11";
 	YAxisParamType = "LevelsTestCondition";
 }
 
 CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL
 {
 	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	SetPointsPlistParamName = "Patlist";
 	XAxisRange = "5e-9:0.5e-9:16";
 	XAxisParam = "psbper_prog";
 	XAxisParamType = "TimingTestCondition";
 	YAxisParam = "VCC1P2GPIO_prog";
-	YAxisRange = "0.5:0.05:18";
+	YAxisRange = "0.5:0.05:19";
 	YAxisParamType = "LevelsTestCondition";
 }
 
 CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH
 {
 	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	SetPointsPlistParamName = "Patlist";
 	XAxisRange = "5e-9:0.5e-9:16";
 	XAxisParam = "psbper_prog";
 	XAxisParamType = "TimingTestCondition";
 	YAxisParam = "VCC1P2GPIO_prog";
-	YAxisRange = "0.5:0.05:18";
+	YAxisRange = "0.5:0.05:19";
 	YAxisParamType = "LevelsTestCondition";
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
 }
 
-CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX
+CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8
 {
 	LevelsTc = "BASE::bscan_vix_lvl_tightMax"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	SetPointsPlistParamName = "Patlist";
 	XAxisRange = "5e-9:0.5e-9:16";
 	XAxisParam = "psbper_prog";
 	XAxisParamType = "TimingTestCondition";
-	YAxisParam = "VCC1P2GPIO_prog";
-	YAxisRange = "0.5:0.05:18";
+	YAxisParam = "VCC1P8GPIO_prog";
+	YAxisRange = "1.25:0.0.5:15";
 	YAxisParamType = "LevelsTestCondition";
 }
 
-CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL
+CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8
 {
 	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	SetPointsPlistParamName = "Patlist";
 	XAxisRange = "5e-9:0.5e-9:16";
 	XAxisParam = "psbper_prog";
 	XAxisParamType = "TimingTestCondition";
-	YAxisParam = "VCC1P2GPIO_prog";
-	YAxisRange = "0.5:0.05:18";
+	YAxisParam = "VCC1P8GPIO_prog";
+	YAxisRange = "1.25:0.0.5:15";
 	YAxisParamType = "LevelsTestCondition";
 }
 
-CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH
+CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8
 {
 	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	SetPointsPlistParamName = "Patlist";
 	XAxisRange = "5e-9:0.5e-9:16";
 	XAxisParam = "psbper_prog";
 	XAxisParamType = "TimingTestCondition";
-	YAxisParam = "VCC1P2GPIO_prog";
-	YAxisRange = "0.5:0.05:18";
+	YAxisParam = "VCC1P8GPIO_prog";
+	YAxisRange = "0.9:0.0.5:22";
 	YAxisParamType = "LevelsTestCondition";
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
 }
@@ -1460,8 +1460,8 @@ CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
 	LowLimits = ""; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
-	Pins = "lgc_i2c,noab,lgc_spi_1,lgc_spi_2,gpio1p2_od_svid,lgc_tsmc_1,lgc_tsmc_2,ddr_rst,gddr0,gddr1,gddr2,gddr3,gddr4,gddr5,gddr6,gddr7,pcie_tx,ddi_tx"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_1,io_syn1p8_2,io_syn1p8_3,io_syn1p8_i3c,io_tsmc1p2_1,io_tsmc1p2_2,io_tsmc1p2_3,noab,io_ddr7,io_ddr32,ddr_cs,pcie_tx"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	MeasurementTypes = "Voltage";
 	DatalogLevel = "COMPRESS";
@@ -1473,8 +1473,8 @@ CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOH
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
 	LowLimits = ""; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
-	Pins = "lgc_i2c,noab,lgc_spi_1,lgc_spi_2,gpio1p2_od_svid,lgc_tsmc_1,lgc_tsmc_2,ddr_rst,gddr0,gddr1,gddr2,gddr3,gddr4,gddr5,gddr6,gddr7,pcie_tx,ddi_tx"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_1,io_syn1p8_2,io_syn1p8_3,io_syn1p8_i3c,io_tsmc1p2_1,io_tsmc1p2_2,io_tsmc1p2_3,noab,io_ddr7,io_ddr32,ddr_cs,pcie_tx"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	MeasurementTypes = "Voltage";
 	DatalogLevel = "COMPRESS";
@@ -1487,8 +1487,8 @@ CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
 	LowLimits = ""; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
-	Pins = "lgc_i2c,noab,lgc_spi_1,lgc_spi_2,gpio1p2_od_svid,lgc_tsmc_1,lgc_tsmc_2,ddr_rst,gddr0,gddr1,gddr2,gddr3,gddr4,gddr5,gddr6,gddr7,pcie_tx,ddi_tx"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_1,io_syn1p8_2,io_syn1p8_3,io_syn1p8_i3c,io_tsmc1p2_1,io_tsmc1p2_2,io_tsmc1p2_3,noab,io_ddr7,io_ddr32,ddr_cs,pcie_tx"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	MeasurementTypes = "Voltage";
 	DatalogLevel = "COMPRESS";
@@ -1500,8 +1500,8 @@ CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOH
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
 	LowLimits = ""; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
-	Pins = "lgc_i2c,noab,lgc_spi_1,lgc_spi_2,gpio1p2_od_svid,lgc_tsmc_1,lgc_tsmc_2,ddr_rst,gddr0,gddr1,gddr2,gddr3,gddr4,gddr5,gddr6,gddr7,pcie_tx,ddi_tx"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_1,io_syn1p8_2,io_syn1p8_3,io_syn1p8_i3c,io_tsmc1p2_1,io_tsmc1p2_2,io_tsmc1p2_3,noab,io_ddr7,io_ddr32,ddr_cs,pcie_tx"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	MeasurementTypes = "Voltage";
 	DatalogLevel = "COMPRESS";
@@ -1514,8 +1514,8 @@ CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_vox_lvl_tightExact"; # USER TODO: define value
 	LowLimits = ""; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
-	Pins = "lgc_i2c,noab,lgc_spi_1,lgc_spi_2,gpio1p2_od_svid,lgc_tsmc_1,lgc_tsmc_2,ddr_rst,gddr0,gddr1,gddr2,gddr3,gddr4,gddr5,gddr6,gddr7,pcie_tx,ddi_tx"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_1,io_syn1p8_2,io_syn1p8_3,io_syn1p8_i3c,io_tsmc1p2_1,io_tsmc1p2_2,io_tsmc1p2_3,noab,io_ddr7,io_ddr32,ddr_cs,pcie_tx"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	MeasurementTypes = "Voltage";
 	DatalogLevel = "COMPRESS";
@@ -1527,8 +1527,8 @@ CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_vox_lvl_tightExact"; # USER TODO: define value
 	LowLimits = ""; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
-	Pins = "lgc_i2c,noab,lgc_spi_1,lgc_spi_2,gpio1p2_od_svid,lgc_tsmc_1,lgc_tsmc_2,ddr_rst,gddr0,gddr1,gddr2,gddr3,gddr4,gddr5,gddr6,gddr7,pcie_tx,ddi_tx"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_1,io_syn1p8_2,io_syn1p8_3,io_syn1p8_i3c,io_tsmc1p2_1,io_tsmc1p2_2,io_tsmc1p2_3,noab,io_ddr7,io_ddr32,ddr_cs,pcie_tx"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	MeasurementTypes = "Voltage";
 	DatalogLevel = "COMPRESS";
@@ -1539,7 +1539,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VIX_SPEC
 {
 	BypassPort = -1;
 	LevelsTc = "SIO_VIXVOX::bscan_vix_lvlMin"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1548,7 +1548,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC
 {
 	BypassPort = -1;
 	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_volMin"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1557,7 +1557,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC
 {
 	BypassPort = -1;
 	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_vohMin"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
@@ -1567,7 +1567,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VIX
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bscan_vix_lvl_tightMin"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1576,7 +1576,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1585,7 +1585,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
@@ -1595,7 +1595,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VIX_SPEC
 {
 	BypassPort = -1;
 	LevelsTc = "SIO_VIXVOX::bscan_vix_lvlMax"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1604,7 +1604,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC
 {
 	BypassPort = -1;
 	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_volMax"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1613,7 +1613,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC
 {
 	BypassPort = -1;
 	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_vohMax"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
@@ -1623,7 +1623,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VIX
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bscan_vix_lvl_tightMax"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1632,7 +1632,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1641,7 +1641,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
@@ -1650,7 +1650,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH
 CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VIX_SPEC
 {
 	LevelsTc = "SIO_VIXVOX::bscan_vix_lvlExact"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1658,7 +1658,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VIX_SPEC
 CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC
 {
 	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_volExact"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1666,7 +1666,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC
 CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC
 {
 	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_vohExact"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
@@ -1675,7 +1675,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC
 CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VIX
 {
 	LevelsTc = "BASE::bscan_vix_lvl_tightExact"; # USER TODO: define value
-	Patlist = "bscan_vix_checkerboard_list"; # USER TODO: define value
+	Patlist = "bscan_vix_checkerboard_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1683,7 +1683,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VIX
 CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL
 {
 	LevelsTc = "BASE::bscan_vox_lvl_tightExact"; # USER TODO: define value
-	Patlist = "bscan_vox_0000_list"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 }
@@ -1691,7 +1691,7 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL
 CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOH
 {
 	LevelsTc = "BASE::bscan_vox_lvl_tightExact"; # USER TODO: define value
-	Patlist = "bscan_vox_1111_list"; # USER TODO: define value
+	Patlist = "bscan_vox_1111_s_list"; # USER TODO: define value
 	TdoPinName = "TDO"; # USER TODO: define value
 	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
 	PostInstance = "ExecuteNoCapturePlist(cltap_bypass)";
@@ -1931,6 +1931,125 @@ CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_DDRRST
 	ApplyEndSequence = "ENABLED";
 }
 
+CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C
+{
+	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	SetPointsPlistParamName = "Patlist";
+	XAxisRange = "5e-9:0.5e-9:16";
+	XAxisParam = "psbper_prog";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParam = "VCC1P2GPIO_prog";
+	YAxisRange = "0.5:0.05:19";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeShmooTestMethod BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C_VCC1P8
+{
+	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	SetPointsPlistParamName = "Patlist";
+	XAxisRange = "5e-9:0.5e-9:16";
+	XAxisParam = "psbper_prog";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParam = "VCC1P8GPIO_prog";
+	YAxisRange = "1.25:0.0.5:15";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOLI2C
+{
+	DcLevels = "SIO_VIXVOX::vmeasurevoli2c_setdc_lvl_isvm"; # USER TODO: define value
+	HighLimits = ""; # USER TODO: define value
+	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
+	LowLimits = ""; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_i2c,io_syn1p8_svid"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	MeasurementTypes = "Voltage";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOLI2C
+{
+	DcLevels = "SIO_VIXVOX::vmeasurevoli2c_setdc_lvl_isvm"; # USER TODO: define value
+	HighLimits = ""; # USER TODO: define value
+	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
+	LowLimits = ""; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_i2c,io_syn1p8_svid"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	MeasurementTypes = "Voltage";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest PrimeFuncDcTestMethod BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOLI2C
+{
+	DcLevels = "SIO_VIXVOX::vmeasurevoli2c_setdc_lvl_isvm"; # USER TODO: define value
+	HighLimits = ""; # USER TODO: define value
+	LevelsTc = "BASE::bscan_vox_lvl_tightExact"; # USER TODO: define value
+	LowLimits = ""; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	Pins = "io_syn1p8_i2c,io_syn1p8_svid"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	MeasurementTypes = "Voltage";
+	DatalogLevel = "COMPRESS";
+}
+
+CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC
+{
+	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_volExact"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TdoPinName = "TDO"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+}
+
+CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOLI2C
+{
+	LevelsTc = "BASE::bscan_vox_lvl_tightExact"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TdoPinName = "TDO"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+}
+
+CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC
+{
+	BypassPort = -1;
+	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_volMax"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TdoPinName = "TDO"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+}
+
+CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOLI2C
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bscan_vox_lvl_tightMax"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TdoPinName = "TDO"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+}
+
+CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC
+{
+	BypassPort = -1;
+	LevelsTc = "SIO_VIXVOX::bscan_vox_lvl_volMin"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TdoPinName = "TDO"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+}
+
+CSharpTest PrimeVixVoxTestMethod BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOLI2C
+{
+	BypassPort = -1;
+	LevelsTc = "BASE::bscan_vox_lvl_tightMin"; # USER TODO: define value
+	Patlist = "bscan_vox_0000_i2c_s_list"; # USER TODO: define value
+	TdoPinName = "TDO"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+}
+
 Flow SHMOO
 {
 	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX @EDC
@@ -1999,6 +2118,246 @@ Flow SHMOO
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n11003000_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_0;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11003100_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_1;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11003200_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_2;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11003300_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_3;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99110002_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98110002_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n11003400_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_0;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11003500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_1;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11003600_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_2;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11003700_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_3;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8 BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99110003_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98110003_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n11003800_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_0;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11003900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_1;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004000_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_2;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004100_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VIX_VCC1P8_3;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8 BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99110004_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98110004_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n11004200_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_0;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004300_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_1;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004400_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_2;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_3;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C_VCC1P8;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8 BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99110005_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98110005_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n11004600_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_0;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004700_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_1;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004800_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_2;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p11004900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8_3;
+			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99110000_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98110000_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n11003000_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_0;
 			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH;
 			# SetBin
 			# IncrementCounters
@@ -2029,193 +2388,49 @@ Flow SHMOO
 		}
 	}
 	
-	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH @EDC
+	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C_VCC1P8 BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOLI2C_VCC1P8 @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99110002_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_n2;
+			SetBin b99110004_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98110002_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_n1;
+			SetBin b98110004_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SIO_VIXVOX::n11003400_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_0;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX;
+			IncrementCounters SIO_VIXVOX::n11004200_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_0;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11003500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_1;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX;
+			IncrementCounters SIO_VIXVOX::p11004300_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_1;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11003600_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_2;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX;
+			IncrementCounters SIO_VIXVOX::p11004400_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_2;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11003700_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_3;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99110003_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98110003_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_VIXVOX::n11003800_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_0;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11003900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_1;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004000_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_2;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004100_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VIX_3;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99110004_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98110004_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_VIXVOX::n11004200_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_0;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004300_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_1;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004400_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_2;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOL_3;
-			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99110005_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98110005_fail_SIO_VIXVOX_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_VIXVOX::n11004600_fail_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_0;
-			Return 1;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004700_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_1;
-			Return 1;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004800_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_2;
-			Return 1;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_VIXVOX::p11004900_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MAX_X_VOH_3;
-			Return 1;
+			IncrementCounters SIO_VIXVOX::p11004500_pass_BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOL_VCC1P8_3;
+			GoTo BSCANVIXVOX_X_SHMOO_E_END_X_X_MIN_X_VOH_VCC1P8;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6142,7 +6357,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13003200_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_0;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6150,7 +6365,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13003300_pass_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_1;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6158,7 +6373,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13003400_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_2;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6222,7 +6437,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13003800_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_0;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6230,7 +6445,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13003900_pass_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_1;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6238,7 +6453,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13004000_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_2;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6302,7 +6517,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000017_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_0;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6310,7 +6525,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13000018_pass_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_1;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6318,7 +6533,7 @@ Flow VOX_SEARCH
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000019_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_2;
-			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOLI2C;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6359,6 +6574,125 @@ Flow VOX_SEARCH
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000022_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH_2;
 			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	FlowItem BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOLI2C BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOLI2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130074_fail_SIO_VIXVOX_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130074_fail_SIO_VIXVOX_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13003200_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_0;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13003300_pass_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_1;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13003400_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOL_2;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MIN_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOLI2C BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOLI2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130076_fail_SIO_VIXVOX_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130076_fail_SIO_VIXVOX_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13003800_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_0;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13003900_pass_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_1;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13004000_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOL_2;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_MAX_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOLI2C BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOLI2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130078_fail_SIO_VIXVOX_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130078_fail_SIO_VIXVOX_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000017_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_0;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13000018_pass_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_1;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000019_fail_BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOL_2;
+			GoTo BSCANVIXVOX_X_FUNCDC_E_END_X_X_NOM_X_VOH;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6540,7 +6874,7 @@ Flow VIXVOX_VMIN
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13000100_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC_1;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6676,7 +7010,7 @@ Flow VIXVOX_VMIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000400_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_0;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6684,7 +7018,7 @@ Flow VIXVOX_VMIN
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13000500_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_1;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6692,7 +7026,7 @@ Flow VIXVOX_VMIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000600_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_2;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6700,7 +7034,7 @@ Flow VIXVOX_VMIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000700_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_3;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6749,6 +7083,102 @@ Flow VIXVOX_VMIN
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13001500_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_3;
 			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC BSCANVIXVOX_X_VIXVOX_K_END_X_X_MIN_X_VOLI2C_SPEC @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130081_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130081_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000000_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC_0;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13000100_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC_1;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000200_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC_2;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000300_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_SPEC_3;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOLI2C BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOLI2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130084_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130084_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000400_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_0;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13000500_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_1;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000600_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_2;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000700_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOL_3;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MIN_X_VOH_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6831,7 +7261,7 @@ Flow VIXVOX_VMAX
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13001700_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC_1;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6967,7 +7397,7 @@ Flow VIXVOX_VMAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13002000_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_0;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6975,7 +7405,7 @@ Flow VIXVOX_VMAX
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13002100_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_1;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6983,7 +7413,7 @@ Flow VIXVOX_VMAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13002200_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_2;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -6991,7 +7421,7 @@ Flow VIXVOX_VMAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13002300_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_3;
-			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7040,6 +7470,102 @@ Flow VIXVOX_VMAX
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13003100_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_3;
 			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC BSCANVIXVOX_X_VIXVOX_K_END_X_X_MAX_X_VOLI2C_SPEC @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130087_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130087_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13001600_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC_0;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13001700_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC_1;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13001800_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC_2;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13001900_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_SPEC_3;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOLI2C BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOLI2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130090_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130090_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13002000_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_0;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13002100_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_1;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13002200_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_2;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13002300_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOL_3;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_MAX_X_VOH_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7126,7 +7652,7 @@ Flow VIXVOX_VNOM
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13000002_pass_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_1;
-			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7270,8 +7796,7 @@ Flow VIXVOX_VNOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000009_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_0;
-			##EDC## SetBin b13000009_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_0;
-			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7279,7 +7804,7 @@ Flow VIXVOX_VNOM
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_VIXVOX::p13000010_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_1;
-			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7287,8 +7812,7 @@ Flow VIXVOX_VNOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000011_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_2;
-			##EDC## SetBin b13000011_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_2;
-			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7296,8 +7820,7 @@ Flow VIXVOX_VNOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_VIXVOX::n13000012_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_3;
-			##EDC## SetBin b13000012_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_3;
-			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7349,6 +7872,105 @@ Flow VIXVOX_VNOM
 			IncrementCounters SIO_VIXVOX::n13000016_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOH_3;
 			##EDC## SetBin b13000016_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOH_3;
 			Return 1;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOLI2C_SPEC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130093_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130093_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000023_fail_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_0;
+			SetBin b13000023_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_0;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13000002_pass_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_1;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000024_fail_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_2;
+			SetBin b13000024_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_2;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000025_fail_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_3;
+			SetBin b13000025_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOL_SPEC_3;
+			GoTo BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOLI2C;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOLI2C BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOLI2C @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99130096_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98130096_fail_SIO_VIXVOX_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000009_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_0;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SIO_VIXVOX::p13000010_pass_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_1;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000011_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_2;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SIO_VIXVOX::n13000012_fail_BSCANVIXVOX_X_VIXVOX_E_END_X_X_NOM_X_VOL_3;
+			GoTo BSCANVIXVOX_X_VIXVOX_K_END_X_X_NOM_X_VOH_SPEC;
 			# SetBin
 			# IncrementCounters
 		}
