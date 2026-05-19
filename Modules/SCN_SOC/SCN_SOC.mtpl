@@ -1253,7 +1253,7 @@ Counters
 	n90410044_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_6,
 	n90410045_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_7,
 	n90420000_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_0,
-	n90420001_fail_CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB_0,
+	n90420001_fail_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_0,
 	n90420002_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_0,
 	n90420004_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME_0,
 	n90420005_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME_0,
@@ -3476,7 +3476,7 @@ CSharpTest PrimeScanHRYSSNTestMethod STUCKAT_AFMNL_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFML.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFML_atpg_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3488,7 +3488,7 @@ CSharpTest PrimeScanHRYSSNTestMethod STUCKAT_AFMNR_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFMR.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFMR_atpg_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3500,7 +3500,7 @@ CSharpTest PrimeScanHRYSSNTestMethod ATSPEED_AFMNL_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFML.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFML_trans_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3512,7 +3512,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CHAIN_AFMNL_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFML.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFML_chain_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3554,7 +3554,7 @@ CSharpTest PrimeScanHRYSSNTestMethod ATSPEED_AFMNR_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFMR.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFMR_trans_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3566,7 +3566,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CHAIN_AFMNR_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFMR.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFMR_chain_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3608,7 +3608,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_AFMNL_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFML.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFML_ca1tf_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3620,7 +3620,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_AFMNL_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFML.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFML_ca2tf_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3652,7 +3652,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_AFMNR_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFMR.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFMR_ca1tf_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3664,7 +3664,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_AFMNR_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFMR.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFMR_ca2tf_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3690,7 +3690,7 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_AFMNR_SPOFI_E_END_SSN_X_NOM_LFM_GRP
 	TotalFailCaptureCount = 5000; # USER TODO: define value
 }
 
-CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB
+CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_INIT_X_X_X_X_X
 {
 	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SOC_SCN.patConfigSetpoints_NORTHFAB.json";
@@ -3750,7 +3750,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_END_SKU";
@@ -3762,7 +3762,7 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_CHAIN_END_SKU_9P6";
@@ -3774,7 +3774,7 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_CHAIN_END_SKU";
@@ -3786,7 +3786,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca2tf_LPDDR19_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3798,7 +3798,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca2tf_LPDDR19_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3830,7 +3830,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_END_SKU_9P6";
@@ -3841,6 +3841,7 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
@@ -3853,7 +3854,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca1tf_LPDDR19_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3867,7 +3868,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_TATPG_END_SKU_9P6";
 }
 
@@ -3879,7 +3880,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_END_SKU_9P6";
 }
 
@@ -3939,7 +3940,7 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_TATPG_END_SKU";
@@ -3951,7 +3952,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca1tf_LPDDR19_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -3965,7 +3966,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_END_SKU";
 }
 
@@ -3977,7 +3978,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_TATPG_END_SKU";
 }
 
@@ -4036,6 +4037,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
@@ -4047,6 +4049,7 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
@@ -4092,7 +4095,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_9P6G
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_SKU_9P6";
-	PatternsRegexesForKill = "BMG_pre";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 }
 
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
@@ -4101,7 +4104,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_SKU";
@@ -4113,7 +4116,7 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_CHAIN_SKU";
@@ -4158,7 +4161,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_10P7G
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_SKU";
-	PatternsRegexesForKill = "BMG_pre";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 }
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_AFMNL_SPOFI_E_END_SSN_X_NOM_LFM
@@ -4187,7 +4190,7 @@ CSharpTest PrimeScanHRYSSNTestMethod STUCKAT_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GR
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_stuckat_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	# PartitionsToIgnore = "par_audio";
@@ -4200,7 +4203,7 @@ CSharpTest PrimeScanHRYSSNTestMethod ATSPEED_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GR
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_atspeed_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	# PartitionsToIgnore = "par_gsc_samisc,par_ccu";
@@ -4213,7 +4216,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CHAIN_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_chain_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -4255,7 +4258,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_ca1tf_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -4267,7 +4270,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_ca2tf_full_sort_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -4309,7 +4312,7 @@ CSharpTest PrimeScanHRYSSNTestMethod STUCKAT_AFMNR_HRY_K_END_SSN_X_NOM_LFM_GRP_M
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/UNC_AFMR.json"; # USER TODO: define value
 	LevelsTc = "SCN_SOC::bf_lvl_OVERRIDE_defaultExact_GTSA1000"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_AFMR_atpg_group_list"; # USER TODO: define value
-	PatternsRegexesForKill = "BMG_pre,precat, powerdown,TE,bisr_bisrwrite";
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	PinMappingFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/ScanPinMapping_SSNCRI.json";
 	TotalFailCaptureCount = 5000;
@@ -9671,29 +9674,29 @@ Flow SCN_SOC_INIT @INIT_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB;
+			GoTo CTRL_X_PATMOD_K_INIT_X_X_X_X_X;
 		}
 	}
 	
-	FlowItem CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB
+	FlowItem CTRL_X_PATMOD_K_INIT_X_X_X_X_X CTRL_X_PATMOD_K_INIT_X_X_X_X_X
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99420049_fail_SCN_SOC_CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB_n2;
+			SetBin b99420049_fail_SCN_SOC_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98420049_fail_SCN_SOC_CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB_n1;
+			SetBin b98420049_fail_SCN_SOC_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n90420001_fail_CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB_0;
-			SetBin b90420001_fail_SCN_SOC_CTRL_X_PATMOD_K_INIT_X_X_X_X_NORTHFAB_0;
+			IncrementCounters SCN_SOC::n90420001_fail_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_0;
+			SetBin b90420001_fail_SCN_SOC_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_0;
 			Return 0;
 		}
 		Result 1
