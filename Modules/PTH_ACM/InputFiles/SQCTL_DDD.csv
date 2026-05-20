@@ -1,0 +1,27 @@
+Pin,Partition,Field,Size,LowLimit,HighLimit,ExpectedData,Function,ItuffToken,ExitPort,ItuffDescriptor
+TDO,GT,PLL_CNT_CPTR_SQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_SQ_START --value=[PLL_CNT_CPTR_SQ_START]),PLL|ACM_SQ_START_<Partition>,2,SQ1<Partition>
+TDO,GT,ACM_CNT_CPTR_SQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_SQ_START --value=[ACM_CNT_CPTR_SQ_START]),PLL|ACM_SQ_START_<Partition>,2,SQ1<Partition>
+TDO,GT,PLL_CNT_CPTR_SQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_SQ_END --value=[PLL_CNT_CPTR_SQ_END]),PLL|ACM_SQ_END_<Partition>,2,SQ2<Partition>
+TDO,GT,ACM_CNT_CPTR_SQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_SQ_END --value=[ACM_CNT_CPTR_SQ_END]),PLL|ACM_SQ_END_<Partition>,2,SQ2<Partition>
+TDO,GT,ACM_PERF_CNT_SQ,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_PERF_CNT_SQ --value=[ACM_PERF_CNT_SQ]),ACM_PERF_CNT_SQ_<Partition>,2,
+TDO,GT,PLL_CNT_CPTR_NOSQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_NOSQ_START --value=[PLL_CNT_CPTR_NOSQ_START]),PLL|ACM_NOSQ_START_<Partition>,2,NOSQ1<Partition>
+TDO,GT,ACM_CNT_CPTR_NOSQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_NOSQ_START --value=[ACM_CNT_CPTR_NOSQ_START]),PLL|ACM_NOSQ_START_<Partition>,2,NOSQ1<Partition>
+TDO,GT,PLL_CNT_CPTR_NOSQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_NOSQ_END --value=[PLL_CNT_CPTR_NOSQ_END]),PLL|ACM_NOSQ_END_<Partition>,2,NOSQ2<Partition>
+TDO,GT,ACM_CNT_CPTR_NOSQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_NOSQ_END --value=[ACM_CNT_CPTR_NOSQ_END]),PLL|ACM_NOSQ_END_<Partition>,2,NOSQ2<Partition>
+TDO,GT,ACM_PERF_CNT_NOSQ,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_PERF_CNT_NOSQ --value=[ACM_PERF_CNT_NOSQ]),ACM_PERF_CNT_NOSQ_<Partition>,2,
+TDO,GT,PLLDONE,1,,,1,,,0,
+TDO,GT,PLLCNT,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.D.PLLCNT --value=[PLLCNT]),,2,
+TDO,GT,CALC,0,,,,CtvDecoderExpression(--token=G.U.D.PLLCNTRESULT --expression=ToString(({G.U.D.PLLCNT}*100*8)/48)),GT_FREQ,2,
+TDO,MED,PLL_CNT_CPTR_SQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_SQ_START --value=[PLL_CNT_CPTR_SQ_START]),PLL|ACM_SQ_START_<Partition>,2,SQ1<Partition>
+TDO,MED,ACM_CNT_CPTR_SQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_SQ_START --value=[ACM_CNT_CPTR_SQ_START]),PLL|ACM_SQ_START_<Partition>,2,SQ1<Partition>
+TDO,MED,PLL_CNT_CPTR_SQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_SQ_END --value=[PLL_CNT_CPTR_SQ_END]),PLL|ACM_SQ_END_<Partition>,2,SQ2<Partition>
+TDO,MED,ACM_CNT_CPTR_SQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_SQ_END --value=[ACM_CNT_CPTR_SQ_END]),PLL|ACM_SQ_END_<Partition>,2,SQ2<Partition>
+TDO,MED,ACM_PERF_CNT_SQ,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_PERF_CNT_SQ --value=[ACM_PERF_CNT_SQ]),ACM_PERF_CNT_SQ_<Partition>,2,
+TDO,MED,PLL_CNT_CPTR_NOSQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_NOSQ_START --value=[PLL_CNT_CPTR_NOSQ_START]),PLL|ACM_NOSQ_START_<Partition>,2,NOSQ1<Partition>
+TDO,MED,ACM_CNT_CPTR_NOSQ_START,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_NOSQ_START --value=[ACM_CNT_CPTR_NOSQ_START]),PLL|ACM_NOSQ_START_<Partition>,2,NOSQ1<Partition>
+TDO,MED,PLL_CNT_CPTR_NOSQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.PLL_CNT_CPTR_NOSQ_END --value=[PLL_CNT_CPTR_NOSQ_END]),PLL|ACM_NOSQ_END_<Partition>,2,NOSQ2<Partition>
+TDO,MED,ACM_CNT_CPTR_NOSQ_END,32,0,4294967295,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_CNT_CPTR_NOSQ_END --value=[ACM_CNT_CPTR_NOSQ_END]),PLL|ACM_NOSQ_END_<Partition>,2,NOSQ2<Partition>
+TDO,MED,ACM_PERF_CNT_NOSQ,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.I.ACM_PERF_CNT_NOSQ --value=[ACM_PERF_CNT_NOSQ]),ACM_PERF_CNT_NOSQ_<Partition>,2,
+TDO,MED,PLLDONE,1,,,1,,,0,
+TDO,MED,PLLCNT,16,0,65535,,CtvDecoderWriteSharedStorage(--token=G.U.D.PLLCNT --value=[PLLCNT]),,2,
+TDO,MED,CALC,0,,,,CtvDecoderExpression(--token=G.U.D.PLLCNTRESULT --expression=ToString(({G.U.D.PLLCNT}*100*8)/48)),MED_FREQ,2,
