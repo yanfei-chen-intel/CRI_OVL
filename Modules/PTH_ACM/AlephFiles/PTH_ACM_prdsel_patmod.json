@@ -1,20 +1,61 @@
 {
   "Configurations": [
     {
-      "Name": "DDD_F2_DIV2EN",
+      "Name": "ACM_DDDSTAB_PREDLY",
       "ConfigurationElement": [
         {
           "Type": "PINDATA",
           "IsChannelLink": false,
+          "Domain": [
+            "TOP"
+          ],
           "Pin": [
             "TDI"
           ],
-          "StartAddress": [ "Step_4_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR", "Step_6_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR", "Step_9_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR", "Step_14_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR" ],
-          "StartAddressOffset": [ 4, 4, 4, 4 ],
-          "EndAddress": [ "Step_4_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR", "Step_6_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR", "Step_9_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR", "Step_14_CR_DDET_SER_CTL_1_GT_GDTU_TAP_TAP2ACM_DT_ACM_DATA_5_3_DR" ],
-          "EndAddressOffset": [ 3, 3, 3, 3 ],
+          "StartAddress": [
+            ".*DT_ACM_DATA.*STEP_6_PATMOD_CR_DDET_CTL1.*"
+          ],
+          "StartAddressOffset": [
+            7
+          ],
+          "EndAddress": [
+            ".*DT_ACM_DATA.*STEP_6_PATMOD_CR_DDET_CTL1.*"
+          ],
+          "EndAddressOffset": [
+            10
+          ],
           "PatternsRegEx": [
-            ".*ACM_DDD_CALIBRATION_PRD2.*"
+            ".*cri_soc_a0_.*_Ddet2_stability_test.*"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "ACM_DDDSTAB_AGROVRD",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Domain": [
+            "TOP"
+          ],
+          "Pin": [
+            "TDI"
+          ],
+          "StartAddress": [
+            ".*DT_ACM_DATA.*STEP_7_PATMOD_CR_DDET_OVRD.*"
+          ],
+          "StartAddressOffset": [
+            0
+          ],
+          "EndAddress": [
+            ".*DT_ACM_DATA.*STEP_7_PATMOD_CR_DDET_OVRD.*"
+          ],
+          "EndAddressOffset": [
+            7
+          ],
+          "PatternsRegEx": [
+            ".*cri_soc_a0_.*_Ddet2_stability_test.*"
           ]
         }
       ]
