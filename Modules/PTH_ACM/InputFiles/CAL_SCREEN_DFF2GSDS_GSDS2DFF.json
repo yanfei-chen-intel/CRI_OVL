@@ -1,9 +1,20 @@
+/*=======================================================================================================================================
+Exec tags , ParamA-type , ParamA-name , Operation , ParamB-type , ParamB-name , Pass result , Fail result 
+ParamA-type, ParamB-type supports String, Integer, Integer, Literal (only Param-B type)
+ParamA-name, ParamB-name supports UserVar, SharedStorage, DFF or fixed value (only ParamB-name) //operation supported <,>,<=,>=,==,!=,SET
+=======================================================================================================================================*/
+
+/*################################################################
+# If download need to be save to Double
+#  If upload need tp be saved to Integer   
+#################################################################*/
+
 {
   "JsonScreenConfig": [
 	{
       "TestName": "ACM3_CLASS_DOWNLOAD",
       "TestConfig": [	  
-	 
+	  //SDS
 		[ "GSDS01",		"Double", 	"SharedStorage", 	"DUT.ACADNVL_S", 		"SET", "DFF", 				"D.PKG.CURRENT.AADNT.ACADNVL", 			"GSDS02", 	"2" ],
 		[ "GSDS02",		"Double", 	"SharedStorage", 	"DUT.ACADNVH_S", 		"SET", "DFF", 				"D.PKG.CURRENT.AADNT.ACADNVH", 			"GSDS03", 	"2" ],
 		[ "GSDS03",		"Double", 	"SharedStorage", 	"DUT.ACADAVL_S", 		"SET", "DFF", 				"D.PKG.CURRENT.AADAT.ACADAVL", 			"GSDS04", 	"2" ],
@@ -28,13 +39,43 @@
 		[ "GSDS23",		"Double", 	"SharedStorage", 	"DUT.ACDDV4PH_S", 		"SET", "DFF", 				"D.PKG.CURRENT.ADDAPH.ACDDV4PH", 		"GSDS24", 	"2" ],
 		[ "GSDS24",		"Double", 	"SharedStorage", 	"DUT.ACDDV0L_S", 		"SET", "DFF", 				"D.PKG.CURRENT.ADDAV.ACDDV0L", 			"GSDS25", 	"2" ],
 		[ "GSDS25",		"Double", 	"SharedStorage", 	"DUT.ACDDV4H_S", 		"SET", "DFF", 				"D.PKG.CURRENT.ADDAV.ACDDV4H", 			"1", 		"2" ]
-	  
+	  //SDT (SDT bypass)
+		//[ "GSDS26",		"Double", 	"SharedStorage", 	"DUT.ACADNVL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADNT.ACADNVL", 		"GSDS27", 	"2" ],
+		//[ "GSDS27",		"Double", 	"SharedStorage", 	"DUT.ACADNVH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADNT.ACADNVH", 		"GSDS28", 	"2" ],
+		//[ "GSDS28",		"Double", 	"SharedStorage", 	"DUT.ACADNVLS_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADNT.ACADNVLS", 		"GSDS29", 	"2" ],
+		//[ "GSDS29",		"Double", 	"SharedStorage", 	"DUT.ACADNVHS_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADNT.ACADNVHS", 		"GSDS30", 	"2" ],
+		//[ "GSDS30",		"Double", 	"SharedStorage", 	"DUT.ACADAVL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADAT.ACADAVL", 		"GSDS31", 	"2" ],
+		//[ "GSDS31",		"Double", 	"SharedStorage", 	"DUT.ACADAVH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADAT.ACADAVH", 		"GSDS32", 	"2" ],
+		//[ "GSDS32",		"Double", 	"SharedStorage", 	"DUT.ACADAVLS_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADAT.ACADAVLS", 		"GSDS33", 	"2" ],
+		//[ "GSDS33",		"Double", 	"SharedStorage", 	"DUT.ACADAVHS_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADAT.ACADAVHS", 		"GSDS34", 	"2" ],
+		//[ "GSDS34",		"Double", 	"SharedStorage", 	"DUT.ACADOVL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADOT.ACADOVL", 		"GSDS35", 	"2" ],
+		//[ "GSDS35",		"Double", 	"SharedStorage", 	"DUT.ACADOVH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADOT.ACADOVH", 		"GSDS36", 	"2" ],
+		//[ "GSDS36",		"Double", 	"SharedStorage", 	"DUT.ACADOVLS_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADOT.ACADOVLS", 		"GSDS37", 	"2" ],
+		//[ "GSDS37",		"Double", 	"SharedStorage", 	"DUT.ACADOVHS_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XAADOT.ACADOVHS", 		"GSDS38", 	"2" ],
+		//[ "GSDS38",		"Double", 	"SharedStorage", 	"DUT.ACDDTVLL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDTPL.ACDDTVLL", 		"GSDS39", 	"2" ],
+		//[ "GSDS39",		"Double", 	"SharedStorage", 	"DUT.ACDDTVML_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDTPL.ACDDTVML", 		"GSDS40", 	"2" ],
+		//[ "GSDS40",		"Double", 	"SharedStorage", 	"DUT.ACDDTVHL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDTPL.ACDDTVHL", 		"GSDS41", 	"2" ],
+		//[ "GSDS41",		"Double", 	"SharedStorage", 	"DUT.ACDDTVLH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDTPH.ACDDTVLH", 		"GSDS42", 	"2" ],
+		//[ "GSDS42",		"Double", 	"SharedStorage", 	"DUT.ACDDTVMH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDTPH.ACDDTVMH", 		"GSDS43", 	"2" ],
+		//[ "GSDS43",		"Double", 	"SharedStorage", 	"DUT.ACDDTVHH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDTPH.ACDDTVHH", 		"GSDS44", 	"2" ],
+		//[ "GSDS44",		"Double", 	"SharedStorage", 	"DUT.ACDDV0PL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPL.ACDDV0PL", 		"GSDS45", 	"2" ],
+		//[ "GSDS45",		"Double", 	"SharedStorage", 	"DUT.ACDDV1PL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPL.ACDDV1PL", 		"GSDS46", 	"2" ],
+		//[ "GSDS46",		"Double", 	"SharedStorage", 	"DUT.ACDDV2PL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPL.ACDDV2PL", 		"GSDS47", 	"2" ],
+		//[ "GSDS47",		"Double", 	"SharedStorage", 	"DUT.ACDDV3PL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPL.ACDDV3PL", 		"GSDS48", 	"2" ],
+		//[ "GSDS48",		"Double", 	"SharedStorage", 	"DUT.ACDDV4PL_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPL.ACDDV4PL", 		"GSDS49", 	"2" ],
+		//[ "GSDS49",		"Double", 	"SharedStorage", 	"DUT.ACDDV0PH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPH.ACDDV0PH", 		"GSDS50", 	"2" ],
+		//[ "GSDS50",		"Double", 	"SharedStorage", 	"DUT.ACDDV1PH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPH.ACDDV1PH", 		"GSDS51", 	"2" ],
+		//[ "GSDS51",		"Double", 	"SharedStorage", 	"DUT.ACDDV2PH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPH.ACDDV2PH", 		"GSDS52", 	"2" ],
+		//[ "GSDS52",		"Double", 	"SharedStorage", 	"DUT.ACDDV3PH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPH.ACDDV3PH", 		"GSDS53", 	"2" ],
+		//[ "GSDS53",		"Double", 	"SharedStorage", 	"DUT.ACDDV4PH_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAPH.ACDDV4PH", 		"GSDS54", 	"2" ],
+		//[ "GSDS54",		"Double", 	"SharedStorage", 	"DUT.ACDDV0L_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAV.ACDDV0L", 		"GSDS55", 	"2" ],
+		//[ "GSDS55",		"Double", 	"SharedStorage", 	"DUT.ACDDV4H_X", 		"SET", "DFF", 				"D.PKG.CURRENT.XADDAV.ACDDV4H", 		"1", 		"2" ]
       ]
     },
 	{
       "TestName": "ACM3_SDT_DOWNLOAD",
       "TestConfig": [	  
-	
+	  //SDS
 		[ "GSDS01",		"Double", 	"SharedStorage", 	"DUT.ACADNVL_S", 		"SET", "DFF", 				"D.WFR.SORT.AADNT.ACADNVL", 		"GSDS02", 	"2" ],
 		[ "GSDS02",		"Double", 	"SharedStorage", 	"DUT.ACADNVH_S", 		"SET", "DFF", 				"D.WFR.SORT.AADNT.ACADNVH", 		"GSDS03", 	"2" ],
 		[ "GSDS03",		"Double", 	"SharedStorage", 	"DUT.ACADAVL_S", 		"SET", "DFF", 				"D.WFR.SORT.AADAT.ACADAVL", 		"GSDS04", 	"2" ],
@@ -64,7 +105,7 @@
 	{
       "TestName": "ACM3_CLASS_UPLOAD",
       "TestConfig": [		  
-	  
+	  //CLASS
 		[ "GSDS22",		"Integer", 	"DFF", 	"D.PKG.PBIC_DAB.CAADNTV.ACADNVL", 		"SET", "SharedStorage", 				"DUT.DFF_ACADNVL",			"GSDS23", 	"2" ],
 		[ "GSDS23",		"Integer", 	"DFF", 	"D.PKG.PBIC_DAB.CAADNTV.ACADNVH", 		"SET", "SharedStorage", 				"DUT.DFF_ACADNVH",			"GSDS24", 	"2" ],
 		[ "GSDS24",		"Integer", 	"DFF", 	"D.PKG.PBIC_DAB.CAADNTS.ACADNVLS", 		"SET", "SharedStorage", 				"DUT.DFF_ACADNVLS",			"GSDS25", 	"2" ],
@@ -102,7 +143,7 @@
 	{
       "TestName": "ACM3_SDS_UPLOAD",
 		"TestConfig": [
-		
+			//SDS
 			[ "GSDS01", "Integer", "DFF", "D.WFR.SORT.AADNT.ACADNVL",		"SET", "SharedStorage", "DUT.DFF_ACADNVL", "GSDS02", "2" ],
 			[ "GSDS02", "Integer", "DFF", "D.WFR.SORT.AADNT.ACADNVH",		"SET", "SharedStorage", "DUT.DFF_ACADNVH", "GSDS03", "2" ],
 			[ "GSDS03", "Integer", "DFF", "D.WFR.SORT.AADAT.ACADAVL",		"SET", "SharedStorage", "DUT.DFF_ACADAVL", "GSDS04", "2" ],
