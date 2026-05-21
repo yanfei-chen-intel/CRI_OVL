@@ -1,10 +1,14 @@
-<Cake OriginalMD5="77abe623d9758b34cd8cc23d2ee5803e" CurrentMD5="39d525a282e698f80e17be4b09279418" SaveUser="qinsilin" LastSaveTime="5/6/2026 7:07:26 AM">
+<Cake OriginalMD5="876851a695a3589fbe07ef839a12f871" CurrentMD5="854887a3b5fb93513ba13e61d18b8078" SaveUser="qinsilin" LastSaveTime="5/21/2026 6:14:31 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
 <GlobalConfigs>
   <Config>
-    <Key>por_tps</Key>
+    <Key>MinVersion</Key>
+    <Value>1.3.4.966</Value>
+  </Config>
+  <Config>
+    <Key>TPCONFIG</Key>
     <Value>default</Value>
   </Config>
   <Config>
@@ -28,6 +32,10 @@
     <Value>default</Value>
   </Config>
   <Config>
+    <Key>SOCKETSWITCH</Key>
+    <Value>default</Value>
+  </Config>
+  <Config>
     <Key>TRCNAMINGXML</Key>
     <Value>default</Value>
   </Config>
@@ -36,20 +44,20 @@
     <Value>default</Value>
   </Config>
   <Config>
-    <Key>MinVersion</Key>
-    <Value>1.3.4.966</Value>
+    <Key>EXPORT</Key>
+    <Value>0</Value>
+  </Config>
+  <Config>
+    <Key>Product</Key>
+    <Value>defa</Value>
   </Config>
   <Config>
     <Key>Socket</Key>
     <Value>trcrunner</Value>
   </Config>
   <Config>
-    <Key>SOCKETSWITCH</Key>
+    <Key>por_tps</Key>
     <Value>default</Value>
-  </Config>
-  <Config>
-    <Key>EXPORT</Key>
-    <Value>0</Value>
   </Config>
   <ScriptObject>
     <Order>-999</Order>
@@ -330,7 +338,7 @@ namespace Scripting
             }
             catch (Exception ex)
             {
-                reply.LogMessage("GlobalScript exception occured fix me now with message - " + ex.Message, LogLevel.Abort);
+                reply.LogMessage("GlobalScript exception occurred fix me now with message - " + ex.Message, LogLevel.Abort);
             }
             //Return Data to calling Script Engine Do not Remove
             return reply;
@@ -339,13 +347,15 @@ namespace Scripting
         private string FindEnvFile(ref ScriptReply reply, string porFolder)
         {
             string envFile;
-            if (File.Exists(Path.Combine(porFolder, "EnvironmentFile_!ENG!.env")))
+            string engEnv = Path.Combine(porFolder, "EnvironmentFile_!ENG!.env");
+            string prodEnv = Path.Combine(porFolder, "EnvironmentFile.env");
+            if (File.Exists(engEnv))
             {
-                envFile = Path.Combine(porFolder, "EnvironmentFile_!ENG!.env");
+                envFile = engEnv;
             }
-            else if (File.Exists(Path.Combine(porFolder, "EnvironmentFile.env")))
+            else if (File.Exists(prodEnv))
             {
-                envFile = Path.Combine(porFolder, "EnvironmentFile.env");
+                envFile = prodEnv;
             }
             else
             {
@@ -364,7 +374,8 @@ namespace Scripting
             }
         }
     }
-}</Script>
+}
+</Script>
   </ScriptObject>
 </GlobalConfigs>
 <ScriptObject>
