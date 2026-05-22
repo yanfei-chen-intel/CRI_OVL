@@ -1,0 +1,90 @@
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "ARR_SOC_BEGIN_RECOVER_Combine",
+      "TestConfig": [
+        [ "Combine_ARR_SOC_LPDDR_BEGIN", "String", "SharedStorage", "G.U.S.LPDDR_ARR_BEGIN", "SET", "EXPRESSION", "[G.U.S.ARR_SOC_LPDDR0] + [G.U.S.ARR_SOC_LPDDR1] + [G.U.S.ARR_SOC_LPDDR2] + [G.U.S.ARR_SOC_LPDDR3]+ [G.U.S.ARR_SOC_LPDDR4] + [G.U.S.ARR_SOC_LPDDR5] + [G.U.S.ARR_SOC_LPDDR6] + [G.U.S.ARR_SOC_LPDDR7] + [G.U.S.ARR_SOC_LPDDR8] + [G.U.S.ARR_SOC_LPDDR9] + [G.U.S.ARR_SOC_LPDDR10] + [G.U.S.ARR_SOC_LPDDR11] + [G.U.S.ARR_SOC_LPDDR12] + [G.U.S.ARR_SOC_LPDDR13] + [G.U.S.ARR_SOC_LPDDR14] + [G.U.S.ARR_SOC_LPDDR15] + [G.U.S.ARR_SOC_LPDDR16] + [G.U.S.ARR_SOC_LPDDR17] + [G.U.S.ARR_SOC_LPDDR18] + [G.U.S.ARR_SOC_LPDDR19]", "1", "2" ],
+        [ "Print_ARR_SOC_LPDDR_BEGIN", "String", "SharedStorage", "G.U.S.dummy", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _LPDDR_ARR_BEGIN --body_type strgval --body_data G.U.S.LPDDR_ARR_BEGIN')", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "ARR_SOC_END_RECOVER_Combine",
+      "TestConfig": [
+        [ "Combine_ARR_SOC_LPDDR_END", "String", "SharedStorage", "G.U.S.LPDDR_ARR_END", "SET", "EXPRESSION", "[G.U.S.ARR_SOC_LPDDR0_END] + [G.U.S.ARR_SOC_LPDDR1_END] + [G.U.S.ARR_SOC_LPDDR2_END] + [G.U.S.ARR_SOC_LPDDR3_END]+ [G.U.S.ARR_SOC_LPDDR4_END] + [G.U.S.ARR_SOC_LPDDR5_END] + [G.U.S.ARR_SOC_LPDDR6_END] + [G.U.S.ARR_SOC_LPDDR7_END] + [G.U.S.ARR_SOC_LPDDR8_END] + [G.U.S.ARR_SOC_LPDDR9_END] + [G.U.S.ARR_SOC_LPDDR10_END] + [G.U.S.ARR_SOC_LPDDR11_END] + [G.U.S.ARR_SOC_LPDDR12_END] + [G.U.S.ARR_SOC_LPDDR13_END] + [G.U.S.ARR_SOC_LPDDR14_END] + [G.U.S.ARR_SOC_LPDDR15_END] + [G.U.S.ARR_SOC_LPDDR16_END] + [G.U.S.ARR_SOC_LPDDR17_END] + [G.U.S.ARR_SOC_LPDDR18_END] + [G.U.S.ARR_SOC_LPDDR19_END]", "Combine_ARR_SOC_LPDDR_VMAX", "2" ],
+        [ "Combine_ARR_SOC_LPDDR_VMAX", "String", "SharedStorage", "G.U.S.LPDDR_ARR_VMAX", "SET", "EXPRESSION", "[G.U.S.ARR_SOC_LPDDR0_VMAX] + [G.U.S.ARR_SOC_LPDDR1_VMAX] + [G.U.S.ARR_SOC_LPDDR2_VMAX] + [G.U.S.ARR_SOC_LPDDR3_VMAX]+ [G.U.S.ARR_SOC_LPDDR4_VMAX] + [G.U.S.ARR_SOC_LPDDR5_VMAX] + [G.U.S.ARR_SOC_LPDDR6_VMAX] + [G.U.S.ARR_SOC_LPDDR7_VMAX] + [G.U.S.ARR_SOC_LPDDR8_VMAX] + [G.U.S.ARR_SOC_LPDDR9_VMAX] + [G.U.S.ARR_SOC_LPDDR10_VMAX] + [G.U.S.ARR_SOC_LPDDR11_VMAX] + [G.U.S.ARR_SOC_LPDDR12_VMAX] + [G.U.S.ARR_SOC_LPDDR13_VMAX] + [G.U.S.ARR_SOC_LPDDR14_VMAX] + [G.U.S.ARR_SOC_LPDDR15_VMAX] + [G.U.S.ARR_SOC_LPDDR16_VMAX] + [G.U.S.ARR_SOC_LPDDR17_VMAX] + [G.U.S.ARR_SOC_LPDDR18_VMAX] + [G.U.S.ARR_SOC_LPDDR19_VMAX]", "Print_ARR_SOC_LPDDR_END", "2" ],
+        [ "Print_ARR_SOC_LPDDR_END", "String", "SharedStorage", "G.U.S.dummy", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _LPDDR_ARR_END --body_type strgval --body_data G.U.S.LPDDR_ARR_END')", "Print_ARR_SOC_LPDDR_VMAX", "2" ],
+        [ "Print_ARR_SOC_LPDDR_VMAX", "String", "SharedStorage", "G.U.S.dummy", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _LPDDR_ARR_VMAX --body_type strgval --body_data G.U.S.dummy')", "Build_ARR_SOC_LPDDR_FINAL", "2" ],
+        [ "Build_ARR_SOC_LPDDR_FINAL", "String", "SharedStorage", "G.U.S.LPDDR_ARR_FINAL", "SET", "EXPRESSION", "OrBitWise([G.U.S.LPDDR_ARR_END], [G.U.S.LPDDR_ARR_BEGIN])", "Print_ARR_SOC_LPDDR_FINAL", "2" ],
+        [ "Print_ARR_SOC_LPDDR_FINAL", "String", "SharedStorage", "G.U.S.dummy", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _LPDDR_ARR_FINAL --body_type strgval --body_data G.U.S.LPDDR_ARR_FINAL')", "Print_ARR_SOC_PCIE_PHY", "2" ],
+        [ "Print_ARR_SOC_PCIE_PHY", "String", "SharedStorage", "G.U.S.dummy", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PCIE_PHY --body_type strgval --body_data G.U.S.ARR_SOC_PCIE_PHY')", "1", "2" ]
+      ]
+    },
+
+    {
+      "TestName": "ARR_SOC_AGG_INIT",
+      "TestConfig": [
+        [ "Set_ARR_SOC_PCIE_PHY", "String", "SharedStorage", "G.U.S.ARR_SOC_PCIE_PHY", "SET", "Literal", "0000", "Reset_ARR_SOC_LPDDR0", "2" ],
+        [ "Reset_ARR_SOC_LPDDR0", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR0", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR1", "2" ],
+        [ "Reset_ARR_SOC_LPDDR1", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR1", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR2", "2" ],
+        [ "Reset_ARR_SOC_LPDDR2", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR2", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR3", "2" ],
+        [ "Reset_ARR_SOC_LPDDR3", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR3", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR4", "2" ],
+        [ "Reset_ARR_SOC_LPDDR4", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR4", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR5", "2" ],
+        [ "Reset_ARR_SOC_LPDDR5", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR5", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR6", "2" ],
+        [ "Reset_ARR_SOC_LPDDR6", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR6", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR7", "2" ],
+        [ "Reset_ARR_SOC_LPDDR7", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR7", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR8", "2" ],
+        [ "Reset_ARR_SOC_LPDDR8", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR8", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR9", "2" ],
+        [ "Reset_ARR_SOC_LPDDR9", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR9", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR10", "2" ],
+        [ "Reset_ARR_SOC_LPDDR10", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR10", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR11", "2" ],
+        [ "Reset_ARR_SOC_LPDDR11", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR11", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR12", "2" ],
+        [ "Reset_ARR_SOC_LPDDR12", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR12", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR13", "2" ],
+        [ "Reset_ARR_SOC_LPDDR13", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR13", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR14", "2" ],
+        [ "Reset_ARR_SOC_LPDDR14", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR14", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR15", "2" ],
+        [ "Reset_ARR_SOC_LPDDR15", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR15", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR16", "2" ],
+        [ "Reset_ARR_SOC_LPDDR16", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR16", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR17", "2" ],
+        [ "Reset_ARR_SOC_LPDDR17", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR17", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR18", "2" ],
+        [ "Reset_ARR_SOC_LPDDR18", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR18", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR19", "2" ],
+        [ "Reset_ARR_SOC_LPDDR19", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR19", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR0_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR0_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR0_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR1_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR1_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR1_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR2_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR2_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR2_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR3_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR3_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR3_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR4_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR4_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR4_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR5_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR5_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR5_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR6_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR6_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR6_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR7_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR7_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR7_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR8_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR8_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR8_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR9_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR9_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR9_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR10_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR10_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR10_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR11_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR11_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR11_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR12_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR12_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR12_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR13_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR13_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR13_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR14_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR14_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR14_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR15_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR15_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR15_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR16_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR16_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR16_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR17_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR17_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR17_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR18_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR18_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR18_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR19_END", "2" ],
+        [ "Reset_ARR_SOC_LPDDR19_END", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR19_END", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR0_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR0_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR0_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR1_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR1_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR1_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR2_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR2_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR2_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR3_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR3_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR3_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR4_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR4_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR4_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR5_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR5_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR5_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR6_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR6_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR6_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR7_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR7_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR7_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR8_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR8_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR8_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR9_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR9_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR9_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR10_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR10_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR10_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR11_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR11_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR11_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR12_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR12_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR12_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR13_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR13_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR13_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR14_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR14_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR14_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR15_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR15_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR15_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR16_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR16_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR16_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR17_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR17_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR17_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR18_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR18_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR18_VMAX", "SET", "Literal", "0", "Reset_ARR_SOC_LPDDR19_VMAX", "2" ],
+        [ "Reset_ARR_SOC_LPDDR19_VMAX", "String", "SharedStorage", "G.U.S.ARR_SOC_LPDDR19_VMAX", "SET", "Literal", "0", "1", "2" ]
+      ]
+    }
+  ]
+}
