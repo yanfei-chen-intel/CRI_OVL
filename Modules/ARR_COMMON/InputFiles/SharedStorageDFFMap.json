@@ -3,11 +3,11 @@
 	"DiePinDefinitions": {
 		"CPU0": {
 			"CtvPinMapping": {
-				"TDO": "TDO"
+				"TDO": "TDO"  //need update in CRI
 			},
       "DpsPinToDomains": {
         "VCCGT_HC": "VCCGT_HC",
-        "VCCSA_HC": "VCCSA_HC",
+        "VCCSA_HC": "VCCSA_HC"
       }
 		}
 	},
@@ -21,13 +21,16 @@
 			},
 			"KitchenSink": {
 				"SharedStorage": "",
-				"Dff": "{'ALL': ''}",
+				"Dff": "{'': ''}",
 				"Ituff": ""
 			}
 		},
 		"Recovery": {
 		"SharedStorage": "SOCRecovery",
 		"Dff": "{'ALL': 'SOCREC'}"
+		},
+		"GtAggregator": {
+			"SharedStorage": "GTAGG"
 		},
 		"Vmin": {
 			"SharedStorage": "MbistVminPerMem",
@@ -337,7 +340,7 @@
                     "TAG": "",
                     "FUSENAME": "bisr_fuses/bisr_repair_fuse_soc"
                 }
-            },            
+            }            
         }
     }
 }

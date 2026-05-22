@@ -350,12 +350,12 @@ Counters
 	p99283037_pass_CLK_X_DEDC_E_BEGIN_X_X_X_X_GT_SHMOO_100_1,
 	p99283038_pass_CLK_X_DEDC_E_BEGIN_X_X_X_X_GT_SHMOO_100_2,
 	p99283039_pass_CLK_X_DEDC_E_BEGIN_X_X_X_X_GT_SHMOO_100_3
-} # End of Test Counter Definition
+}
 
 CSharpTest PrimeScreenTestTestMethod FORK_X_SCREEN_K_BEGIN_X_X_X_X_PLL
 {
 	BypassPort = -1;
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/ljpll_screen.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_screen.json";
 	ScreenTestSet = "LONGMV_OR_HVM";
 }
 
@@ -363,7 +363,7 @@ CSharpTest PrimeFunctionalTestMethod CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_READ
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_taprw_list";
+	Patlist = "clk_babystep_readwrite_all_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
@@ -372,7 +372,7 @@ CSharpTest CtvDecoderSpm CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/ljpll_ctv_babysteps.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_configread_list";
+	Patlist = "clk_babystep_configread_all_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -381,7 +381,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_SA_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_sa_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter25_list";
+	Patlist = "clk_relock_sa_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -390,7 +390,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_NPK_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_npk_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_npk_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -399,7 +399,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_MEM_INST_ALL_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instAll_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -408,7 +408,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_SA_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_sa_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_sa_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -417,7 +417,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_NPK_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_npk_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem38p4_list";
+	Patlist = "clk_relock_npk_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -426,7 +426,7 @@ CSharpTest CtvDecoderSpm CLK_ALL_LOCK_K_BEGIN_X_X_MIN_X_SANPKMEM_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_sanpkmem_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_25_list";
+	Patlist = "clk_relock_sanpkmem_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 	BypassPort = -1;
@@ -436,7 +436,7 @@ CSharpTest CtvDecoderSpm CLK_ALL_LOCK_K_BEGIN_X_X_MIN_X_ALL_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_all_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_38p4_list";
+	Patlist = "clk_relock_all_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BypassPort = -1;
@@ -446,7 +446,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_SA_SHMOO_100
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_filter25_list";
+	Patlist = "clk_relock_sa_100_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog";
@@ -462,7 +462,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_NPK_SHMOO_100
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_npk_100_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog";
@@ -478,7 +478,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_MEM_SHMOO_100
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_100_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog";
@@ -494,7 +494,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_FAB_SHMOO_100
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_fab_misc_all_100_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog";
@@ -510,7 +510,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_GT_SHMOO_100
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_mem38p4_list";
+	Patlist = "clk_relock_gt_100_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog";
@@ -526,7 +526,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MIN_X_MEM_INST_SINGLE_RELOCK_38P
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instN_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_mem_inst_single_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -535,7 +535,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_MEM_INST_ALL_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instAll_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -544,7 +544,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MIN_X_MEM_INST_SINGLE_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instN_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_mem_inst_single_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -553,7 +553,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_FAB_MISC_ALL_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab0fab1_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_fab_misc_all_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -562,7 +562,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MIN_X_FAB_MISC0_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab0_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_fab_misc0_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -571,7 +571,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_GT_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_gt_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_gt_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -580,7 +580,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_K_BEGIN_X_X_MIN_X_MEDIA_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_media_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_media_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -589,7 +589,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_MEDIA_SHMOO_100
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_mem38p4_list";
+	Patlist = "clk_relock_media_100_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	XAxisParam = "psbper_prog";
@@ -605,7 +605,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_SA_SHMOO_38P4
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_filter25_list";
+	Patlist = "clk_relock_sa_38p4_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 	XAxisParam = "psbper_prog";
@@ -621,7 +621,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_NPK_SHMOO_38P4
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_npk_38p4_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 	XAxisParam = "psbper_prog";
@@ -637,7 +637,7 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_BEGIN_X_X_X_X_MEM_SHMOO_38P4
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_38p4_list";
 	SetPointsPlistParamName = "Patlist";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 	XAxisParam = "psbper_prog";
@@ -653,7 +653,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_SA_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_sa_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter25_list";
+	Patlist = "clk_relock_sa_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -662,7 +662,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_NPK_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_npk_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_npk_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -671,7 +671,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_MEM_INST_ALL_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instAll_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -680,7 +680,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_SA_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_sa_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_sa_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -689,7 +689,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_NPK_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_npk_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem38p4_list";
+	Patlist = "clk_relock_npk_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -698,7 +698,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_MEM_INST_SINGLE_RELOCK_38P
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instN_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_mem_inst_single_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -707,7 +707,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_MEM_INST_ALL_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instAll_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -716,7 +716,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_MEM_INST_SINGLE_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instN_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_mem_inst_single_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -725,7 +725,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_FAB_MISC_ALL_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab0fab1_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_fab_misc_all_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -734,7 +734,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_GT_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_gt_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_gt_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -743,7 +743,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_FAB_MISC0_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab0_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_fab_misc0_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -752,7 +752,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_MEDIA_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_media_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_media_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -761,7 +761,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_SA_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_sa_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter25_list";
+	Patlist = "clk_relock_sa_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -770,7 +770,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_NPK_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_npk_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_npk_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -779,7 +779,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_MEM_INST_ALL_RELOCK_38P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instAll_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -788,7 +788,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_SA_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_sa_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_sa_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -797,7 +797,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_NPK_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_npk_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem38p4_list";
+	Patlist = "clk_relock_npk_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -806,7 +806,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_MEM_INST_SINGLE_RELOCK_38P
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instN_relock_38p4.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_mem_inst_single_38p4_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
 }
@@ -815,7 +815,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_MEM_INST_ALL_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instAll_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_mem_inst_all_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -824,7 +824,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_MEM_INST_SINGLE_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_mem_instN_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_mem_inst_single_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -833,7 +833,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_FAB_MISC_ALL_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab0fab1_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_mem25_list";
+	Patlist = "clk_relock_fab_misc_all_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -842,7 +842,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_GT_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_gt_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_genlock_list";
+	Patlist = "clk_relock_gt_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -851,7 +851,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_FAB_MISC0_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab0_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_fab_misc0_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -860,7 +860,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_MEDIA_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_media_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_media_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -869,7 +869,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MIN_X_FAB_MISC1_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab1_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_fab_misc1_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -878,7 +878,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_MAX_X_FAB_MISC1_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab1_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_fab_misc1_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -887,7 +887,7 @@ CSharpTest CtvDecoderSpm CLK_X_LOCK_E_BEGIN_X_X_NOM_X_FAB_MISC1_RELOCK_100
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_fab1_relock_100.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "clk_ljpll_lock_filter38p4_list";
+	Patlist = "clk_relock_fab_misc1_100_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1547,7 +1547,7 @@ Flow VMIN_BEGIN
 		{
 			Property PassFail = "Pass";
 			IncrementCounters CLK_ALL::p99280004_pass_CLK_X_LOCK_E_BEGIN_X_X_MIN_X_FAB_MISC0_RELOCK_100_1;
-			GoTo CLK_X_LOCK_K_BEGIN_X_X_MIN_X_GT_RELOCK_100;
+			GoTo CLK_X_LOCK_E_BEGIN_X_X_MIN_X_FAB_MISC1_RELOCK_100;
 		}
 		Result 2
 		{
@@ -2367,7 +2367,7 @@ Flow VMAX_BEGIN
 		{
 			Property PassFail = "Pass";
 			IncrementCounters CLK_ALL::p99280042_pass_CLK_X_LOCK_E_BEGIN_X_X_MAX_X_FAB_MISC0_RELOCK_100_1;
-			GoTo CLK_X_LOCK_E_BEGIN_X_X_MAX_X_GT_RELOCK_100;
+			GoTo CLK_X_LOCK_E_BEGIN_X_X_MAX_X_FAB_MISC1_RELOCK_100;
 		}
 		Result 2
 		{
@@ -3187,7 +3187,7 @@ Flow VNOM_BEGIN
 		{
 			Property PassFail = "Pass";
 			IncrementCounters CLK_ALL::p99280030_pass_CLK_X_LOCK_E_BEGIN_X_X_NOM_X_FAB_MISC0_RELOCK_100_1;
-			GoTo CLK_X_LOCK_E_BEGIN_X_X_NOM_X_GT_RELOCK_100;
+			GoTo CLK_X_LOCK_E_BEGIN_X_X_NOM_X_FAB_MISC1_RELOCK_100;
 		}
 		Result 2
 		{
