@@ -18,23 +18,25 @@
     {
       "TestName": "PrintBinToItuff_SDS_TPEF",
       "TestConfig": [
-        [ "Test0", "INTEGER", "EXPRESSION", "GetCurrentHardBin()", "==", "LITERAL", "92", "-", "SETIB", "CHECKBINLEN" ],
-        [ "CHECKBINLEN", "STRING", "EXPRESSION", "Length([G.U.I.SDS_SortBinner_DB])", "==", "LITERAL", "7", "-", "SETMERGED_IBIN_LEN7", "SETMERGED_IBIN_LEN8" ],
-        [ "SETMERGED_IBIN_LEN7", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_IB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,1)", "-", "SETMERGED_FBIN_LEN7", "2" ],
-        [ "SETMERGED_FBIN_LEN7", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_FB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,3)", "-", "SETIB", "2" ],
-        [ "SETMERGED_IBIN_LEN8", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_IB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,2)", "-", "SETMERGED_FBIN_LEN8", "2" ],
-        [ "SETMERGED_FBIN_LEN8", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_FB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,4)", "-", "SETIB", "2" ],
-        [ "SETIB", "INT", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _IB --body_data G.U.I.MERGED_SDS_IB --precision 0')", "1", "SETFB", "2" ],
-        [ "SETFB", "INT", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _FB --body_data G.U.I.MERGED_SDS_FB --precision 0')", "1", "1", "2" ]
+        [ "Test0", "String", "SharedStorage", "DUT.CURRENTBIN", "SET", "EXPRESSION", "GetCurrentHardBin()", "Test1", "2" ],
+        [ "Test1", "String", "SharedStorage", "DUT.CURRENTBIN", "==", "LITERAL", "92", "SETIB", "CHECKBINLEN" ],
+        [ "CHECKBINLEN", "STRING", "EXPRESSION", "Length([G.U.I.SDS_SortBinner_DB])", "==", "LITERAL", "7", "SETMERGED_IBIN_LEN7", "SETMERGED_IBIN_LEN8" ],
+        [ "SETMERGED_IBIN_LEN7", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_IB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,1)", "SETMERGED_FBIN_LEN7", "2" ],
+        [ "SETMERGED_FBIN_LEN7", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_FB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,3)", "SETIB", "2" ],
+        [ "SETMERGED_IBIN_LEN8", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_IB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,2)", "SETMERGED_FBIN_LEN8", "2" ],
+        [ "SETMERGED_FBIN_LEN8", "INTEGER", "SHAREDSTORAGE", "U.I.MERGED_SDS_FB", "SET", "EXPRESSION", "Substring([G.U.I.SDS_SortBinner_DB],0,4)", "SETIB", "2" ],
+        [ "SETIB", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _IB --body_data G.U.I.MERGED_SDS_IB --precision 0')", "SETFB", "2" ],
+        [ "SETFB", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _FB --body_data G.U.I.MERGED_SDS_FB --precision 0')", "1", "2" ]
       ]
     },
     {
       "TestName": "CheckBin_TPEF",
       "TestConfig": [
-        [ "Test0", "INTEGER", "EXPRESSION", "GetCurrentHardBin()", "<=", "LITERAL", "6", "-", "1", "CheckSDT" ],
-        [ "CheckSDT", "INTEGER", "SHAREDSTORAGE", "U.I.SDT_SortBinner_DB", ">", "LITERAL", "0", "-", "1", "CheckSDS" ],
-        [ "CheckSDS", "INTEGER", "SHAREDSTORAGE", "U.I.SDS_SortBinner_DB", "==", "EXPRESSION", "GetCurrentDataBin()", "-", "1", "OverwriteBin" ],
-        [ "OverwriteBin", "INTEGER", "SHAREDSTORAGE", "U.I.SDS_SortBinner_DB", "SET", "EXPRESSION", "GetCurrentDataBin()", "-", "1", "2" ]
+        [ "Test0", "INTEGER", "SharedStorage", "DUT.CURRENTBIN", "SET", "EXPRESSION", "GetCurrentHardBin()", "Test1", "2" ],
+        [ "Test1", "INTEGER", "SharedStorage", "DUT.CURRENTBIN", "<=", "LITERAL", "6", "1", "CheckSDT" ],
+        [ "CheckSDT", "INTEGER", "SHAREDSTORAGE", "U.I.SDT_SortBinner_DB", ">", "LITERAL", "0", "1", "CheckSDS" ],
+        [ "CheckSDS", "INTEGER", "SHAREDSTORAGE", "U.I.SDS_SortBinner_DB", "==", "EXPRESSION", "GetCurrentDataBin()", "1", "OverwriteBin" ],
+        [ "OverwriteBin", "INTEGER", "SHAREDSTORAGE", "U.I.SDS_SortBinner_DB", "SET", "EXPRESSION", "GetCurrentDataBin()", "1", "2" ]
       ]
     },
     {
@@ -43,8 +45,8 @@
         [ "CopyValue1", "String", "SharedStorage", "U.S.BIN_Tester", "SET", "EXPRESSION", "GetCurrentSoftBin()", "SET_MERGED_IB", "2" ],
         [ "SET_MERGED_IB", "INTEGER", "SharedStorage", "U.I.MERGED_SDT_IB", "SET", "EXPRESSION", "GetCurrentHardBin()", "SET_MERGED_FB", "2" ],
         [ "SET_MERGED_FB", "INTEGER", "SharedStorage", "U.I.MERGED_ETEMP_FB", "SET", "EXPRESSION", "GetCurrentSoftBin()", "PRINT_MERGED_IB", "2" ],
-        [ "PRINT_MERGED_IB", "INT", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _ETEMP_IB --body_data G.U.I.MERGED_ETEMP_IB --precision 0')", "PRINT_MERGED_FB", "2" ],
-        [ "PRINT_MERGED_FB", "INT", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _ETEMP_FB --body_data G.U.I.MERGED_ETEMP_FB --precision 0')", "1", "2" ]
+        [ "PRINT_MERGED_IB", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _ETEMP_IB --body_data G.U.I.MERGED_ETEMP_IB --precision 0')", "PRINT_MERGED_FB", "2" ],
+        [ "PRINT_MERGED_FB", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff',' --body_type mrslt --tname_suf _ETEMP_FB --body_data G.U.I.MERGED_ETEMP_FB --precision 0')", "1", "2" ]
       ]
     }
   ]
