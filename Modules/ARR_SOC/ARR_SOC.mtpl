@@ -676,7 +676,6 @@ Counters
 	n90210066_fail_CTRL_MBIST_GFXTAG_K_END_X_X_X_X_ARRLPDDRSKU_0,
 	n90210077_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
 	n90210100_fail_CTRL_ALL_PATMOD_K_POSTHVQK_X_X_X_X_PATMODIFYSET_STRESS_0,
-	n90210102_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_0,
 	n90210110_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_6,
 	n90210111_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_7,
 	n90210112_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_8,
@@ -982,13 +981,6 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA
 	BypassPort = 1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_RWA_ROM.json";
-}
-
-CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA
-{
-	BypassPort = 1;
-	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_RM3.json";
 }
 
 CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET
@@ -14325,44 +14317,6 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000604_fail_CTRL_X_UF_E_DEDC_X_X_X_X_ROM_RWA_0;
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
-	FlowItem CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210159_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210159_fail_ARR_SOC_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210102_fail_CTRL_X_UF_E_DEDC_X_X_X_X_LPSS_RWA_0;
 			GoTo ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET;
 			# SetBin
 			# IncrementCounters
@@ -14438,7 +14392,7 @@ Flow ARR_SOC_DEDC @DEDC_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY;
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
