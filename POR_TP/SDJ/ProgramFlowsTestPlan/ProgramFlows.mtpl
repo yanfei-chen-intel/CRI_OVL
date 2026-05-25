@@ -2206,6 +2206,410 @@ Flow BIN_SubFlow
 	}
 
 }
+Flow SDTSTART_SubFlow
+{
+FlowItem TPI_BIN_SDTSTART TPI_BIN::TPI_BIN_SDTSTART
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 2;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PTH_DIODE_SDTSTART;
+		}
+	}
+	
+	FlowItem PTH_DIODE_SDTSTART PTH_DIODE::PTH_DIODE_SDTSTART
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_VCC_SDTSTART;
+		}
+	}
+	
+	FlowItem TPI_VCC_SDTSTART TPI_VCC::TPI_VCC_SDTSTART
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 2;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_VIPR_SDTSTART;
+		}
+	}
+	
+	FlowItem TPI_VIPR_SDTSTART TPI_VIPR::TPI_VIPR_SDTSTART
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 2;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DRT_RESET_SDTSTART;
+		}
+	}
+		FlowItem DRT_RESET_SDTSTART DRT_RESET::DRT_RESET_SDTSTART
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 2;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_SIUP_SDTSTART;
+		}
+	}
+	FlowItem TPI_SIUP_SDTSTART TPI_SIUP::TPI_SIUP_SDTSTART
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 2;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+	}
+
+}
+Flow SDTEND_SubFlow
+{
+	FlowItem TPI_BIN_SDTEND TPI_BIN::TPI_BIN_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 2;
+		}
+	}
+}
+Flow SDTFINAL_SubFlow
+{
+FlowItem TPI_BASE_SDTFINAL TPI_BASE::TPI_BASE_SDTFINAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0 #CAKE_EXCLUDE_FLOW_ROUTING NGP TPI_BASE_SDTFINAL infra
+		{
+			Property PassFail = "Fail";
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_VCC_SDTFINAL;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo PTH_DIODE_SDTFINAL;
+		}
+	}
+	
+	FlowItem TPI_VCC_SDTFINAL TPI_VCC::TPI_VCC_SDTFINAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PTH_DIODE_SDTFINAL;
+		}
+	}
+	
+	FlowItem PTH_DIODE_SDTFINAL PTH_DIODE::PTH_DIODE_SDTFINAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0 #CAKE_EXCLUDE_FLOW_ROUTING NGP PTH_DIODE_SDTFINAL infra
+		{
+			Property PassFail = "Fail";
+			GoTo TPI_BIN_SDTFINAL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_BIN_SDTFINAL;
+		}
+	}
+	
+	FlowItem TPI_BIN_SDTFINAL TPI_BIN::TPI_BIN_SDTFINAL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 2;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+	}
+}
+Flow SDTBIN_SubFlow
+{
+	FlowItem TPI_BIN_SDTBIN TPI_BIN::TPI_BIN_SDTBIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 2;
+		}
+	}
+}
+Flow SDTALARM_Subflow
+{	
+FlowItem TPI_BASE_SDTALARM TPI_BASE::TPI_BASE_SDTALARM
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+Flow SDTBEGIN_SubFlow
+{
+	FlowItem TPI_BIN_SDTBEGIN TPI_BIN::TPI_BIN_SDTBEGIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DRT_RESET_SDTBEGIN;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 2;
+		}
+	}
+	FlowItem DRT_RESET_SDTBEGIN DRT_RESET::DRT_RESET_SDTBEGIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
 
 
 Flow MAIN
@@ -2498,14 +2902,79 @@ Flow MAIN
 		}
 		Result 1 
 		{ 
-			Property PassFail = "Pass"; 
-			Return 1;
+			Property PassFail = "Pass";
+			GoTo SDTSTART_SubFlow;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			GoTo TPI_BASE_MAIN;
 		}	
+	}
+	FlowItem SDTSTART_SubFlow SDTSTART_SubFlow
+	{
+		Result -2 { Property PassFail = "Fail"; GoTo SDTALARM_Subflow; }
+		Result -1 { Property PassFail = "Fail"; GoTo SDTALARM_Subflow; }
+		Result 0 { Property PassFail = "Fail";
+			GoTo SDTBIN_SubFlow; }
+		Result 1 { Property PassFail = "Pass";
+			GoTo SDTBEGIN_SubFlow; }
+		Result 2 { Property PassFail = "Fail";
+			GoTo SDTBIN_SubFlow; }
+	}
+	FlowItem SDTEND_SubFlow SDTEND_SubFlow
+	{
+		Result -2 { Property PassFail = "Fail"; GoTo SDTALARM_Subflow; }
+		Result -1 { Property PassFail = "Fail"; GoTo SDTALARM_Subflow; }
+		Result 0 { Property PassFail = "Fail";
+			GoTo SDTFINAL_SubFlow; }
+		Result 1 { Property PassFail = "Pass";
+			GoTo SDTFINAL_SubFlow; }
+		Result 2 { Property PassFail = "Fail";
+			GoTo SDTBIN_SubFlow; }
+	}
+	FlowItem SDTFINAL_SubFlow SDTFINAL_SubFlow
+	{
+		Result -2 { Property PassFail = "Fail"; GoTo SDTALARM_Subflow; }
+		Result -1 { Property PassFail = "Fail"; GoTo SDTALARM_Subflow; }
+		Result 0 { Property PassFail = "Fail";
+			GoTo SDTBIN_SubFlow; }
+		Result 1 { Property PassFail = "Pass";
+			GoTo SDTBIN_SubFlow; }
+		Result 2 { Property PassFail = "Fail";
+			GoTo SDTBIN_SubFlow; }
+	}
+	FlowItem SDTBIN_SubFlow SDTBIN_SubFlow
+	{
+		Result -2 { Property PassFail = "Fail";
+			Return 0; }
+		Result -1 { Property PassFail = "Fail";
+			Return 0; }
+		Result 0 { Property PassFail = "Fail";
+			Return 0; }
+		Result 1 { Property PassFail = "Pass";
+			Return 1; }
+		Result 2 { Property PassFail = "Pass";
+			Return 1; }
+	}
+	FlowItem SDTALARM_Subflow SDTALARM_Subflow
+	{
+		Result -2 { Property PassFail = "Fail";
+			Return -1; }
+		Result -1 { Property PassFail = "Fail"; Return -1; }
+		Result 1 { Property PassFail = "Pass";
+			GoTo SDTBIN_SubFlow; }
+	}
+	FlowItem SDTBEGIN_SubFlow SDTBEGIN_SubFlow
+	{
+		Result -2 { Property PassFail = "Fail"; Return -2; }
+		Result -1 { Property PassFail = "Fail"; Return -1; }
+		Result 0 { Property PassFail = "Fail";
+			GoTo SDTFINAL_SubFlow; }
+		Result 1 { Property PassFail = "Pass";
+			GoTo SDTEND_SubFlow; }
+		Result 2 { Property PassFail = "Fail";
+			GoTo SDTBIN_SubFlow; }
 	}
 }  # End of Flow MAIN
 
