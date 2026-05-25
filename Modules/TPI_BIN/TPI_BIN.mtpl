@@ -49,7 +49,8 @@ Counters
 	n90940000_fail_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_START_FLOW_VALIDTION_0,
 	n90940001_fail_CTRL_X_UB_K_FAILFLOW_X_X_X_X_PWRDWN_2,
 	n90940002_fail_CTRL_X_UB_K_FINAL_X_X_X_X_PWRDWN_2,
-	n90940010_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0,
+	n90940003_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0,
+	n90940010_fail_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_0,
 	n90940011_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_2,
 	n90940160_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_0,
 	n90940162_fail_CTRL_X_UB_K_START_X_X_X_X_SETBINNINGMODE_2,
@@ -108,7 +109,9 @@ Counters
 	n94900025_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_0,
 	n94900026_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_2,
 	n94900030_fail_CTRL_X_SAMPLE_E_INIT_X_X_X_X_SIGNALFILESETUP_0,
-	n94900436_fail_CTRL_X_PWRDWN_E_TESTPLANENDFLOW_X_X_X_X_ALARM_PWRDWNSAFETY_2
+	n94900436_fail_CTRL_X_PWRDWN_E_TESTPLANENDFLOW_X_X_X_X_ALARM_PWRDWNSAFETY_2,
+	p90940013_pass_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_2,
+	p99940127_pass_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_1
 }
 
 CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_BEGIN_X_X_X_X_START
@@ -423,11 +426,10 @@ CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_PWRDWN_K_SDTFINAL_X_X_X_X
 	TestConditionName = "pwrdn_lvl_cat0";
 }
 
-CSharpTest PrimeSortCheckBinTestMethod CTRL_X_UB_K_SDTFINAL_X_X_X_X_CHECKBIN_GOOD
+CSharpTest PrimeSortCheckpointTestMethod CTRL_X_UB_K_SDTFINAL_X_X_X_X_CHECKBIN_GOOD
 {
 	BypassPort = -1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDT.json";
-	BinStorageKeyPrefix = "SDT_";
+	BinTracesToCheck = "BINTRACESDTSTART,BINTRACESDTBEGIN,BINTRACESDTEND";
 }
 
 CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_SDTEND_X_X_X_X_STOP
@@ -456,7 +458,6 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_SDTSTART_X_X_X_X_SETDEFAULTBIN
 CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_SDTSTART_X_X_X_X_STOP
 {
 	BinTraceMode = "Off";
-	
 }
 
 CSharpTest PrimeSortBinTraceTestMethod CTRL_X_BINTRACE_K_SDTSTART_X_X_X_X_START
@@ -498,6 +499,13 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_TESTPLANENDFLOW_X_X_X_X_PRI
 {
 	ScreenTestSet = "PrintBinToItuff_SDS_TPEF";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/TPI_BIN_SCREEN.json";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT
+{
+	DataType = "Integer";
+	Expression = "[EDCVars.SDT_Enable]";
+	ResultPort = "[R]=='1'?1:2";
 }
 
 Flow TPI_BIN_BEGIN @BEGIN_SubFlow
@@ -999,7 +1007,7 @@ Flow TPI_BIN_BIN @FINAL_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT;
 		}
 		Result 2
 		{
@@ -1083,6 +1091,41 @@ Flow TPI_BIN_BIN @FINAL_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters TPI_BIN::n94900026_fail_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_2;
 			SetBin b94900026_fail_TPI_BIN_CTRL_X_UF_K_BIN_X_X_X_X_PRINTHVQKIB26_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940061_fail_TPI_BIN_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940074_fail_TPI_BIN_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BIN::n90940010_fail_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_0;
+			SetBin b90940010_fail_TPI_BIN_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_BIN::p99940127_pass_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_BIN::p90940013_pass_CTRL_X_AUX_K_BIN_X_X_X_X_SKIPSDT_2;
 			Return 0;
 		}
 	}
@@ -1310,7 +1353,7 @@ Flow TPI_BIN_PREHVQK @PREHVQK_SubFlow
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98940074_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP_n1;
+			SetBin b98940062_fail_TPI_BIN_CTRL_X_BINTRACE_K_PREHVQK_X_X_X_X_STOP_n1;
 			Return -1;
 		}
 		Result 0
@@ -1412,8 +1455,8 @@ Flow TPI_BIN_START @START_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_BIN::n90940010_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0;
-			SetBin b90940010_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0;
+			IncrementCounters TPI_BIN::n90940003_fail_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0;
+			SetBin b90940003_fail_TPI_BIN_CTRL_X_UB_K_START_X_X_X_X_SETUBDEFAULTS_0;
 			Return 0;
 		}
 		Result 1
