@@ -3504,6 +3504,29 @@ Flow TESTPLANENDFLOW
 		Result 1
 		{
 			Property PassFail = "Pass";
+			GoTo TPI_BIN_TESTPLANENDFLOW;
+		}
+	}
+	FlowItem TPI_BIN_TESTPLANENDFLOW TPI_BIN::TPI_BIN_TESTPLANENDFLOW
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			GoTo TPI_BASE_TESTPLANENDFLOW;
 		}
 	}
