@@ -111,10 +111,10 @@ Counters
 	n61000313_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_3,
 	n61000314_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_4,
 	n61000320_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_5,
-	n90200000_fail_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_0,
+	n90200000_fail_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_0,
 	n90210038_fail_CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU_0,
-	p90200001_pass_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_1,
-	p90200005_pass_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_2
+	p90200001_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_1,
+	p90200005_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_2
 	# TODO add counters here
 }
 
@@ -129,7 +129,7 @@ CSharpTest VminTC SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	BaseNumbers = "2000";
+	BaseNumbers = "1000";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -160,7 +160,7 @@ CSharpTest VminTC SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	BaseNumbers = "2002";
+	BaseNumbers = "1001";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.LSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM --tname_suf _vmin)";
@@ -196,7 +196,7 @@ CSharpTest VminTC LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	BaseNumbers = "2004";
+	BaseNumbers = "1002";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
@@ -287,7 +287,7 @@ CSharpTest VminTC ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	BaseNumbers = "2007";
+	BaseNumbers = "1003";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
@@ -323,7 +323,7 @@ CSharpTest VminTC PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	BaseNumbers = "2009";
+	BaseNumbers = "1004";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
@@ -341,7 +341,7 @@ CSharpTest VminTC DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	BaseNumbers = "2010";
+	BaseNumbers = "1005";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
@@ -366,7 +366,7 @@ CSharpTest VminTC DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS
 	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
 }
 
-CSharpTest AuxiliaryTC CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK
+CSharpTest AuxiliaryTC CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK
 {
 	DataType = "Integer";
 	Expression = "1";
@@ -446,7 +446,7 @@ CSharpTest VminTC DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH
 	TestMode = "SingleVmin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
-	BaseNumbers = "2012";
+	BaseNumbers = "1006";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
@@ -1016,12 +1016,12 @@ Flow ARR_SOC_SDTEND @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK;
+			GoTo CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK;
+			GoTo CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK;
 		}
 	}
 	
@@ -1285,36 +1285,36 @@ Flow ARR_SOC_SDTEND @SDTEND_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK @EDC
+	FlowItem CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210134_fail_ARR_SOC_SDT_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_n2;
+			SetBin b99210134_fail_ARR_SOC_SDT_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210134_fail_ARR_SOC_SDT_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_n1;
+			SetBin b98210134_fail_ARR_SOC_SDT_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC_SDT::n90200000_fail_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_0;
+			IncrementCounters ARR_SOC_SDT::n90200000_fail_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_0;
 			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			IncrementCounters ARR_SOC_SDT::p90200001_pass_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_1;
+			IncrementCounters ARR_SOC_SDT::p90200001_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_1;
 			GoTo LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			IncrementCounters ARR_SOC_SDT::p90200005_pass_CTRL_X_X_K_X_SDTEND_X_X_X_X_FLOWFORK_2;
+			IncrementCounters ARR_SOC_SDT::p90200005_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_2;
 			Return 1;
 		}
 	}
