@@ -52,7 +52,7 @@ Flow START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_DFF_AIRSORT_START;
+			GoTo TPI_DFF_START;
 		}		
 	}	
 	FlowItem TPI_HVQK_START TPI_HVQK::TPI_HVQK_START
@@ -79,6 +79,7 @@ Flow START_SubFlow
 			GoTo TPI_AGG_START;
 		}		
 	}
+
 	FlowItem TPI_DFF_AIRSORT_START TPI_DFF_AIRSORT::TPI_DFF_AIRSORT_START
 	{
 		Result -2
@@ -103,6 +104,32 @@ Flow START_SubFlow
 			GoTo TPI_HVQK_START;
 		}		
 	}
+
+	FlowItem TPI_DFF_START TPI_DFF::TPI_DFF_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}		
+		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_DFF_AIRSORT_START;
+		}		
+	}
+
 	FlowItem TPI_AGG_START TPI_AGG::TPI_AGG_START
 	{
 		Result -2
@@ -325,7 +352,7 @@ Flow FINAL_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TPI_DFF_AIRSORT_FINAL;
+			GoTo TPI_DFF_FINAL;
 		}
 		Result 2
 		{
@@ -333,7 +360,7 @@ Flow FINAL_SubFlow
 			Return 1;
 		}		
 	}
-	FlowItem TPI_DFF_AIRSORT_FINAL TPI_DFF_AIRSORT::TPI_DFF_AIRSORT_FINAL
+	FlowItem TPI_DFF_FINAL TPI_DFF::TPI_DFF_FINAL
 	{
 		Result -2
 		{

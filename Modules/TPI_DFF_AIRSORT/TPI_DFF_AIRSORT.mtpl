@@ -1,4 +1,3 @@
-
 Version 1.0;
 
 ProgramStyle = Modular;
@@ -9,302 +8,111 @@ Import "TPI_DFF_AIRSORT.usrv";
 
 Counters
 {
-	n53530002_fail_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_0,
-	n53530003_fail_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_2,
-	n53530004_fail_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT_0,
-	n53530005_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_0,
-	n53900003_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_0,
-	n53900004_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_2,
-	n53900005_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_0,
-	n53900006_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_2,
-	n53900007_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_0,
-	n53900008_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_2,
-	n90530000_fail_DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME_0
+	n53530005_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_0,
+	n53530007_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_0,
+	n53530000_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_0
 }
 
-CSharpTest PrimeDffReadTestMethod DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT
-{
-	LogLevel = "Disabled";
-	### Masked to migrate to Prime v12.x ###	MemoryAndTimeProfiling = "DISABLED";
-	#CAKE_DFFCHECKLISTSTATUS_ES1_0%_ES2_0%_QS_0%_PRQ_0%
-	LogIndividualTokens = "ENABLED";
-	EnabledModules = "ALLKILL";
-}
-
-CSharpTest PrimeDffEndOfFlowValidationTestMethod DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT
-{
-	LogLevel = "Disabled";
-	# ## Masked to migrate to Prime v12.x ###	MemoryAndTimeProfiling = "DISABLED";
-}
-
-CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT
-{
-	ScreenTestSet = "SDS_SDT_SetDFF";
-	ScreenTestsFile = "./InputFiles/ScreenSet_DFF.txt";
-}
-
-CSharpTest PrimeUltDecoderTestMethod DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT
-{
-	BypassPort = TPRules.SDS_SDT(1,-1);
-	DieIdNames = "WFR";
-	ExpectedBitCount = 64;
-	UserVarsList = "FUSEUFGL.UFGL_Fuse_Read_String";
-	CtvOrder = "Msb";
-	PrintUltDataPerDieIdToItuff = "Disabled";
-}
-
-CSharpTest PrimeUltEncoderTestMethod DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT
-{
-	BypassPort = 1;
-	BitCount = 64; # USER TODO: define value
-	CtvOrder = "Msb";
-	TargetUserVar = "FUSEUFGL.UFGL_Fuse_Read_String"; # can not use a local TPI_DFF var, needs to be uservar
-	UserVarForLotName = "SCVars.SC_LOTNAME";
-	UserVarForWafer = "SCVars.SC_LOT_WAFER";
-	UserVarForXCoordinate = "SCVars.SC_WAFERX";
-	UserVarForYCoordinate = "SCVars.SC_WAFERY";
-}
-
-CSharpTest PrimeAuxiliaryTestMethod DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME
-{
-	Expression = "0";
-	DataType = "String";
-	Storage = "SharedStorage";
-	ResultToken = "G.U.S.GOODDFFULT";
-}
-
-CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY
+CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT
 {
 	ScreenTestSet = "SETDUMMYVALUE";
-	ScreenTestsFile = "./InputFiles/DFF_DEFAULT_SCREEN.txt";
+	ScreenTestsFile = "./InputFiles/DFF_DEFAULT_AIRSORT_SCREEN.txt";
 }
 
-Flow TPI_DFF_AIRSORT_FINAL @FINAL_SubFlow
+CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT
 {
-	FlowItem DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99530005_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_n2;
-			Return -1;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98530005_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53900003_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_0;
-			SetBin b53900003_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53900004_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_2;
-			SetBin b53900004_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_AIRSORT_2;
-			Return 0;
-		}
-	}
+	ScreenTestSet = "SETDFF_ULT";
+	ScreenTestsFile = "./InputFiles/DFF_ULT_AIRSORT_SCREEN.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS
+{
+	ScreenTestSet = "SETDFF_FLOW_COMPLETE_SDS";
+	ScreenTestsFile = "./InputFiles/DFF_ULT_AIRSORT_SCREEN.json";
 }
 
 Flow TPI_DFF_AIRSORT_START @START_SubFlow
 {
-	FlowItem DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT
+	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99530007_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_n2;
+			SetBin b99530013_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98530007_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_n1;
+			SetBin b98530013_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53900005_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_0;
-			SetBin b53900005_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_0;
+			IncrementCounters TPI_DFF_AIRSORT::n53530007_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_0;
+			SetBin b53530007_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_0;
 			Return 0;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53900006_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_2;
-			SetBin b53900006_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_AIRSORT_2;
-			Return 0;
+			GoTo DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT;
 		}
 	}
 	
-	FlowItem DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT
+	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99530008_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_n2;
+			SetBin b99530012_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98530008_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_n1;
+			SetBin b98530012_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53900007_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_0;
-			SetBin b53900007_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_0;
+			IncrementCounters TPI_DFF_AIRSORT::n53530005_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_0;
+			SetBin b53530005_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_0;
 			Return 0;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53900008_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_2;
-			SetBin b53900008_fail_TPI_DFF_AIRSORT_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_AIRSORT_2;
-			Return 0;
+			GoTo DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS;
 		}
 	}
-	
-	FlowItem DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT
+	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99530009_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_n2;
-			Return -1;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98530009_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53530002_fail_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_0;
-			SetBin b53530002_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53530003_fail_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_2;
-			SetBin b53530003_fail_TPI_DFF_AIRSORT_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_AIRSORT_2;
-			Return 0;
-		}
-	}
-	
-	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99530010_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT_n2;
+			SetBin b99530014_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98530010_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT_n1;
+			SetBin b98530014_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53530004_fail_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT_0;
-			SetBin b53530004_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_AIRSORT_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY;
-		}
-	}
-	
-	FlowItem DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99530011_fail_TPI_DFF_AIRSORT_DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98530011_fail_TPI_DFF_AIRSORT_DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n90530000_fail_DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME_0;
-			SetBin b90530000_fail_TPI_DFF_AIRSORT_DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME_0;
+			IncrementCounters TPI_DFF_AIRSORT::n53530000_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_0;
+			SetBin b53530008_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_0;
 			Return 0;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			Return 1;
-		}
-	}
-	
-	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99530012_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98530012_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF_AIRSORT::n53530005_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_0;
-			SetBin b53530005_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME;
 		}
 	}
 }
