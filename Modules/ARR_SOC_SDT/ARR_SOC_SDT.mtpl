@@ -1,0 +1,1693 @@
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan ARR_SOC_SDT;
+
+Counters
+{
+	n21000099_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_0,
+	n21000105_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_2,
+	n21000106_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_3,
+	n21000107_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_4,
+	n21000113_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_5,
+	n21000129_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_0,
+	n21000130_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_2,
+	n21000131_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_3,
+	n21000137_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_4,
+	n21000138_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_5,
+	n21000154_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_0,
+	n21000155_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_2,
+	n21000161_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_3,
+	n21000162_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_4,
+	n21000163_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_5,
+	n21000169_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_0,
+	n21000170_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_2,
+	n21000171_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_3,
+	n21000177_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_4,
+	n21000178_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_5,
+	n21000179_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_0,
+	n21000185_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_2,
+	n21000186_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_3,
+	n21000187_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_4,
+	n21000193_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_5,
+	n21000209_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_0,
+	n21000210_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_2,
+	n21000211_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_3,
+	n21000212_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_4,
+	n21000213_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_5,
+	n21000214_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_0,
+	n21000220_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_2,
+	n21000221_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_3,
+	n21000222_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_4,
+	n21000229_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_5,
+	n21000230_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_0,
+	n21000231_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_2,
+	n21000234_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_3,
+	n21000235_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_4,
+	n21000236_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_5,
+	n21000237_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_0,
+	n21000238_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_2,
+	n21000246_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_3,
+	n21000250_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_4,
+	n21000251_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_5,
+	n21000257_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_0,
+	n21000258_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_2,
+	n21000264_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_3,
+	n21000265_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_4,
+	n21000266_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_5,
+	n21000277_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_0,
+	n21000278_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_2,
+	n21000279_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_3,
+	n21000280_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_4,
+	n21000281_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_5,
+	n21000282_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_0,
+	n21000286_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_2,
+	n21000287_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_3,
+	n21000288_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_4,
+	n21000289_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_5,
+	n21000290_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_0,
+	n21000294_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_2,
+	n21000295_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_3,
+	n21000296_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_4,
+	n21000302_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_5,
+	n21000303_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_0,
+	n21000304_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_2,
+	n21000305_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_3,
+	n21000306_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_4,
+	n21000307_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_5,
+	n21000308_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_0,
+	n21000321_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_0,
+	n21000322_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_2,
+	n21000323_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_3,
+	n21000324_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_4,
+	n21000325_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_5,
+	n61000114_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_0,
+	n61000115_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_2,
+	n61000121_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_3,
+	n61000122_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_4,
+	n61000123_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_5,
+	n61000139_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_0,
+	n61000145_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_2,
+	n61000146_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_3,
+	n61000147_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_4,
+	n61000153_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_5,
+	n61000194_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_0,
+	n61000195_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_2,
+	n61000201_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_3,
+	n61000202_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_4,
+	n61000203_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_5,
+	n61000252_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_0,
+	n61000253_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_2,
+	n61000254_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_3,
+	n61000255_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_4,
+	n61000256_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_5,
+	n61000267_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_0,
+	n61000268_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_2,
+	n61000269_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_3,
+	n61000270_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_4,
+	n61000276_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_5,
+	n61000312_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_2,
+	n61000313_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_3,
+	n61000314_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_4,
+	n61000320_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_5,
+	n90200000_fail_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_0,
+	n90210038_fail_CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU_0,
+	p90200001_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_1,
+	p90200005_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_2
+	# TODO add counters here
+}
+
+CSharpTest VminTC SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMin";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_ssa_all_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "1000";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMin";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_lsa_vccsa_list"; # confirm this plist include LSA AND LPSS
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2001";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_ssa_all_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "1001";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.LSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM --tname_suf _vmin)";
+	VminResult = "LSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM";
+}
+
+CSharpTest VminTC DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_mems_all_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2003";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest VminTC LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_lsa_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "1002";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
+	VminResult = "CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE";
+}
+
+CSharpTest PatConfigTC CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC_SDT/InputFiles/CRI_ARR_SOC_SDT_FRG.PatConfigSetPoints.json";
+	Tags = "'LPDDR20'"; # use TOP SKU
+	BypassPort = 1;
+}
+
+CSharpTest VminTC PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_pcie_phy_ssa_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2005";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest VminTC ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMin";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_rom_tdomask_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "2571";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMin";
+	Patlist = "arr_mbist_soc_x_tap_x_hryks_rom_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "2571";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax"; # update to Vmax lvl
+	Patlist = "arr_mbist_soc_x_tap_x_ks_rom_tdomask_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2006";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
+	VminResult = "CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE";
+}
+
+CSharpTest VminTC ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax"; # update to Vmax lvl
+	Patlist = "arr_mbist_soc_x_tap_x_hryks_rom_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "1003";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
+	VminResult = "CTRL_ALL_VMIN_E_SDTEND_TAP_SA_MIN_LFM_COMBINE";
+}
+
+CSharpTest VminTC DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMin";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_mems_all_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2008";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest VminTC PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMin";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_pcie_phy_ssa_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "1004";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest VminTC DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMin";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_mems_all_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "1005";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest VminTC DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultMax";
+	Patlist = "arr_mbist_soc_x_tap_x_ks_mems_all_vccsa_list";
+	StartVoltages = "0.68";
+	StepSize = 0.02;
+	TestMode = "Scoreboard";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2011";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK
+{
+	DataType = "Integer";
+	Expression = "1";
+	ResultPort = "[_UserVars.ARR_SOC_SDT_VMSEARCH]==1?1:2";
+}
+
+CSharpTest VminTC SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_dtsmon_ks_ssa_all_vccsa_list";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2678";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_dtsmon_ks_lsa_vccsa_list"; # confirm this plist include LSA AND LPSS
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2591";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_dtsmon_ks_rom_tdomask_vccsa_list";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "2579";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_dtsmon_hryks_rom_vccsa_list";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "2594";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest VminTC DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_dtsmon_ks_mems_all_vccsa_list";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "1006";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest VminTC PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_dtsmon_ks_pcie_phy_ssa_vccsa_list";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2013";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+CSharpTest VminTC DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS
+{
+	# LogLevel = "Enabled";
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_dtsmon_ks_mems_all_vccsa_list";
+	StartVoltages = "0.5";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCSA_HC";
+	BaseNumbers = "2451";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL --tname_suf _vmin)";
+	VminResult = "MBIST_PCIE_PRIME_E_SDTEND_GPU_VCCSA_X_X_SORTPARALLEL";
+}
+
+Flow VMAX_SCREEN
+{
+	FlowItem LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210146_fail_ARR_SOC_SDT_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210146_fail_ARR_SOC_SDT_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000099_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_0;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000105_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_2;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000106_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_3;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000107_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_4;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000113_fail_LSA_X_VMAX_K_SDTEND_TAP_X_X_LFM_LPSS_PARALLEL_5;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+	}
+	
+	FlowItem SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99610147_fail_ARR_SOC_SDT_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98610147_fail_ARR_SOC_SDT_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000114_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_0;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000115_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_2;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000121_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_3;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000122_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_4;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000123_fail_SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL_5;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210149_fail_ARR_SOC_SDT_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210149_fail_ARR_SOC_SDT_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000129_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_0;
+			GoTo PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000130_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_2;
+			GoTo PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000131_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_3;
+			GoTo PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000137_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_4;
+			GoTo PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000138_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_5;
+			GoTo PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+	}
+	
+	FlowItem PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99610150_fail_ARR_SOC_SDT_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98610150_fail_ARR_SOC_SDT_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000139_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_0;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000145_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_2;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000146_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_3;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000147_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_4;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000153_fail_PCIE_X_VMAX_K_SDTEND_X_X_X_X_PARALLEL_5;
+			GoTo DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+	}
+	
+	FlowItem ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210162_fail_ARR_SOC_SDT_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210162_fail_ARR_SOC_SDT_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000154_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_0;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000155_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_2;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000161_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_3;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000162_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_4;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000163_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_5;
+			GoTo ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+	}
+	
+	FlowItem ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210163_fail_ARR_SOC_SDT_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210163_fail_ARR_SOC_SDT_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000169_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_0;
+			GoTo SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000170_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_2;
+			GoTo SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000171_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_3;
+			GoTo SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000177_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_4;
+			GoTo SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000178_fail_ROM_X_VMAX_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_5;
+			GoTo SSA_ALL_VMAX_K_SDTEND_TAP_SA_MAX_LFM_PARALLEL;
+		}
+	}
+	
+	FlowItem DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210131_fail_ARR_SOC_SDT_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210131_fail_ARR_SOC_SDT_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000179_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000185_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000186_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000187_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000193_fail_DDR_ALL_VMAX_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_5;
+			Return 1;
+		}
+	}
+}
+
+Flow ARR_SOC_SDTEND @SDTEND_SubFlow
+{
+	FlowItem CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210165_fail_ARR_SOC_SDT_CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210165_fail_ARR_SOC_SDT_CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n90210038_fail_CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU_0;
+			SetBin b90210038_fail_ARR_SOC_SDT_CTRL_ALL_PATMOD_K_SDTEND_X_X_X_X_PATMODIFYSET_RESETSKU_0;
+			GoTo LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+	}
+	
+	FlowItem SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99610166_fail_ARR_SOC_SDT_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98610166_fail_ARR_SOC_SDT_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000194_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_0;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000195_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_2;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000201_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_3;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000202_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_4;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000203_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL_5;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210167_fail_ARR_SOC_SDT_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210167_fail_ARR_SOC_SDT_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000209_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_0;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000210_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_2;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000211_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_3;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000212_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_4;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000213_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_5;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL;
+		}
+	}
+	
+	FlowItem VMAX_SCREEN VMAX_SCREEN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK;
+		}
+	}
+	
+	FlowItem ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210168_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210168_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000214_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_0;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000220_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_2;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000221_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_3;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000222_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_4;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000229_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_5;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE;
+		}
+	}
+	
+	FlowItem ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210172_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210177_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000230_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_0;
+			##EDC## SetBin b21000230_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_0;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000231_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_2;
+			##EDC## SetBin b21000231_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_2;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000234_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_3;
+			##EDC## SetBin b21000234_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_3;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000235_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_4;
+			##EDC## SetBin b21000235_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_4;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000236_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_5;
+			##EDC## SetBin b21000236_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_PARALLEL_DOE_5;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_PARALLEL;
+		}
+	}
+	
+	FlowItem DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210025_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210025_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000237_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_0;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000238_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_2;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000246_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_3;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000250_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_4;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000251_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_5;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL;
+		}
+	}
+	
+	FlowItem PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99610129_fail_ARR_SOC_SDT_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98610129_fail_ARR_SOC_SDT_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000252_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_0;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000253_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_2;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000254_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_3;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000255_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_4;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000256_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_PARALLEL_5;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS;
+		}
+	}
+	
+	FlowItem DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210130_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210130_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000257_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_0;
+			GoTo VMAX_SCREEN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo VMAX_SCREEN;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000258_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_2;
+			GoTo VMAX_SCREEN;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000264_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_3;
+			GoTo VMAX_SCREEN;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000265_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_4;
+			GoTo VMAX_SCREEN;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000266_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_PARALLEL_9GBPS_5;
+			GoTo VMAX_SCREEN;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210134_fail_ARR_SOC_SDT_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210134_fail_ARR_SOC_SDT_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n90200000_fail_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_SOC_SDT::p90200001_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_1;
+			GoTo LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters ARR_SOC_SDT::p90200005_pass_CTRL_X_UF_K_SDTEND_X_X_X_X_FLOWFORK_2;
+			Return 1;
+		}
+	}
+	
+	FlowItem SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99610135_fail_ARR_SOC_SDT_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98610135_fail_ARR_SOC_SDT_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000267_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_0;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000268_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_2;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000269_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_3;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000270_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_4;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000276_fail_SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH_5;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+			# SetBin
+			# IncrementCounters
+		}
+	}
+	
+	FlowItem LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210136_fail_ARR_SOC_SDT_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210136_fail_ARR_SOC_SDT_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000277_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_0;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000278_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_2;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000279_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_3;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000280_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_4;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000281_fail_LSA_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_5;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH;
+		}
+	}
+	
+	FlowItem ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210137_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210137_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000282_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_0;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000286_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_2;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000287_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_3;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000288_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_4;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000289_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_5;
+			GoTo ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE;
+		}
+	}
+	
+	FlowItem ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210138_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210138_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000290_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_0;
+			##EDC## SetBin b21000290_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_0;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000294_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_2;
+			##EDC## SetBin b21000294_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_2;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000295_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_3;
+			##EDC## SetBin b21000295_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_3;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000296_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_4;
+			##EDC## SetBin b21000296_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_4;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000302_fail_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_5;
+			##EDC## SetBin b21000302_fail_ARR_SOC_SDT_ROM_X_VMIN_K_SDTEND_TAP_X_X_LFM_VMSEARCH_DOE_5;
+			GoTo SSA_ALL_VMIN_K_SDTEND_TAP_SA_MIN_LFM_VMSEARCH;
+		}
+	}
+	
+	FlowItem DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210141_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210141_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000303_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_0;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000304_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_2;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000305_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_3;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000306_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_4;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000307_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_5;
+			GoTo PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH;
+		}
+	}
+	
+	FlowItem PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99610142_fail_ARR_SOC_SDT_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98610142_fail_ARR_SOC_SDT_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000308_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_0;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000312_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_2;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000313_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_3;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000314_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_4;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n61000320_fail_PCIE_X_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_5;
+			GoTo DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS;
+		}
+	}
+	
+	FlowItem DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210144_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210144_fail_ARR_SOC_SDT_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000321_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000322_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000323_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000324_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC_SDT::n21000325_fail_DDR_ALL_VMIN_K_SDTEND_X_X_X_X_VMSEARCH_9GBPS_5;
+			Return 1;
+		}
+	}
+}
