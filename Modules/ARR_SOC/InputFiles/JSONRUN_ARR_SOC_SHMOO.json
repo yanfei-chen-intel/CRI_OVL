@@ -8,10 +8,10 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LSA_ALL)",
+        "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LSA_LPSS)",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
-        "Patlist": "arr_mbist_soc_x_tap_x_ks_lsa_rom_vccsa_list",
+        "Patlist": "arr_mbist_soc_x_tap_x_ks_lsa_dedc_vccsa_list",
         "XAxisParam": "psbper_prog",
         "XAxisRange": "9e-9:5e-10:5",
         "XAxisDatalogPrefix": "Nano",
@@ -29,10 +29,10 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_SSA_ALL)",
+        "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_SSA_LPSS_PCIE)",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
-        "Patlist": "arr_mbist_soc_x_tap_x_ks_ssa_all_vccsa_list",
+        "Patlist": "arr_mbist_soc_x_tap_x_ks_ssa_dedc_vccsa_list",
         "XAxisParam": "psbper_prog",
         "XAxisRange": "9e-9:5e-10:5",
         "XAxisDatalogPrefix": "Nano",
@@ -53,28 +53,7 @@
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_ROM_ALL)",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
-        "Patlist": "arr_mbist_soc_x_tap_x_ks_lsa_rom_vccsa_list",
-        "XAxisParam": "psbper_prog",
-        "XAxisRange": "9e-9:5e-10:5",
-        "XAxisDatalogPrefix": "Nano",
-        "XAxisParamType": "TimingTestCondition",
-        "YAxisParam": "VCCSA_prog",
-        "YAxisRange": "0.50:0.02:26",
-        "YAxisParamType": "LevelsTestCondition"
-      }
-    },
-    "ARR_SOC_KS_PCIE": {
-      "instance": "ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_PCIE_ALL)",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "LevelsTc": "bf_lvl_defaultExact",
-        "Patlist": "arr_mbist_soc_x_tap_x_ks_pcie_phy_ssa_vccsa_list",
+        "Patlist": "arr_mbist_soc_x_tap_x_ks_rom_tdomask_vccsa_list",
         "XAxisParam": "psbper_prog",
         "XAxisRange": "9e-9:5e-10:5",
         "XAxisDatalogPrefix": "Nano",
@@ -93,6 +72,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR0_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems0_all_vccsa_list",
@@ -114,6 +95,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR1_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems1_all_vccsa_list",
@@ -135,6 +118,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR2_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems2_all_vccsa_list",
@@ -156,6 +141,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR3_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems3_all_vccsa_list",
@@ -177,6 +164,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR4_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems4_all_vccsa_list",
@@ -198,6 +187,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR5_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems5_all_vccsa_list",
@@ -219,6 +210,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR6_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems6_all_vccsa_list",
@@ -240,6 +233,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR7_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems7_all_vccsa_list",
@@ -261,6 +256,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR8_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems8_all_vccsa_list",
@@ -282,6 +279,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR9_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems9_all_vccsa_list",
@@ -303,6 +302,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR10_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems10_all_vccsa_list",
@@ -324,6 +325,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR11_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems11_all_vccsa_list",
@@ -345,6 +348,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR12_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems12_all_vccsa_list",
@@ -366,6 +371,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR13_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems13_all_vccsa_list",
@@ -387,6 +394,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR14_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems14_all_vccsa_list",
@@ -408,6 +417,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR15_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems15_all_vccsa_list",
@@ -429,6 +440,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR16_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems16_all_vccsa_list",
@@ -450,6 +463,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR17_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems17_all_vccsa_list",
@@ -471,6 +486,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR18_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems18_all_vccsa_list",
@@ -492,6 +509,8 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME_LPDDR19_10GBPS)",
+        "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
         "TimingsTc": "sdr1_timing_bclk_100",
         "LevelsTc": "bf_lvl_defaultExact",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_mems19_all_vccsa_list",

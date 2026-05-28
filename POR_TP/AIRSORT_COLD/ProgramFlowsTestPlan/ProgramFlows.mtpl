@@ -55,30 +55,6 @@ Flow START_SubFlow
 			GoTo TPI_DFF_START;
 		}		
 	}	
-	FlowItem TPI_DFF_START TPI_DFF::TPI_DFF_START
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return  -1;
-		}		
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}		
-		
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo TPI_HVQK_START;
-		}		
-	}	
 	FlowItem TPI_HVQK_START TPI_HVQK::TPI_HVQK_START
 	{
 		Result -2
@@ -103,6 +79,57 @@ Flow START_SubFlow
 			GoTo TPI_AGG_START;
 		}		
 	}
+
+	FlowItem TPI_DFF_AIRSORT_START TPI_DFF_AIRSORT::TPI_DFF_AIRSORT_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}		
+		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_HVQK_START;
+		}		
+	}
+
+	FlowItem TPI_DFF_START TPI_DFF::TPI_DFF_START
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}		
+		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_DFF_AIRSORT_START;
+		}		
+	}
+
 	FlowItem TPI_AGG_START TPI_AGG::TPI_AGG_START
 	{
 		Result -2
@@ -332,7 +359,7 @@ Flow FINAL_SubFlow
 			Property PassFail = "Pass";
 			Return 1;
 		}		
-	}	
+	}
 	FlowItem TPI_DFF_FINAL TPI_DFF::TPI_DFF_FINAL
 	{
 		Result -2
@@ -354,13 +381,12 @@ Flow FINAL_SubFlow
 		{
 			Property PassFail = "Pass";
 			Return 1;
-		}		
-		
+		}
 		Result 2
 		{
 			Property PassFail = "Pass";
 			Return 1;
-		}		
+		}			
 	}	
 }  # End of Flow EXVF_SubFlow
 
@@ -390,6 +416,73 @@ Flow ALARM_SubFlow
 			Return 1;
 		}		
 	}	
+}
+Flow BIN_SubFlow
+{
+	FlowItem TPI_BIN_BIN TPI_BIN::TPI_BIN_BIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}		
+		
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo TPI_HVQK_BIN;
+		}
+		Result 3
+		{
+			Property PassFail="Pass";
+			Return 0;
+		}
+	}
+
+	FlowItem TPI_HVQK_BIN TPI_HVQK::TPI_HVQK_BIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 2;
+		}		
+	}
+
 }  # End of Flow ALARM_SubFlow
 
 
@@ -433,12 +526,12 @@ Flow MAIN
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo BEGIN_SubFlow;
+			GoTo FINAL_SubFlow;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo END_SubFlow;
+			GoTo BEGIN_SubFlow;
 		}
 	}	
 	FlowItem BEGIN_SubFlow BEGIN_SubFlow
@@ -512,7 +605,7 @@ Flow MAIN
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo BIN_SubFlow;
 		}
 		Result 2
 		{
@@ -537,6 +630,34 @@ Flow MAIN
 			Property PassFail = "Pass";
 			Return 1;
 		}		
+	}
+	FlowItem BIN_SubFlow BIN_SubFlow
+	{
+		Result -2 
+		{ 
+			Property PassFail = "Fail"; 
+			GoTo ALARM_SubFlow; 
+		}
+		Result -1 
+		{ 
+			Property PassFail = "Fail"; 
+			GoTo ALARM_SubFlow; 
+		}
+		Result 0 
+		{ 
+			Property PassFail = "Fail"; 
+			Return 1; 
+		}
+		Result 1 
+		{ 
+			Property PassFail = "Pass"; 
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}	
 	}	
 }  # End of Flow MAIN
 

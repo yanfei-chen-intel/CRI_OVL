@@ -1,0 +1,116 @@
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan TPI_DFF_AIRSORT;
+
+Counters
+{
+	n53530005_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_0,
+	n53530007_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_0,
+	n53530000_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_0
+}
+
+CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT
+{
+	ScreenTestSet = "SETDUMMYVALUE";
+	ScreenTestsFile = "./InputFiles/DFF_DEFAULT_AIRSORT_SCREEN.txt";
+}
+
+CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT
+{
+	ScreenTestSet = "SETDFF_ULT";
+	ScreenTestsFile = "./InputFiles/DFF_ULT_AIRSORT_SCREEN.json";
+}
+
+CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS
+{
+	ScreenTestSet = "SETDFF_FLOW_COMPLETE_SDS";
+	ScreenTestsFile = "./InputFiles/DFF_ULT_AIRSORT_SCREEN.json";
+}
+
+Flow TPI_DFF_AIRSORT_START @START_SubFlow
+{
+	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99530013_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98530013_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_DFF_AIRSORT::n53530007_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_0;
+			SetBin b53530007_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_ULT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT;
+		}
+	}
+	
+	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99530012_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98530012_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_DFF_AIRSORT::n53530005_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_0;
+			SetBin b53530005_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS;
+		}
+	}
+	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99530014_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98530014_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_DFF_AIRSORT::n53530000_fail_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_0;
+			SetBin b53530008_fail_TPI_DFF_AIRSORT_DFFX_X_SETDFF_K_START_X_X_X_X_DUMMY_AIRSORT_FLOWCOMPLETESDS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
