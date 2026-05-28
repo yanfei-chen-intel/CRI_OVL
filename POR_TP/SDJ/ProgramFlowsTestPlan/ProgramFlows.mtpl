@@ -2475,6 +2475,121 @@ Flow SDTEND_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
+			GoTo FUN_AXFBIST_SDTEND;
+		}
+	}
+	FlowItem FUN_AXFBIST_SDTEND FUN_AXFBIST::FUN_AXFBIST_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo FUN_TRNG_SDTEND;
+		}
+	}
+	FlowItem FUN_TRNG_SDTEND FUN_TRNG::FUN_TRNG_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo MIO_LPDDR5X_SDTEND;
+		}
+	}
+	FlowItem MIO_LPDDR5X_SDTEND MIO_LPDDR5X::MIO_LPDDR5X_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIO_PCIE_SDTEND;
+		}
+	}
+	FlowItem SIO_PCIE_SDTEND SIO_PCIE::SIO_PCIE_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIO_VIXVOX_SDTEND;
+		}
+	}
+	FlowItem SIO_VIXVOX_SDTEND SIO_VIXVOX::SIO_VIXVOX_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			Return 1;
 		}
 	}
@@ -2699,9 +2814,102 @@ Flow SDTBEGIN_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
+			GoTo PTH_DTS_GPU_SDTBEGIN;
+		}
+	}
+	FlowItem PTH_DTS_GPU_SDTBEGIN PTH_DTS_GPU::PTH_DTS_GPU_SDTBEGIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PTH_POWER_SDTBEGIN;
+		}
+	}
+	FlowItem PTH_POWER_SDTBEGIN PTH_POWER::PTH_POWER_SDTBEGIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo PTH_ACM_SDTBEGIN;
+		}
+	}
+	FlowItem PTH_ACM_SDTBEGIN PTH_ACM::PTH_ACM_SDTBEGIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CLK_ALL_SDTBEGIN;
+		}
+	}
+	FlowItem CLK_ALL_SDTBEGIN CLK_ALL::CLK_ALL_SDTBEGIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			Return 1;
 		}
 	}
+
 }
 
 
