@@ -1,0 +1,154 @@
+Version 1.0;
+
+ProgramStyle = Modular;
+
+TestPlan FUN_TRNG_SDT;
+
+Counters
+{
+	n23230006_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_0,
+	n23230007_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_2,
+	n23230008_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_3,
+	n23230009_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_4,
+	n23230010_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_5,
+	n23230015_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_0,
+	n23230016_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_2,
+	n23230017_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_3,
+	n23230018_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_4,
+	n23230019_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_5
+	# TODO add counters here
+}
+
+CSharpTest CtvDecoderSpm GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/FUN_TRNG/InputFiles/configuration_file_gsc_trng.csv"; # USER TODO: define value
+	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	Patlist = "fun_soc_x_vccsa_x_SDTEND_x_x_soc_trng_sort_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	CtvCapturePins = "TDO";
+}
+
+CSharpTest CtvDecoderSpm GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/FUN_TRNG/InputFiles/configuration_file_gsc_trng.csv"; # USER TODO: define value
+	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	Patlist = "fun_soc_x_vccsa_x_SDTEND_x_x_soc_trng_sort_list"; # USER TODO: define value
+	TimingsTc = "BASE::sdr1_timing_bclk_100"; # USER TODO: define value
+	CtvCapturePins = "TDO";
+}
+
+# TODO add content here
+Flow FUN_TRNG_SDTEND @SDTEND_SubFlow
+{
+	FlowItem GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227 GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99230023_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98230023_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230006_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_0;
+			##EDC## SetBin b23230006_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_0;
+			GoTo GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230007_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_2;
+			##EDC## SetBin b23230007_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_2;
+			GoTo GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230008_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_3;
+			##EDC## SetBin b23230008_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_3;
+			GoTo GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230009_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_4;
+			##EDC## SetBin b23230009_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_4;
+			GoTo GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230010_fail_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_5;
+			##EDC## SetBin b23230010_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_E_SDTEND_X_X_X_X_COLLISION_B227_5;
+			GoTo GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST;
+		}
+	}
+	
+	FlowItem GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99230029_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98230029_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230015_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_0;
+			SetBin b23230015_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230016_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_2;
+			SetBin b23230016_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230017_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_3;
+			SetBin b23230017_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230018_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_4;
+			SetBin b23230018_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters FUN_TRNG_SDT::n23230019_fail_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_5;
+			SetBin b23230019_fail_FUN_TRNG_SDT_GSCTRNG_X_CTV_K_SDTEND_X_X_X_X_COLLISION_B227_RETEST_5;
+			Return 1;
+		}
+	}
+}

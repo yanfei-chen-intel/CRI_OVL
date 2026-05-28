@@ -2409,7 +2409,7 @@ Flow SDTEND_SubFlow
 			GoTo SCN_GT_SDTEND;
 		}
 	}
-	FlowItem SCN_GT_SDTEND SCN_GT::SCN_GT_SDTEND
+	FlowItem SCN_GT_SDTEND SCN_GT_SDT::SCN_GT_SDTEND
 	{
 		Result -2
 		{
@@ -2456,6 +2456,52 @@ Flow SDTEND_SubFlow
 		}
 	}
 	FlowItem SCN_SOC_SDTEND SCN_SOC::SCN_SOC_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo FUN_AXFBIST_SDTEND;
+		}
+	}
+	FlowItem FUN_AXFBIST_SDTEND FUN_AXFBIST_SDT::FUN_AXFBIST_SDTEND
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo FUN_TRNG_SDTEND;
+		}
+	}
+	FlowItem FUN_TRNG_SDTEND FUN_TRNG_SDT::FUN_TRNG_SDTEND
 	{
 		Result -2
 		{
