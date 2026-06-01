@@ -3884,38 +3884,106 @@ Levels bscan_vix_lvl
 		VIL = fuse_vil_prog;
 		VOX = fuse_vox_prog;
 	}
-	gpio1p2_tsmc
+	gpio1p2_tsmc_1
 	{
 		FixedDriveState = "Off";
 		PinModeSel = "Digital";
 		TermMode = "Off";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = gpio1p2_tsmc_vih_prog;
-		VIL = gpio1p2_tsmc_vil_prog;
-		VOX = gpio1p2_tsmc_vox_prog;
+		VIH = gpio1p2_tsmc_1_vih_prog;
+		VIL = gpio1p2_tsmc_1_vil_prog;
+		VOX = gpio1p2_tsmc_1_vox_prog;
 	}
-	gpio1p8_od_syn
+	io_tsmc1p2_prdyb
 	{
 		FixedDriveState = "Off";
 		PinModeSel = "Digital";
 		TermMode = "Off";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = gpio1p8_od_syn_vih_prog;
-		VIL = gpio1p8_od_syn_vil_prog;
-		VOX = gpio1p8_od_syn_vox_prog;
+		VIH = io_tsmc1p2_prdyb_vih_prog;
+		VIL = io_tsmc1p2_prdyb_vil_prog;
+		VOX = io_tsmc1p2_prdyb_vox_prog;
 	}
-	gpio1p8_syn
+	io_tsmc1p2_vixvox
 	{
 		FixedDriveState = "Off";
 		PinModeSel = "Digital";
 		TermMode = "Off";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = gpio1p8_syn_vih_prog;
-		VIL = gpio1p8_syn_vil_prog;
-		VOX = gpio1p8_syn_vox_prog;
+		VIH = io_tsmc1p2_vixvox_vih_prog;
+		VIL = io_tsmc1p2_vixvox_vil_prog;
+		VOX = io_tsmc1p2_vixvox_vox_prog;
+	}
+	io_syn1p8_i3c
+	{
+		FixedDriveState = "Off";
+		PinModeSel = "Digital";
+		TermMode = "Off";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_i3c_vih_prog;
+		VIL = io_syn1p8_i3c_vil_prog;
+		VOX = io_syn1p8_i3c_vox_prog;
+	}
+	io_syn1p8_i2c
+	{
+		FixedDriveState = "Off";
+		PinModeSel = "Digital";
+		TermMode = "TermVRef";
+		TermVRef = VCC1P8GPIO_prog;
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_i2c_vih_prog;
+		VIL = io_syn1p8_i2c_vil_prog;
+		VOX = io_syn1p8_i2c_vox_prog;
+	}
+	io_syn1p8_svid
+	{
+		FixedDriveState = "Off";
+		PinModeSel = "Digital";
+		TermMode = "TermVRef";
+		TermVRef = VCC1P8GPIO_prog;
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_svid_vih_prog;
+		VIL = io_syn1p8_svid_vil_prog;
+		VOX = io_syn1p8_svid_vox_prog;
+	}
+	gpio1p8_syn_1
+	{
+		FixedDriveState = "Off";
+		PinModeSel = "Digital";
+		TermMode = "Off";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = gpio1p8_syn_1_vih_prog;
+		VIL = gpio1p8_syn_1_vil_prog;
+		VOX = gpio1p8_syn_1_vox_prog;
+	}
+	io_syn1p8_svid_alertb
+	{
+		FixedDriveState = "Off";
+		PinModeSel = "Digital";
+		TermMode = "Off";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_svid_alertb_vih_prog;
+		VIL = io_syn1p8_svid_alertb_vil_prog;
+		VOX = io_syn1p8_svid_alertb_vox_prog;
+	}
+	io_syn1p8_vixvox
+	{
+		FixedDriveState = "Off";
+		PinModeSel = "Digital";
+		TermMode = "Off";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_vixvox_vih_prog;
+		VIL = io_syn1p8_vixvox_vil_prog;
+		VOX = io_syn1p8_vixvox_vox_prog;
 	}
 	noab
 	{
@@ -4006,16 +4074,27 @@ Levels bscan_vix_lvl
 		VIL = spi_vil_prog;
 		VOX = spi_vox_prog;
 	}
-	strap
+	strap_1
 	{
 		FixedDriveState = "Off";
 		PinModeSel = "Digital";
 		TermMode = "Off";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = strap_vih_prog;
-		VIL = strap_vil_prog;
-		VOX = strap_vox_prog;
+		VIH = strap_1_vih_prog;
+		VIL = strap_1_vil_prog;
+		VOX = strap_1_vox_prog;
+	}
+	io_tsmc1p2_earn
+	{
+		FixedDriveState = "Off";
+		PinModeSel = "Digital";
+		TermMode = "Off";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_tsmc1p2_earn_vih_prog;
+		VIL = io_tsmc1p2_earn_vil_prog;
+		VOX = io_tsmc1p2_earn_vox_prog;
 	}
 	tap
 	{
@@ -4545,38 +4624,125 @@ Levels bscan_vox_lvl
 		VIL = fuse_vil_prog;
 		VOX = fuse_vox_prog;
 	}
-	gpio1p2_tsmc
+	gpio1p2_tsmc_1
 	{
 		FixedDriveState = "Off";
 		PinModeSel = "Digital";
 		TermMode = "Off";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = gpio1p2_tsmc_vih_prog;
-		VIL = gpio1p2_tsmc_vil_prog;
-		VOX = gpio1p2_tsmc_vox_prog;
+		VIH = gpio1p2_tsmc_1_vih_prog;
+		VIL = gpio1p2_tsmc_1_vil_prog;
+		VOX = gpio1p2_tsmc_1_vox_prog;
 	}
-	gpio1p8_od_syn
+	io_tsmc1p2_prdyb
 	{
 		FixedDriveState = "Off";
+		IOH = ioh_io_tsmc1p2_prdyb;
+		IOL = iol_io_tsmc1p2_prdyb;
 		PinModeSel = "Digital";
-		TermMode = "Off";
+		TermMode = "VRef";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = gpio1p8_od_syn_vih_prog;
-		VIL = gpio1p8_od_syn_vil_prog;
-		VOX = gpio1p8_od_syn_vox_prog;
+		VIH = io_tsmc1p2_prdyb_vih_prog;
+		VIL = io_tsmc1p2_prdyb_vil_prog;
+		VOX = io_tsmc1p2_prdyb_vox_prog;
+		VRef = io_tsmc1p2_prdyb_vterm;
 	}
-	gpio1p8_syn
+	io_tsmc1p2_vixvox
+	{
+		FixedDriveState = "Off";
+		IOH = ioh_io_tsmc1p2_vixvox;
+		IOL = iol_io_tsmc1p2_vixvox;
+		PinModeSel = "Digital";
+		TermMode = "VRef";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_tsmc1p2_vixvox_vih_prog;
+		VIL = io_tsmc1p2_vixvox_vil_prog;
+		VOX = io_tsmc1p2_vixvox_vox_prog;
+		VRef = io_tsmc1p2_vixvox_vterm;
+	}
+	io_syn1p8_i2c
+	{
+		FixedDriveState = "Off";
+		IOH = ioh_io_syn1p8_i2c;
+		IOL = iol_io_syn1p8_i2c;
+		PinModeSel = "Digital";
+		TermMode = "VRef";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_i2c_vih_prog;
+		VIL = io_syn1p8_i2c_vil_prog;
+		VOX = io_syn1p8_i2c_vox_prog;
+		VRef = io_syn1p8_i2c_vterm;
+	}
+	io_syn1p8_i3c
+	{
+		FixedDriveState = "Off";
+		IOH = ioh_io_syn1p8_i3c;
+		IOL = iol_io_syn1p8_i3c;
+		PinModeSel = "Digital";
+		TermMode = "VRef";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_i3c_vih_prog;
+		VIL = io_syn1p8_i3c_vil_prog;
+		VOX = io_syn1p8_i3c_vox_prog;
+		VRef = io_syn1p8_i3c_vterm;
+	}
+	io_syn1p8_svid
+	{
+		FixedDriveState = "Off";
+		IOH = ioh_io_syn1p8_svid;
+		IOL = iol_io_syn1p8_svid;
+		PinModeSel = "Digital";
+		TermMode = "VRef";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_svid_vih_prog;
+		VIL = io_syn1p8_svid_vil_prog;
+		VOX = io_syn1p8_svid_vox_prog;
+		VRef = io_syn1p8_svid_vterm;
+	}
+	gpio1p8_syn_1
 	{
 		FixedDriveState = "Off";
 		PinModeSel = "Digital";
 		TermMode = "Off";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = gpio1p8_syn_vih_prog;
-		VIL = gpio1p8_syn_vil_prog;
-		VOX = gpio1p8_syn_vox_prog;
+		VIH = gpio1p8_syn_1_vih_prog;
+		VIL = gpio1p8_syn_1_vil_prog;
+		VOX = gpio1p8_syn_1_vox_prog;
+	}
+	io_syn1p8_svid_alertb
+	{
+		FixedDriveState = "Off";
+		IOH = ioh_io_syn1p8_svid_alertb;
+		IOL = iol_io_syn1p8_svid_alertb;
+		PinModeSel = "Digital";
+		TermMode = "VRef";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_svid_alertb_vih_prog;
+		VIL = io_syn1p8_svid_alertb_vil_prog;
+		VOX = io_syn1p8_svid_alertb_vox_prog;
+		VRef = io_syn1p8_svid_alertb_vterm;
+	}
+	io_syn1p8_vixvox
+	{
+		FixedDriveState = "Off";
+		IOH = ioh_io_syn1p8_vixvox;
+		IOL = iol_io_syn1p8_vixvox;
+		PinModeSel = "Digital";
+		TermMode = "VRef";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_syn1p8_vixvox_vih_prog;
+		VIL = io_syn1p8_vixvox_vil_prog;
+		VOX = io_syn1p8_vixvox_vox_prog;
+		VRef = io_syn1p8_vixvox_vterm;
 	}
 	noab
 	{
@@ -4659,24 +4825,41 @@ Levels bscan_vox_lvl
 	spi
 	{
 		FixedDriveState = "Off";
+		IOH = ioh_spi;
+		IOL = iol_spi;
 		PinModeSel = "Digital";
-		TermMode = "Off";
+		TermMode = "VRef";
 		VCH = 4V;
 		VCL = -1V;
 		VIH = spi_vih_prog;
 		VIL = spi_vil_prog;
 		VOX = spi_vox_prog;
+		VRef = spi_vterm;
 	}
-	strap
+	strap_1
 	{
 		FixedDriveState = "Off";
 		PinModeSel = "Digital";
 		TermMode = "Off";
 		VCH = 4V;
 		VCL = -1V;
-		VIH = strap_vih_prog;
-		VIL = strap_vil_prog;
-		VOX = strap_vox_prog;
+		VIH = strap_1_vih_prog;
+		VIL = strap_1_vil_prog;
+		VOX = strap_1_vox_prog;
+	}
+	io_tsmc1p2_earn
+	{
+		FixedDriveState = "Off";
+		IOH = ioh_io_earn_vixvox;
+		IOL = iol_io_earn_vixvox;
+		PinModeSel = "Digital";
+		TermMode = "VRef";
+		VCH = 4V;
+		VCL = -1V;
+		VIH = io_tsmc1p2_earn_vih_prog;
+		VIL = io_tsmc1p2_earn_vil_prog;
+		VOX = io_tsmc1p2_earn_vox_prog;
+		VRef = io_tsmc1p2_earn_vterm;
 	}
 	tap
 	{
@@ -4695,13 +4878,16 @@ Levels bscan_vox_lvl
 	therm
 	{
 		FixedDriveState = "Off";
+		IOH = ioh_therm;
+		IOL = iol_therm;
 		PinModeSel = "Digital";
-		TermMode = "Off";
+		TermMode = "VRef";
 		VCH = 4V;
 		VCL = -1V;
 		VIH = therm_vih_prog;
 		VIL = therm_vil_prog;
 		VOX = therm_vox_prog;
+		VRef = therm_vterm;
 	}
 	SequenceBreak 0S;
 	bclk_hpc
