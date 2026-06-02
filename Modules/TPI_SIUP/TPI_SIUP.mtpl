@@ -1,4 +1,3 @@
-
 Version 1.0;
 
 ProgramStyle = Modular;
@@ -104,6 +103,8 @@ Counters
 	n88990014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3,
 	n88990015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4,
 	n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0,
+	n90880059_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_0,
+	n90880060_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_2,
 	n90880071_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_0,
 	n90880094_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_0,
 	n99990000_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV_3,
@@ -114,7 +115,7 @@ Counters
 	p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1,
 	p90880095_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_1,
 	p99880098_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1
-} # End of Test Counter Definition
+}
 
 CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME
 {
@@ -436,7 +437,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p3"; # clamp is same as 52H, FDT is 0ms
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-		# Patlist = "drv_siup_ph1a_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
 	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.3:0.025:4"; # search to 1.375v
@@ -449,7 +450,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p4";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-		# Patlist = "drv_siup_ph1a_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
 	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.4:0.025:4"; # 1.4 to 1.475
@@ -462,7 +463,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_siup_lvl_siup_nomv";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-		# Patlist = "drv_siup_ph1a_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
 	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.1:0.025:4"; # 1.1 to 1.175
@@ -475,7 +476,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p5";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-		# Patlist = "drv_siup_ph1a_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
 	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.5:0.025:4"; # 1.5 to 1.575
@@ -488,12 +489,41 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_vccgt_1p2";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-		# Patlist = "drv_siup_ph1a_trigger_list";
+	# Patlist = "drv_siup_ph1a_trigger_list";
 	Patlist = "drv_reset_ph1a_pll_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.2:0.025:4"; # 1.2 to 1.275
 	XAxisParamType = "LevelsTestCondition";
 	RegionalKillLimits = "0,247";
+}
+
+# Test PrimeSortVccContinuityTestMethod     CONT_HC_DC_K_START_X_X_X_X_DCMODE
+# {
+# ConfigFile = "./Modules/TPI_VCC/InputFiles/spexvcc_dcmode.json";
+# ConfigSet = "COLD_START_HC_DCMODE";
+# LevelsTc = "BASE::vcc_spex_dc_lvl_pwrdown";
+# TestMode = "DC_MODE";
+# }
+# Test PrimeSortVccContinuityTestMethod     CONT_HV_DC_K_START_X_X_X_X_DCMODE
+# {
+# ConfigFile = "./Modules/TPI_VCC/InputFiles/spexvcc_dcmode.json";
+# ConfigSet = "COLD_START_HV_DCMODE";
+# LevelsTc = "BASE::vcc_spex_dc_lvl_pwrdown";
+# TestMode = "DC_MODE";
+# }
+# Test PrimeSortVccContinuityTestMethod     CONT_LC_DC_K_START_X_X_X_X_DCMODE
+# {
+# ConfigFile = "./Modules/TPI_VCC/InputFiles/spexvcc_dcmode.json";
+# ConfigSet = "COLD_START_LC_DCMODE";
+# LevelsTc = "BASE::vcc_spex_dc_lvl_pwrdown";
+# TestMode = "DC_MODE";
+# }
+# ###SPEXVcc FinalFlow ######
+CSharpTest PrimeApplyTestConditionTestMethod SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME
+{
+	BypassPort = -1;
+	TestConditionCategory = "LEVELS_POWER_DOWN";
+	TestConditionName = "pwrdn_lvl_cat0"; # USER TODO: define value
 }
 
 # ###################### END SDTSTRESS
@@ -1148,13 +1178,13 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99880004_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_n2;
+			SetBin b99880028_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98880002_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_n1;
+			SetBin b98880028_fail_TPI_SIUP_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P5_SPEX_n1;
 			Return -1;
 		}
 		Result 0
@@ -1775,7 +1805,7 @@ Flow TPI_SIUP_SDTSTART @SDTSTART_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME;
 		}
 		Result 2
 		{
@@ -1789,6 +1819,41 @@ Flow TPI_SIUP_SDTSTART @SDTSTART_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters TPI_SIUP::n88500011_fail_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_3;
 			SetBin b88500011_fail_TPI_SIUP_SIUP_HC_DC_K_SDTSTART_X_X_X_X_PH1A_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880029_fail_TPI_SIUP_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880029_fail_TPI_SIUP_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n90880059_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_0;
+			SetBin b90880059_fail_TPI_SIUP_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n90880060_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_2;
+			SetBin b90880060_fail_TPI_SIUP_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_2;
 			Return 0;
 		}
 	}

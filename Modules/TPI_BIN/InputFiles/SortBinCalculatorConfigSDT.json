@@ -13,65 +13,65 @@
       "Key": "EUCOUNT"
     },
     {
-      "ConfigurationName": "DEConfig",
-      "Key": "DE_SKU"
-    },
-    {
-      "ConfigurationName": "GDDRChannels",
-      "Key": "GDDR_18G_CH"
+      "ConfigurationName": "LPDDRChannels",
+      "Key": "LPDDR_CH"
     },
     {
       "ConfigurationName": "GTMediaConfig", //included in GTSKU (EUCOUNT)
       "Key": "MEDIABOX"
     },
     {
-      "ConfigurationName": "DefectRepairFlag",
-      "Key": "DEFECT_REPAIR"
+      "ConfigurationName": "L3Config", //included in GTSKU (EUCOUNT)
+      "Key": "L3"
     },
     {
-      "ConfigurationName": "VminRepairFlag",
-      "Key": "VMIN_REPAIR"
+      "ConfigurationName": "PCIEConfig",
+      "Key": "PCIE_CH"
+    },
+    {
+      "ConfigurationName": "FLOW_COMPLETE_SDS",
+      "Key": "FLOW_COMPLETE_SDT"
     },
     {
       "ConfigurationName": "GoodDieBinning",
       "Key": "GOODDIEBINNING"
     }
   ],
-
-
   "BinOverrides": [
-    //optional, can just leave blank
+    {
+      "BinValue": 69100000,
+      "BinOverrideConfigurations": [
+        {
+          "ConfigurationName": "FLOW_COMPLETE_SDT",
+          "ConfigurationValue": "0"
+        }
+      ]
+    }
   ],
-
   "GoodDieBinAssignments": [
     {
-      // 448 EU POR Configurations Good Die Binning
+      // 512 EU POR Configurations Good Die Binning
       "BinValue": 1011001,
       "GoodDieConfigurations": [
         {
           "ConfigurationName": "GTConfig",
-          "ConfigurationValue": "448"
+          "ConfigurationValue": "512"
         },
         {
           "ConfigurationName": "GTMediaConfig",
-          "ConfigurationValue": "ALL"
+          "ConfigurationValue": "4"
         },
         {
-          "ConfigurationName": "DEConfig",
-          "ConfigurationValue": "POR"
+          "ConfigurationName": "LPDDRChannels",
+          "ConfigurationValue": "20"
         },
         {
-          "ConfigurationName": "GDDRChannels",
-          "ConfigurationValue": "6"
-        },
-
-        {
-          "ConfigurationName": "DefectRepairFlag",
-          "ConfigurationValue": "0"
+          "ConfigurationName": "L3Config",
+          "ConfigurationValue": "32"
         },
         {
-          "ConfigurationName": "VminRepairFlag",
-          "ConfigurationValue": "0"
+          "ConfigurationName": "PCIEConfig",
+          "ConfigurationValue": "16"
         },
         {
           "ConfigurationName": "GoodDieBinning",
@@ -80,103 +80,28 @@
       ]
     },
     {
-      // 448 EU POR with Vmin Repair Configurations Good Die Binning
-      "BinValue": 1981001,
-      "GoodDieConfigurations": [
-        {
-          "ConfigurationName": "GTConfig",
-          "ConfigurationValue": "448"
-        },
-        {
-          "ConfigurationName": "GTMediaConfig",
-          "ConfigurationValue": "ALL"
-        },
-        {
-          "ConfigurationName": "DEConfig",
-          "ConfigurationValue": "POR"
-        },
-        {
-          "ConfigurationName": "GDDRChannels",
-          "ConfigurationValue": "6"
-        },
-
-        {
-          "ConfigurationName": "DefectRepairFlag",
-          "ConfigurationValue": "0"
-        },
-        {
-          "ConfigurationName": "VminRepairFlag",
-          "ConfigurationValue": "1"
-        },
-        {
-          "ConfigurationName": "GoodDieBinning",
-          "ConfigurationValue": "1"
-        }
-      ]
-    },
-    {
-      // 448 EU POR with Defect Repair Configurations Good Die Binning
-      "BinValue": 2011002,
-      "GoodDieConfigurations": [
-        {
-          "ConfigurationName": "GTConfig",
-          "ConfigurationValue": "448"
-        },
-        {
-          "ConfigurationName": "GTMediaConfig",
-          "ConfigurationValue": "ALL"
-        },
-        {
-          "ConfigurationName": "DEConfig",
-          "ConfigurationValue": "POR"
-        },
-        {
-          "ConfigurationName": "GDDRChannels",
-          "ConfigurationValue": "6"
-        },
-
-        {
-          "ConfigurationName": "DefectRepairFlag",
-          "ConfigurationValue": "1"
-        },
-        {
-          "ConfigurationName": "VminRepairFlag",
-          "ConfigurationValue": "N/A"
-        },
-        {
-          "ConfigurationName": "GoodDieBinning",
-          "ConfigurationValue": "1"
-        }
-      ]
-    },
-    {
-      // 320 EU POR Configurations Good Die Binning
+      // 512EU  32L3 Configurations Good Die Binning
       "BinValue": 3011003,
       "GoodDieConfigurations": [
         {
           "ConfigurationName": "GTConfig",
-          "ConfigurationValue": "320"
+          "ConfigurationValue": "512"
         },
         {
           "ConfigurationName": "GTMediaConfig",
-          "ConfigurationValue": "ALL"
+          "ConfigurationValue": "3"
         },
         {
-          "ConfigurationName": "DEConfig",
-          "ConfigurationValue": "POR"
+          "ConfigurationName": "LPDDRChannels",
+          "ConfigurationValue": "16A"
         },
         {
-          "ConfigurationName": "GDDRChannels",
-          "ConfigurationValue": "6"
-        },
-
-        {
-          "ConfigurationName": "DefectRepairFlag",
-          "ConfigurationValue": "N/A"
+          "ConfigurationName": "L3Config",
+          "ConfigurationValue": "32"
         },
         {
-          "ConfigurationName": "VminRepairFlag",
-          "ConfigurationValue": "N/A"
+          "ConfigurationName": "PCIEConfig",
+          "ConfigurationValue": "16"
         },
         {
           "ConfigurationName": "GoodDieBinning",
@@ -185,31 +110,148 @@
       ]
     },
     {
+      //DSS31 496EU 3MEDIA  20LPDDR 32L3 Configurations Good Die Binning
       "BinValue": 4011004,
       "GoodDieConfigurations": [
         {
           "ConfigurationName": "GTConfig",
-          "ConfigurationValue": "320"
+          "ConfigurationValue": "496"
         },
         {
           "ConfigurationName": "GTMediaConfig",
-          "ConfigurationValue": "LOW"
+          "ConfigurationValue": "3"
         },
         {
-          "ConfigurationName": "DEConfig",
-          "ConfigurationValue": "POR"
+          "ConfigurationName": "LPDDRChannels",
+          "ConfigurationValue": "20"
         },
         {
-          "ConfigurationName": "GDDRChannels",
-          "ConfigurationValue": "4"
+          "ConfigurationName": "L3Config",
+          "ConfigurationValue": "32"
         },
         {
-          "ConfigurationName": "DefectRepairFlag",
-          "ConfigurationValue": "N/A"
+          "ConfigurationName": "PCIEConfig",
+          "ConfigurationValue": "16"
         },
         {
-          "ConfigurationName": "VminRepairFlag",
-          "ConfigurationValue": "N/A"
+          "ConfigurationName": "GoodDieBinning",
+          "ConfigurationValue": "1"
+        }
+      ]
+    },
+    {
+      //DSS28 448EU 3MEDIA  20LPDDR 32L3 Configurations Good Die Binning
+      "BinValue": 4021004,
+      "GoodDieConfigurations": [
+        {
+          "ConfigurationName": "GTConfig",
+          "ConfigurationValue": "448"
+        },
+        {
+          "ConfigurationName": "GTMediaConfig",
+          "ConfigurationValue": "3"
+        },
+        {
+          "ConfigurationName": "LPDDRChannels",
+          "ConfigurationValue": "20"
+        },
+        {
+          "ConfigurationName": "L3Config",
+          "ConfigurationValue": "32"
+        },
+        {
+          "ConfigurationName": "PCIEConfig",
+          "ConfigurationValue": "16"
+        },
+        {
+          "ConfigurationName": "GoodDieBinning",
+          "ConfigurationValue": "1"
+        }
+      ]
+    },
+    {
+      // DSS28 448EU 3MEDIA 16LPDDR 32L3 Configurations Good Die Binning
+      "BinValue": 4031004,
+      "GoodDieConfigurations": [
+        {
+          "ConfigurationName": "GTConfig",
+          "ConfigurationValue": "448"
+        },
+        {
+          "ConfigurationName": "GTMediaConfig",
+          "ConfigurationValue": "3"
+        },
+        {
+          "ConfigurationName": "LPDDRChannels",
+          "ConfigurationValue": "16C"
+        },
+        {
+          "ConfigurationName": "L3Config",
+          "ConfigurationValue": "32"
+        },
+        {
+          "ConfigurationName": "PCIEConfig",
+          "ConfigurationValue": "16"
+        },
+        {
+          "ConfigurationName": "GoodDieBinning",
+          "ConfigurationValue": "1"
+        }
+      ]
+    },
+    {
+      // DSS24 384EU 3MEDIA 16BLPDDR 32L3 Configurations Good Die Binning
+      "BinValue": 4041004,
+      "GoodDieConfigurations": [
+        {
+          "ConfigurationName": "GTConfig",
+          "ConfigurationValue": "384"
+        },
+        {
+          "ConfigurationName": "GTMediaConfig",
+          "ConfigurationValue": "3"
+        },
+        {
+          "ConfigurationName": "LPDDRChannels",
+          "ConfigurationValue": "16B"
+        },
+        {
+          "ConfigurationName": "L3Config",
+          "ConfigurationValue": "32"
+        },
+        {
+          "ConfigurationName": "PCIEConfig",
+          "ConfigurationValue": "16"
+        },
+        {
+          "ConfigurationName": "GoodDieBinning",
+          "ConfigurationValue": "1"
+        }
+      ]
+    },
+    {
+      // DSS24 384EU 3MEDIA 12A LPDDR 24L3 Configurations Good Die Binning
+      "BinValue": 4051004,
+      "GoodDieConfigurations": [
+        {
+          "ConfigurationName": "GTConfig",
+          "ConfigurationValue": "384"
+        },
+        {
+          "ConfigurationName": "GTMediaConfig",
+          "ConfigurationValue": "3"
+        },
+        {
+          "ConfigurationName": "LPDDRChannels",
+          "ConfigurationValue": "12A"
+        },
+        {
+          "ConfigurationName": "L3Config",
+          "ConfigurationValue": "24"
+        },
+        {
+          "ConfigurationName": "PCIEConfig",
+          "ConfigurationValue": "16"
         },
         {
           "ConfigurationName": "GoodDieBinning",
@@ -229,19 +271,15 @@
           "ConfigurationValue": "N/A"
         },
         {
-          "ConfigurationName": "DEConfig",
+          "ConfigurationName": "LPDDRChannels",
           "ConfigurationValue": "N/A"
         },
         {
-          "ConfigurationName": "GDDRChannels",
+          "ConfigurationName": "L3Config",
           "ConfigurationValue": "N/A"
         },
         {
-          "ConfigurationName": "DefectRepairFlag",
-          "ConfigurationValue": "N/A"
-        },
-        {
-          "ConfigurationName": "VminRepairFlag",
+          "ConfigurationName": "PCIEConfig",
           "ConfigurationValue": "N/A"
         },
         {
