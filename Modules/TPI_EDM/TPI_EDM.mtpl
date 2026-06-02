@@ -527,41 +527,6 @@ Flow EDM_CHARACTERIZATION   {
 
 Flow TPI_EDM_START @START_SubFlow
 {
-
-	FlowItem EDM_CHARACTERIZATION EDM_CHARACTERIZATION 
-	{
-		Result -1
-		{
-			Property PassFail = "Fail";
-			#SetBin b98150009_fail_TPI_EDM_CONT_X_DC_E_START_X_X_X_X_CHAR_HC_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-	}
 	
 	FlowItem EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME
 	{
@@ -608,6 +573,41 @@ Flow TPI_EDM_START @START_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters TPI_EDM::n15530024_fail_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_4;
 			SetBin b15530024_fail_TPI_EDM_EDM_X_DC_K_START_X_X_2UA_X_EDMSOC_PRIME_4;
+			Return 0;
+		}
+	}
+
+	FlowItem EDM_CHARACTERIZATION EDM_CHARACTERIZATION 
+	{
+		Result -1
+		{
+			Property PassFail = "Fail";
+			#SetBin b98150009_fail_TPI_EDM_CONT_X_DC_E_START_X_X_X_X_CHAR_HC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
 			Return 0;
 		}
 	}
