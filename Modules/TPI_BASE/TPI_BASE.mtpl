@@ -11,7 +11,7 @@ Counters
 	n53900013_fail_DFFX_X_AUX_K_START_X_X_X_X_INITBADDIEDFFFLAG_0,
 	n53900015_fail_DFFX_X_AUX_K_START_X_X_X_X_INITBADDIEDFFFLAG_2,
 	n53900020_fail_CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER_0,
-	n69980000_fail_CTRL_X_UF_E_START_X_X_X_X_MEMUSE_0,
+	n69986998_fail_CTRL_X_UF_K_START_X_X_X_X_MEMUSE_0,
 	n90690001_fail_CTRL_X_UB_K_END_X_X_X_X_FLOW_COMPLETE_0,
 	n90940007_fail_CTRL_X_AUX_K_ALARM_X_X_X_X_STOPPROFILER_0,
 	n90940023_fail_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_DATALOG2_0,
@@ -462,13 +462,6 @@ CSharpTest PrimeScreenTestTestMethod DFFX_X_SCREEN_K_TESTPLANENDFLOW_X_X_X_X_PRI
 	ScreenTestSet = "SETDFFULT";
 }
 
-CSharpTest PrimePauseTestMethod CTRL_X_UF_E_START_X_X_X_X_MEMUSE
-{
-	LogLevel = "Enabled";
-	PreInstance = "PrimeMemorySnapshot()";
-	SleepTime = 1;
-}
-
 CSharpTest PrimePerformanceProfileTestMethod CTRL_X_UF_K_TESTPLANENDFLOW_X_X_X_X_PRIME_INSTANCE_PROFILE
 {
 	GlobalInstanceSummaryMode = "Disabled";
@@ -567,6 +560,11 @@ CSharpTest PrimeApplyTestConditionTestMethod CTRL_X_PWRDWN_E_SDTALARM_X_X_X_X
 
 CSharpTest PrimeAlarmReportTestMethod CTRL_X_REPORT_E_SDTALARM_X_X_X_X_ALARM_PRIMEBIN99
 {
+}
+
+CSharpTest RunCallback CTRL_X_UF_K_START_X_X_X_X_MEMUSE
+{
+	Callback = "PrimeMemorySnapshot";
 }
 
 Flow TPI_BASE_MAIN @MAIN
@@ -1525,53 +1523,6 @@ Flow TPI_BASE_START @START_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_UF_E_START_X_X_X_X_MEMUSE CTRL_X_UF_E_START_X_X_X_X_MEMUSE @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99940033_fail_TPI_BASE_CTRL_X_UF_E_START_X_X_X_X_MEMUSE_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98940033_fail_TPI_BASE_CTRL_X_UF_E_START_X_X_X_X_MEMUSE_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_BASE::n69980000_fail_CTRL_X_UF_E_START_X_X_X_X_MEMUSE_0;
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
-		}
-		Result 4
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
-		}
-		Result 5
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
-		}
-	}
-	
 	FlowItem CTRL_X_AUX_K_START_X_X_X_X_DIEPOS_CALC_DATALOG CTRL_X_AUX_K_START_X_X_X_X_DIEPOS_CALC_DATALOG
 	{
 		Result -2
@@ -1693,17 +1644,65 @@ Flow TPI_BASE_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_START_X_X_X_X_MEMUSE;
+			GoTo CTRL_X_UF_K_START_X_X_X_X_MEMUSE;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_START_X_X_X_X_MEMUSE;
+			GoTo CTRL_X_UF_K_START_X_X_X_X_MEMUSE;
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_UF_E_START_X_X_X_X_MEMUSE;
+			GoTo CTRL_X_UF_K_START_X_X_X_X_MEMUSE;
+		}
+	}
+	
+	FlowItem CTRL_X_UF_K_START_X_X_X_X_MEMUSE CTRL_X_UF_K_START_X_X_X_X_MEMUSE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940033_fail_TPI_BASE_CTRL_X_UF_K_START_X_X_X_X_MEMUSE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940033_fail_TPI_BASE_CTRL_X_UF_K_START_X_X_X_X_MEMUSE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n69986998_fail_CTRL_X_UF_K_START_X_X_X_X_MEMUSE_0;
+			SetBin b69986998_fail_TPI_BASE_CTRL_X_UF_K_START_X_X_X_X_MEMUSE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
+		}
+		Result 4
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
+		}
+		Result 5
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
 		}
 	}
 }

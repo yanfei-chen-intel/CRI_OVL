@@ -1746,7 +1746,7 @@ namespace Scripting
             try
             {
                 TRCViperConfig config = new TRCViperConfig();
-                config.ViprFile = @"Modules\TPI_VIPR\InputFiles\vipr.setup";
+                config.ViprFile = @"Modules\TPI_VIPR\InputFiles\vipr.json";
                 config.CheckAllCharacters = true; //False means check first 4 characters for VIPR name in Prime, default is true and checks all 6 to 10 characters in the regex
                 //config.ViprLogLevel = LogLevel.Error; //Changes the TRC log level. Default is error
                 TRCSuite.TRCVipr(config);
