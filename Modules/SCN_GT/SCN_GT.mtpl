@@ -1245,26 +1245,6 @@ CSharpTest PrimeScreenTestTestMethod CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_INIT_GSDS
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/SCREEN/GFXSCAN_GT_INIT_GSDS_SCREEN_TEST.json";
 }
 
-CSharpTest CtvDecoderSpm CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_RENDER_PLL_FREQ
-{
-	BypassPort = 1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/GFXSCAN_PLL_FREQ_READ.csv";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "scn_gt_debugcounter_freqread_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
-	CtvCapturePins = "TDO";
-}
-
-CSharpTest CtvDecoderSpm CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_MEDIA_PLL_FREQ
-{
-	BypassPort = 1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/GFXSCAN_PLL_FREQ_READ.csv";
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	Patlist = "scn_sm_debugcounter_freqread_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
-	CtvCapturePins = "TDO";
-}
-
 CSharpTest PrimePauseTestMethod CTRL_X_PAUSE_E_STRESS_X_X_X_X_SCN_1
 {
 	BypassPort = -1;
@@ -1621,22 +1601,6 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	BaseNumbers = "7209";
 	SetPointsPreInstance = "MGscn:gtmedia_ratio_update:0.7GHz,MGscn:gt_ratio_update:1.2GHz";
 	SetPointsPlistMode = "Local";
-}
-
-CSharpTest PrimeShmooTestMethod CTRL_X_SHMOO_E_DEDC_X_X_X_X_FLOATING_DDB100
-{
-	BypassPort = -1;
-	LevelsTc = "BASE::bf_lvl_defaultExact";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
-	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
-	PreInstance = "ExecutePatConfigSetPoint(MGscn:gt_ratio_update:0.4GHz:Global,MGscn:gtmedia_ratio_update:0.4GHz:Global)";
-	XAxisParam = "psbper_prog";
-	XAxisRange = "4e-9:5e-10:9";
-	XAxisDatalogPrefix = "Nano";
-	XAxisParamType = "TimingTestCondition";
-	YAxisParam = "VCCGT_prog";
-	YAxisRange = "0.5:0.02:31";
-	YAxisParamType = "LevelsTestCondition";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG
@@ -10191,91 +10155,6 @@ Flow SCN_GT_STRESS @STRESS_SubFlow
 	}
 }
 
-Flow DEDC_FLOATING
-{
-	FlowItem CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_RENDER_PLL_FREQ CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_RENDER_PLL_FREQ @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99820519_fail_SCN_GT_CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_RENDER_PLL_FREQ_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98820329_fail_SCN_GT_CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_RENDER_PLL_FREQ_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-	}
-	
-	FlowItem CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_MEDIA_PLL_FREQ CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_MEDIA_PLL_FREQ @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99820520_fail_SCN_GT_CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_MEDIA_PLL_FREQ_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98820330_fail_SCN_GT_CTRL_X_SCREEN_E_DEDC_X_X_X_X_CHECK_MEDIA_PLL_FREQ_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-	}
-}
-
 Flow FULL_CONTENT_SHMOO
 {
 	FlowItem CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_FULLCONTENT_SHMOO_ATPG_ALL CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_FULLCONTENT_SHMOO_ATPG_ALL
@@ -11650,30 +11529,6 @@ Flow SCN_GT_DEDC @DEDC_SubFlow
 		}
 	}
 	
-	FlowItem DEDC_FLOATING DEDC_FLOATING
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-	}
-	
 	FlowItem FULL_CONTENT_SHMOO FULL_CONTENT_SHMOO
 	{
 		Result -2
@@ -11857,42 +11712,6 @@ Flow SCN_GT_DEDC @DEDC_SubFlow
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99810060_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2;
 			GoTo CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_MEDIA;
-		}
-	}
-	
-	FlowItem CTRL_X_SHMOO_E_DEDC_X_X_X_X_FLOATING_DDB100 CTRL_X_SHMOO_E_DEDC_X_X_X_X_FLOATING_DDB100
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99820619_fail_SCN_GT_CTRL_X_SHMOO_E_DEDC_X_X_X_X_FLOATING_DDB100_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98820429_fail_SCN_GT_CTRL_X_SHMOO_E_DEDC_X_X_X_X_FLOATING_DDB100_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			Return 1;
 		}
 	}
 	
