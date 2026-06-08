@@ -989,8 +989,8 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUAT
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU
 {
 	BypassPort = -1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
-	Tags = "'DSS32'";
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'NONE'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_SET_TOPSKU
@@ -1878,7 +1878,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CHAIN_RENDER_GFXSB_E_BEGIN_SNI_GT_NOM
 {
 	Area = "GT";
 	Tag = "CHAIN_RENDER";
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/GFXSB_SCN_GT_RENDER.gfxscrbd.json";
+	InputFile = GetEnvironmentVariable("~MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
 	Content = "SCAN";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "scngt_gpu_multi_chain_render_byp_ph15ro_sni400p_tk3_list";
@@ -1887,7 +1887,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CHAIN_RENDER_GFXSB_E_BEGIN_SNI_GT_NOM
 	ResultSkuKey = "CHAIN_RENDER_FAIL";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	BaseNumbers = "7035";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
