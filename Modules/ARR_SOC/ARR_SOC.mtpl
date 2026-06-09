@@ -304,11 +304,6 @@ Counters
 	n21000521_fail_SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM_3,
 	n21000522_fail_SOC_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAIR_NOM_0,
 	n21000529_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR8_0,
-	n21000540_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_5,
-	n21000541_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_6,
-	n21000542_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_7,
-	n21000543_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_8,
-	n21000544_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_9,
 	n21000545_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR8_2,
 	n21000556_fail_LSA_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_2,
 	n21000557_fail_LSA_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_3,
@@ -623,7 +618,6 @@ Counters
 	n90210012_fail_ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY_0,
 	n90210013_fail_ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_WRITEDFF_0,
 	n90210014_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_0,
-	n90210015_fail_ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF_0,
 	n90210016_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0,
 	n90210017_fail_SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE_0,
 	n90210018_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_0,
@@ -638,7 +632,6 @@ Counters
 	n90210027_fail_SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_BIRA_0,
 	n90210028_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3_4,
 	n90210029_fail_SOC_X_AUX_K_STRESS_X_X_X_X_SETBIN2_0,
-	n90210030_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_0,
 	n90210031_fail_SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK_0,
 	n90210032_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_0,
 	n90210033_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_5,
@@ -808,7 +801,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA
 	PrintToItuff = "";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY
@@ -825,7 +818,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST)";
 }
 
@@ -1015,7 +1008,7 @@ CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RX
 
 CSharpTest PrimeGetDffTestMethod ALL_X_REPAIR_K_BEGIN_X_X_X_X_GETDFF
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TokenName = "MBISR";
 	Storage = "MBISR";
 }
@@ -1088,7 +1081,7 @@ CSharpTest VminTC DDR_ALL_VMIN_K_END_X_X_X_X_PARALLEL
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETBIN2
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -1175,7 +1168,7 @@ CSharpTest PrimeMbistTestMethod ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_WRITEDFF
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCORE
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2007,7 +2000,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3
 
 CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	FdsSharedStorageKey = "FUSE_EMB_VFDM_FDS_BINARY";
 	FuseDataGap = "CPU0.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
 	FuseDescriptorGap = "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
@@ -2038,7 +2031,7 @@ CSharpTest PrimeMbistTestMethod ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL
@@ -2873,7 +2866,7 @@ CSharpTest VminTC SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6
 	VoltageTargets = "VCCGT_HC";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC PCIE_X_VMIN_K_END_X_X_X_X_PARALLEL
@@ -2943,32 +2936,9 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_BIRA
 	BypassPort = 1;
 }
 
-CSharpTest PrimeGetDffTestMethod ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF
-{
-	BypassPort = 1;
-	TokenName = "MBISR";
-	Storage = "MBISR";
-}
-
-CSharpTest PrimeMbistTestMethod ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF
-{
-	FailCaptureCount = 1000000;
-	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
-	Patlist = "arr_mbist_soc_x_tap_x_hry_all_vccsa_list";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BisrMode = "uncompress";
-	ClearVariables = "";
-	DffOperation = "bisr, write";
-	MbistTestMode = "Initialize";
-	PrintToItuff = "hry";
-	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
-	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
-}
-
 CSharpTest AuxiliaryTC SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3035,7 +3005,7 @@ CSharpTest AuxiliaryTC SOC_X_AUX_K_STRESS_X_X_X_X_SETBIN2
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Expression = "1";
 	ResultPort = "[G.U.S.ARR_SOC_MBIST_REPAIR]==1?1:2";
 }
@@ -7490,124 +7460,6 @@ Flow VMAX_REPAIR
 		}
 	}
 	
-	FlowItem ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210100_fail_ARR_SOC_ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210100_fail_ARR_SOC_ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210015_fail_ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF_0;
-			SetBin b90210015_fail_ARR_SOC_ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF_0;
-			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
-		}
-	}
-	
-	FlowItem ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210103_fail_ARR_SOC_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210103_fail_ARR_SOC_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210030_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_0;
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 4
-		{
-			Property PassFail = "Pass";
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000540_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_5;
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 6
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000541_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_6;
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 7
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000542_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_7;
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 8
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000543_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_8;
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-		Result 9
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000544_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF_9;
-			GoTo ALL_X_REPAIR_K_STRESS_X_X_X_X_GETDFF;
-			# SetBin
-			# IncrementCounters
-		}
-	}
-	
 	FlowItem SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE
 	{
 		Result -2
@@ -7727,33 +7579,33 @@ Flow VMAX_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210032_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_0;
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 4
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7761,7 +7613,7 @@ Flow VMAX_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210033_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_5;
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7769,7 +7621,7 @@ Flow VMAX_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210110_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_6;
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7777,7 +7629,7 @@ Flow VMAX_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210111_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_7;
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7785,7 +7637,7 @@ Flow VMAX_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210112_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_8;
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -7793,7 +7645,7 @@ Flow VMAX_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210113_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_9;
-			GoTo ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_WRITEDFF;
+			GoTo SOC_X_AUX_K_STRESS_X_X_X_X_FLOWFORK;
 			# SetBin
 			# IncrementCounters
 		}
