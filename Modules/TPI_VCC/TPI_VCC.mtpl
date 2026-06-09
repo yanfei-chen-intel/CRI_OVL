@@ -2228,15 +2228,6 @@ Flow VCC_Charactization
 
 Flow TPI_VCC_START @START_SubFlow
 {
-
-	FlowItem CHARACTERIZATION CHARACTERIZATION
-	{
-		Result -2 { Property PassFail = "Fail"; Return -2; }
-		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 0 { Property PassFail = "Fail"; Return 0; }
-		Result 1 { Property PassFail = "Pass"; GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;}
-		Result 2 { Property PassFail = "Pass"; GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;}
-	}
 	FlowItem CONT_ALL_DC_K_START_X_X_X_X CONT_ALL_DC_K_START_X_X_X_X
 	{
 		Result -2
@@ -2262,7 +2253,7 @@ Flow TPI_VCC_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;
+			GoTo CHARACTERIZATION;
 		}
 		Result 2
 		{
@@ -2537,6 +2528,14 @@ Flow TPI_VCC_START @START_SubFlow
 			Return 0;
 		}
 	}
+
+	FlowItem CHARACTERIZATION CHARACTERIZATION
+	{
+		Result -2 { Property PassFail = "Fail"; Return -2; }
+		Result -1 { Property PassFail = "Fail"; Return -1; }
+		Result 0 { Property PassFail = "Fail"; Return 0; }
+		Result 1 { Property PassFail = "Pass"; GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;}
+	}
 	
 	FlowItem VCC_Charactization VCC_Charactization
 	{
@@ -2558,7 +2557,7 @@ Flow TPI_VCC_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;
+			Return 1;
 		}
 		Result 2
 		{
