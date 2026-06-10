@@ -46,6 +46,11 @@ Counters
 	n26650036_fail_SSA_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5,
 	n26650100_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0,
 	n26650101_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0,
+	n63050055_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_0,
+	n63050056_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_2,
+	n63050057_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_3,
+	n63050058_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_4,
+	n63050059_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_5,
 	n63050090_fail_RAM_MEDIA_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400_0,
 	n63050091_fail_RAM_MEDIA_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400_2,
 	n63050092_fail_RAM_MEDIA_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400_3,
@@ -1485,6 +1490,8 @@ Counters
 	n90650211_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_0,
 	n90650215_fail_CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_GTREPAIR_0,
 	n90650216_fail_CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_GTREPAIR_0,
+	n90650372_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK_0,
+	n90650424_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK_0,
 	n90651186_fail_CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN_0,
 	n90651190_fail_CTRL_X_PATMOD_K_DEDC_X_X_X_X_SET_SKU_0,
 	p65000009_pass_ALL_MEDIA_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN_1,
@@ -1500,9 +1507,7 @@ Counters
 	p99850026_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_1,
 	p99850027_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_2,
 	p99850028_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_1,
-	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2,
-	n90650372_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK_0,
-	n90650424_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK_0
+	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
@@ -1514,7 +1519,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
 	RequiredTagsForEvaluation = "GT_ARR_SKU";
 	OptionalTagsForEvaluation = "GT_ARR_PREHVQK_RENDER,GT_ARR_PREHVQK_MEDIA";
 	ResultSkuKey = "GT_ARR_SKU_PREHVQK";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE
@@ -1527,7 +1532,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE
 	RequiredTagsForEvaluation = "GT_ARR_SKU";
 	OptionalTagsForEvaluation = "GT_ARR_POSTHVQK_RENDER,GT_ARR_POSTHVQK_MEDIA";
 	ResultSkuKey = "GT_ARR_SKU_POSTHVQK";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest RunCallback CTRL_X_UF_K_INIT_X_X_X_X_POSTPROCESS_GTREPAIR
@@ -1582,10 +1587,10 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_NOM_X_DFF_WRITE
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	DffOperation = "bisr,write";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Initialize";
 }
@@ -1596,10 +1601,10 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST --tname_suf _SSA_RENDER_HRY)";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -1609,10 +1614,10 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
 	Patlist = "arr_mbist_render_x_tap_x_hry_ssa_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -1678,9 +1683,9 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_PREHVQK_X_X_
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_SET_SKU
 {
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
 	Tags = "[G.U.S.GT_FRG]";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
@@ -1741,23 +1746,23 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_POSTHVQK_X_X
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_SET_SKU
 {
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
 	Tags = "[G.U.S.GT_FRG]";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_SET_SKU
 {
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
 	Tags = "[G.U.S.GT_FRG]";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_EXVF_X_X_X_X_SET_SKU
 {
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/BMG_mgfxcache_FRG.PatConfigSetpoints.json";
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
 	Tags = "[G.U.S.GT_FRG]";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC RAM_MEDIA_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400
@@ -1793,8 +1798,8 @@ CSharpTest VminTC RAM_MEDIA_VMIN_K_EXVF_TITO_GT_MIN_HFM_1100
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_MEDIA_VMIN_K_EXVF_TITO_GT_MIN_HFM_1100";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:1.1GHz,Marr:ratio_modify:0.8";
-	SetPointsPostInstance = "MGarr:gtmedia_ratio_update:0.4GHz,Marr:ratio_modify:0.4";
+	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz";
+	SetPointsPostInstance = "MGarr:gtmedia_ratio_update:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -1813,8 +1818,8 @@ CSharpTest VminTC RAM_MEDIA_VMIN_K_EXVF_TITO_GT_MIN_TFM_1600
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_MEDIA_VMIN_K_EXVF_TITO_GT_MIN_TFM_1600";
 	StartVoltagesForRetry = "0.58";
-	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:1.5GHz,Marr:ratio_modify:0.8";
-	SetPointsPostInstance = "MGarr:gtmedia_ratio_update:0.4GHz,Marr:ratio_modify:0.4";
+	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:1.5GHz,Marr:ratio_modify_GTCLK:1600MHz";
+	SetPointsPostInstance = "MGarr:gtmedia_ratio_update:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -1980,7 +1985,7 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
 	DataType = "String";
 	ResultPort = "[R]=='GT0'?2:1";
@@ -2021,8 +2026,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_1600
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_1600";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:1.6GHz,Marr:ratio_modify:0.8";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz,Marr:ratio_modify:0.4";
+	SetPointsPreInstance = "MGarr:gt_ratio_update:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz";
+	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -2041,8 +2046,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500";
 	StartVoltagesForRetry = "0.64";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:2.5GHz,Marr:ratio_modify:0.8";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz,Marr:ratio_modify:0.4";
+	SetPointsPreInstance = "MGarr:gt_ratio_update:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz";
+	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -2071,10 +2076,10 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST --tname_suf _SSA_MEDIA_HRY)";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -2084,10 +2089,10 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
 	Patlist = "arr_mbist_media_x_tap_x_hry_ssa_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -2095,7 +2100,7 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_E_BEGIN_X_X_X_X_SET_MINREP_FLAG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Expression = "0";
 	ResultPort = "1";
 	ResultToken = "G.U.S.ARR_GT_MBIST_REPAIR";
@@ -2107,16 +2112,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP554
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP554
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2126,7 +2131,7 @@ CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP554
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_E_BEGIN_X_X_X_X_CHECK_MINREP
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Expression = "1";
 	ResultPort = "[G.U.S.ARR_GT_MBIST_REPAIR]==1?1:2";
 }
@@ -2144,7 +2149,7 @@ CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod ALL_X_VFDM_K_BEGIN_X_
 
 CSharpTest PrimePatConfigTestMethod ALL_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAIR_MIN
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
 	RegEx = ".*fuseoverride.*(MGarr|MGfun|MGscn)";
 	SetPoint = "CPU_APPLY_VFDM";
@@ -2152,7 +2157,7 @@ CSharpTest PrimePatConfigTestMethod ALL_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAI
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_E_BEGIN_X_X_X_X_SET_VMINREPAIR
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Expression = "1";
 	ResultPort = "1";
 	ResultToken = "G.U.S.VMINREPAIR_GT";
@@ -2160,7 +2165,7 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_E_BEGIN_X_X_X_X_SET_VMINREPAIR
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_E_BEGIN_X_X_X_X_SET_NOMREP_FLAG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Expression = "0";
 	ResultPort = "1";
 	ResultToken = "G.U.S.ARR_GT_MBIST_REPAIR";
@@ -2172,16 +2177,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP554
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP554
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2202,7 +2207,7 @@ CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod CTRL_X_VFDM_K_BEGIN_X
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_FUSECONFIG_K_BEGIN_X_X_NOM_X_APPLY_REPAIR
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
 	RegEx = ".*fuseoverride.*(MGarr|MGfun|MGscn)"; # need update in CRI
 	SetPoint = "CPU_APPLY_VFDM";
@@ -2210,14 +2215,14 @@ CSharpTest PrimePatConfigTestMethod CTRL_X_FUSECONFIG_K_BEGIN_X_X_NOM_X_APPLY_RE
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_E_BEGIN_X_X_X_X_NOMREPAIR_CHECK
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Expression = "1";
 	ResultPort = "[G.U.S.ARR_GT_MBIST_REPAIR]==1?1:2";
 }
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_E_BEGIN_X_X_X_X_SET_DEFECTREPAIR
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Expression = "1";
 	ResultPort = "1";
 	ResultToken = "G.U.S.DEFECTREPAIR_GT";
@@ -2240,10 +2245,10 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST --tname_suf _LSA_RENDER_HRY)";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -2254,10 +2259,10 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_PREHRY
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST --tname_suf _VRF_RENDER_HRY)";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -2268,10 +2273,10 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_PREHRY
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST --tname_suf _LSA_MEDIA_HRY)";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -2281,17 +2286,16 @@ CSharpTest MbistRasterRepairTC RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X
 	Patlist = "arr_mbist_media_x_tap_x_rasterautoinc_all_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	CtvCapturePins = "TDO"; # need update in CRI
 	EnableRepair = "FALSE";
 	FailuresToCapturePerPattern = 100;
 	FailuresToCaptureTotal = 1000;
 	MaxFailuresPerPatternToItuff = 0;
 	MaxFailuresToItuff = 0;
-	# RasterInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_GT\\InputFiles\\MBIST_RASTER_sort.json";
-	RasterInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/RASTER_REPAIR_CONFIG.json";
+	RasterInputFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\RASTER\\MBIST\\MBIST_RASTER_list.json";
 	RasterOffHry = "0,F,N,P";
-	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_GT\\InputFiles\\RASTER_REPAIR_CONFIG.json";
+	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\RASTER_REPAIR_CONFIG.json";
 }
 
 CSharpTest PrimeMbistTestMethod LSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
@@ -2299,10 +2303,10 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
 	Patlist = "arr_mbist_render_x_tap_x_hry_lsa_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -2313,10 +2317,10 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
 	Patlist = "arr_mbist_render_x_tap_x_hry_vrf_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -2327,10 +2331,10 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
 	Patlist = "arr_mbist_media_x_tap_x_hry_lsa_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -2424,16 +2428,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP554
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP554
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2447,16 +2451,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP555
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP555
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2470,16 +2474,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP555
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP555
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2493,16 +2497,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP556
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP556
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2516,16 +2520,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP556
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP556
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2539,16 +2543,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP557
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP557
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2562,16 +2566,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP557
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP557
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2585,16 +2589,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP558
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP558
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2608,16 +2612,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP558
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP558
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2631,16 +2635,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP559
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP559
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2654,16 +2658,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP559
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP559
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2677,16 +2681,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP560
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP560
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2700,16 +2704,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP560
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP560
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2723,16 +2727,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP561
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP561
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2746,16 +2750,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP561
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP561
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2769,16 +2773,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP562
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP562
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2792,16 +2796,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP562
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP562
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2815,16 +2819,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP563
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP563
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2838,16 +2842,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP563
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP563
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2861,16 +2865,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP564
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP564
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2884,16 +2888,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP564
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP564
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2907,16 +2911,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP565
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP565
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2930,16 +2934,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP565
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP565
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2953,16 +2957,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP566
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP566
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2976,16 +2980,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP566
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP566
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2999,16 +3003,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP567
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP567
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3022,16 +3026,16 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP567
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP567
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3045,16 +3049,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP568
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP568
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3068,16 +3072,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP569
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP569
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3091,16 +3095,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP570
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP570
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3114,16 +3118,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP571
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP571
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3137,16 +3141,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP572
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP572
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3160,16 +3164,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP573
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP573
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3183,16 +3187,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP574
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP574
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3206,16 +3210,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP575
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP575
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3229,16 +3233,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP576
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP576
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3252,16 +3256,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP577
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETDEFECTBIN_BP577
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3275,16 +3279,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP554
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP554
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3298,16 +3302,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP555
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP555
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3321,16 +3325,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP555
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP555
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3344,16 +3348,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP556
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP556
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3367,16 +3371,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP556
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP556
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3390,16 +3394,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP557
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP557
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3413,16 +3417,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP557
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP557
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3436,16 +3440,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP558
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP558
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3459,16 +3463,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP558
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP558
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3482,16 +3486,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP559
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP559
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3505,16 +3509,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP559
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP559
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3528,16 +3532,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP560
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP560
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3551,16 +3555,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP560
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP560
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3574,16 +3578,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP561
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP561
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3597,16 +3601,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP561
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP561
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3620,16 +3624,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP562
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP562
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3643,16 +3647,16 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP562
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP562
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3666,16 +3670,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP563
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP563
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3689,16 +3693,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP563
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP563
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3712,16 +3716,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP564
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP564
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3735,16 +3739,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP564
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP564
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3758,16 +3762,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP565
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP565
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3781,16 +3785,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP565
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP565
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3804,16 +3808,16 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP566
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP566
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3827,16 +3831,16 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP566
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP566
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3850,16 +3854,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP567
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP567
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3873,16 +3877,16 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP567
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC SSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP567
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3896,16 +3900,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP568
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP568
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3919,16 +3923,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP569
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP569
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3938,20 +3942,20 @@ CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP569
 
 CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP570
 {
-	Patlist = "arr_mbist_media_x_tap_x_bisrbira_bp570_lsa_vccgt_listarr_mbist_media_x_tap_x_bisrbira_bp570_lsa_vccgt_list";
+	Patlist = "arr_mbist_media_x_tap_x_bisrbira_bp570_lsa_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP570
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3965,16 +3969,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP571
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP571
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -3988,16 +3992,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP572
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP572
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4011,16 +4015,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP573
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP573
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4034,16 +4038,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP574
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP574
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4057,16 +4061,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP575
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP575
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4080,16 +4084,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP576
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP576
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4103,16 +4107,16 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP577
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
 
 CSharpTest AuxiliaryTC LSA_MEDIA_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP577
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4126,10 +4130,10 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_NOM_X_INITIALIZE
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "all";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Initialize";
 	PreInstance = "MGarr:gt_ratio_update:0.6GHz"; # need update in CRI
@@ -4162,7 +4166,7 @@ CSharpTest VminTC ALL_RENDER_SCBD_K_END_X_X_NOM_X_KS
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod ALL_RENDER_GFXTAG_K_END_X_X_X_X_KS
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_RENDER_KS";
 	UserInput = "GT0";
@@ -4196,7 +4200,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_K_END_X_X_NOM_X_KS
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod ALL_MEDIA_GFXTAG_K_END_X_X_X_X_KS
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_MEDIA_KS";
 	UserInput = "GT0";
@@ -4400,7 +4404,7 @@ CSharpTest VminTC ALL_RENDER_SCBD_K_END_X_X_MAX_X_KS
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod ALL_RENDER_GFXTAG_K_END_X_X_X_X_KS_VMAX
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_RENDER_MAX";
 	UserInput = "GT0";
@@ -4434,7 +4438,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_K_END_X_X_MAX_X_KS
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod ALL_MEDIA_GFXTAG_K_END_X_X_X_X_KS_VMAX
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_MEDIA_MAX";
 	UserInput = "GT0";
@@ -4564,7 +4568,7 @@ CSharpTest VminTC SSA_MEDIA_SCBD_K_END_X_X_MAX_X_KS
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod LSA_RENDER_GFXTAG_K_END_X_X_X_X_KS_VMAX
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_LSA_RENDER_MAX";
 	UserInput = "GT0";
@@ -4574,7 +4578,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod LSA_RENDER_GFXTAG_K_END_X_X_
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod SSA_RENDER_GFXTAG_K_END_X_X_X_X_KS_VMAX
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_SSA_RENDER_MAX";
 	UserInput = "GT0";
@@ -4584,7 +4588,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod SSA_RENDER_GFXTAG_K_END_X_X_
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod VRF_RENDER_GFXTAG_K_END_X_X_X_X_KS_VMAX
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_VRF_RENDER_MAX";
 	UserInput = "GT0";
@@ -4594,7 +4598,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod VRF_RENDER_GFXTAG_K_END_X_X_
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod LSA_MEDIA_GFXTAG_K_END_X_X_X_X_KS_VMAX
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_LSA_RENDER_MAX";
 	UserInput = "GT0";
@@ -4604,7 +4608,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod LSA_MEDIA_GFXTAG_K_END_X_X_X
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod SSA_MEDIA_GFXTAG_K_END_X_X_X_X_KS_VMAX
 {
 	Area = "GT";
-	BypassPort = -1;
+	BypassPort = 1;
 	Content = "ARRAY";
 	Tag = "GT_ARR_SSA_MEDIA_MAX";
 	UserInput = "GT0";
@@ -5000,7 +5004,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_HRY_E_STRESS_X_X_MAX_X_PREHRY
 	BypassPort = 1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -5013,7 +5017,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_HRY_E_STRESS_X_X_MAX_X_POSTHRY
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -5027,7 +5031,7 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_POSTHRY
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -5042,7 +5046,7 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_PREHRY
 	BypassPort = 1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -5063,7 +5067,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP554
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5086,7 +5090,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP554
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5143,7 +5147,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP555
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5166,7 +5170,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP555
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5189,7 +5193,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP556
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5212,7 +5216,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP556
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5235,7 +5239,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP557
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5258,7 +5262,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP557
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5281,7 +5285,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP558
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5304,7 +5308,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP558
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5327,7 +5331,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP559
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5350,7 +5354,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP559
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5373,7 +5377,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP560
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5396,7 +5400,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP560
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5419,7 +5423,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP561
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5442,7 +5446,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP561
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5465,7 +5469,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP562
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5488,7 +5492,7 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP562
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5511,7 +5515,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP563
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5534,7 +5538,7 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP563
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5557,7 +5561,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP564
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5580,7 +5584,7 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP564
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5603,7 +5607,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP565
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5626,7 +5630,7 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP565
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5649,7 +5653,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP566
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5672,7 +5676,7 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP566
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5695,7 +5699,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP567
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5718,7 +5722,7 @@ CSharpTest PrimeMbistTestMethod SSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP567
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5741,7 +5745,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP568
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5764,7 +5768,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP569
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5787,7 +5791,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP570
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5810,7 +5814,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP571
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5833,7 +5837,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP572
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5856,7 +5860,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP573
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5879,7 +5883,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP574
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5902,7 +5906,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP575
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5925,7 +5929,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP576
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5948,7 +5952,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_REPAIR_E_STRESS_X_X_MAX_X_BIRA_BP577
 	BisrMode = "uncompress";
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "RepairShareBira";
 }
@@ -5972,7 +5976,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_HRY_E_STRESS_X_X_MAX_X_PREHRY
 	BypassPort = 1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -5986,7 +5990,7 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_HRY_E_STRESS_X_X_MAX_X_PREHRY
 	BypassPort = 1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -6000,7 +6004,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_PREHRY
 	BypassPort = 1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -6013,7 +6017,7 @@ CSharpTest PrimeMbistTestMethod LSA_RENDER_HRY_E_STRESS_X_X_MAX_X_POSTHRY
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -6027,7 +6031,7 @@ CSharpTest PrimeMbistTestMethod VRF_RENDER_HRY_E_STRESS_X_X_MAX_X_POSTHRY
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -6041,7 +6045,7 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_POSTHRY
 	BypassPort = 1;
 	FailCaptureCount = 10000000;
 	ItuffNameExtenstion = "NOM_SDS";
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json";
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "PostRepair";
 	PrintToItuff = "hry";
@@ -6087,7 +6091,7 @@ CSharpTest PrimeHvqkTestMethod ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_RENDER_ALL.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_all_array_gt";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeHvqkTestMethod ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
@@ -6098,19 +6102,19 @@ CSharpTest PrimeHvqkTestMethod ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_MEDIA_ALL.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_all_array_gt";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_RWA4HVQK
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json";
 	SetPoint = "GT_STRESS_DEFAULT";
 }
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json";
 	SetPoint = "GT_DEFAULT";
 }
@@ -6811,7 +6815,7 @@ CSharpTest VminTC ALL_RENDER_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz"; # need update in CRI
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeGfxMbistHryToTagTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_FAILINJ_HRY2TAG
@@ -6834,10 +6838,10 @@ CSharpTest PrimeMbistTestMethod ALL_RENDER_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST --tname_suf _RENDER_FAILINJ_HRY)";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -6848,10 +6852,10 @@ CSharpTest PrimeMbistTestMethod ALL_MEDIA_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST --tname_suf _MEDIA_FAILINJ_HRY)";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "hry";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Hry";
 }
@@ -6872,7 +6876,7 @@ CSharpTest VminTC ALL_MEDIA_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz"; # need update in CRI
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU
@@ -6919,6 +6923,26 @@ CSharpTest VminTC ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
+}
+
+CSharpTest VminTC RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000
+{
+	EndVoltageLimits = "1.1";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_mbist_render_tap_exvf_all_vccgt_list";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000 --tname_suf _VMIN)";
+	StartVoltages = "RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_1600_PREDICT";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCGT_HC";
+	VminResult = "RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000";
+	StartVoltagesForRetry = "0.64";
+	SetPointsPreInstance = "MGarr:gt_ratio_update:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz";
+	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPlistMode = "Global";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
 }
 
 Flow BEGIN_PRIME_VFDM_MIN
@@ -20037,7 +20061,7 @@ Flow ARR_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050125_fail_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_0;
 			SetBin b63050125_fail_ARR_GT_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_0;
-			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+			GoTo RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000;
 		}
 		Result 1
 		{
@@ -20049,28 +20073,28 @@ Flow ARR_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050126_fail_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_2;
 			SetBin b63050126_fail_ARR_GT_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_2;
-			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+			GoTo RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050127_fail_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_3;
 			SetBin b63050127_fail_ARR_GT_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_3;
-			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+			GoTo RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050128_fail_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_4;
 			SetBin b63050128_fail_ARR_GT_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_4;
-			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+			GoTo RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050129_fail_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_5;
 			SetBin b63050129_fail_ARR_GT_RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500_5;
-			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+			GoTo RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000;
 		}
 	}
 	
@@ -20106,6 +20130,62 @@ Flow ARR_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			IncrementCounters ARR_GT::n65050001_fail_CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN_2;
 			SetBin b65050001_fail_ARR_GT_CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN_2;
 			Return 0;
+		}
+	}
+	
+	FlowItem RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000 RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650438_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650438_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n63050055_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_0;
+			##EDC## SetBin b63050055_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_0;
+			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n63050056_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_2;
+			##EDC## SetBin b63050056_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_2;
+			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n63050057_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_3;
+			##EDC## SetBin b63050057_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_3;
+			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n63050058_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_4;
+			##EDC## SetBin b63050058_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_4;
+			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n63050059_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_5;
+			##EDC## SetBin b63050059_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_5;
+			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
 		}
 	}
 }
@@ -22828,7 +22908,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE
+	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE @EDC
 	{
 		Result -2
 		{
@@ -22846,7 +22926,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650192_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
-			SetBin b90650192_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
+			##EDC## SetBin b90650192_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
 			Return 1;
 		}
 		Result 1
@@ -22858,40 +22938,40 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650021_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_2;
-			SetBin b26650021_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_2;
+			##EDC## SetBin b26650021_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_2;
 			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650000_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
-			SetBin b26650000_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
+			##EDC## SetBin b26650000_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650028_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
-			SetBin b26650028_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
+			##EDC## SetBin b26650028_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650194_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
-			SetBin b90650194_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
+			##EDC## SetBin b90650194_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650195_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
-			SetBin b90650195_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
+			##EDC## SetBin b90650195_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
 			Return 1;
 		}
 	}
 	
-	FlowItem ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
+	FlowItem ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM @EDC
 	{
 		Result -2
 		{
@@ -22909,7 +22989,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650100_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
-			SetBin b26650100_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
+			##EDC## SetBin b26650100_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -22921,33 +23001,33 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650002_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
-			SetBin b26650002_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
+			##EDC## SetBin b26650002_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650003_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
-			SetBin b26650003_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
+			##EDC## SetBin b26650003_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650004_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
-			SetBin b26650004_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
+			##EDC## SetBin b26650004_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650005_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
-			SetBin b26650005_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
+			##EDC## SetBin b26650005_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 	}
 	
-	FlowItem ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
+	FlowItem ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM @EDC
 	{
 		Result -2
 		{
@@ -22965,7 +23045,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650101_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
-			SetBin b26650101_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
+			##EDC## SetBin b26650101_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -22977,28 +23057,28 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650006_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
-			SetBin b26650006_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
+			##EDC## SetBin b26650006_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650007_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
-			SetBin b26650007_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
+			##EDC## SetBin b26650007_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650008_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
-			SetBin b26650008_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
+			##EDC## SetBin b26650008_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650009_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
-			SetBin b26650009_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
+			##EDC## SetBin b26650009_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 	}
@@ -23545,7 +23625,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
+	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE @EDC
 	{
 		Result -2
 		{
@@ -23563,7 +23643,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650202_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
-			SetBin b90650202_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
+			##EDC## SetBin b90650202_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
 			Return 1;
 		}
 		Result 1
@@ -23580,33 +23660,33 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010000_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
-			SetBin b65010000_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
+			##EDC## SetBin b65010000_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650203_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
-			SetBin b90650203_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
+			##EDC## SetBin b90650203_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650204_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
-			SetBin b90650204_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
+			##EDC## SetBin b90650204_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650205_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
-			SetBin b90650205_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
+			##EDC## SetBin b90650205_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
 			Return 1;
 		}
 	}
 	
-	FlowItem ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
+	FlowItem ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM @EDC
 	{
 		Result -2
 		{
@@ -23624,7 +23704,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010001_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
-			SetBin b65010001_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
+			##EDC## SetBin b65010001_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -23636,33 +23716,33 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010002_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
-			SetBin b65010002_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
+			##EDC## SetBin b65010002_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010003_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
-			SetBin b65010003_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
+			##EDC## SetBin b65010003_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010004_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
-			SetBin b65010004_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
+			##EDC## SetBin b65010004_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010005_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
-			SetBin b65010005_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
+			##EDC## SetBin b65010005_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 	}
 	
-	FlowItem ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
+	FlowItem ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM @EDC
 	{
 		Result -2
 		{
@@ -23680,7 +23760,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010006_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
-			SetBin b65010006_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
+			##EDC## SetBin b65010006_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -23692,28 +23772,28 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010007_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
-			SetBin b65010007_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
+			##EDC## SetBin b65010007_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010008_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
-			SetBin b65010008_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
+			##EDC## SetBin b65010008_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010009_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
-			SetBin b65010009_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
+			##EDC## SetBin b65010009_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010010_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
-			SetBin b65010010_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
+			##EDC## SetBin b65010010_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 	}
