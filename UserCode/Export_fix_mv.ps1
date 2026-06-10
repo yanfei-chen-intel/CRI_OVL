@@ -6,9 +6,9 @@ $proj = $workdir.Path + "\ENG_TP\SDS_DEBUG\SDS_DEBUG.tpproj"
 If((Test-Path $proj) -and (Test-Path $sln)) {
     $proc = Start-Process -FilePath $Torch -ArgumentList "fix-tp", "-s", "`"$sln`"", "-p", "`"$proj`"" -NoNewWindow -PassThru
     $proc.WaitForExit()
-    Write-Host "Cake exited with exit code $($proc.ExitCode)"
+    Write-Host "Debug MV fixed"
     exit(0)
 } else {
-    Write-Host "debug does not exist"
+    Write-Host "Debug does not exist"
     exit(1)
 }
