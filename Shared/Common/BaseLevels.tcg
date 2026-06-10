@@ -3331,7 +3331,7 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
 }
 
-SpecificationSet siup_shmoo_stress_lvl_PARAMS (vccgt_1p2,vccgt_1p3,vccgt_1p4,vccgt_1p5)
+SpecificationSet siup_shmoo_stress_lvl_PARAMS (sa1p2_gt1p2,sa1p2_gt1p3,sa1p2_gt1p4,sa1p2_gt1p5,sa1p2_gtnom)
 {
 	Voltage hcdps_hdmt = 0.00075V;
 	Voltage hvdps_hdmt = 0.0007V;
@@ -3351,7 +3351,7 @@ SpecificationSet siup_shmoo_stress_lvl_PARAMS (vccgt_1p2,vccgt_1p3,vccgt_1p4,vcc
 	Voltage VCC1P8GPIO_spec = 1.8V;
 	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
 	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
-	Voltage VCCGT_spec = 1.2V,1.3V,1.4V,1.5V;
+	Voltage VCCGT_spec = 1.2V,1.3V,1.4V,1.5V,0.9V;
 	Voltage VCCPCIEVPH_spec = 1.2V;
 	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
 	Voltage VCCSA_spec = 1.2V;
@@ -3359,7 +3359,7 @@ SpecificationSet siup_shmoo_stress_lvl_PARAMS (vccgt_1p2,vccgt_1p3,vccgt_1p4,vcc
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
-	Current VCCGT_HC_IClampHi = 240A,240A,240A,320A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,320A,240A;
 	Current VCCSA_HC_IClampHi = 40A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
@@ -5612,28 +5612,34 @@ TestCondition sio_wterm_lvl_hsioMin
 	Selector = hsioMin;
 }
 
-TestCondition siup_shmoo_stress_lvl_vccgt_1p2
+TestCondition siup_shmoo_stress_lvl_sa1p2_gt1p2
 {
 	TestConditionGroup = siup_shmoo_stress_lvl_TCG;
-	Selector = vccgt_1p2;
+	Selector = sa1p2_gt1p2;
 }
 
-TestCondition siup_shmoo_stress_lvl_vccgt_1p3
+TestCondition siup_shmoo_stress_lvl_sa1p2_gt1p3
 {
 	TestConditionGroup = siup_shmoo_stress_lvl_TCG;
-	Selector = vccgt_1p3;
+	Selector = sa1p2_gt1p3;
 }
 
-TestCondition siup_shmoo_stress_lvl_vccgt_1p4
+TestCondition siup_shmoo_stress_lvl_sa1p2_gt1p4
 {
 	TestConditionGroup = siup_shmoo_stress_lvl_TCG;
-	Selector = vccgt_1p4;
+	Selector = sa1p2_gt1p4;
 }
 
-TestCondition siup_shmoo_stress_lvl_vccgt_1p5
+TestCondition siup_shmoo_stress_lvl_sa1p2_gt1p5
 {
 	TestConditionGroup = siup_shmoo_stress_lvl_TCG;
-	Selector = vccgt_1p5;
+	Selector = sa1p2_gt1p5;
+}
+
+TestCondition siup_shmoo_stress_lvl_sa1p2_gtnom
+{
+	TestConditionGroup = siup_shmoo_stress_lvl_TCG;
+	Selector = sa1p2_gtnom;
 }
 
 TestCondition upm_lvl_upm_650mv
