@@ -2532,7 +2532,6 @@ SpecificationSet bscan_vox_lvl_PARAMS (tightExact,tightMax,tightMin)
 	Double spi_vih_coeff = 1.0;
 	Double spi_vil_coeff = 0.0;
 	Double spi_vox_coeff = 0.5;
-	Double spioffset = 0.0;
 	Double spivih_offset = 0.0;
 	Double spivil_offset = 0.0;
 	Double spivox_offset = 0.0;
@@ -2551,38 +2550,16 @@ SpecificationSet bscan_vox_lvl_PARAMS (tightExact,tightMax,tightMin)
 	Double therm_vih_coeff = 1.0;
 	Double therm_vil_coeff = 0.0;
 	Double therm_vox_coeff = 0.5;
-	Double thermoffset = 0.0;
 	Double thermvih_offset = 0.0;
 	Double thermvil_offset = 0.0;
 	Double thermvox_offset = 0.0;
 	Double Vih_latchup_coef = 0.0;
 	Double syn1p8i2coffset = 0.0;
 	Double syn1p8i3coffset = 0.0;
-	Double syn1p8offset = 0.0;
-	Double syn1p8svidalertboffset = 0.0;
-	Double syn1p8svidoffset = 0.0;
-	Double tsmc1p2offset = 0.0;
-	Double tsmc1p2prdyboffset = 0.0;
-	Current ioh_spi = 0A;
-	Current ioh_therm = 0A;
-	Current iol_spi = 0A;
-	Current iol_therm = 0A;
-	Current ioh_io_tsmc1p2_prdyb = 0A;
-	Current ioh_io_earn_vixvox = 0A;
 	Current ioh_io_syn1p8_i2c = 0A;
 	Current ioh_io_syn1p8_i3c = 0A;
-	Current ioh_io_syn1p8_svid = 0A;
-	Current ioh_io_syn1p8_svid_alertb = 0A;
-	Current ioh_io_syn1p8_vixvox = 0A;
-	Current ioh_io_tsmc1p2_vixvox = 0A;
-	Current iol_io_earn_vixvox = 0A;
 	Current iol_io_syn1p8_i2c = 0A;
 	Current iol_io_syn1p8_i3c = 0A;
-	Current iol_io_syn1p8_svid = 0A;
-	Current iol_io_syn1p8_svid_alertb = 0A;
-	Current iol_io_syn1p8_vixvox = 0A;
-	Current iol_io_tsmc1p2_prdyb = 0A;
-	Current iol_io_tsmc1p2_vixvox = 0A;
 	Voltage VCC1P2FABMISC1_SOCDTS_LC_test = VCC1P2FABMISC1_SOCDTS_LC_spec*(1+vcc_gbtype*v1p2spec_tol);
 	Voltage lcdps_gb = lcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
 	Voltage VCC1P2FABMISC1_SOCDTS_LC_tester_gb = lcdps_gb;
@@ -2812,16 +2789,8 @@ SpecificationSet bscan_vox_lvl_PARAMS (tightExact,tightMax,tightMin)
 	Voltage strap_1_vox = strap_1_vox_coeff*VCC1P2GPIO_prog;
 	Voltage strap_1_vox_prog = ((vox_cmos_tight==0)?(VCC1P2GPIO_prog/2):(strap_1_vox))+strap_1vox_offset;
 	Voltage gpio1p2_vterm = VCC1P2GPIO_prog/2-gpio1p2offset;
-	Voltage spi_vterm = VCC1P8GPIO_prog/2-spioffset;
-	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
 	Voltage io_syn1p8_i2c_vterm = VCC1P8GPIO_prog/2-syn1p8i2coffset;
 	Voltage io_syn1p8_i3c_vterm = VCC1P8GPIO_prog/2 -syn1p8i3coffset;
-	Voltage io_syn1p8_svid_alertb_vterm = VCC1P8GPIO_prog/2-syn1p8svidalertboffset;
-	Voltage io_syn1p8_svid_vterm = VCC1P8GPIO_prog/2-syn1p8svidoffset;
-	Voltage io_syn1p8_vixvox_vterm = VCC1P8GPIO_prog/2 -syn1p8offset;
-	Voltage io_tsmc1p2_earn_vterm = 0.6V;
-	Voltage io_tsmc1p2_prdyb_vterm = VCC1P2GPIO_prog/2 -tsmc1p2prdyboffset;
-	Voltage io_tsmc1p2_vixvox_vterm = VCC1P2GPIO_prog/2-tsmc1p2offset;
 }
 
 SpecificationSet dps_alarm_PARAMS (basic_allps)
