@@ -755,7 +755,8 @@ Counters
 	n90219938_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR18_0,
 	n90219939_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR19_0,
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
-	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2
+	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
+	n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0
 	# TODO add counters here
 }
 
@@ -2013,7 +2014,7 @@ CSharpTest PrimePatConfigTestMethod SOC_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAI
 {
 	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
-	RegEx = ".*fuseoverride.*(MGarr|MGfun|MGscn)"; # check scn preamble precat regex
+	RegEx = "cri_pre_(?:.*9999991_.*h0701.*_Marr_.*_hvm_.*|C9999991_.*_.*_Lai0800_.*_(Aabax|Xaaax)_Mscn_.*_.*_hvmssn_0)"; # check scn preamble precat regex
 	SetPoint = "CPU_APPLY_VFDM";
 }
 
@@ -3840,6 +3841,13 @@ CSharpTest VminTC ROM_X_VMAX_K_END_TAP_X_X_LFM_LPSS_PARALLEL_DOE
 	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.CTRL_ALL_VMIN_E_END_TAP_SA_MIN_LFM_COMBINE --tname_suf _vmin)";
 	VminResult = "CTRL_ALL_VMIN_E_END_TAP_SA_MIN_LFM_COMBINE";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_FRG.PatConfigSetPoints.json";
+	Tags = "'ARR_SOC_STRESS'";
+	BypassPort = 1;
 }
 
 # TODO add content here
@@ -7818,12 +7826,12 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210016_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
 			SetBin b90210016_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
-			GoTo SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL;
 		}
 	}
 	
@@ -8069,6 +8077,34 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		{
 			Property PassFail = "Pass";
 			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650438_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650438_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0;
+			SetBin b90210002_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0;
+			GoTo SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
 		}
 	}
 }
