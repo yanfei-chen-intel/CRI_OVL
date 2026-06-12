@@ -1465,6 +1465,10 @@ Counters
 	n90650028_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_0,
 	n90650029_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
 	n90650030_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU_0,
+	n90650032_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE_0,
+	n90650033_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE_0,
+	n90650036_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE_0,
+	n90650037_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE_0,
 	n90650069_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU_0,
 	n90650168_fail_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_GT0_0,
 	n90650185_fail_CTRL_X_PATMOD_K_END_X_X_X_X_SET_SKU_0,
@@ -6064,7 +6068,7 @@ CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6
 	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
@@ -6080,7 +6084,7 @@ CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
 	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeHvqkTestMethod ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM
@@ -6906,7 +6910,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6
 	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
@@ -6922,7 +6926,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
 	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000
@@ -6943,6 +6947,34 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG_Stress.PatConfigSetpoints.json";
+	Tags = "'GT0_RENDER_STRESS'";
+	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG_Stress.PatConfigSetpoints.json";
+	Tags = "'GT0_MEDIA_STRESS'";
+	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG_Stress.PatConfigSetpoints.json";
+	Tags = "'DSS32_RENDER_STRESS'";
+	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG_Stress.PatConfigSetpoints.json";
+	Tags = "'DSS32_MEDIA_STRESS'";
+	BypassPort = 1;
 }
 
 Flow BEGIN_PRIME_VFDM_MIN
@@ -30275,7 +30307,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
 		}
 	}
 	
@@ -30303,7 +30335,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE;
 		}
 	}
 	
@@ -30411,6 +30443,118 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010290_fail_ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5_5;
 			GoTo ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650439_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650439_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650032_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE_0;
+			SetBin b90650032_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650453_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650453_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650033_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE_0;
+			SetBin b90650033_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650454_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650454_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650036_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE_0;
+			SetBin b90650036_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650455_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650455_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650037_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE_0;
+			SetBin b90650037_fail_ARR_GT_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
 		}
 	}
 }
