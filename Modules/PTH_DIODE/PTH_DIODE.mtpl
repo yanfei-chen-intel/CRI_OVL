@@ -166,6 +166,12 @@ Counters
 	n97990012_fail_TDIODE_X_PRIME_K_SDTFINAL_X_X_X_X_EOT_FLAG_0,
 	n97970154_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDAUSETUP_SDT_0,
 	n97970156_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDAUSETUP_SDT_2,
+	n97691800_fail_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_0,
+	n97692000_fail_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_2,
+	n97990014_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_0,
+	n97990016_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_2,
+	n97980090_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_0,
+	n97980092_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_2,
 	p97682100_pass_TDIODE_X_PRIME_K_START_X_X_X_X_PSMSETUP_1,
 	p97682102_pass_TDIODE_X_PRIME_K_START_X_X_X_X_PSMSETUP_2,
 	p97690000_pass_TDIODE_X_PRIME_E_START_X_X_X_X_PWRUP_1,
@@ -258,7 +264,10 @@ Counters
 	p97970143_pass_TDIODE_X_PRIME_E_SDTFINAL_X_X_X_X_TJ_1,
 	p97970149_pass_TDIODE_X_PRIME_K_SDTFINAL_X_X_X_X_EOT_1,
 	p97990013_pass_TDIODE_X_PRIME_K_SDTFINAL_X_X_X_X_EOT_FLAG_1,
-	p97970155_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDAUSETUP_SDT_1
+	p97970155_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDAUSETUP_SDT_1,
+	p97691900_pass_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_1,
+	p97990015_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_1,
+	p97980091_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_1
 	
 } # End of Test Counter Definition
 
@@ -420,6 +429,7 @@ CSharpTest PrimeThermalControlSetTestMethod TDIODE_X_PRIME_E_TESTPLANENDFLOW_X_X
 	BypassPort = -1;
 	ControlSet = "DESOAK";
 	UeiPinName = "UEISLAVE_100";
+	PostInstance = "WriteUserVar(--uservar SCVars.SC_TEMPERATURE --value -10 --type String)";
 }
 
 CSharpTest PrimeThermalUeiStreamTestMethod TDIODE_X_PRIME_E_TESTPLANENDFLOW_X_X_X_X_UEISTOPSTREAM
@@ -484,6 +494,7 @@ CSharpTest PrimeThermalControlSetTestMethod TDIODE_X_PRIME_K_START_X_X_X_X_TCI_S
 	BypassPort = -1;
 	ControlSet = "SOAK";
 	UeiPinName = "UEISLAVE_100";
+	PostInstance = "WriteUserVar(--uservar SCVars.SC_TEMPERATURE --value -10 --type String)";
 }
 
 CSharpTest PrimeThermalControlSetTestMethod TDIODE_X_PRIME_K_STRESS_X_X_X_X_TCI_SOAK
@@ -745,6 +756,13 @@ CSharpTest AuxiliaryTC TDIODE_X_PRIME_K_TESTPLANSTARTFLOW_X_X_X_X_EOT_INIT
 	ResultToken = "PTH_DIODE::PTH_DIODE.EOT0_FINAL_FLAG";
 }
 
+CSharpTest PowerSequenceHandler TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP
+{
+	BypassPort = TPRules.SDS_SDT(-1,-1);
+	PowerOnTc = "BASE::pwrdn_lvl_cat0";
+	ApplyPowerOn = "Always";
+}
+
 CSharpTest PowerSequenceHandler TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRDWN
 {
 	BypassPort = -1;
@@ -780,6 +798,7 @@ CSharpTest PrimeThermalControlSetTestMethod TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TC
 	BypassPort = -1;
 	ControlSet = "HOT_SOAK_80C";
 	UeiPinName = "UEISLAVE_100";
+	PostInstance = "WriteUserVar(--uservar SCVars.SC_TEMPERATURE --value 80 --type String)";
 }
 
 CSharpTest PrimeThermalRampTestMethod TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_INSOCSOAK
@@ -807,11 +826,25 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod TDIODE_X_PRIME_K_SDTSTART_X_X
 	ContinuousReadSampleRate = 20;
 }
 
+CSharpTest AuxiliaryTC TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT
+{
+	Expression = "-99";
+	DataType = "Double";
+	Storage = "UserVar";
+	ResultToken = "PTH_DIODE::PTH_DIODE.EOT0_SDTFINAL_FLAG";
+}
+
 CSharpTest PrimeScreenTestTestMethod TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA
 {
 	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DIODE/InputFiles/CRI_TDIODEDELTA_CALC_SDTSTART.json";
 	ScreenTestSet = "TDIODE_SDTSTART_TDIODEDELTA_CALC";
+}
+
+CSharpTest PrimeScreenTestTestMethod TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DIODE/InputFiles/CRI_IDEALITY_CALC_SDTSTART.json";
+	ScreenTestSet = "TDIODE_IDEALITY_CALC_SDT";
 }
 
 CSharpTest PrimeThermalControlSetTestMethod TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TCI_SDT_PF
@@ -3111,6 +3144,40 @@ Flow PTH_DIODE_BEGIN @BEGIN @SDTBEGIN
 
 Flow PTH_DIODE_SDTSTART @START @SDTSTART
 {
+	FlowItem TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970088_fail_PTH_DIODE_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970088_fail_PTH_DIODE_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE::n97691800_fail_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_0;
+			GoTo TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRDWN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE::p97691900_pass_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_1;
+			GoTo TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRDWN;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE::n97692000_fail_TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRUP_2;
+			GoTo TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRDWN;
+		}
+	}
+
 	FlowItem TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRDWN TDIODE_X_PRIME_E_SDTSTART_X_X_X_X_PWRDWN @EDC
 	{
 		Result -2
@@ -3293,41 +3360,75 @@ Flow PTH_DIODE_SDTSTART @START @SDTSTART
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DIODE::n97970136_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_0;
 			SetBin b97970136_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_0;
-			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters PTH_DIODE::p97970137_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_1;
-			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DIODE::n97970138_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_2;
 			SetBin b97970138_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_2;
-			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DIODE::n97970139_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_3;
 			SetBin b97970139_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_3;
-			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DIODE::n97970140_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_4;
 			SetBin b97970140_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_4;
-			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DIODE::n97970141_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_5;
 			SetBin b97970141_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_SOTCOM_5;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT;
+		}
+	}
+
+	FlowItem TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970089_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970089_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE::n97990014_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE::p97990015_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_1;
 			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE::n97990016_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_EOTFINAL_INIT_2;
+			Return 0;
 		}
 	}
 	
@@ -3350,19 +3451,53 @@ Flow PTH_DIODE_SDTSTART @START @SDTSTART
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DIODE::n97990009_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA_0;
 			SetBin b97990009_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA_0;
-			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TCI_SDT_PF;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters PTH_DIODE::p97990010_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA_1;
-			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TCI_SDT_PF;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DIODE::n97990011_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA_2;
 			SetBin b97990011_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEDELTA_2;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY;
+		}
+	}
+
+	FlowItem TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99970090_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98970090_fail_PTH_DIODE_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE::n97980090_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_0;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TCI_SDT_PF;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DIODE::p97980091_pass_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_1;
+			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TCI_SDT_PF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DIODE::n97980092_fail_TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TDIODEIDEALITY_2;
 			GoTo TDIODE_X_PRIME_K_SDTSTART_X_X_X_X_TCI_SDT_PF;
 		}
 	}
