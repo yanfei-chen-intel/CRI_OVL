@@ -108,6 +108,7 @@ Counters
 	n64640147_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_VCCGTOFF_3,
 	n64640148_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_VCCGTOFF_4,
 	n64640149_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_VCCGTOFF_0,
+	n64640150_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD_0,
 	p64005702_pass_DTS_X_PRIME_K_BEGIN_GPU_X_X_X_DTSMAXCNT_CHECK_1,
 	p64100200_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_1,
 	p64100400_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK_1,
@@ -134,13 +135,23 @@ Counters
 	p64103400_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETCAL_VCCGTOFF_1,
 	p64103500_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF_VCCGTOFF_1,
 	p64103600_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY_VCCGTOFF_1,
-	p64103700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_VCCGTOFF_1
+	p64103700_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSETFUSECONFIG_VCCGTOFF_1,
+	p64103800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD_1
 }
 
 CSharpTest PowerSequenceHandler DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN
 {
 	ApplyPowerDown = "Always";
 	PowerDownTc = "BASE::eotpwrdn_lvl_cat0";
+}
+
+CSharpTest PrimePatConfigTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD
+{
+	BypassPort = 1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTS_GPU_PatConfigSetpoints.json";
+	SetPoint = "DTSSLOPEOFFFUSEDEF";
+	RegEx = "cri_pre_C9999991_.*._Mpth_.*._hdmt2_.*._0_dts";
+	#RegEx = "BMG_pre_.*9999991_.*._Mscn_.*._hdmt2_hvmtmunc.*|BMG_pre_.*9999991_.*(m210|j1y0)Gd1xa_.*_Mgt_.*_hvm_.*|BMG_pre_.*9999991_.*(m210|j1y0)Gd1xa_.*_Mgt_.*_hvm_.*|BMG_pre_.*(21|1y)(1|2).*Mgt.*hvmtmgt.*|BMG_pre_.*(21|1y)(1|2).*Mgt.*hvmtmgt.*|BMG_pre_.*(21|1y)(1|2).*Mgt.*hvmtmgt.*|BMG_pre_B9999991_.*._Mpth_.*._hdmt2_.*._0_dts";
 }
 
 CSharpTest PrimeFunctionalTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK
@@ -205,7 +216,7 @@ CSharpTest PrimePatConfigTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSE
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTS_GPU_PatConfigSetpoints.json";
 	SetPoint = "DTSSLOPEOFFPATMOD";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTTRIMTEMP
@@ -242,7 +253,7 @@ CSharpTest PrimePatConfigTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSE
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTS_GPU_PatConfigSetpoints_VCCGTOFF.json";
 	SetPoint = "DTSSLOPEOFFPATMOD";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT_VCCGTOFF
@@ -1284,19 +1295,48 @@ Flow PTH_DTS_GPU_BEGIN @BEGIN @SDTBEGIN
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DTS_GPU::n64000500_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_0;
 			SetBin b64640030_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_0;
-			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters PTH_DTS_GPU::p64100200_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_1;
-			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_DTS_GPU::n64000600_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_2;
 			SetBin b64640032_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PWRDN_2;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD;
+		}
+	}
+
+	FlowItem DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99640038_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98640038_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters PTH_DTS_GPU::n64640150_fail_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD_0;
+			SetBin b64640150_fail_PTH_DTS_GPU_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD_0;
+			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters PTH_DTS_GPU::p64103800_pass_DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_FUSEOVRD_1;
 			GoTo DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TAPCHECK;
 		}
 	}
