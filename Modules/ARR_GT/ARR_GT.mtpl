@@ -2291,7 +2291,7 @@ CSharpTest MbistRasterRepairTC RAM_ALL_RASTER_E_BEGIN_X_X_NOM_X
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BypassPort = -1;
-	CtvCapturePins = "TDO"; # need update in CRI
+	CtvCapturePins = "TDO";
 	EnableRepair = "FALSE";
 	FailuresToCapturePerPattern = 100;
 	FailuresToCaptureTotal = 1000;
@@ -4140,7 +4140,7 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_NOM_X_INITIALIZE
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
 	MbistTestMode = "Initialize";
-	PreInstance = "MGarr:gt_ratio_update:0.6GHz"; # need update in CRI
+	PreInstance = "MGdrv:gt_freq:0.4GHz,MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 }
 
 CSharpTest VminTC ALL_RENDER_SCBD_K_END_X_X_NOM_X_KS
@@ -6816,7 +6816,7 @@ CSharpTest VminTC ALL_RENDER_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_RENDER_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz"; # need update in CRI
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -6877,7 +6877,7 @@ CSharpTest VminTC ALL_MEDIA_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_MEDIA_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:0.4GHz"; # need update in CRI
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
