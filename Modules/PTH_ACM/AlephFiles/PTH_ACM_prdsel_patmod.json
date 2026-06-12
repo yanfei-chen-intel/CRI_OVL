@@ -1,14 +1,65 @@
 {
   "Configurations": [
     {
+      "Name": "VAGR_DDET_AGR_OVRD",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": [
+            "TDI"
+          ],
+          "StartAddress": [
+            ".*PAR.*STEP_5_PATMOD_CR_DDET_OVRD.*"
+          ],
+          "StartAddressOffset": [
+            7
+          ],
+          "EndAddress": [
+            "^"
+          ],
+          "EndAddressOffset": [
+            0
+          ],
+          "PatternsRegEx": [
+            ".*cri_soc_a0_.*_Vagr_thr_cfg.*"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "VOSC_DDET_OSC_OVRD",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": [
+            "TDI"
+          ],
+          "StartAddress": [
+            ".*PAR.*STEP_9_PATMOD_CR_DDET_OVRD.*"
+          ],
+          "StartAddressOffset": [
+            23
+          ],
+          "EndAddress": [
+            "^"
+          ],
+          "EndAddressOffset": [
+            16
+          ],
+          "PatternsRegEx": [
+            ".*cri_soc_a0_.*_Vosc_thr_cfg.*"
+          ]
+        }
+      ]
+    },
+    {
       "Name": "ACM_DDDSTAB_PREDLY",
       "ConfigurationElement": [
         {
           "Type": "PINDATA",
           "IsChannelLink": false,
-          "Domain": [
-            "TOP"
-          ],
           "Pin": [
             "TDI"
           ],
@@ -36,9 +87,6 @@
         {
           "Type": "PINDATA",
           "IsChannelLink": false,
-          "Domain": [
-            "TOP"
-          ],
           "Pin": [
             "TDI"
           ],
