@@ -2253,7 +2253,7 @@ Flow TPI_VCC_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CHARACTERIZATION;
+			GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;
 		}
 		Result 2
 		{
@@ -2533,7 +2533,7 @@ Flow TPI_VCC_START @START_SubFlow
 	{
 		Result -2 { Property PassFail = "Fail"; Return -2; }
 		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 0 { Property PassFail = "Fail"; Return 0; }
+		Result 0 { Property PassFail = "Fail"; GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME; }
 		Result 1 { Property PassFail = "Pass"; GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;}
 	}
 	
