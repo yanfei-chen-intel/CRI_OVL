@@ -370,7 +370,7 @@ TestCondition bf_lvl_defaultExact_SHARED_VCCGT_DDDSHMOO
 }
 
 #For ACM keepalive
-SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRSRCH (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRVOSC (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
 {
 	Voltage VCCGT_spec = PTH_ACM.VID;
 	Voltage hcdps_hdmt = 0.00075V;
@@ -381,13 +381,103 @@ SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRSRCH (defaultExact,
 	Voltage VCCGT_tester_gb = hcdps_gb;
 	Voltage VCCGT_prog = VCCGT_test+VCCGT_tester_gb;
 }
-TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRSRCH_TCG
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRVOSC_TCG
 {
-	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRSRCH;
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRVOSC;
 	Level = VAGRSRCH_bf_lvl;
 }
-TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VAGRSRCH
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC
 {
-	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRSRCH_TCG;
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGRVOSC_TCG;
+	Selector = defaultExact;
+}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F1 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = PTH_ACM.VID_VAGR_F1_KA;
+}
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F1_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F1;
+	Level = __main__::bf_lvl;
+}
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VAGR_F1
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F1_TCG;
+	Selector = defaultExact;
+}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F2 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = PTH_ACM.VID_VAGR_F2_KA;
+}
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F2_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F2;
+	Level = __main__::bf_lvl;
+}
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VAGR_F2
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F2_TCG;
+	Selector = defaultExact;
+}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F3 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = PTH_ACM.VID_VAGR_F3_KA;
+}
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F3_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F3;
+	Level = __main__::bf_lvl;
+}
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VAGR_F3
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VAGR_F3_TCG;
+	Selector = defaultExact;
+}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F1 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = PTH_ACM.VID_VOSC_F1_KA;
+}
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F1_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F1;
+	Level = __main__::bf_lvl;
+}
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VOSC_F1
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F1_TCG;
+	Selector = defaultExact;
+}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F2 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = PTH_ACM.VID_VOSC_F2_KA;
+}
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F2_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F2;
+	Level = __main__::bf_lvl;
+}
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VOSC_F2
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F2_TCG;
+	Selector = defaultExact;
+}
+
+SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F3 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_spec = PTH_ACM.VID_VOSC_F3_KA;
+}
+TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F3_TCG
+{
+	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F3;
+	Level = __main__::bf_lvl;
+}
+TestCondition bf_lvl_defaultExact_SHARED_VCCGT_VOSC_F3
+{
+	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_VOSC_F3_TCG;
 	Selector = defaultExact;
 }
