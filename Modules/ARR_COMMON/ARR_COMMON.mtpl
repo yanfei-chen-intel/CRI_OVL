@@ -45,10 +45,10 @@ CSharpTest PrimeScreenTestTestMethod ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_
 
 CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT
 {
-	Patlist = "arr_mbist_render_x_tap_x_rasterautoinc_all_list";
+	Patlist = "arr_mbist_render_gbp0_lsa_lsa_vccgt_rasterautoinc_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	CtvCapturePins = "TDO";
 	EnableRepair = "FALSE";
 	FailuresToCapturePerPattern = 0;
@@ -56,7 +56,7 @@ CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INI
 	FuseFunctionality = "initialize";
 	MaxFailuresPerPatternToItuff = 0;
 	MaxFailuresToItuff = 0;
-	RasterInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_RASTER_list.json"; # need update in CRI
+	RasterInputFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/RASTER/MBIST/MBIST_RASTER_list.json"; # need update in CRI
 	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/RASTER_REPAIR_CONFIG.json";
 }
 
@@ -74,11 +74,11 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "all";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MIT_MBIST_HRY_list.json"; # need update in CRI
-	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/SharedStortoDFFMap.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
+	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/SharedStortoDFFMap.json";
 	MbistTestMode = "Initialize";
 }
 
