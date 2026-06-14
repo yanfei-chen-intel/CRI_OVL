@@ -48,7 +48,7 @@ CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INI
 	Patlist = "arr_mbist_render_x_tap_x_rasterautoinc_all_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
+	BypassPort = -1;
 	CtvCapturePins = "TDO";
 	EnableRepair = "FALSE";
 	FailuresToCapturePerPattern = 0;
@@ -56,7 +56,7 @@ CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INI
 	FuseFunctionality = "initialize";
 	MaxFailuresPerPatternToItuff = 0;
 	MaxFailuresToItuff = 0;
-	RasterInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_RASTER_list.json"; # need update in CRI
+	RasterInputFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\RASTER\\MBIST\\MBIST_RASTER_list.json";
 	RepairInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/RASTER_REPAIR_CONFIG.json";
 }
 
@@ -74,28 +74,28 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
-	BypassPort = 1;
+	BypassPort = -1;
 	ClearVariables = "all";
 	FailCaptureCount = 10000000;
-	LookupTableConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/MBIST_HRY_list.json"; # need update in CRI
+	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json"; # need update in CRI
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_COMMON/InputFiles/SharedStortoDFFMap.json"; # need update in CRI
 	MbistTestMode = "Initialize";
 }
 
 CSharpTest AuxiliaryTC ALL_X_AUX_E_PREHVQK_X_X_X_X_BIN2HEX_REPAIRDFF_SVHCS
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
-	Expression = "Bin2Hex([G.U.S.CPU0_FUSE_EMB_VFDM_HCS_BINARY])"; # update in CRI
+	Expression = "Bin2Hex([G.U.S.FUSE_EMB_VFDM_HCS_BINARY])"; # update in CRI
 	ResultToken = "SSVHCS";
 	Storage = "DFF";
 }
 
 CSharpTest AuxiliaryTC ALL_X_AUX_E_PREHVQK_X_X_X_X_BIN2HEX_REPAIRDFF_SVFDS
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
-	Expression = "Bin2Hex([G.U.S.CPU0_FUSE_EMB_VFDM_FDS_BINARY])"; # update in CRI
+	Expression = "Bin2Hex([G.U.S.FUSE_EMB_VFDM_FDS_BINARY])"; # update in CRI
 	ResultToken = "SSVFDS";
 	Storage = "DFF";
 }
@@ -197,7 +197,7 @@ Flow ARR_COMMON_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n90650002_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_0;
-			Return 0;
+			Return 1;
 		}
 		Result 1
 		{
@@ -208,25 +208,25 @@ Flow ARR_COMMON_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900003_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_2;
-			Return 0;
+			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900011_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_3;
-			Return 0;
+			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900024_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_4;
-			Return 0;
+			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900025_fail_ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT_5;
-			Return 0;
+			Return 1;
 		}
 	}
 	
@@ -248,7 +248,7 @@ Flow ARR_COMMON_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n90650026_fail_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_0;
-			Return 0;
+			GoTo ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT;
 		}
 		Result 1
 		{
@@ -278,31 +278,31 @@ Flow ARR_COMMON_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900031_fail_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_5;
-			Return 0;
+			GoTo ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n60900032_fail_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_6;
-			Return 0;
+			GoTo ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900033_fail_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_7;
-			Return 0;
+			GoTo ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT;
 		}
 		Result 8
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900034_fail_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_8;
-			Return 0;
+			GoTo ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT;
 		}
 		Result 9
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_COMMON::n65900035_fail_ALL_X_HRY_E_BEGIN_X_X_X_X_X_X_MBIST_HRY_INIT_9;
-			Return 0;
+			GoTo ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT;
 		}
 	}
 }
