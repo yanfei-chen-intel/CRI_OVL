@@ -168,8 +168,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_1600
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_1600";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:1.6GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -182,21 +182,13 @@ CSharpTest VminTC ALL_RENDER_SCBD_E_SDTEND_X_X_MIN_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7899";
 	BypassPort = -1;
-	EndVoltageLimits = "0.8";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.855";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.8";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.855";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";		
 }
 
 CSharpTest VminTC ALL_MEDIA_SCBD_E_SDTEND_X_X_MIN_X_KS
@@ -206,21 +198,13 @@ CSharpTest VminTC ALL_MEDIA_SCBD_E_SDTEND_X_X_MIN_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7898";
 	BypassPort = -1;
-	EndVoltageLimits = "0.8";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.855";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.8";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	StartVoltages = "0.855";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";		
 }
 
 CSharpTest VminTC LSA_RENDER_SCBD_E_SDTEND_X_X_MIN_X_KS
@@ -228,23 +212,15 @@ CSharpTest VminTC LSA_RENDER_SCBD_E_SDTEND_X_X_MIN_X_KS
 	Patlist = "arr_mbist_render_x_tap_x_ks_lsa_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BaseNumbers = "7997";
+	BaseNumbers = "7897";
 	BypassPort = -1;
-	EndVoltageLimits = "0.9";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.855";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.9";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.855";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC SSA_RENDER_SCBD_E_SDTEND_X_X_MIN_X_KS
@@ -252,23 +228,15 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_SDTEND_X_X_MIN_X_KS
 	Patlist = "arr_mbist_render_x_tap_x_ks_ssa_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BaseNumbers = "7996";
+	BaseNumbers = "7896";
 	BypassPort = -1;
-	EndVoltageLimits = "0.9";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.855";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.9";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.855";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";		
 }
 
 CSharpTest VminTC VRF_RENDER_SCBD_E_SDTEND_X_X_MIN_X_KS
@@ -276,23 +244,15 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_SDTEND_X_X_MIN_X_KS
 	Patlist = "arr_mbist_render_x_tap_x_ks_vrf_vccgt_list";
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BaseNumbers = "7995";
+	BaseNumbers = "7895";
 	BypassPort = -1;
-	EndVoltageLimits = "0.9";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.855";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.9";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.855";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC LSA_MEDIA_SCBD_E_SDTEND_X_X_MIN_X_KS
@@ -302,21 +262,13 @@ CSharpTest VminTC LSA_MEDIA_SCBD_E_SDTEND_X_X_MIN_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7994";
 	BypassPort = -1;
-	EndVoltageLimits = "0.9";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.855";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.9";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	StartVoltages = "0.855";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC SSA_MEDIA_SCBD_E_SDTEND_X_X_MIN_X_KS
@@ -326,21 +278,13 @@ CSharpTest VminTC SSA_MEDIA_SCBD_E_SDTEND_X_X_MIN_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7993";
 	BypassPort = -1;
-	EndVoltageLimits = "0.9";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.855";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.9";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	StartVoltages = "0.855";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";		
 }
 
 CSharpTest VminTC ALL_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
@@ -350,21 +294,13 @@ CSharpTest VminTC ALL_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7992";
 	BypassPort = -1;
-	EndVoltageLimits = "1.0";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.945";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "1.1";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.945";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";		
 }
 
 CSharpTest VminTC ALL_MEDIA_SCBD_E_SDTEND_X_X_MAX_X_KS
@@ -374,21 +310,13 @@ CSharpTest VminTC ALL_MEDIA_SCBD_E_SDTEND_X_X_MAX_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7991";
 	BypassPort = -1;
-	EndVoltageLimits = "1.0";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.945";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "1.1";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	StartVoltages = "0.945";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC LSA_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
@@ -398,21 +326,13 @@ CSharpTest VminTC LSA_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7990";
 	BypassPort = -1;
-	EndVoltageLimits = "1.0";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.945";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "1.1";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.945";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC SSA_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
@@ -422,21 +342,13 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7989";
 	BypassPort = -1;
-	EndVoltageLimits = "1.0";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.945";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "1.1";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.945";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC VRF_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
@@ -446,21 +358,13 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_SDTEND_X_X_MAX_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7988";
 	BypassPort = -1;
-	EndVoltageLimits = "1.0";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.945";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "1.1";
+	SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
+	StartVoltages = "0.945";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC LSA_MEDIA_SCBD_E_SDTEND_X_X_MAX_X_KS
@@ -470,21 +374,13 @@ CSharpTest VminTC LSA_MEDIA_SCBD_E_SDTEND_X_X_MAX_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7987";
 	BypassPort = -1;
-	EndVoltageLimits = "1.0";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.945";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "1.1";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	StartVoltages = "0.945";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest VminTC SSA_MEDIA_SCBD_E_SDTEND_X_X_MAX_X_KS
@@ -494,21 +390,13 @@ CSharpTest VminTC SSA_MEDIA_SCBD_E_SDTEND_X_X_MAX_X_KS
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BaseNumbers = "7986";
 	BypassPort = -1;
-	EndVoltageLimits = "1.0";
-	ExecutionMode = "SearchWithScoreboard";
-	FailCaptureCount = 16;
-	MaxFailsNum = 100;
+	EndVoltageLimits = "0.945";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PreInstance = "FlushAllSmartTCCategories()";
-	ScoreboardEdgeTicks = 2;
-	SetPointsPlistParamName = "Patlist";
-	# SetPointsPreInstance = "MGdrv:gtfreq:0.4GHz";
-	# SetPointsPostInstance = "MGdrv:gtfreq:"+FREQUENCY_BaseSpecs.LFM;
-	SetPointsPreInstance = "MGdrv:gtfreq:1.2GHz";
-	StartVoltages = "0.8";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	StartVoltages = "0.945";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	VoltageTargets = "VCCGT_HC";
+	TestMode = "Scoreboard";
+	VoltageTargets = "VCCGT_HC";	
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_SDTEND_X_X_X_X_INIT_FREQ_VMIN_GSDS
@@ -532,8 +420,8 @@ CSharpTest VminTC RAM_MEDIA_VMIN_E_SDTEND_TITO_GT_MIN_LFM_0400
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_MEDIA_VMIN_E_SDTEND_TITO_GT_MIN_LFM_0400";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:0.4GHz";
-	SetPointsPostInstance = "MGarr:gtmedia_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -552,8 +440,8 @@ CSharpTest VminTC RAM_MEDIA_VMIN_E_SDTEND_TITO_GT_MIN_HFM_1100
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_MEDIA_VMIN_E_SDTEND_TITO_GT_MIN_HFM_1100";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:1.1GHz";
-	SetPointsPostInstance = "MGarr:gtmedia_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -572,8 +460,8 @@ CSharpTest VminTC RAM_MEDIA_VMIN_E_SDTEND_TITO_GT_MIN_TFM_1600
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_MEDIA_VMIN_E_SDTEND_TITO_GT_MIN_TFM_1600";
 	StartVoltagesForRetry = "0.58";
-	SetPointsPreInstance = "MGarr:gtmedia_ratio_update:1.5GHz";
-	SetPointsPostInstance = "MGarr:gtmedia_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -592,8 +480,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_LFM_0400
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_LFM_0400";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:0.6GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -612,8 +500,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2500
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2500";
 	StartVoltagesForRetry = "0.64";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:2.5GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -638,8 +526,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_1200
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_1200";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:1.2GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -658,8 +546,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2000
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2000";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:1.6GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -678,8 +566,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2600
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2600";
 	StartVoltagesForRetry = "0.64";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:2.5GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.6GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -698,8 +586,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2700
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2700";
 	StartVoltagesForRetry = "0.64";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:2.5GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.7GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -718,8 +606,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2800
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_SDTEND_TITO_GT_MIN_HFM_2800";
 	StartVoltagesForRetry = "0.64";
-	SetPointsPreInstance = "MGarr:gt_ratio_update:2.5GHz";
-	SetPointsPostInstance = "MGarr:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.8GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
