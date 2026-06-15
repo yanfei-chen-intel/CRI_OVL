@@ -886,7 +886,6 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	ResultSkuKey = "GT_SCN_END_RENDER_REC_ATPG_SEC_FAIL";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	BaseNumbers = "7000";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:0.601GHz";
 	SetPointsPlistMode = "Global";
 }
 
@@ -918,14 +917,14 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_RENDER_GFXTAG_K_PREHVQK
 
 CSharpTest PatConfigTC CTRL_SKU_PATMOD_K_POSTHVQK_X_X_X_X_SET_SKU
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "[G.U.S.GT_FRG]";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_SET_SKU
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
@@ -988,21 +987,21 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUAT
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_SET_TOPSKU
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_TOPSKU
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
@@ -1178,7 +1177,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_GFXSB_K_BEGIN_SNI_GT_N
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "Search";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
@@ -1191,7 +1190,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7010";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -1253,7 +1253,6 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_TATPG_SEC_FAIL";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	BaseNumbers = "7013";
-	SetPointsPreInstance = "MGscn:gtmedia_ratio_update:0.7GHz,MGscn:gt_ratio_update:1.2GHz";
 	SetPointsPlistMode = "Local";
 }
 
@@ -1271,7 +1270,6 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	ResultSkuKey = "GT_SCN_END_RENDER_REC_TATPG_SEC_FAIL";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	BaseNumbers = "7014";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:0.601GHz";
 	SetPointsPlistMode = "Global";
 }
 
@@ -1294,7 +1292,7 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_EXVF_X_X_X_X_FORK_GT0
 
 CSharpTest PatConfigTC CTRL_SKU_PATMOD_K_EXVF_X_X_X_X
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
@@ -1337,7 +1335,7 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_EXVF_X_X_X_X_INIT_GT_VMIN_G
 
 CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "Search";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
@@ -1350,7 +1348,8 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG
 	VminResult = "ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
-	SetPointsPreInstance = "MGscn:gtmedia_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7015";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -1359,7 +1358,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG
 
 CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "Search";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
@@ -1372,7 +1371,8 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG
 	VminResult = "ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
-	SetPointsPreInstance = "MGscn:gtmedia_ratio_update:1.1GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7016";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -1381,7 +1381,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG
 
 CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "Search";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
@@ -1394,7 +1394,8 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG
 	StartVoltagesForRetry = "0.5";
 	VminResult = "ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGscn:gtmedia_ratio_update:1.6GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7017";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -1675,13 +1676,12 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_ATPG_SEC_FAIL";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	BaseNumbers = "7027";
-	SetPointsPreInstance = "MGscn:gtmedia_ratio_update:0.7GHz,MGscn:gt_ratio_update:1.2GHz";
 	SetPointsPlistMode = "Local";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "Search";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
@@ -1694,7 +1694,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.66";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:1.6GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7028";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -1703,7 +1704,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "Search";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
@@ -1716,8 +1717,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.80";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:2.5GHz";
-	SetPointsPostInstance = "MGscn:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7029";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -1968,7 +1969,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_ALL_UF_K_END_X_GT_X_X_S
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_SET_SKU
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
@@ -2599,35 +2600,35 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_GFXSB_K_END_SNI_GT_NOM_L
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_RENDER_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_RENDER_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_MEDIA_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_MEDIA_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RENDER_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
@@ -2635,7 +2636,7 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RENDER_ATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_MEDIA_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
@@ -2643,140 +2644,140 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_MEDIA_ATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_COM_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_COM_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_COM_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_COM_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_CA1TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_COM_CA2TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_COM_CA1TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_CA2TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_CA1TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_COM_CA2TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_COM_CA1TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_CA2TF
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/BMG_G31_SCNGT_FRG_ENG.PatConfigSetPoints.json";
 	Tags = "'DSS32'";
 }
@@ -2812,7 +2813,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_1200
@@ -2839,7 +2841,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:1.2GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_1600
@@ -2866,7 +2869,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:1.6GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2000
@@ -2893,7 +2897,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:2.0GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2500
@@ -2920,7 +2925,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:2.5GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2600
@@ -2947,7 +2953,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:2.6GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.6GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2700
@@ -2974,7 +2981,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:2.7GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.7GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2800
@@ -3001,7 +3009,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_FULL
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:2.8GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.8GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 }
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_RENDER_0600
@@ -3086,7 +3095,8 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_400_FULL
 	VminResult = "ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_400_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_400_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_MEDIA_1100
@@ -3113,7 +3123,8 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1100_FULL
 	VminResult = "ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1100_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1100_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:1.1GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_MEDIA_1600
@@ -3140,12 +3151,13 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1600_FULL
 	VminResult = "ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1600_FULL";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1600_FULL --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:1.6GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 }
 
 CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_multi_onchipcmp_media_byp_x_sni400p_x_list";
@@ -3158,13 +3170,15 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400
 	VminResult = "STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400 --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7060";
 }
 
 CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_multi_onchipcmp_media_byp_x_sni400p_x_list";
@@ -3177,13 +3191,15 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600
 	VminResult = "STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600 --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
+	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7061";
 }
 
 CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2500
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_multi_onchipcmp_media_byp_x_sni400p_x_list";
@@ -3196,13 +3212,15 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2500
 	VminResult = "STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2500";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2500 --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7062";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "Search";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
@@ -3215,8 +3233,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.80";
-	SetPointsPreInstance = "MGscn:gt_ratio_update:2.0GHz";
-	SetPointsPostInstance = "MGscn:gt_ratio_update:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7063";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -3225,7 +3243,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG
 
 CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2000
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_multi_onchipcmp_media_byp_x_sni400p_x_list";
@@ -3238,13 +3256,15 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2000
 	VminResult = "STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2000";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_2000 --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
+	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7064";
 }
 
 CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_multi_onchipcmp_media_byp_x_sni400p_x_list";
@@ -3257,13 +3277,15 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400
 	VminResult = "STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_400 --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7065";
 }
 
 CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1100
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_multi_onchipcmp_media_byp_x_sni400p_x_list";
@@ -3276,13 +3298,15 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1100
 	VminResult = "STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1100";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1100 --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7066";
 }
 
 CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	Patlist = "scngt_gpu_multi_onchipcmp_media_byp_x_sni400p_x_list";
@@ -3295,6 +3319,8 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600
 	VminResult = "STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_OCC_1600 --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7067";
 }
