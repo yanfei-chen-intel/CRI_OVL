@@ -3810,6 +3810,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_K_BEGIN_X_X_X_X
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_VMIN_GSDS
 {
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/VminGSDS_initial.json";
 	ScreenTestSet = "Initialize_PRE_vmin_GSDSTOKEN";
 }
@@ -3864,13 +3865,14 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS
 {
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/VminGSDS_initial.json";
 	ScreenTestSet = "Initialize_POST_vmin_GSDSTOKEN";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_END_X_X_X_X_INITLPDDRGSTRING
 {
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN_END";
 }
@@ -4420,7 +4422,7 @@ CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_INIT_X_X_X_X_X
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING
 {
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN";
 }
@@ -5070,6 +5072,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX
 	Patlist = "scn_unc_x_vccgtsa_x_stress_ssn400_edt_pbmemhashall_stuckat_vbump_sort_list";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_GT_SA.hvqk.config.json";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	DtsConfigurationName = "topdie_all_noctv";
 }
 
@@ -7189,7 +7192,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_E_SDTEND_X_X_X_X_INITLPDDRGSTRING_SDT
 {
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN_END";
 }
