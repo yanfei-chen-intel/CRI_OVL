@@ -45,7 +45,7 @@ CSharpTest PrimeScreenTestTestMethod ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_
 
 CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INIT
 {
-	Patlist = "arr_mbist_render_x_tap_x_rasterautoinc_all_list";
+	Patlist = "arr_mbist_render_gbp0_lsa_lsa_vccgt_rasterautoinc_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BypassPort = -1;
@@ -62,9 +62,9 @@ CSharpTest MbistRasterRepairTC ALL_X_RASTER_E_BEGIN_X_X_X_X_X_X_MBIST_RASTER_INI
 
 CSharpTest PrimePatConfigTestMethod ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_TO_FUSE
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
-	RegEx = ".*fuseoverride.*(MGarr|MGfun|MGscn)"; # need update in CRI
+	RegEx = "cri_pre_.*9999991.*(Marr|Mgt|Mfun|Mscn)*";
 	SetPoint = "CPU_APPLY_VFDM";
 }
 
