@@ -613,6 +613,7 @@ Counters
 	n90210012_fail_ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY_0,
 	n90210013_fail_ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_WRITEDFF_0,
 	n90210014_fail_DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3_0,
+	n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0,
 	n90210016_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0,
 	n90210017_fail_SOC_X_AUX_K_STRESS_X_X_X_X_SETTAG_UNCORE_0,
 	n90210018_fail_SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY_0,
@@ -750,8 +751,7 @@ Counters
 	n90219938_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR18_0,
 	n90219939_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR19_0,
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
-	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
-	n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0
+	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2
 	# TODO add counters here
 }
 
@@ -788,7 +788,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA
 	# LogLevel = "Enabled";
 	FailCaptureCount = 1000000;
 	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
-	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_lsa_vccgt_list";
+	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_lsa_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
 	ClearVariables = "";
@@ -2484,7 +2484,7 @@ CSharpTest VminTC ALL_X_VMAX_K_END_X_X_MAX_X_PCIEPHY3
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR0_9GBPS
 {
 	# LogLevel = "Enabled";
- SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem0";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem0";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems0_all_vccsa_list";
@@ -2503,7 +2503,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR0_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR1_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem1";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem1";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems1_all_vccsa_list";
@@ -2522,7 +2522,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR1_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR2_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem2";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem2";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems2_all_vccsa_list";
@@ -2541,7 +2541,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR2_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR3_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem3";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem3";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems3_all_vccsa_list";
@@ -2560,7 +2560,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR3_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR4_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem4";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem4";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems4_all_vccsa_list";
@@ -2579,7 +2579,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR4_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR5_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem5";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem5";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems5_all_vccsa_list";
@@ -2598,7 +2598,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR5_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR6_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem6";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem6";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems6_all_vccsa_list";
@@ -2617,7 +2617,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR6_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR7_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem7";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem7";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems7_all_vccsa_list";
@@ -2636,7 +2636,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR7_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR8_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem8";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem8";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems8_all_vccsa_list";
@@ -2655,7 +2655,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR8_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR9_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem9";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem9";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems9_all_vccsa_list";
@@ -2674,7 +2674,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR9_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR10_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem10";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem10";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems10_all_vccsa_list";
@@ -2693,7 +2693,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR10_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR11_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem11";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem11";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems11_all_vccsa_list";
@@ -2712,7 +2712,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR11_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR12_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem12";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem12";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems12_all_vccsa_list";
@@ -2731,7 +2731,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR12_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR13_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem13";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem13";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems13_all_vccsa_list";
@@ -2750,7 +2750,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR13_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR14_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem14";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem14";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems14_all_vccsa_list";
@@ -2769,7 +2769,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR14_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR15_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem15";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem15";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems15_all_vccsa_list";
@@ -2788,7 +2788,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR15_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR16_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem16";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem16";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems16_all_vccsa_list";
@@ -2807,7 +2807,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR16_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR17_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem17";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem17";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems17_all_vccsa_list";
@@ -2826,7 +2826,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR17_9GBPS
 CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_DDR18_9GBPS
 {
 	# LogLevel = "Enabled";
-   SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem18";
+	SetPointsPreInstance = "MGdrv:ddr_freq_9p6:mem18";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems18_all_vccsa_list";
@@ -2946,7 +2946,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_BIRA
 	# LogLevel = "Enabled";
 	FailCaptureCount = 1000000;
 	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
-	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_all_vccgt_list";
+	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_lsa_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
 	ClearVariables = "";
@@ -8046,20 +8046,20 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99650438_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_n2;
+			SetBin b99650456_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98650438_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_n1;
+			SetBin b98650456_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0;
-			SetBin b90210002_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0;
+			SetBin b90210015_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_CLOSEALL_0;
 			GoTo SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
 		}
 		Result 1
