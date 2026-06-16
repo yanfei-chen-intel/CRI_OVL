@@ -788,7 +788,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA
 	# LogLevel = "Enabled";
 	FailCaptureCount = 1000000;
 	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
-	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_lsa_vccsa_list";
+	Patlist = "arr_mbist_soc_x_tap_x_bisrbira_bp674_all_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
 	ClearVariables = "";
@@ -1046,7 +1046,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MBIST_GFXTAG_K_END_X_X_
 	Area = "LPDDR";
 	Content = "SCAN";
 	Tag = "LPDDR_ARR_SKU";
-	UserInput = "LPDDR_ARR_END";
+	UserInput = "LPDDR_ARR_END"; # pending validate
 	UserInputType = "RecoveryStringSharedStorageKey";
 }
 
@@ -1057,12 +1057,12 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_MBIST_GFXAGG_K_END_X_X_X_X_X_ARRLPDDR
 	Content = "SCAN";
 	RequiredTagsForEvaluation = "LPDDR_ARR_SKU";
 	Tag = "LPDDR_ARR_SKU";
-	ResultSkuKey = "LPDDR_ARR_END";
+	ResultSkuKey = "LPDDR_ARR_END"; # pending validate
 }
 
 CSharpTest VminTC DDR_ALL_VMIN_K_END_X_X_X_X_PARALLEL
 {
-	# LogLevel = "Enabled";
+	# LogLevel = "Enabled"; update ifpm
 	SetPointsPreInstance = "MGdrv:ddr_freq_10p7:mem0,MGdrv:ddr_freq_10p7:mem1,MGdrv:ddr_freq_10p7:mem2,MGdrv:ddr_freq_10p7:mem3,MGdrv:ddr_freq_10p7:mem4,MGdrv:ddr_freq_10p7:mem5,MGdrv:ddr_freq_10p7:mem6,MGdrv:ddr_freq_10p7:mem7,MGdrv:ddr_freq_10p7:mem8,MGdrv:ddr_freq_10p7:mem9,MGdrv:ddr_freq_10p7:mem10,MGdrv:ddr_freq_10p7:mem11,MGdrv:ddr_freq_10p7:mem12,MGdrv:ddr_freq_10p7:mem13,MGdrv:ddr_freq_10p7:mem14,MGdrv:ddr_freq_10p7:mem15,MGdrv:ddr_freq_10p7:mem16,MGdrv:ddr_freq_10p7:mem17,MGdrv:ddr_freq_10p7:mem18,MGdrv:ddr_freq_10p7:mem19";
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
@@ -2885,7 +2885,7 @@ CSharpTest VminTC SOC_X_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageTargets = "VCCGT_HC";
+	VoltageTargets = "VCCSA_HC";
 	SetPointsPlistMode = "Global";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -2928,7 +2928,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMAX_E_STRESS_X_SA_MAX_LFM_HRY
 {
 	# LogLevel = "Enabled";
 	FailCaptureCount = 1000000;
-	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
+	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730"; # Update if need VMAX repair
 	Patlist = "arr_mbist_soc_x_tap_x_hry_all_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	# BisrMode = "uncompress";
@@ -3806,7 +3806,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_END_X_X_NOM_X_DDR3
 
 CSharpTest VminTC ROM_X_VMIN_K_END_TAP_X_X_LFM_PARALLEL_DOE
 {
-	# LogLevel = "Enabled";
+	# LogLevel = "Enabled"; can remove for TTR based on PO data
 	EndVoltageLimits = "1.0";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_hryks_rom_vccsa_list";
