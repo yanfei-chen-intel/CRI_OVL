@@ -1,0 +1,40 @@
+{
+  "JsonScreenConfig": [
+    {
+      "TestName": "SICC_KILL_SDS",
+      "TestConfig": [
+        [ "CHECK1_VCCGT_FULLGT_0P70",               	"Double", "SharedStorage", "DUT.SICC_VCCGT_FULLGT_0P70",            "==",   "Literal",      "-999",             "4",    "HI_LIMIT_VCCGT_FULLGT_0P70" ],
+        [ "HI_LIMIT_VCCGT_FULLGT_0P70",            		"Double", "SharedStorage", "DUT.SICC_VCCGT_FULLGT_0P70",            ">",    "Literal",      "1.104",            "3",    "LO_LIMIT_VCCGT_FULLGT_0P70" ],
+        [ "LO_LIMIT_VCCGT_FULLGT_0P70",             	"Double", "SharedStorage", "DUT.SICC_VCCGT_FULLGT_0P70",            "<=",   "Literal",      "0",                "2",    "CHECK1_VCCGT_COMPUTE_0P70" ],
+
+        [ "CHECK1_VCCGT_COMPUTE_0P70",           		"Double", "SharedStorage", "DUT.SICC_VCCGT_COMPUTE_0P70",         	"==",   "Literal",      "-999",             "4",    "HI_LIMIT_VCCGT_COMPUTE_0P70" ],
+        [ "HI_LIMIT_VCCGT_COMPUTE_0P70",         		"Double", "SharedStorage", "DUT.SICC_VCCGT_COMPUTE_0P70",         	">",    "Literal",      "1.113",            "3",    "LO_LIMIT_VCCGT_COMPUTE_0P70" ],
+        [ "LO_LIMIT_VCCGT_COMPUTE_0P70",          		"Double", "SharedStorage", "DUT.SICC_VCCGT_COMPUTE_0P70",         	"<=",   "Literal",      "0",                "2",    "CHECK1_VCCGT_GTGSI_0P70" ],
+
+        [ "CHECK1_VCCGT_GTGSI_0P70",      				"Double", "SharedStorage", "DUT.SICC_VCCGT_GTGSI_0P70",   			"==",   "Literal",      "-999",             "4",    "HI_LIMIT_VCCGT_GTGSI_0P70" ],
+        [ "HI_LIMIT_VCCGT_GTGSI_0P70",   				"Double", "SharedStorage", "DUT.SICC_VCCGT_GTGSI_0P70",   			">",    "Literal",      "1.110",            "3",    "LO_LIMIT_VCCGT_GTGSI_0P70" ],
+        [ "LO_LIMIT_VCCGT_GTGSI_0P70",    				"Double", "SharedStorage", "DUT.SICC_VCCGT_GTGSI_0P70",   			"<=",   "Literal",      "0",                "2",    "CHECK1_VCCGT_FULLGT_0P95" ],
+
+        [ "CHECK1_VCCGT_FULLGT_0P95",               	"Double", "SharedStorage", "DUT.SICC_VCCGT_FULLGT_0P95",            "==",   "Literal",      "-999",             "4",    "HI_LIMIT_VCCGT_FULLGT_0P95" ],
+        [ "HI_LIMIT_VCCGT_FULLGT_0P95",            		"Double", "SharedStorage", "DUT.SICC_VCCGT_FULLGT_0P95",            ">",    "Literal",      "1.104",            "3",    "LO_LIMIT_VCCGT_FULLGT_0P95" ],
+        [ "LO_LIMIT_VCCGT_FULLGT_0P95",             	"Double", "SharedStorage", "DUT.SICC_VCCGT_FULLGT_0P95",            "<=",   "Literal",      "0",                "2",    "CHECK1_VCCGT_COMPUTE_0P95" ],
+
+        [ "CHECK1_VCCGT_COMPUTE_0P95",           		"Double", "SharedStorage", "DUT.SICC_VCCGT_COMPUTE_0P95",         	"==",   "Literal",      "-999",             "4",    "HI_LIMIT_VCCGT_COMPUTE_0P95" ],
+        [ "HI_LIMIT_VCCGT_COMPUTE_0P95",         		"Double", "SharedStorage", "DUT.SICC_VCCGT_COMPUTE_0P95",         	">",    "Literal",      "1.113",            "3",    "LO_LIMIT_VCCGT_COMPUTE_0P95" ],
+        [ "LO_LIMIT_VCCGT_COMPUTE_0P95",          		"Double", "SharedStorage", "DUT.SICC_VCCGT_COMPUTE_0P95",         	"<=",   "Literal",      "0",                "2",    "CHECK1_VCCGT_GTGSI_0P95" ],
+
+        [ "CHECK1_VCCGT_GTGSI_0P95",      				"Double", "SharedStorage", "DUT.SICC_VCCGT_GTGSI_0P95",   			"==",   "Literal",      "-999",             "4",    "HI_LIMIT_VCCGT_GTGSI_0P95" ],
+        [ "HI_LIMIT_VCCGT_GTGSI_0P95",   				"Double", "SharedStorage", "DUT.SICC_VCCGT_GTGSI_0P95",   			">",    "Literal",      "1.110",            "3",    "LO_LIMIT_VCCGT_GTGSI_0P95" ],
+        [ "LO_LIMIT_VCCGT_GTGSI_0P95",    				"Double", "SharedStorage", "DUT.SICC_VCCGT_GTGSI_0P95",   			"<=",   "Literal",      "0",                "2",    "SICC_DATA_V1" ],
+
+        
+        // Print SICC data according to Power Guild Standard format
+        [ "SICC_DATA_V1",                           "String", "SharedStorage", "DUT.SICC_DATA_VCCGT_GT_V1",             "SET",  "EXPRESSION",   "'^VCCGT_FULLGT:' + [G.U.D.SICC_VCCGT_FULLGT_0P70] + '%' + '0.7' + '%' + [G.U.D.SICC_TEMP_AVG_0P70] + '^VCCGT_COMPUTE:' + [G.U.D.DUT.SICC_VCCGT_COMPUTE_0P70] + '%' + '0.7' + '%' + [G.U.D.SICC_TEMP_AVG_0P70] + '^VCCGT_GTGSI:' + [G.U.D.SICC_VCCGT_GTGSI_0P70] + '%' + '0.7' + '%' + [G.U.D.SICC_TEMP_AVG_0P70]",                                    "PRINT_SICC_DATA_V1",             "4" ],
+        [ "PRINT_SICC_DATA_V1",                     "String", "SharedStorage", "DUT.PWRSICC_V1",                           "SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _PWR_SICC_SUPPLY_V1@119325 --body_type strgval --body_data G.U.S.SICC_DATA_VCCGT_GT_V1')",                                       "SICC_DATA_V2",                   "4" ]
+
+        [ "SICC_DATA_V2",                           "String", "SharedStorage", "DUT.SICC_DATA_VCCGT_GT_V2",             "SET",  "EXPRESSION",   "'^VCCGT_FULLGT:' + [G.U.D.SICC_VCCGT_FULLGT_0P95] + '%' + '0.95' + '%' + [G.U.D.SICC_TEMP_AVG_0P95] + '^VCCGT_COMPUTE:' + [G.U.D.DUT.SICC_VCCGT_COMPUTE_0P95] + '%' + '0.95' + '%' + [G.U.D.SICC_TEMP_AVG_0P95] + '^VCCGT_GTGSI:' + [G.U.D.SICC_VCCGT_GTGSI_0P95] + '%' + '0.95' + '%' + [G.U.D.SICC_TEMP_AVG_0P95]",                                    "PRINT_SICC_DATA_V2",             "4" ],
+        [ "PRINT_SICC_DATA_V2",                     "String", "SharedStorage", "DUT.PWRSICC_V2",                           "SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _PWR_SICC_SUPPLY_V2@119325 --body_type strgval --body_data G.U.S.SICC_DATA_VCCGT_GT_V2')",                                       "1",                   "4" ]
+      ]
+    }
+  ]
+}
