@@ -2423,6 +2423,8 @@ CSharpTest PrimeScanHRYTestMethod CA2TF_SGUNITL_HRY_E_END_SSN_X_NOM_LFM
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400
 {
 	BypassPort = -1;
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.6001GHz:Global)";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
@@ -2441,7 +2443,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600
 {
 	BypassPort = -1;
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:2.0GHz:Global)";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -2459,7 +2462,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "Mscn:gtafm_ratio_update:2.8GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -2468,7 +2472,6 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500
 	TestMode = "SingleVmin"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	SetPointsPostInstance = "Mscn:gtafm_ratio_update:0.4GHz";
 	VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	StartVoltagesForRetry = "0.4";
@@ -3783,9 +3786,9 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20_PCIE_X8
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 {
 	BypassPort = -1;
-	Expression = "Substring([G.U.S.SOC_LPDDR_BEGIN_SKU], 4, 1)"; # USER TODO: define value
+	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
-	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R] =='C'?3:([R] == 'D'?4:([R]=='E'?5:([R]== 'Z'?6:0)))))";
+	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_PCIE_GFXTAG_K_BEGIN_X_X_X_X_SKU
@@ -3810,6 +3813,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_K_BEGIN_X_X_X_X
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_VMIN_GSDS
 {
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/VminGSDS_initial.json";
 	ScreenTestSet = "Initialize_PRE_vmin_GSDSTOKEN";
 }
@@ -3857,20 +3861,21 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20_PCIE_X8
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 {
 	BypassPort = -1;
-	Expression = "Substring([G.U.S.SOC_LPDDR_BEGIN_SKU], 4, 1)"; # USER TODO: define value
+	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
-	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R] =='C'?3:([R] == 'D'?4:([R]=='E'?5:([R]== 'Z'?6:0)))))";
+	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS
 {
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/VminGSDS_initial.json";
 	ScreenTestSet = "Initialize_POST_vmin_GSDSTOKEN";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_END_X_X_X_X_INITLPDDRGSTRING
 {
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN_END";
 }
@@ -3904,7 +3909,7 @@ CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_END_X_X_X_X_INITLPDDRGS
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -3946,7 +3951,7 @@ CSharpTest PrimeScanHRYTestMethod CA2TF_PCIE4R_HRY_E_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -3958,7 +3963,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanHRYTestMethod CHAIN_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_chain_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4055,9 +4060,9 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME
 {
 	BypassPort = -1;
-	Expression = "Substring([G.U.S.SOC_LPDDR_BEGIN_SKU], 4, 1)"; # USER TODO: define value
+	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
-	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R] =='C'?3:([R] == 'D'?4:([R]=='E'?5:([R]== 'Z'?6:0)))))";
+	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
 }
 
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_PCIE_X8
@@ -4075,7 +4080,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_PCIE_X8_SPEX
 	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_pcie_stuckat_vbump_sort_burstoff_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_PCIEPH0.hvqk.config.json"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_K_BEGIN_SSN_X_NOM_LFM
@@ -4093,7 +4098,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_K_BEGIN_SSN_X_NOM_LFM
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_K_END_SSN_X_NOM_LFM
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4105,7 +4110,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_K_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH0_HRY_K_END_SSN_X_NOM_LFM
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4420,7 +4425,7 @@ CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_INIT_X_X_X_X_X
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING
 {
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN";
 }
@@ -4468,7 +4473,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_PCIE4RPH0_SPOFI_E_END_SSN_X_NOM_LFM
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4480,7 +4485,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4492,7 +4497,7 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4504,7 +4509,7 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca2tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4516,7 +4521,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6
 CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca2tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4548,7 +4553,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_10P7G
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4560,7 +4565,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
@@ -4572,7 +4577,7 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca1tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4584,7 +4589,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4596,7 +4601,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4658,7 +4663,7 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_GRP_9P
 CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4670,7 +4675,7 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca1tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4682,7 +4687,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4694,7 +4699,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4756,7 +4761,7 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_GRP_10
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
@@ -4768,7 +4773,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
@@ -4810,7 +4815,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_9P6G
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4822,7 +4827,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_9P6G
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4834,7 +4839,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -4876,7 +4881,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_10P7
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -5070,6 +5075,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX
 	Patlist = "scn_unc_x_vccgtsa_x_stress_ssn400_edt_pbmemhashall_stuckat_vbump_sort_list";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_GT_SA.hvqk.config.json";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	DtsConfigurationName = "topdie_all_noctv";
 }
 
@@ -5088,7 +5094,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_PCIE_X16_SPE
 	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_pcie_stuckat_vbump_sort_burstoff_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_PCIEFULL.hvqk.config.json"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_A_SPEX
@@ -5103,7 +5109,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_A_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_B_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku2_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku4_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR16A.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -5112,7 +5118,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_B_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_C_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku3_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku2_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR16B.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -5121,7 +5127,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_C_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_D_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku4_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku5_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR16C.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -5130,7 +5136,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_D_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_E_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku5_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku3_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR12A.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -7036,9 +7042,9 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_X_VMIN_E_PREHVQK_SSN_SA_X_LFM
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_multi_sni400_byp_lpdrall_stuckat_occ_babystep_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_multi_sni400_byp_lpddrall_stuckat_occ_babystep_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_BABY_SKU";
@@ -7047,9 +7053,9 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_CONTINUITY
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_CONTINUITY
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_multi_sni400_byp_lpdrall_stuckat_occ_babystep_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_multi_sni400_byp_lpddrall_stuckat_occ_babystep_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_BABY_END_SKU";
@@ -7060,7 +7066,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16A_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7077,7 +7083,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16B
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16B_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7094,7 +7100,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16C
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16C_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7111,7 +7117,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR12A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR12A_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7128,7 +7134,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16A"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -7144,7 +7150,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16B
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16B"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -7160,7 +7166,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16C
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16C"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -7176,7 +7182,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR12A"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -7189,7 +7195,8 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_E_SDTEND_X_X_X_X_INITLPDDRGSTRING_SDT
 {
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.4GHz:Global)";
+	BypassPort = 1;
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN_END";
 }
@@ -7216,6 +7223,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_LPDDR_EVAL_E_SDTEND_X_X_X_X_SDT
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_E_SDTEND_X_X_X_X_INITLPDDRGSTRING_RESULT_SDT
 {
+	BypassPort = 1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "GSDSToken_Replace_END";
 }
@@ -7299,8 +7307,8 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_9
 
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7311,8 +7319,8 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7323,8 +7331,8 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7336,7 +7344,7 @@ CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca2tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7348,7 +7356,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_
 CSharpTest PrimeScanHRYSSNTestMethod CA2TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca2tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7379,8 +7387,8 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_10P
 
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7391,8 +7399,8 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 
 CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
@@ -7404,7 +7412,7 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_9P6G_SDT
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca1tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7415,8 +7423,8 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_
 
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_SDTEND_SSN_X_NOM_LFM_9P6G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7427,8 +7435,8 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_SDTEND_SSN_X_NOM_LFM_9P6G_
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_SDTEND_SSN_X_NOM_LFM_9P6G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7489,8 +7497,8 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_GRP
 
 CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7502,7 +7510,7 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_10P7G_SDT
 {
 	BypassPort = 1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_gpu_vccsa_x_multi_ssn_edt_LPDDR_ca1tf_LPDDR19_group_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -7513,8 +7521,8 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_10P7G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7525,8 +7533,8 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_10P7G
 
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_10P7G_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7587,13 +7595,14 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_GRP
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_E_SDTEND_X_X_X_X_SPOFI_SDT
 {
+	BypassPort = 1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_DDRSPOFI_SCREEN.json";
 	ScreenTestSet = "EnableDDRENDSPOFI";
 }
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR0_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR0;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss00_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7603,7 +7612,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR0_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR0;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss00_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7613,7 +7622,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR0_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR0;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss00_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7623,7 +7632,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR1_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss01_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7633,7 +7642,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR1_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss01_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7643,7 +7652,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR1_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss01_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7653,7 +7662,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR2_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR2;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss02_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7663,7 +7672,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR2_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR2;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss02_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7673,7 +7682,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR2_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR2;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss02_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7683,7 +7692,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR3_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR3;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss03_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7693,7 +7702,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR3_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR3;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss03_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7703,7 +7712,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR3_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR3;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss03_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7713,7 +7722,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR4_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR4;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss04_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7723,7 +7732,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR4_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR4;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss04_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7733,7 +7742,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR4_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR4;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss04_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7743,7 +7752,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR0_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR0;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss00_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7753,7 +7762,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR1_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss01_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7763,7 +7772,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR2_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR2;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss02_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7773,7 +7782,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR3_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR3;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss03_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7783,7 +7792,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR4_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR4;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss04_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7793,7 +7802,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR5_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR5;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss05_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7803,7 +7812,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR5_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR5;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss05_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7813,7 +7822,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR5_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR5;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss05_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7823,7 +7832,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR6_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR6;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss06_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7833,7 +7842,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR7_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR7;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss07_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7843,7 +7852,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR8_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR8;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss08_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7853,7 +7862,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR9_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR9;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss09_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7863,7 +7872,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR5_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR5;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss05_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7873,7 +7882,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR6_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR6;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss06_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7883,7 +7892,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR6_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR6;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss06_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7893,7 +7902,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR6_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR6;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss06_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7903,7 +7912,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR7_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR7;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss07_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7913,7 +7922,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR7_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR7;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss07_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7923,7 +7932,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR7_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR7;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss07_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7933,7 +7942,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR8_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR8;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss08_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7943,7 +7952,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR8_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR8;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss08_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7953,7 +7962,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR8_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR8;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss08_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7963,7 +7972,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR9_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR9;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss09_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7973,7 +7982,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR9_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR9;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss09_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7983,7 +7992,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR9_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR9;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss09_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -7993,7 +8002,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR10_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR10;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss10_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8003,7 +8012,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR10_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR10;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss10_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8013,7 +8022,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR10_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR10;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss10_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8023,7 +8032,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR11_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR11;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss11_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8033,7 +8042,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR12_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR12;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss12_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8043,7 +8052,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR13_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR13;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss13_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8053,7 +8062,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR14_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR14;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss14_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8063,7 +8072,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR10_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR10;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss10_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8073,7 +8082,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR11_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR11;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss11_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8083,7 +8092,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR11_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR11;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss11_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8093,7 +8102,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR11_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR11;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss11_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8103,7 +8112,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR12_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR12;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss12_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8113,7 +8122,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR12_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR12;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss12_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8123,7 +8132,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR12_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR12;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss12_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8133,7 +8142,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR13_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR13;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss13_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8143,7 +8152,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR13_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR13;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss13_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8153,7 +8162,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR13_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR13;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss13_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8163,7 +8172,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR14_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR14;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss14_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8173,7 +8182,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR14_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR14;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss14_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8183,7 +8192,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR14_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR14;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss14_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8193,7 +8202,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR15_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR15;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss15_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8203,7 +8212,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR15_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR15;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss15_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8213,7 +8222,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR16_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR16;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss16_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8223,7 +8232,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR17_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR17;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss17_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8233,7 +8242,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR18_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR18;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss18_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8243,7 +8252,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR19_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR19;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss19_stuckat_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8253,7 +8262,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR15_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR15;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss15_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8263,7 +8272,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR15_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR15;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss15_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8273,7 +8282,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR16_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR16;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss16_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8283,7 +8292,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR16_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR16;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss16_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8293,7 +8302,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR16_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR16;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss16_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8303,7 +8312,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR17_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR17;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss17_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8313,7 +8322,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR17_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR17;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss17_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8323,7 +8332,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR17_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR17;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss17_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8333,7 +8342,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR18_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR18;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss18_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8343,7 +8352,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR18_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR18;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss18_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8353,7 +8362,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR18_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR18;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss18_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8363,7 +8372,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR19_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR19;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss19_atspeed_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8373,7 +8382,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_L
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR19_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR19;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss19_chain_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8383,7 +8392,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_SDTEND_SSN_X_NOM_LFM_LPDDR19_SDT
 {
-	BypassPort = SCN_SOC.SPOFI_DDR19;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_multi_ssn400_edt_memss19_dport_spofi_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -8801,10 +8810,10 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_E_SDTEND_X_X_X_X_CHECK_SPOFI_DDRFORK_SDT
 
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_CONTINUITY_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRYOCC.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_multi_sni400_byp_lpdrall_stuckat_occ_babystep_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_multi_sni400_byp_lpddrall_stuckat_occ_babystep_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_BABY_END_SKU";
@@ -8812,7 +8821,7 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_CONTINUITY_SDT
 
 CSharpTest PrimeScanHRYSSNTestMethod STUCKAT_STKGRP1L_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_stuckat_full_sort_list"; # USER TODO: define value
@@ -9707,7 +9716,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_SGUNITL_SPOFI_E_SDTEND_SSN_X_NOM_LFM_S
 
 CSharpTest PrimeScanHRYSSNTestMethod ATSPEED_STKGRP1L_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_atspeed_full_sort_list"; # USER TODO: define value
@@ -9720,7 +9729,7 @@ CSharpTest PrimeScanHRYSSNTestMethod ATSPEED_STKGRP1L_HRY_E_SDTEND_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanHRYSSNTestMethod CHAIN_STKGRP1L_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNSSN.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_chain_full_sort_list"; # USER TODO: define value
@@ -9732,7 +9741,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CHAIN_STKGRP1L_HRY_E_SDTEND_SSN_X_NOM_LFM_G
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_GRP_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_stuckat_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9742,7 +9751,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LF
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_GRP_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_chain_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9752,7 +9761,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_GRP_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_atspeed_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9806,7 +9815,7 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_dport_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9816,8 +9825,8 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9828,7 +9837,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_PCIE4R_SPOFI_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9858,8 +9867,8 @@ CSharpTest PrimeScanHRYTestMethod CA2TF_PCIE4R_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 
 CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9870,8 +9879,8 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_
 
 CSharpTest PrimeScanHRYTestMethod CHAIN_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_chain_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9882,7 +9891,7 @@ CSharpTest PrimeScanHRYTestMethod CHAIN_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_SD
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_PCIE4R_SPOFI_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_chain_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9892,7 +9901,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_PCIE4R_SPOFI_E_SDTEND_SSN_X_NOM_LFM_SD
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_PCIE4R_SPOFI_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_dport_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9902,7 +9911,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_PCIE4R_SPOFI_E_SDTEND_SSN_X_NOM_LFM_SD
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_PCIE4R_SPOFI_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -9959,8 +9968,8 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_E_SDTEND_X_X_X_X_SDT
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9971,8 +9980,8 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_E_SDTEND_SSN_X_NOM_LFM_S
 
 CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH0_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
-	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	BypassPort = 1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -10023,7 +10032,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_PCIE4RPH0_SPOFI_E_SDTEND_SSN_X_NOM_LFM
 
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_LFM_400
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.6001GHz:Global)";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
@@ -10041,7 +10050,7 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_LFM_400
 
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_HFM_1600
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:2.0GHz:Global)";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
@@ -10059,8 +10068,9 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_HFM_1600
 
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_TFM_2500
 {
-	BypassPort = -1;
-	SetPointsPreInstance = "Mscn:gtafm_ratio_update:2.8GHz";
+	BypassPort = 1;
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -10069,7 +10079,6 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_TFM_2500
 	TestMode = "SingleVmin"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	SetPointsPostInstance = "Mscn:gtafm_ratio_update:0.4GHz";
 	VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	StartVoltagesForRetry = "0.4";
