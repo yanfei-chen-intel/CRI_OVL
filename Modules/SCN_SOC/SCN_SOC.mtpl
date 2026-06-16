@@ -3783,9 +3783,9 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20_PCIE_X8
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 {
 	BypassPort = -1;
-	Expression = "Substring([G.U.S.SOC_LPDDR_BEGIN_SKU], 4, 1)"; # USER TODO: define value
+	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
-	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R] =='C'?3:([R] == 'D'?4:([R]=='E'?5:([R]== 'Z'?6:0)))))";
+	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_PCIE_GFXTAG_K_BEGIN_X_X_X_X_SKU
@@ -3858,9 +3858,9 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20_PCIE_X8
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 {
 	BypassPort = -1;
-	Expression = "Substring([G.U.S.SOC_LPDDR_BEGIN_SKU], 4, 1)"; # USER TODO: define value
+	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
-	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R] =='C'?3:([R] == 'D'?4:([R]=='E'?5:([R]== 'Z'?6:0)))))";
+	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS
@@ -4057,9 +4057,9 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME
 {
 	BypassPort = -1;
-	Expression = "Substring([G.U.S.SOC_LPDDR_BEGIN_SKU], 4, 1)"; # USER TODO: define value
+	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
-	ResultPort = "[R]== 'A'?1:([R]== 'B'?2:([R] =='C'?3:([R] == 'D'?4:([R]=='E'?5:([R]== 'Z'?6:0)))))";
+	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
 }
 
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_PCIE_X8
@@ -5106,7 +5106,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_A_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_B_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku2_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku4_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR16A.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -5115,7 +5115,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_B_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_C_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku3_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku2_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR16B.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -5124,7 +5124,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_C_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_D_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku4_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku5_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR16C.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -5133,7 +5133,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_D_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_E_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku5_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku3_stuckat_vbump_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR12A.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -7063,7 +7063,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16A_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7080,7 +7080,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16B
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16B_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7097,7 +7097,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16C
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16C_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7114,7 +7114,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR12A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR12A_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -7131,7 +7131,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16A"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -7147,7 +7147,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16B
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku2_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16B"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -7163,7 +7163,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR16C
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku4_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR16C"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -7179,7 +7179,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku5_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku3_stuckat_80fg_sort_burstoff_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR12A"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
