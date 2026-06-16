@@ -439,7 +439,7 @@ Counters
 CSharpTest PrimePatConfigTestMethod LPDDR5X_X_PATCONFIG_K_INIT_X_X_X_X_PRBS
 {
 	BypassPort = 1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_FSM_PatConfigSetpoints.json";
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_FSM_PatConfigSetpoints.json";
 	SetPoint = "cas_cdrlf_update_op2";
 }
 
@@ -455,16 +455,16 @@ CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREAD
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_COMBINEGDDR_X
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
-	ScreenTestSet = "Process_END_PHY_AGG";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
+	ScreenTestSet = "DDR_TOKEN_PROCESS_10P7";
 	BypassPort = -1;
 	# LogLevel = "Enabled";
 }
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_INITIOCH_X
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
-	ScreenTestSet = "IO_END_CH_INIT";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
+	ScreenTestSet = "DDR_DEFAULT_TOKEN";
 	BypassPort = -1;
 	# LogLevel = "Enabled";
 }
@@ -474,7 +474,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod LPDDR5X_X_GFXADDBYUSERDEF_K_
 	Area = "LPDDR"; # USER TODO: define value
 	Content = "SCAN"; # USER TODO: define value
 	Tag = "MIO_LPDDR5X_PHY"; # USER TODO: define value
-	UserInput = "GDDR_IO_END_CH";
+	UserInput = "MIODDR_TOKEN";
 	UserInputType = "RecoveryStringSharedStorageKey";
 	BypassPort = -1;
 }
@@ -518,7 +518,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGRXODT
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_rx_odt_END_pin_kill";
+	TestModeConfigName = "rx_odt_pin_kill";
 	SkuKillEnable = "ENABLED";
 	Mode = "OTHERS";
 }
@@ -551,7 +551,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGTXDSPD
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_tx_pd_pin_END_kill";
+	TestModeConfigName = "tx_pd_pin_kill";
 	SkuKillEnable = "ENABLED";
 	Mode = "OTHERS";
 }
@@ -584,7 +584,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGTXDSPU
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_tx_pu_END_pin_kill";
+	TestModeConfigName = "tx_pu_pin_kill";
 	SkuKillEnable = "ENABLED";
 	Mode = "OTHERS";
 }
@@ -631,9 +631,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -669,8 +669,8 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_GREEN_19PHY_9P
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_EXTLPBK_ALLPHY_9P6G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
-	ScreenTestSet = "Process_END_PHY_AGG";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
+	ScreenTestSet = "DDR_9P6_BIST";
 	BypassPort = -1;
 	# LogLevel = "Enabled";
 }
@@ -717,9 +717,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_10P7G
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_NOM_X_INTLPBK_ALLPHY_10P7G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -755,8 +755,8 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_EXTLPBK_GREEN_19PHY_10
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_NOM_X_EXTLPBK_ALLPHY_10P7G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
-	ScreenTestSet = "Process_END_PHY_AGG";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
+	ScreenTestSet = "DDR_10P7_BIST";
 	BypassPort = -1;
 	# LogLevel = "Enabled";
 }
@@ -813,9 +813,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_INTLPBK_ALLPHY_9P6G
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_INTLPBK_ALLPHY_9P6G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -851,9 +851,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_GREEN_19PHY_9P
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_EXTLPBK_ALLPHY_9P6G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -886,8 +886,8 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGRXODT
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_rx_odt_END_pin_kill";
-	SkuKillEnable = "ENABLED";
+	TestModeConfigName = "rx_odt_pin_kill";
+	SkuKillEnable = "DISABLED";
 	Mode = "OTHERS";
 }
 
@@ -919,8 +919,8 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGTXDSPD
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_tx_pd_pin_END_kill";
-	SkuKillEnable = "ENABLED";
+	TestModeConfigName = "tx_pd_pin_kill";
+	SkuKillEnable = "DISABLED";
 	Mode = "OTHERS";
 }
 
@@ -952,8 +952,8 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGTXDSPU
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_tx_pu_END_pin_kill";
-	SkuKillEnable = "ENABLED";
+	TestModeConfigName = "tx_pu_pin_kill";
+	SkuKillEnable = "DISABLED";
 	Mode = "OTHERS";
 }
 
@@ -999,9 +999,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -1037,9 +1037,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_EXTLPBK_GREEN_19PHY_10
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_EXTLPBK_ALLPHY_10P7G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -1095,9 +1095,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_INTLPBK_ALLPHY_9P6G
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_INTLPBK_ALLPHY_9P6G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -1133,9 +1133,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_GREEN_19PHY_9P
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_EXTLPBK_ALLPHY_9P6G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -1168,8 +1168,8 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGRXODT
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_rx_odt_END_pin_kill";
-	SkuKillEnable = "ENABLED";
+	TestModeConfigName = "rx_odt_pin_kill";
+	SkuKillEnable = "DISABLED";
 	Mode = "OTHERS";
 }
 
@@ -1201,8 +1201,8 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGTXDSPD
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_tx_pd_pin_END_kill";
-	SkuKillEnable = "ENABLED";
+	TestModeConfigName = "tx_pd_pin_kill";
+	SkuKillEnable = "DISABLED";
 	Mode = "OTHERS";
 }
 
@@ -1234,8 +1234,8 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGTXDSPU
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
-	TestModeConfigName = "gddr_tx_pu_END_pin_kill";
-	SkuKillEnable = "ENABLED";
+	TestModeConfigName = "tx_pu_pin_kill";
+	SkuKillEnable = "DISABLED";
 	Mode = "OTHERS";
 }
 
@@ -1281,9 +1281,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -1319,9 +1319,9 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_EXTLPBK_GREEN_19PHY_10
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_EXTLPBK_ALLPHY_10P7G
 {
-	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/BMG_GDDR6_SCREEN.json";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SCREEN.json";
 	ScreenTestSet = "Process_END_PHY_AGG";
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 }
 
@@ -1735,7 +1735,7 @@ Flow MIO_LPDDR5X_END_9P6G_VNOM
 		}
 	}
 	
-	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G
+	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G @EDC
 	{
 		Result -2
 		{
@@ -1753,7 +1753,7 @@ Flow MIO_LPDDR5X_END_9P6G_VNOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010001_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_0;
-			SetBin b16010001_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_0;
+			##EDC## SetBin b16010001_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_0;
 			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G;
 		}
 		Result 1
@@ -1766,33 +1766,33 @@ Flow MIO_LPDDR5X_END_9P6G_VNOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010002_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_2;
-			SetBin b16010002_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_2;
+			##EDC## SetBin b16010002_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_2;
 			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010003_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_3;
-			SetBin b16010003_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_3;
+			##EDC## SetBin b16010003_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_3;
 			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010004_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_4;
-			SetBin b16010004_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_4;
+			##EDC## SetBin b16010004_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_4;
 			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010005_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_5;
-			SetBin b16010005_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_5;
+			##EDC## SetBin b16010005_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_5;
 			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G;
 		}
 	}
 	
-	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G
+	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G @EDC
 	{
 		Result -2
 		{
@@ -1810,7 +1810,7 @@ Flow MIO_LPDDR5X_END_9P6G_VNOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010019_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_0;
-			SetBin b16010019_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_0;
+			##EDC## SetBin b16010019_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_0;
 			GoTo LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G;
 		}
 		Result 1
@@ -1823,28 +1823,28 @@ Flow MIO_LPDDR5X_END_9P6G_VNOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010020_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_2;
-			SetBin b16010020_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_2;
+			##EDC## SetBin b16010020_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_2;
 			GoTo LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010021_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_3;
-			SetBin b16010021_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_3;
+			##EDC## SetBin b16010021_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_3;
 			GoTo LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010022_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_4;
-			SetBin b16010022_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_4;
+			##EDC## SetBin b16010022_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_4;
 			GoTo LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16010023_fail_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_5;
-			SetBin b16010023_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_5;
+			##EDC## SetBin b16010023_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_5;
 			GoTo LPDDR5X_X_CTVSPM_E_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G;
 		}
 	}
