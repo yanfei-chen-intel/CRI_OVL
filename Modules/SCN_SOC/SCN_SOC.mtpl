@@ -2423,6 +2423,8 @@ CSharpTest PrimeScanHRYTestMethod CA2TF_SGUNITL_HRY_E_END_SSN_X_NOM_LFM
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400
 {
 	BypassPort = -1;
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:0.6001GHz:Global)";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
@@ -2441,7 +2443,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600
 {
 	BypassPort = -1;
-	PreInstance = "ExecutePatConfigSetPoint(Mscn:gtafm_ratio_update:2.0GHz:Global)";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -2459,7 +2462,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "Mscn:gtafm_ratio_update:2.8GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -2468,7 +2472,6 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500
 	TestMode = "SingleVmin"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	SetPointsPostInstance = "Mscn:gtafm_ratio_update:0.4GHz";
 	VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	StartVoltagesForRetry = "0.4";
@@ -4586,7 +4589,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4598,7 +4601,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4684,7 +4687,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4696,7 +4699,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4812,7 +4815,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_9P6G
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_9P6G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -4878,7 +4881,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_10P7
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7419,7 +7422,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_SDTEND_SSN_X_NOM_LFM_9P6G_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7431,7 +7434,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_K_SDTEND_SSN_X_NOM_LFM_9P6G_
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_SDTEND_SSN_X_NOM_LFM_9P6G_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7517,7 +7520,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA1TF_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_GRP_
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_10P7G_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -7529,7 +7532,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_10P7G
 CSharpTest PrimeScanHRYTestMethod ATSPEED_LPDDR_HRY_E_SDTEND_SSN_X_NOM_LFM_10P7G_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9820,7 +9823,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_STKGRP1L_SPOFI_E_SDTEND_SSN_X_NOM_LFM_
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9862,7 +9865,7 @@ CSharpTest PrimeScanHRYTestMethod CA2TF_PCIE4R_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9874,7 +9877,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_
 CSharpTest PrimeScanHRYTestMethod CHAIN_PCIE4RPH01_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_chain_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9963,7 +9966,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_E_SDTEND_X_X_X_X_SDT
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -9975,7 +9978,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH0_HRY_E_SDTEND_SSN_X_NOM_LFM_S
 CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH0_HRY_E_SDTEND_SSN_X_NOM_LFM_SDT
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/EASTFAB_SCNHRY.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -10063,7 +10066,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_HFM_1600
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_TFM_2500
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "Mscn:gtafm_ratio_update:2.8GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance ="MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_freq_10p7:mem0,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -10072,7 +10076,6 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_TFM_2500
 	TestMode = "SingleVmin"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	SetPointsPostInstance = "Mscn:gtafm_ratio_update:0.4GHz";
 	VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	StartVoltagesForRetry = "0.4";
