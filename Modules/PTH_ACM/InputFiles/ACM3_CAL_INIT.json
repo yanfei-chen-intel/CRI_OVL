@@ -4,31 +4,13 @@
 			"TestName": "ACM3_INIT",
 			"TestConfig": [
 				//initialize vid
-				[ "INIT_VID", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID", "SET", "Literal", "0.9", "INIT_VID_F1", "2" ], //need to be careful as this value might change (KIV)
-				[ "INIT_VID_F1", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_F1_KA", "SET", "Literal", "0.9", "INIT_VID_F2", "2" ], //need to be careful as this value might change (KIV)
-				[ "INIT_VID_F2", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_F2_KA", "SET", "Literal", "0.9", "INIT_VID_F3", "2" ], //need to be careful as this value might change (KIV)
-				[ "INIT_VID_F3", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_F3_KA", "SET", "Literal", "0.9", "INIT_VID_F4", "2" ], //need to be careful as this value might change (KIV)
-				[ "INIT_VID_F4", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_F4_KA", "SET", "Literal", "0.9", "INIT_VID_F5", "2" ], //need to be careful as this value might change (KIV)
-				[ "INIT_VID_F5", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_F5_KA", "SET", "Literal", "0.9", "SET_400_GTR_HZ", "2" ], //need to be careful as this value might change (KIV)
-				//SETTING FREQUENCIES BASED ON WHAT IS SET IN FLOW MATRIX, AND MULTIPLY BY 1000000000 (frequency unit in Hz) **move to init flow if initialize once
-				[ "SET_400_GTR_HZ", "Double", "SharedStorage", "DUT.F1_400_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_1_400])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F1_GTR_HZ", "2" ],
-				[ "SET_F1_GTR_HZ", "Double", "SharedStorage", "DUT.F1_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_1])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F2_GTR_HZ", "2" ],
-				[ "SET_F2_GTR_HZ", "Double", "SharedStorage", "DUT.F2_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_2])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F3_GTR_HZ", "2" ],
-				[ "SET_F3_GTR_HZ", "Double", "SharedStorage", "DUT.F3_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_3])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F4_GTR_HZ", "2" ],
-				[ "SET_F4_GTR_HZ", "Double", "SharedStorage", "DUT.F4_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_4])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F5_GTR_HZ", "2" ],
-				[ "SET_F5_GTR_HZ", "Double", "SharedStorage", "DUT.F5_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_5])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F6_GTR_1_HZ", "2" ],
-				[ "SET_F6_GTR_1_HZ", "Double", "SharedStorage", "DUT.F6_GTR_1", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6_1])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F6_GTR_2_HZ", "2" ],
-				[ "SET_F6_GTR_2_HZ", "Double", "SharedStorage", "DUT.F6_GTR_2", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6_2])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F6_GTR_3_HZ", "2" ],
-				[ "SET_F6_GTR_3_HZ", "Double", "SharedStorage", "DUT.F6_GTR_3", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6_3])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F6_GTR_4_HZ", "2" ],
-				[ "SET_F6_GTR_4_HZ", "Double", "SharedStorage", "DUT.F6_GTR_4", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6_4])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F6_GTR_5_HZ", "2" ],
-				[ "SET_F6_GTR_5_HZ", "Double", "SharedStorage", "DUT.F6_GTR_5", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6_5])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F1_GTM_HZ", "2" ],
-				[ "SET_F1_GTM_HZ", "Double", "SharedStorage", "DUT.F1_GTM", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtm_freq_vf_1])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F2_GTM_HZ", "2" ],
-				[ "SET_F2_GTM_HZ", "Double", "SharedStorage", "DUT.F2_GTM", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtm_freq_vf_2])*[PTH_ACM::PTH_ACM.multiplier]", "SET_F3_GTM_HZ", "2" ],
-				[ "SET_F3_GTM_HZ", "Double", "SharedStorage", "DUT.F3_GTM", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtm_freq_vf_3])*[PTH_ACM::PTH_ACM.multiplier]", "SET_2800_GTR_HZ", "2" ],
-				[ "SET_2800_GTR_HZ", "Double", "SharedStorage", "DUT.F7_2800_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_2800])*[PTH_ACM::PTH_ACM.multiplier]", "SET_2900_GTR_HZ", "2" ],
-				[ "SET_2900_GTR_HZ", "Double", "SharedStorage", "DUT.F8_2900_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_2900])*[PTH_ACM::PTH_ACM.multiplier]", "SET_3000_GTR_HZ", "2" ],
-				[ "SET_3000_GTR_HZ", "Double", "SharedStorage", "DUT.F9_3000_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_3000])*[PTH_ACM::PTH_ACM.multiplier]", "SET_3200_GTR_HZ", "2" ],
-				[ "SET_3200_GTR_HZ", "Double", "SharedStorage", "DUT.F10_3200_GTR", "SET", "EXPRESSION", "ToDouble([PTH_ACM::PTH_ACM.tim_gtr_freq_vf_3200])*[PTH_ACM::PTH_ACM.multiplier]", "1", "2" ]
+				[ "INIT_VID", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID", "SET", "Literal", "0.9", "INIT_VID_VAGR_F1", "2" ], //need to be careful as this value might change (KIV)
+				[ "INIT_VID_VAGR_F1", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_VAGR_F1_KA", "SET", "Literal", "0.9", "INIT_VID_VAGR_F2", "2" ], //need to be careful as this value might change (KIV)
+				[ "INIT_VID_VAGR_F2", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_VAGR_F2_KA", "SET", "Literal", "0.9", "INIT_VID_VAGR_F3", "2" ], //need to be careful as this value might change (KIV)
+				[ "INIT_VID_VAGR_F3", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_VAGR_F3_KA", "SET", "Literal", "0.9", "INIT_VID_VOSC_F1", "2" ], //need to be careful as this value might change (KIV)
+				[ "INIT_VID_VOSC_F1", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_VOSC_F1_KA", "SET", "Literal", "0.9", "INIT_VID_VOSC_F2", "2" ], //need to be careful as this value might change (KIV)
+				[ "INIT_VID_VOSC_F2", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_VOSC_F2_KA", "SET", "Literal", "0.9", "INIT_VID_VOSC_F3", "2" ], //need to be careful as this value might change (KIV)
+				[ "INIT_VID_VOSC_F3", "Double", "UserVar", "PTH_ACM::PTH_ACM.VID_VOSC_F3_KA", "SET", "Literal", "0.9", "1", "2" ] //need to be careful as this value might change (KIV)
 			]
 		}
 	]
