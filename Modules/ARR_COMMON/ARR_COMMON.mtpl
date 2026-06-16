@@ -64,7 +64,7 @@ CSharpTest PrimePatConfigTestMethod ALL_X_FUSECONFIG_K_PREHVQK_X_X_X_X_X_APPLY_T
 {
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
-	RegEx = "cri_pre_.*9999991.*(Marr|Mgt|Mfun|Mscn)*";
+	RegEx = "cri_pre_.*9999991.*(Marr|Mgt|Mfun|Mscn).*";
 	SetPoint = "CPU_APPLY_VFDM";
 }
 
@@ -86,7 +86,7 @@ CSharpTest AuxiliaryTC ALL_X_AUX_E_PREHVQK_X_X_X_X_BIN2HEX_REPAIRDFF_SVHCS
 {
 	BypassPort = -1;
 	DataType = "String";
-	Expression = "Bin2Hex([G.U.S.FUSE_EMB_VFDM_HCS_BINARY])"; # update in CRI
+	Expression = "Bin2Hex([G.U.S.FUSE_EMB_VFDM_HCS_BINARY])";
 	ResultToken = "SSVHCS";
 	Storage = "DFF";
 }
@@ -95,7 +95,7 @@ CSharpTest AuxiliaryTC ALL_X_AUX_E_PREHVQK_X_X_X_X_BIN2HEX_REPAIRDFF_SVFDS
 {
 	BypassPort = -1;
 	DataType = "String";
-	Expression = "Bin2Hex([G.U.S.FUSE_EMB_VFDM_FDS_BINARY])"; # update in CRI
+	Expression = "Bin2Hex([G.U.S.FUSE_EMB_VFDM_FDS_BINARY])";
 	ResultToken = "SSVFDS";
 	Storage = "DFF";
 }

@@ -1,0 +1,365 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName": "VPG",
+			"TestConfig": [
+				[ "INIT_V0", "Double", "SharedStorage", "DUT.V0_Voltage", "SET", "Literal", "550", "INIT_V1", "2" ],
+				[ "INIT_V1", "Double", "SharedStorage", "DUT.V1_Voltage", "SET", "Literal", "650", "INIT_V2", "2" ],
+				[ "INIT_V2", "Double", "SharedStorage", "DUT.V2_Voltage", "SET", "Literal", "750", "INIT_V3", "2" ],
+				[ "INIT_V3", "Double", "SharedStorage", "DUT.V3_Voltage", "SET", "Literal", "850", "INIT_V4", "2" ],
+				[ "INIT_V4", "Double", "SharedStorage", "DUT.V4_Voltage", "SET", "Literal", "950", "INIT_V5", "2" ],
+				[ "INIT_V5", "Double", "SharedStorage", "DUT.V5_Voltage", "SET", "Literal", "1050", "F1_STUCKAT_RENDER_Check_1", "2" ],
+
+				////////////////////////////////////// F1 GT Render STUCKAT RENDER///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+				[ "F1_STUCKAT_RENDER_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_STUCKAT_F1", ">", "EXPRESSION", "[G.U.D.V0_F1_400_GTR]", "F1_STUCKAT_RENDER_Check_2", "F1_STUCKAT_RENDER_EQN1" ],
+				[ "F1_STUCKAT_RENDER_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_STUCKAT_F1", ">", "EXPRESSION", "[G.U.D.V1_F1_400_GTR]", "F1_STUCKAT_RENDER_Check_3", "F1_STUCKAT_RENDER_EQN1" ],
+				[ "F1_STUCKAT_RENDER_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_STUCKAT_F1", ">", "EXPRESSION", "[G.U.D.V2_F1_400_GTR]", "F1_STUCKAT_RENDER_Check_4", "F1_STUCKAT_RENDER_EQN2" ],
+				[ "F1_STUCKAT_RENDER_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_STUCKAT_F1", ">", "EXPRESSION", "[G.U.D.V3_F1_400_GTR]", "F1_STUCKAT_RENDER_Check_5", "F1_STUCKAT_RENDER_EQN3" ],
+				[ "F1_STUCKAT_RENDER_Check_5", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_STUCKAT_F1", ">", "EXPRESSION", "[G.U.D.V4_F1_400_GTR]", "F1_STUCKAT_RENDER_EQN5", "F1_STUCKAT_RENDER_EQN4" ],
+
+				// EQN
+				[ "F1_STUCKAT_RENDER_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_F1_STUCKAT_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_STUCKAT_F1]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F1_400_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F1_400_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F1_400_GTR]-[G.U.D.V1_F1_400_GTR]))*0.0025),3)", "F1_STUCKAT_RENDER_EQN1_PRINT", "2" ],
+				[ "F1_STUCKAT_RENDER_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F1_400_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F1_400_GTR --tname_suf _F1_STUCKAT_RENDER_SCNGTR_VPG_EQUATION')", "F1_STUCKAT_RENDER_PRINT", "2" ],
+
+				[ "F1_STUCKAT_RENDER_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_F1_STUCKAT_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_STUCKAT_F1]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F1_400_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F1_400_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F1_400_GTR]-[G.U.D.V2_F1_400_GTR]))*0.0025),3)", "F1_STUCKAT_RENDER_EQN2_PRINT", "2" ],
+				[ "F1_STUCKAT_RENDER_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F1_400_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F1_400_GTR --tname_suf _F1_STUCKAT_RENDER_SCNGTR_VPG_EQUATION')", "F1_STUCKAT_RENDER_PRINT", "2" ],
+
+				[ "F1_STUCKAT_RENDER_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_F1_STUCKAT_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_STUCKAT_F1]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F1_400_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F1_400_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F1_400_GTR]-[G.U.D.V3_F1_400_GTR]))*0.0025),3)", "F1_STUCKAT_RENDER_EQN3_PRINT", "2" ],
+				[ "F1_STUCKAT_RENDER_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F1_400_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F1_400_GTR --tname_suf _F1_STUCKAT_RENDER_SCNGTR_VPG_EQUATION')", "F1_STUCKAT_RENDER_PRINT", "2" ],
+
+				[ "F1_STUCKAT_RENDER_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_F1_STUCKAT_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_STUCKAT_F1]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F1_400_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F1_400_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F1_400_GTR]-[G.U.D.V4_F1_400_GTR]))*0.0025),3)", "F1_STUCKAT_RENDER_EQN4_PRINT", "2" ],
+				[ "F1_STUCKAT_RENDER_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F1_400_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F1_400_GTR --tname_suf _F1_STUCKAT_RENDER_SCNGTR_VPG_EQUATION')", "F1_STUCKAT_RENDER_PRINT", "2" ],
+
+				[ "F1_STUCKAT_RENDER_EQN5", "Double", "SharedStorage", "DUT.VPGSRCH_F1_STUCKAT_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_STUCKAT_F1]*([G.U.D.DDD_V4] - [G.U.D.DDD_V5])) + ([G.U.D.V4_F1_400_GTR] * [G.U.D.DDD_V5])-([G.U.D.V5_F1_400_GTR] * [G.U.D.DDD_V4]))/([G.U.D.V4_F1_400_GTR]-[G.U.D.V5_F1_400_GTR]))*0.0025),3)", "F1_STUCKAT_RENDER_EQN5_PRINT", "2" ],
+				[ "F1_STUCKAT_RENDER_EQN5_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V4_Voltage,|,G.U.D.V4_F1_400_GTR,|,G.U.D.V5_Voltage,|,G.U.D.V5_F1_400_GTR --tname_suf _F1_STUCKAT_RENDER_SCNGTR_VPG_EQUATION')", "F1_STUCKAT_RENDER_PRINT", "2" ],
+
+
+				[ "F1_STUCKAT_RENDER_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_F1_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_STUCKAT_F1,|,G.U.D.VPGSRCH_F1_STUCKAT_RENDER_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_STUCKAT_F1 --tname_suf _F1_SCNGTR_STUCKAT_RENDER_VMIN|CRNT0|VPG|MINCPTR0')", "F1_ATSPEED_RENDER_Check_1", "2" ],
+
+				////////////////////////////////////// F1 GT Render ATSPEED RENDER///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+				[ "F1_ATSPEED_RENDER_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F1", ">", "EXPRESSION", "[G.U.D.V0_F1_400_GTR]", "F1_ATSPEED_RENDER_Check_2", "F1_ATSPEED_RENDER_EQN1" ],
+				[ "F1_ATSPEED_RENDER_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F1", ">", "EXPRESSION", "[G.U.D.V1_F1_400_GTR]", "F1_ATSPEED_RENDER_Check_3", "F1_ATSPEED_RENDER_EQN1" ],
+				[ "F1_ATSPEED_RENDER_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F1", ">", "EXPRESSION", "[G.U.D.V2_F1_400_GTR]", "F1_ATSPEED_RENDER_Check_4", "F1_ATSPEED_RENDER_EQN2" ],
+				[ "F1_ATSPEED_RENDER_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F1", ">", "EXPRESSION", "[G.U.D.V3_F1_400_GTR]", "F1_ATSPEED_RENDER_Check_5", "F1_ATSPEED_RENDER_EQN3" ],
+				[ "F1_ATSPEED_RENDER_Check_5", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F1", ">", "EXPRESSION", "[G.U.D.V4_F1_400_GTR]", "F1_ATSPEED_RENDER_EQN5", "F1_ATSPEED_RENDER_EQN4" ],
+
+				// EQN
+				[ "F1_ATSPEED_RENDER_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_F1_ATSPEED_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F1]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F1_400_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F1_400_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F1_400_GTR]-[G.U.D.V1_F1_400_GTR]))*0.0025),3)", "F1_ATSPEED_RENDER_EQN1_PRINT", "2" ],
+				[ "F1_ATSPEED_RENDER_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F1_400_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F1_400_GTR --tname_suf _F1_ATSPEED_RENDER_SCNGTR_VPG_EQUATION')", "F1_ATSPEED_RENDER_PRINT", "2" ],
+
+				[ "F1_ATSPEED_RENDER_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_F1_ATSPEED_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F1]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F1_400_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F1_400_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F1_400_GTR]-[G.U.D.V2_F1_400_GTR]))*0.0025),3)", "F1_ATSPEED_RENDER_EQN2_PRINT", "2" ],
+				[ "F1_ATSPEED_RENDER_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F1_400_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F1_400_GTR --tname_suf _F1_ATSPEED_RENDER_SCNGTR_VPG_EQUATION')", "F1_ATSPEED_RENDER_PRINT", "2" ],
+
+				[ "F1_ATSPEED_RENDER_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_F1_ATSPEED_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F1]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F1_400_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F1_400_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F1_400_GTR]-[G.U.D.V3_F1_400_GTR]))*0.0025),3)", "F1_ATSPEED_RENDER_EQN3_PRINT", "2" ],
+				[ "F1_ATSPEED_RENDER_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F1_400_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F1_400_GTR --tname_suf _F1_ATSPEED_RENDER_SCNGTR_VPG_EQUATION')", "F1_ATSPEED_RENDER_PRINT", "2" ],
+
+				[ "F1_ATSPEED_RENDER_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_F1_ATSPEED_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F1]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F1_400_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F1_400_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F1_400_GTR]-[G.U.D.V4_F1_400_GTR]))*0.0025),3)", "F1_ATSPEED_RENDER_EQN4_PRINT", "2" ],
+				[ "F1_ATSPEED_RENDER_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F1_400_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F1_400_GTR --tname_suf _F1_ATSPEED_RENDER_SCNGTR_VPG_EQUATION')", "F1_ATSPEED_RENDER_PRINT", "2" ],
+
+				[ "F1_ATSPEED_RENDER_EQN5", "Double", "SharedStorage", "DUT.VPGSRCH_F1_ATSPEED_RENDER_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F1]*([G.U.D.DDD_V4] - [G.U.D.DDD_V5])) + ([G.U.D.V4_F1_400_GTR] * [G.U.D.DDD_V5])-([G.U.D.V5_F1_400_GTR] * [G.U.D.DDD_V4]))/([G.U.D.V4_F1_400_GTR]-[G.U.D.V5_F1_400_GTR]))*0.0025),3)", "F1_ATSPEED_RENDER_EQN5_PRINT", "2" ],
+				[ "F1_ATSPEED_RENDER_EQN5_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V4_Voltage,|,G.U.D.V4_F1_400_GTR,|,G.U.D.V5_Voltage,|,G.U.D.V5_F1_400_GTR --tname_suf _F1_ATSPEED_RENDER_SCNGTR_VPG_EQUATION')", "F1_ATSPEED_RENDER_PRINT", "2" ],
+
+
+				[ "F1_ATSPEED_RENDER_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_F1_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F1,|,G.U.D.VPGSRCH_F1_ATSPEED_RENDER_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_ATSPEED_F1 --tname_suf _F1_SCNGTR_ATSPEED_RENDER_VMIN|CRNT0|VPG|MINCPTR0')", "F1_GTR_VPG_STORE", "2" ],
+
+
+				////////////////////////// ********* F1 RENDER Comparison and LOW FREQ VMIN CHECK *******************
+
+				[ "F1_GTR_VPG_STORE", "Double", "SharedStorage", "DUT.VPGSRCH_F1_SCNGTR", "SET", "EXPRESSION", "Max([G.U.D.VPGSRCH_F1_STUCKAT_RENDER_SCNGTR], [G.U.D.VPGSRCH_F1_ATSPEED_RENDER_SCNGTR])", "F1_GTR_CRNTCPTR_STORE", "2" ],
+				[ "F1_GTR_CRNTCPTR_STORE", "Double", "SharedStorage", "DUT.CRNTCPTR_F1_SCNGTR", "SET", "EXPRESSION", "Max([G.U.I.CRNTCPTR0_SCNGTR_STUCKAT_F1], [G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F1])", "F1_GTR_MINCPTR_STORE", "2" ],
+				[ "F1_GTR_MINCPTR_STORE", "Double", "SharedStorage", "DUT.MINCPTR_F1_SCNGTR", "SET", "EXPRESSION", "Max([G.U.I.MINCPTR0_SCNGTR_STUCKAT_F1], [G.U.I.MINCPTR0_SCNGTR_ATSPEED_F1])", "F1_GTR", "2" ],
+
+				[ "F1_GTR", "Double", "SharedStorage", "DUT.VPGSRCH_F1_SCNGTR", ">", "SharedStorage", "DUT.VMINSRH_F1_SCNGTR", "VPG_Equal_Vmin_F1", "F1_GTR_Print" ],
+				[ "VPG_Equal_Vmin_F1", "Double", "SharedStorage", "DUT.VPGSRCH_F1_SCNGTR", "SET", "SharedStorage", "DUT.VMINSRH_F1_SCNGTR", "VPG_Vmin_Chekc_F1", "2" ],
+				[ "VPG_Vmin_Chekc_F1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data Vpg_larger_than_Vmin --tname_suf _VPG_Check_SCNGTR_F1')", "F1_GTR_Print", "2" ],
+
+				//Ituff Printing
+				[ "F1_GTR_Print", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_F1_SCNGTR,|,G.U.D.CRNTCPTR_F1_SCNGTR,|,G.U.D.VPGSRCH_F1_SCNGTR,|,G.U.D.MINCPTR_F1_SCNGTR --tname_suf _F1_SCNGTR_VMIN|CRNT0|VPG|MINCPTR0')", "F2_Check_1", "2" ],
+
+
+
+				////////////////////////////////////// F2 GTR ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+				[ "F2_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F2", ">", "EXPRESSION", "[G.U.D.V0_F2_GTR]", "F2_Check_2", "F2_EQN1" ],
+				[ "F2_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F2", ">", "EXPRESSION", "[G.U.D.V1_F2_GTR]", "F2_Check_3", "F2_EQN1" ],
+				[ "F2_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F2", ">", "EXPRESSION", "[G.U.D.V2_F2_GTR]", "F2_Check_4", "F2_EQN2" ],
+				[ "F2_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F2", ">", "EXPRESSION", "[G.U.D.V3_F2_GTR]", "F2_EQN4", "F2_EQN3" ],
+
+				// EQN
+				[ "F2_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_F2_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F2]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F2_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F2_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F2_GTR]-[G.U.D.V1_F2_GTR]))*0.0025),3)", "F2_EQN1_PRINT", "2" ],
+				[ "F2_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F2_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F2_GTR --tname_suf _F2_SCNGTR_VPG_EQUATION')", "F2_USVR1_VPGEQN", "2" ],
+				[ "F2_USVR1_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F2", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F2_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F2_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F2_GTR]-[G.U.D.V1_F2_GTR]))*0.0025),3)", "F2_USVR1_A0", "2" ],
+				[ "F2_USVR1_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F2", "SET", "Literal", "-(([G.U.D.V0_F2_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))+(([G.U.D.V1_F2_GTR] * [G.U.D.DDD_V0])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F2_USVR1_A1", "2" ],
+				[ "F2_USVR1_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F2", "SET", "Literal", "(([G.U.D.V0_F2_GTR]-[G.U.D.V1_F2_GTR]) / ([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F2_GTR", "2" ],
+				//[ "F2_USVR1_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F2_FREQ", "SET", "UserVar", "FreqValues.GTR_C2", "F2_GTR", "2" ],
+
+				[ "F2_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_F2_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F2]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F2_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F2_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F2_GTR]-[G.U.D.V2_F2_GTR]))*0.0025),3)", "F2_EQN2_PRINT", "2" ],
+				[ "F2_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F2_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F2_GTR --tname_suf _F2_SCNGTR_VPG_EQUATION')", "F2_USVR2_VPGEQN", "2" ],
+				[ "F2_USVR2_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F2", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F2_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F2_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F2_GTR]-[G.U.D.V2_F2_GTR]))*0.0025),3)", "F2_USVR2_A0", "2" ],
+				[ "F2_USVR2_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F2", "SET", "Literal", "-(([G.U.D.V1_F2_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))+(([G.U.D.V2_F2_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F2_USVR2_A1", "2" ],
+				[ "F2_USVR2_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F2", "SET", "Literal", "(([G.U.D.V1_F2_GTR]-[G.U.D.V2_F2_GTR]) / ([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F2_GTR", "2" ],
+				//[ "F2_USVR2_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F2_FREQ", "SET", "UserVar", "FreqValues.GTR_C2", "F2_GTR", "2" ],
+
+
+				[ "F2_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_F2_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F2]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F2_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F2_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F2_GTR]-[G.U.D.V3_F2_GTR]))*0.0025),3)", "F2_EQN3_PRINT", "2" ],
+				[ "F2_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F2_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F2_GTR --tname_suf _F2_SCNGTR_VPG_EQUATION')", "F2_USVR3_VPGEQN", "2" ],
+				[ "F2_USVR3_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F2", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F2_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F2_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F2_GTR]-[G.U.D.V3_F2_GTR]))*0.0025),3)", "F2_USVR3_A0", "2" ],
+				[ "F2_USVR3_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F2", "SET", "Literal", "-(([G.U.D.V2_F2_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))+(([G.U.D.V3_F2_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F2_USVR3_A1", "2" ],
+				[ "F2_USVR3_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F2", "SET", "Literal", "(([G.U.D.V2_F2_GTR]-[G.U.D.V3_F2_GTR]) / ([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F2_GTR", "2" ],
+				//[ "F2_USVR3_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F2_FREQ", "SET", "UserVar", "FreqValues.GTR_C2", "F2_GTR", "2" ],
+
+				[ "F2_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_F2_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F2]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F2_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F2_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F2_GTR]-[G.U.D.V4_F2_GTR]))*0.0025),3)", "F2_EQN4_PRINT", "2" ],
+				[ "F2_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F2_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F2_GTR --tname_suf _F2_SCNGTR_VPG_EQUATION')", "F2_USVR4_VPGEQN", "2" ],
+				[ "F2_USVR4_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F2", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F2_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F2_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F2_GTR]-[G.U.D.V4_F2_GTR]))*0.0025),3)", "F2_USVR4_A0", "2" ],
+				[ "F2_USVR4_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F2", "SET", "Literal", "-(([G.U.D.V3_F2_GTR] * [G.U.D.DDD_V4])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))+(([G.U.D.V4_F2_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F2_USVR4_A1", "2" ],
+				[ "F2_USVR4_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F2", "SET", "Literal", "(([G.U.D.V3_F2_GTR]-[G.U.D.V4_F2_GTR]) / ([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F2_GTR", "2" ],
+				//[ "F2_USVR4_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F2_FREQ", "SET", "UserVar", "FreqValues.GTR_C2", "F2_GTR", "2" ],
+
+				//LOW FREQ VMIN CHECK 
+				[ "F2_GTR", "Double", "SharedStorage", "DUT.VPGSRCH_F2_SCNGTR", ">", "SharedStorage", "DUT.VMINSRH_F2_SCNGTR", "VPG_Equal_Vmin_F2", "F2_Print" ],
+				[ "VPG_Equal_Vmin_F2", "Double", "SharedStorage", "DUT.VPGSRCH_F2_SCNGTR", "SET", "SharedStorage", "DUT.VMINSRH_F2_SCNGTR", "VPG_Vmin_Chekc_F2", "2" ],
+				[ "VPG_Vmin_Chekc_F2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data Vpg_larger_than_Vmin --tname_suf _VPG_Check_SCNGTR_F2')", "F2_Print", "2" ],
+
+				//Ituff Printing
+				[ "F2_Print", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_F2_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F2,|,G.U.D.VPGSRCH_F2_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_ATSPEED_F2 --tname_suf _F2_SCNGTR_VMIN|CRNT0|VPG|MINCPTR0')", "F3_Check_1", "2" ],
+
+				////////////////////////////////////// F3 GTR ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+				[ "F3_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F3", ">", "EXPRESSION", "[G.U.D.V0_F3_GTR]", "F3_Check_2", "F3_EQN1" ],
+				[ "F3_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F3", ">", "EXPRESSION", "[G.U.D.V1_F3_GTR]", "F3_Check_3", "F3_EQN1" ],
+				[ "F3_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F3", ">", "EXPRESSION", "[G.U.D.V2_F3_GTR]", "F3_Check_4", "F3_EQN2" ],
+				[ "F3_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F3", ">", "EXPRESSION", "[G.U.D.V3_F3_GTR]", "F3_EQN4", "F3_EQN3" ],
+
+				// EQN
+				[ "F3_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_F3_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F3]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F3_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F3_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F3_GTR]-[G.U.D.V1_F3_GTR]))*0.0025),3)", "F3_EQN1_PRINT", "2" ],
+				[ "F3_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F3_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F3_GTR --tname_suf _F3_SCNGTR_VPG_EQUATION')", "F3_USVR1_VPGEQN", "2" ],
+				[ "F3_USVR1_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F3", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F3_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F3_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F3_GTR]-[G.U.D.V1_F3_GTR]))*0.0025),3)", "F3_USVR1_A0", "2" ],
+				[ "F3_USVR1_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F3", "SET", "Literal", "-(([G.U.D.V0_F3_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))+(([G.U.D.V1_F3_GTR] * [G.U.D.DDD_V0])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F3_USVR1_A1", "2" ],
+				[ "F3_USVR1_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F3", "SET", "Literal", "(([G.U.D.V0_F3_GTR]-[G.U.D.V1_F3_GTR]) / ([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F3_Print", "2" ],
+				//[ "F3_USVR1_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F3_FREQ", "SET", "UserVar", "FreqValues.GTR_C3", "2" ],
+
+				[ "F3_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_F3_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F3]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F3_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F3_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F3_GTR]-[G.U.D.V2_F3_GTR]))*0.0025),3)", "F3_EQN2_PRINT", "2" ],
+				[ "F3_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F3_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F3_GTR --tname_suf _F3_SCNGTR_VPG_EQUATION')", "F3_USVR2_VPGEQN", "2" ],
+				[ "F3_USVR2_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F3", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F3_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F3_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F3_GTR]-[G.U.D.V2_F3_GTR]))*0.0025),3)", "F3_USVR2_A0", "2" ],
+				[ "F3_USVR2_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F3", "SET", "Literal", "-(([G.U.D.V1_F3_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))+(([G.U.D.V2_F3_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F3_USVR2_A1", "2" ],
+				[ "F3_USVR2_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F3", "SET", "Literal", "(([G.U.D.V1_F3_GTR]-[G.U.D.V2_F3_GTR]) / ([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F3_Print", "2" ],
+				//[ "F3_USVR2_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F3_FREQ", "SET", "UserVar", "FreqValues.GTR_C3", "F3_Print", "2" ],
+
+
+				[ "F3_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_F3_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F3]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F3_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F3_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F3_GTR]-[G.U.D.V3_F3_GTR]))*0.0025),3)", "F3_EQN3_PRINT", "2" ],
+				[ "F3_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F3_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F3_GTR --tname_suf _F3_SCNGTR_VPG_EQUATION')", "F3_USVR3_VPGEQN", "2" ],
+				[ "F3_USVR3_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F3", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F3_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F3_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F3_GTR]-[G.U.D.V3_F3_GTR]))*0.0025),3)", "F3_USVR3_A0", "2" ],
+				[ "F3_USVR3_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F3", "SET", "Literal", "-(([G.U.D.V2_F3_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))+(([G.U.D.V3_F3_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F3_USVR3_A1", "2" ],
+				[ "F3_USVR3_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F3", "SET", "Literal", "(([G.U.D.V2_F3_GTR]-[G.U.D.V3_F3_GTR]) / ([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F3_Print", "2" ],
+				//[ "F3_USVR3_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F3_FREQ", "SET", "UserVar", "FreqValues.GTR_C3", "F3_Print", "2" ],
+
+				[ "F3_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_F3_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F3]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F3_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F3_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F3_GTR]-[G.U.D.V4_F3_GTR]))*0.0025),3)", "F3_EQN4_PRINT", "2" ],
+				[ "F3_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F3_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F3_GTR --tname_suf _F3_SCNGTR_VPG_EQUATION')", "F3_USVR4_VPGEQN", "2" ],
+				[ "F3_USVR4_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F3", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F3_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F3_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F3_GTR]-[G.U.D.V4_F3_GTR]))*0.0025),3)", "F3_USVR4_A0", "2" ],
+				[ "F3_USVR4_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F3", "SET", "Literal", "-(([G.U.D.V3_F3_GTR] * [G.U.D.DDD_V4])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))+(([G.U.D.V4_F3_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F3_USVR4_A1", "2" ],
+				[ "F3_USVR4_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F3", "SET", "Literal", "(([G.U.D.V3_F3_GTR]-[G.U.D.V4_F3_GTR]) / ([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F3_Print", "2" ],
+				//[ "F3_USVR4_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F3_FREQ", "SET", "UserVar", "FreqValues.GTR_C3", "F3_Print", "2" ],
+
+				//Ituff Printing
+				[ "F3_Print", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_F3_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F3,|,G.U.D.VPGSRCH_F3_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_ATSPEED_F3 --tname_suf _F3_SCNGTR_VMIN|CRNT0|VPG|MINCPTR0')", "F4_Sku_Check_6", "2" ],
+
+
+				////////////////////////////////////// F4 GTR ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+				///// CHECK SKU CHECK = 1 (2900Mhz) / 2 (2800Mhz) / 3 (2400Mhz) , for downbin cases and skip F4 for SKU 3////
+				[ "F4_Sku_Check_6", "Integer", "SharedStorage", "DUT.GTR_CURRENTSKU", "==", "EXPRESSION", "1", "F4_Check_1", "F4_Sku_Check_5" ],
+				[ "F4_Sku_Check_5", "Integer", "SharedStorage", "DUT.GTR_CURRENTSKU", "==", "EXPRESSION", "2", "F4_Check_1", "F4_Sku_Check_4" ],
+				[ "F4_Sku_Check_4", "Integer", "SharedStorage", "DUT.GTR_CURRENTSKU", "==", "EXPRESSION", "3", "SKIP_F4_SETMINCPTR", "F4_Check_1" ],
+
+				//SET MINCPTR4 = MINCPTR5
+				[ "SKIP_F4_SETMINCPTR", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F4", "SET", "EXPRESSION", "[G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]", "SKIP_F4_SETCRNTCPTR", "2" ],
+				[ "SKIP_F4_SETCRNTCPTR", "Integer", "SharedStorage", "DUT.CRNTCPTR0_SCNGTR_ATSPEED_F4", "SET", "EXPRESSION", "[G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F5]", "F4_Check_1", "2" ],
+
+				[ "F4_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F4", ">", "EXPRESSION", "[G.U.D.V0_F4_GTR]", "F4_Check_2", "F4_EQN1" ],
+				[ "F4_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F4", ">", "EXPRESSION", "[G.U.D.V1_F4_GTR]", "F4_Check_3", "F4_EQN1" ],
+				[ "F4_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F4", ">", "EXPRESSION", "[G.U.D.V2_F4_GTR]", "F4_Check_4", "F4_EQN2" ],
+				[ "F4_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F4", ">", "EXPRESSION", "[G.U.D.V3_F4_GTR]", "F4_EQN4", "F4_EQN3" ],
+
+				// EQN
+				[ "F4_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_F4_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F4]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F4_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F4_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F4_GTR]-[G.U.D.V1_F4_GTR]))*0.0025),3)", "F4_EQN1_PRINT", "2" ],
+				[ "F4_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F4_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F4_GTR --tname_suf _F4_SCNGTR_VPG_EQUATION')", "F4_USVR1_VPGEQN", "2" ],
+				[ "F4_USVR1_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F4", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F4_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F4_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F4_GTR]-[G.U.D.V1_F4_GTR]))*0.0025),3)", "F4_USVR1_A0", "2" ],
+				[ "F4_USVR1_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F4", "SET", "Literal", "-(([G.U.D.V0_F4_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))+(([G.U.D.V1_F4_GTR] * [G.U.D.DDD_V0])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F4_USVR1_A1", "2" ],
+				[ "F4_USVR1_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F4", "SET", "Literal", "(([G.U.D.V0_F4_GTR]-[G.U.D.V1_F4_GTR]) / ([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F4_Print", "2" ],
+				//[ "F4_USVR1_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F4_FREQ", "SET", "UserVar", "FreqValues.GTR_C4", "2" ],
+
+				[ "F4_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_F4_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F4]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F4_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F4_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F4_GTR]-[G.U.D.V2_F4_GTR]))*0.0025),3)", "F4_EQN2_PRINT", "2" ],
+				[ "F4_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F4_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F4_GTR --tname_suf _F4_SCNGTR_VPG_EQUATION')", "F4_USVR2_VPGEQN", "2" ],
+				[ "F4_USVR2_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F4", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F4_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F4_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F4_GTR]-[G.U.D.V2_F4_GTR]))*0.0025),3)", "F4_USVR2_A0", "2" ],
+				[ "F4_USVR2_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F4", "SET", "Literal", "-(([G.U.D.V1_F4_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))+(([G.U.D.V2_F4_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F4_USVR2_A1", "2" ],
+				[ "F4_USVR2_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F4", "SET", "Literal", "(([G.U.D.V1_F4_GTR]-[G.U.D.V2_F4_GTR]) / ([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F4_Print", "2" ],
+				//[ "F4_USVR2_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F4_FREQ", "SET", "UserVar", "FreqValues.GTR_C4", "F4_Print", "2" ],
+
+
+				[ "F4_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_F4_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F4]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F4_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F4_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F4_GTR]-[G.U.D.V3_F4_GTR]))*0.0025),3)", "F4_EQN3_PRINT", "2" ],
+				[ "F4_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F4_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F4_GTR --tname_suf _F4_SCNGTR_VPG_EQUATION')", "F4_USVR3_VPGEQN", "2" ],
+				[ "F4_USVR3_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F4", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F4_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F4_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F4_GTR]-[G.U.D.V3_F4_GTR]))*0.0025),3)", "F4_USVR3_A0", "2" ],
+				[ "F4_USVR3_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F4", "SET", "Literal", "-(([G.U.D.V2_F4_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))+(([G.U.D.V3_F4_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F4_USVR3_A1", "2" ],
+				[ "F4_USVR3_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F4", "SET", "Literal", "(([G.U.D.V2_F4_GTR]-[G.U.D.V3_F4_GTR]) / ([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F4_Print", "2" ],
+				//[ "F4_USVR3_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F4_FREQ", "SET", "UserVar", "FreqValues.GTR_C4", "F4_Print", "2" ],
+
+				[ "F4_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_F4_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F4]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F4_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F4_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F4_GTR]-[G.U.D.V4_F4_GTR]))*0.0025),3)", "F4_EQN4_PRINT", "2" ],
+				[ "F4_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F4_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F4_GTR --tname_suf _F4_SCNGTR_VPG_EQUATION')", "F4_USVR4_VPGEQN", "2" ],
+				[ "F4_USVR4_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F4", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F4_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F4_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F4_GTR]-[G.U.D.V4_F4_GTR]))*0.0025),3)", "F4_USVR4_A0", "2" ],
+				[ "F4_USVR4_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F4", "SET", "Literal", "-(([G.U.D.V3_F4_GTR] * [G.U.D.DDD_V4])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))+(([G.U.D.V4_F4_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F4_USVR4_A1", "2" ],
+				[ "F4_USVR4_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F4", "SET", "Literal", "(([G.U.D.V3_F4_GTR]-[G.U.D.V4_F4_GTR]) / ([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F4_Print", "2" ],
+				//[ "F4_USVR4_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F4_FREQ", "SET", "UserVar", "FreqValues.GTR_C4", "F4_Print", "2" ],
+
+				//Ituff Printing
+				[ "F4_Print", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_F4_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F4,|,G.U.D.VPGSRCH_F4_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_ATSPEED_F4 --tname_suf _F4_SCNGTR_VMIN|CRNT0|VPG|MINCPTR0')", "F5_Sku_Check_6", "2" ],
+
+
+				////////////////////////////////////// F5 GTR ATSPEED RENDER///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+				///// CHECK SKU CHECK = 1 (2900Mhz) / 2 (2800Mhz) / 3 (2400Mhz) , for downbin cases ////
+				[ "F5_Sku_Check_6", "Integer", "SharedStorage", "DUT.GTR_CURRENTSKU", "==", "EXPRESSION", "1", "F5_6_VMINSET", "F5_Sku_Check_5" ],
+				[ "F5_Sku_Check_5", "Integer", "SharedStorage", "DUT.GTR_CURRENTSKU", "==", "EXPRESSION", "2", "F5_5_VMINSET", "F5_Sku_Check_4" ],
+				[ "F5_Sku_Check_4", "Integer", "SharedStorage", "DUT.GTR_CURRENTSKU", "==", "EXPRESSION", "3", "F5_4_VMINSET", "F5_6_VMINSET" ],
+
+				////// SET VMIN ///////////////////////
+				[ "F5_6_VMINSET", "Double", "SharedStorage", "DUT.VMINSRH_FX_SCNGTR", "SET", "EXPRESSION", "[G.U.D.VMINSRH_F6_SCNGTR]", "F5_6_CAL_V0", "2" ],
+				[ "F5_5_VMINSET", "Double", "SharedStorage", "DUT.VMINSRH_FX_SCNGTR", "SET", "EXPRESSION", "[G.U.D.VMINSRH_F5_SCNGTR]", "F5_5_CAL_V0", "2" ],
+				[ "F5_4_VMINSET", "Double", "SharedStorage", "DUT.VMINSRH_FX_SCNGTR", "SET", "EXPRESSION", "[G.U.D.VMINSRH_F4_SCNGTR]", "F5_4_CAL_V0", "2" ],
+
+				///// SET V0/V1/V2/V3/V4 ACCORDINGLY TO FREQ //////
+				[ "F5_6_CAL_V0", "Double", "SharedStorage", "DUT.V0_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V0_F5_6_GTR]", "F5_6_CAL_V1", "2" ],
+				[ "F5_6_CAL_V1", "Double", "SharedStorage", "DUT.V1_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V1_F5_6_GTR]", "F5_6_CAL_V2", "2" ],
+				[ "F5_6_CAL_V2", "Double", "SharedStorage", "DUT.V2_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V2_F5_6_GTR]", "F5_6_CAL_V3", "2" ],
+				[ "F5_6_CAL_V3", "Double", "SharedStorage", "DUT.V3_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V3_F5_6_GTR]", "F5_6_CAL_V4", "2" ],
+				[ "F5_6_CAL_V4", "Double", "SharedStorage", "DUT.V4_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V4_F5_6_GTR]", "F5_6_Check_1", "2" ],
+
+				[ "F5_5_CAL_V0", "Double", "SharedStorage", "DUT.V0_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V0_F5_5_GTR]", "F5_5_CAL_V1", "2" ],
+				[ "F5_5_CAL_V1", "Double", "SharedStorage", "DUT.V1_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V1_F5_5_GTR]", "F5_5_CAL_V2", "2" ],
+				[ "F5_5_CAL_V2", "Double", "SharedStorage", "DUT.V2_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V2_F5_5_GTR]", "F5_5_CAL_V3", "2" ],
+				[ "F5_5_CAL_V3", "Double", "SharedStorage", "DUT.V3_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V3_F5_5_GTR]", "F5_5_CAL_V4", "2" ],
+				[ "F5_5_CAL_V4", "Double", "SharedStorage", "DUT.V4_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V4_F5_5_GTR]", "F5_5_Check_1", "2" ],
+
+				[ "F5_4_CAL_V0", "Double", "SharedStorage", "DUT.V0_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V0_F5_4_GTR]", "F5_4_CAL_V1", "2" ],
+				[ "F5_4_CAL_V1", "Double", "SharedStorage", "DUT.V1_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V1_F5_4_GTR]", "F5_4_CAL_V2", "2" ],
+				[ "F5_4_CAL_V2", "Double", "SharedStorage", "DUT.V2_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V2_F5_4_GTR]", "F5_4_CAL_V3", "2" ],
+				[ "F5_4_CAL_V3", "Double", "SharedStorage", "DUT.V3_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V3_F5_4_GTR]", "F5_4_CAL_V4", "2" ],
+				[ "F5_4_CAL_V4", "Double", "SharedStorage", "DUT.V4_F5_GTR", "SET", "EXPRESSION", "[G.U.D.V4_F5_4_GTR]", "F5_4_Check_1", "2" ],
+
+				[ "F5_6_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V0_F5_6_GTR]", "F5_6_Check_2", "F5_6_ATSPEED_RENDER_EQN1" ],
+				[ "F5_6_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V1_F5_6_GTR]", "F5_6_Check_3", "F5_6_ATSPEED_RENDER_EQN1" ],
+				[ "F5_6_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V2_F5_6_GTR]", "F5_6_Check_4", "F5_6_ATSPEED_RENDER_EQN2" ],
+				[ "F5_6_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V3_F5_6_GTR]", "F5_6_ATSPEED_RENDER_EQN4", "F5_6_ATSPEED_RENDER_EQN3" ],
+
+				[ "F5_5_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V0_F5_5_GTR]", "F5_5_Check_2", "F5_5_ATSPEED_RENDER_EQN1" ],
+				[ "F5_5_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V1_F5_5_GTR]", "F5_5_Check_3", "F5_5_ATSPEED_RENDER_EQN1" ],
+				[ "F5_5_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V2_F5_5_GTR]", "F5_5_Check_4", "F5_5_ATSPEED_RENDER_EQN2" ],
+				[ "F5_5_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V3_F5_5_GTR]", "F5_5_ATSPEED_RENDER_EQN4", "F5_5_ATSPEED_RENDER_EQN3" ],
+
+				[ "F5_4_Check_1", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V0_F5_4_GTR]", "F5_4_Check_2", "F5_4_ATSPEED_RENDER_EQN1" ],
+				[ "F5_4_Check_2", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V1_F5_4_GTR]", "F5_4_Check_3", "F5_4_ATSPEED_RENDER_EQN1" ],
+				[ "F5_4_Check_3", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V2_F5_4_GTR]", "F5_4_Check_4", "F5_4_ATSPEED_RENDER_EQN2" ],
+				[ "F5_4_Check_4", "Integer", "SharedStorage", "DUT.MINCPTR0_SCNGTR_ATSPEED_F5", ">", "EXPRESSION", "[G.U.D.V3_F5_4_GTR]", "F5_4_ATSPEED_RENDER_EQN4", "F5_4_ATSPEED_RENDER_EQN3" ],
+
+				// EQN F6
+				[ "F5_6_ATSPEED_RENDER_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_EQN1_PRINT", "2" ],
+				[ "F5_6_ATSPEED_RENDER_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F5_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F5_GTR --tname_suf _F5_6_SCNGTR_VPG_EQUATION')", "F5_6_ATSPEED_RENDER_USVR1_VPGEQN", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR1_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_USVR1_A0", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR1_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))+(([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F5_6_ATSPEED_RENDER_USVR1_A1", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR1_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]) / ([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F5_6_ATSPEED_RENDER_USVR1_FREQ", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR1_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6", "F5_6_Print", "2" ],
+
+				[ "F5_6_ATSPEED_RENDER_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_EQN2_PRINT", "2" ],
+				[ "F5_6_ATSPEED_RENDER_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F5_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F5_GTR --tname_suf _F5_6_SCNGTR_VPG_EQUATION')", "F5_6_ATSPEED_RENDER_USVR2_VPGEQN", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR2_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_USVR2_A0", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR2_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))+(([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F5_6_ATSPEED_RENDER_USVR2_A1", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR2_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]) / ([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F5_6_ATSPEED_RENDER_USVR2_FREQ", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR2_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6", "F5_6_Print", "2" ],
+
+				[ "F5_6_ATSPEED_RENDER_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_EQN3_PRINT", "2" ],
+				[ "F5_6_ATSPEED_RENDER_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F5_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F5_GTR --tname_suf _F5_6_SCNGTR_VPG_EQUATION')", "F5_6_ATSPEED_RENDER_USVR3_VPGEQN", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR3_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_USVR3_A0", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR3_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))+(([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F5_6_ATSPEED_RENDER_USVR3_A1", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR3_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]) / ([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F5_6_ATSPEED_RENDER_USVR3_FREQ", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR3_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6", "F5_6_Print", "2" ],
+
+				[ "F5_6_ATSPEED_RENDER_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_EQN4_PRINT", "2" ],
+				[ "F5_6_ATSPEED_RENDER_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F5_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F5_GTR --tname_suf _F5_6_SCNGTR_VPG_EQUATION')", "F5_6_ATSPEED_RENDER_USVR4_VPGEQN", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR4_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]))*0.0025),3)", "F5_6_ATSPEED_RENDER_USVR4_A0", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR4_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))+(([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F5_6_ATSPEED_RENDER_USVR4_A1", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR4_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]) / ([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F5_6_ATSPEED_RENDER_USVR4_FREQ", "2" ],
+				[ "F5_6_ATSPEED_RENDER_USVR4_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_6", "F5_6_Print", "2" ],
+
+				[ "F5_6_Print", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_FX_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F5,|,G.U.D.VPGSRCH_FX_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5 --tname_suf _F5_6_SCNGTR_VMIN|CRNT0|VPG|MINCPTR0')", "1", "2" ],
+
+
+				// EQN F5
+
+				[ "F5_5_ATSPEED_RENDER_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_EQN1_PRINT", "2" ],
+				[ "F5_5_ATSPEED_RENDER_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F5_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F5_GTR --tname_suf _F5_5_SCNGTR_VPG_EQUATION')", "F5_5_ATSPEED_RENDER_USVR1_VPGEQN", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR1_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_USVR1_A0", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR1_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))+(([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F5_5_ATSPEED_RENDER_USVR1_A1", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR1_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]) / ([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F5_5_ATSPEED_RENDER_USVR1_FREQ", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR1_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_5", "F5_5_Print", "2" ],
+
+				[ "F5_5_ATSPEED_RENDER_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_EQN2_PRINT", "2" ],
+				[ "F5_5_ATSPEED_RENDER_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F5_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F5_GTR --tname_suf _F5_5_SCNGTR_VPG_EQUATION')", "F5_5_ATSPEED_RENDER_USVR2_VPGEQN", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR2_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_USVR2_A0", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR2_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))+(([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F5_5_ATSPEED_RENDER_USVR2_A1", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR2_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]) / ([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F5_5_ATSPEED_RENDER_USVR2_FREQ", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR2_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_5", "F5_5_Print", "2" ],
+
+				[ "F5_5_ATSPEED_RENDER_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_EQN3_PRINT", "2" ],
+				[ "F5_5_ATSPEED_RENDER_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F5_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F5_GTR --tname_suf _F5_5_SCNGTR_VPG_EQUATION')", "F5_5_ATSPEED_RENDER_USVR3_VPGEQN", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR3_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_USVR3_A0", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR3_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))+(([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F5_5_ATSPEED_RENDER_USVR3_A1", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR3_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]) / ([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F5_5_ATSPEED_RENDER_USVR3_FREQ", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR3_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_5", "F5_5_Print", "2" ],
+
+				[ "F5_5_ATSPEED_RENDER_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_EQN4_PRINT", "2" ],
+				[ "F5_5_ATSPEED_RENDER_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F5_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F5_GTR --tname_suf _F5_5_SCNGTR_VPG_EQUATION')", "F5_5_ATSPEED_RENDER_USVR4_VPGEQN", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR4_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]))*0.0025),3)", "F5_5_ATSPEED_RENDER_USVR4_A0", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR4_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))+(([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F5_5_ATSPEED_RENDER_USVR4_A1", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR4_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]) / ([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F5_5_ATSPEED_RENDER_USVR4_FREQ", "2" ],
+				[ "F5_5_ATSPEED_RENDER_USVR4_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_5", "F5_5_Print", "2" ],
+
+				[ "F5_5_Print", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_FX_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F5,|,G.U.D.VPGSRCH_FX_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5 --tname_suf _F5_5_SCNGTR_VMIN|CRNT0|VPG|MINCPTR0')", "1", "2" ],
+
+
+				// EQN F4
+				[ "F5_4_ATSPEED_RENDER_EQN1", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_EQN1_PRINT", "2" ],
+				[ "F5_4_ATSPEED_RENDER_EQN1_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V0_Voltage,|,G.U.D.V0_F5_GTR,|,G.U.D.V1_Voltage,|,G.U.D.V1_F5_GTR --tname_suf _F5_4_SCNGTR_VPG_EQUATION')", "F5_4_ATSPEED_RENDER_USVR1_VPGEQN", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR1_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V0] - [G.U.D.DDD_V1])) + ([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])-([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0]))/([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_USVR1_A0", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR1_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V0_F5_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))+(([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V0])/([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F5_4_ATSPEED_RENDER_USVR1_A1", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR1_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V0_F5_GTR]-[G.U.D.V1_F5_GTR]) / ([G.U.D.DDD_V0]-[G.U.D.DDD_V1]))", "F5_4_ATSPEED_RENDER_USVR1_FREQ", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR1_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_4", "F5_4_Print", "2" ],
+
+				[ "F5_4_ATSPEED_RENDER_EQN2", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_EQN2_PRINT", "2" ],
+				[ "F5_4_ATSPEED_RENDER_EQN2_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V1_Voltage,|,G.U.D.V1_F5_GTR,|,G.U.D.V2_Voltage,|,G.U.D.V2_F5_GTR --tname_suf _F5_4_SCNGTR_VPG_EQUATION')", "F5_4_ATSPEED_RENDER_USVR2_VPGEQN", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR2_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V1] - [G.U.D.DDD_V2])) + ([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])-([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1]))/([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_USVR2_A0", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR2_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V1_F5_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))+(([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V1])/([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F5_4_ATSPEED_RENDER_USVR2_A1", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR2_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V1_F5_GTR]-[G.U.D.V2_F5_GTR]) / ([G.U.D.DDD_V1]-[G.U.D.DDD_V2]))", "F5_4_ATSPEED_RENDER_USVR2_FREQ", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR2_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_4", "F5_4_Print", "2" ],
+
+				[ "F5_4_ATSPEED_RENDER_EQN3", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_EQN3_PRINT", "2" ],
+				[ "F5_4_ATSPEED_RENDER_EQN3_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V2_Voltage,|,G.U.D.V2_F5_GTR,|,G.U.D.V3_Voltage,|,G.U.D.V3_F5_GTR --tname_suf _F5_4_SCNGTR_VPG_EQUATION')", "F5_4_ATSPEED_RENDER_USVR3_VPGEQN", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR3_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V2] - [G.U.D.DDD_V3])) + ([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])-([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2]))/([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_USVR3_A0", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR3_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V2_F5_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))+(([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V2])/([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F5_4_ATSPEED_RENDER_USVR3_A1", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR3_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V2_F5_GTR]-[G.U.D.V3_F5_GTR]) / ([G.U.D.DDD_V2]-[G.U.D.DDD_V3]))", "F5_4_ATSPEED_RENDER_USVR3_FREQ", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR3_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_4", "F5_4_Print", "2" ],
+
+				[ "F5_4_ATSPEED_RENDER_EQN4", "Double", "SharedStorage", "DUT.VPGSRCH_FX_SCNGTR", "SET", "EXPRESSION", "Round((((([G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5]*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_EQN4_PRINT", "2" ],
+				[ "F5_4_ATSPEED_RENDER_EQN4_PRINT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.V3_Voltage,|,G.U.D.V3_F5_GTR,|,G.U.D.V4_Voltage,|,G.U.D.V4_F5_GTR --tname_suf _F5_4_SCNGTR_VPG_EQUATION')", "F5_4_ATSPEED_RENDER_USVR4_VPGEQN", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR4_VPGEQN", "String", "UserVar", "PTH_ACM::PTH_ACM.VPGEQN_F5", "SET", "Literal", "Round((((({MINCPTR_CPATH_DDET0}*([G.U.D.DDD_V3] - [G.U.D.DDD_V4])) + ([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])-([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3]))/([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]))*0.0025),3)", "F5_4_ATSPEED_RENDER_USVR4_A0", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR4_A0", "String", "UserVar", "PTH_ACM::PTH_ACM.A0_F5", "SET", "Literal", "-(([G.U.D.V3_F5_GTR] * [G.U.D.DDD_V4])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))+(([G.U.D.V4_F5_GTR] * [G.U.D.DDD_V3])/([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F5_4_ATSPEED_RENDER_USVR4_A1", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR4_A1", "String", "UserVar", "PTH_ACM::PTH_ACM.A1_F5", "SET", "Literal", "(([G.U.D.V3_F5_GTR]-[G.U.D.V4_F5_GTR]) / ([G.U.D.DDD_V3]-[G.U.D.DDD_V4]))", "F5_4_ATSPEED_RENDER_USVR4_FREQ", "2" ],
+				[ "F5_4_ATSPEED_RENDER_USVR4_FREQ", "String", "UserVar", "PTH_ACM::PTH_ACM.F5_FREQ", "SET", "UserVar", "PTH_ACM::PTH_ACM.tim_gtr_freq_vf_4", "F5_4_Print", "2" ],
+
+				[ "F5_4_Print", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.D.VMINSRH_FX_SCNGTR,|,G.U.I.CRNTCPTR0_SCNGTR_ATSPEED_F5,|,G.U.D.VPGSRCH_FX_SCNGTR,|,G.U.I.MINCPTR0_SCNGTR_ATSPEED_F5 --tname_suf _F5_4_SCNGTR_VMIN|CRNT0|VPG|MINCPTR0')", "1", "2" ]
+
+
+
+			]
+		}
+	]
+}
