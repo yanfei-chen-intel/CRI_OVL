@@ -56,6 +56,8 @@ Counters
     n24340002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_2,
     n24350000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_0,
     n24350002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_2,
+    n24510000_fail_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_0,
+    n24510002_fail_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_2,
     n24550000_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_0,
     n24550002_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_2,
     n24550003_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_0,
@@ -147,6 +149,7 @@ Counters
     p24310001_pass_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_1,
     p24340001_pass_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_1,
     p24350001_pass_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_1,
+    p24510001_pass_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_1,
     p24550001_pass_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_1,
     p24550004_pass_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_1,
     p24550007_pass_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3_1,
@@ -182,10 +185,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P
     Patlist = "cri_acm_oscruntimecal_gtmed";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P60";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_GTMED.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:media_freq:0.8GHz, MGdrv:gttap_freq:0.8GHz, MGdrv:gt_freq:0.8GHz";
+    SetPointsPreInstance = "MGdrv:media_freq:0.9GHz,MGdrv:gttap_freq:0.9GHz,MGdrv:gt_freq:0.9GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED
@@ -193,10 +196,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P
     Patlist = "cri_acm_oscruntimecal_gtmed";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P60";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_GTMED.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:media_freq:1.6GHz, MGdrv:gttap_freq:1.6GHz, MGdrv:gt_freq:1.6GHz";
+    SetPointsPreInstance = "MGdrv:media_freq:1.6GHz,MGdrv:gttap_freq:1.6GHz,MGdrv:gt_freq:1.6GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT
@@ -204,10 +207,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P
     Patlist = "cri_acm_oscruntimecal_gt";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P75";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_GT.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz";
+    SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT
@@ -215,10 +218,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P
     Patlist = "cri_acm_oscruntimecal_gt";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P75";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_GT.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:gt_freq:2.4GHz";
+    SetPointsPreInstance = "MGdrv:gt_freq:2.4GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED
@@ -226,10 +229,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P
     Patlist = "cri_acm_oscruntimecal_med";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P55";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_MED.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:media_freq:0.7GHz, MGdrv:gttap_freq:0.7GHz";
+    SetPointsPreInstance = "MGdrv:media_freq:0.6GHz,MGdrv:gttap_freq:0.6GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED
@@ -237,10 +240,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P
     Patlist = "cri_acm_oscruntimecal_med";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P55";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_MED.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:media_freq:1.2GHz, MGdrv:gttap_freq:1.2GHz";
+    SetPointsPreInstance = "MGdrv:media_freq:1.2GHz,MGdrv:gttap_freq:1.2GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED
@@ -248,10 +251,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P5
     Patlist = "cri_acm_oscstallrcov_gtmed";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P55";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_STALL_RCOV_GTMED.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:media_freq:0.6GHz, MGdrv:gttap_freq:0.6GHz, MGdrv:gt_freq:0.6GHz";
+    SetPointsPreInstance = "MGdrv:media_freq:0.6GHz,MGdrv:gttap_freq:0.6GHz,MGdrv:gt_freq:0.6GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED
@@ -259,10 +262,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P6
     Patlist = "cri_acm_oscstallrcov_gtmed";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P65";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_STALL_RCOV_GTMED.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:media_freq:1.2GHz, MGdrv:gttap_freq:1.2GHz, MGdrv:gt_freq:1.2GHz";
+    SetPointsPreInstance = "MGdrv:media_freq:1.2GHz,MGdrv:gttap_freq:1.2GHz,MGdrv:gt_freq:1.2GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT
@@ -270,10 +273,10 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P7
     Patlist = "cri_acm_oscstallrcov_gt";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P75";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_STALL_RCOV_GT.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:gt_freq:1.8GHz";
+    SetPointsPreInstance = "MGdrv:gt_freq:1.8GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT
@@ -281,15 +284,15 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P8
     Patlist = "cri_acm_oscstallrcov_gt";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P85";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_STALL_RCOV_GT.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:gt_freq:2.4GHz";
+    SetPointsPreInstance = "MGdrv:gt_freq:2.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST
 {
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ScreenTestSet = "OSC_POST";
     ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_SCREEN.json";
 }
@@ -299,7 +302,7 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P45";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
@@ -309,7 +312,7 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P50";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
@@ -319,7 +322,7 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P55";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
@@ -329,7 +332,7 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P65";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
@@ -339,7 +342,7 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P75";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
@@ -349,7 +352,7 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P85";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
@@ -359,7 +362,7 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P95";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
@@ -369,15 +372,15 @@ CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05
     Patlist = "cri_acm_ddet2cal";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_1P05";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,-1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
     CtvCapturePins = "TDO";
 }
 
 CSharpTest PrimeScreenTestTestMethod DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST
 {
-    BypassPort = TPRules.SDS_SDT(-1,1);
-    ScreenTestSet = TPRules.SDS_SDT("DDD_POST_COLD","DDD_POST_HOT");
+    BypassPort = -1;
+    ScreenTestSet = "DDD_POST_COLD";
     ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDD_POST_KILL.json";
 }
 
@@ -386,15 +389,15 @@ CSharpTest CtvDecoderSpm SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD
     Patlist = "cri_acm_sqctl";
     LevelsTc = "BASE::bf_lvl_defaultExact";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_DDD.csv";
     CtvCapturePins = "TDO";
-    #SetPointsPreInstance = "MGdrv:media_freq:1.5GHz, MGdrv:gttap_freq:1.5GHz, MGdrv:gt_freq:1.5GHz";
+    SetPointsPreInstance = "MGdrv:media_freq:1.5GHz,MGdrv:gttap_freq:1.5GHz,MGdrv:gt_freq:1.5GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST
 {
-    BypassPort = TPRules.SDS_SDT(-1,1);
+    BypassPort = -1;
     ScreenTestSet = "DDD_DELTA";
     ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_POST_KILL.json";
 }
@@ -445,6 +448,13 @@ CSharpTest CtvDecoderSpm ACM_X_CTV_E_BEGIN_TAP_X_X_X_REGDUMP
     BypassPort = 1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/REGDUMP.csv";
     CtvCapturePins = "TDO";
+}
+
+CSharpTest PrimeScreenTestTestMethod VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS
+{
+    BypassPort = 1;
+    ScreenTestSet = "VPG";
+    ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/HERMES_VPG_POSTPROCESS_SCN.json";
 }
 
 CSharpTest VminForwardingSaveFakeDataTC VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1
@@ -511,10 +521,10 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F1_GT
 {
     Patlist = "cri_acm_voscthrcfg_gt_predly0_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.GTRVG_C1";
-    CpathMinSS = "G.U.D.CPMIN0_F1_SCNGT";
+    CornerName = PTH_ACM.GTVG_C1;
+    CpathMinSS = "G.U.I.CPMIN0_F1_SCNGT";
     CtvBitFields = "MINCPTR_CPATH_DDET0:15-8";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_GT,G.U.D.CALA2D_0P65_FINAL_GT,G.U.D.CALA2D_0P75_FINAL_GT,G.U.D.CALA2D_0P85_FINAL_GT,G.U.D.CALA2D_0P95_FINAL_GT,G.U.D.CALA2D_1P05_FINAL_GT";
@@ -526,10 +536,10 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F1_GT
     MaxCodeBit = 8;
     MaxVid = 1.11;
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
-    PreInstance = "WriteSharedStorage(--token G.U.D.CPMIN0_F1_SCNGT --value 100)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.CPMIN0_F1_SCNGT --value 100)";
     SharedStorageSuffix = "F1";
     StepSize = 0.01;
-    VidOffset = 0.01;
+    VidOffset = 0.06;
     VidUserVarOrSpecSet = "PTH_ACM::PTH_ACM.VID";
     VoscOffset = 0.02;
     VoscPatModCfgName = "VOSC_DDET_OSC_OVRD";
@@ -539,10 +549,10 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F2_GT
 {
     Patlist = "cri_acm_voscthrcfg_gt_predly9_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.GTRVG_C2";
-    CpathMinSS = "G.U.D.CPMIN0_F2_SCNGT";
+    CornerName = PTH_ACM.GTVG_C2;
+    CpathMinSS = "G.U.I.CPMIN0_F2_SCNGT";
     CtvBitFields = "MINCPTR_CPATH_DDET0:15-8";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_GT,G.U.D.CALA2D_0P65_FINAL_GT,G.U.D.CALA2D_0P75_FINAL_GT,G.U.D.CALA2D_0P85_FINAL_GT,G.U.D.CALA2D_0P95_FINAL_GT,G.U.D.CALA2D_1P05_FINAL_GT";
@@ -554,10 +564,10 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F2_GT
     MaxCodeBit = 8;
     MaxVid = 1.11;
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
-    PreInstance = "WriteSharedStorage(--token G.U.D.CPMIN0_F2_SCNGT --value 100)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.CPMIN0_F2_SCNGT --value 100)";
     SharedStorageSuffix = "F2";
     StepSize = 0.01;
-    VidOffset = 0.04;
+    VidOffset = 0.12;
     VidUserVarOrSpecSet = "PTH_ACM::PTH_ACM.VID";
     VoscOffset = 0.02;
     VoscPatModCfgName = "VOSC_DDET_OSC_OVRD";
@@ -567,10 +577,10 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F3_GT
 {
     Patlist = "cri_acm_voscthrcfg_gt_predly11_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.GTRVG_C3";
-    CpathMinSS = "G.U.D.CPMIN0_F3_SCNGT";
+    CornerName = PTH_ACM.GTVG_C3;
+    CpathMinSS = "G.U.I.CPMIN0_F3_SCNGT";
     CtvBitFields = "MINCPTR_CPATH_DDET0:15-8";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_GT,G.U.D.CALA2D_0P65_FINAL_GT,G.U.D.CALA2D_0P75_FINAL_GT,G.U.D.CALA2D_0P85_FINAL_GT,G.U.D.CALA2D_0P95_FINAL_GT,G.U.D.CALA2D_1P05_FINAL_GT";
@@ -582,10 +592,10 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F3_GT
     MaxCodeBit = 8;
     MaxVid = 1.11;
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
-    PreInstance = "WriteSharedStorage(--token G.U.D.CPMIN0_F3_SCNGT --value 100)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.CPMIN0_F3_SCNGT --value 100)";
     SharedStorageSuffix = "F3";
     StepSize = 0.01;
-    VidOffset = 0.06;
+    VidOffset = 0.12;
     VidUserVarOrSpecSet = "PTH_ACM::PTH_ACM.VID";
     VoscOffset = 0.02;
     VoscPatModCfgName = "VOSC_DDET_OSC_OVRD";
@@ -595,25 +605,25 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F1_MED
 {
     Patlist = "cri_acm_voscthrcfg_med_predly0_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.MEDVG_C1";
-    CpathMinSS = "G.U.D.CPMIN0_F1_SCNMED";
+    CornerName = PTH_ACM.MEVG_C1;
+    CpathMinSS = "G.U.I.CPMIN0_F1_SCNMED";
     CtvBitFields = "MINCPTR_CPATH_DDET0:15-8";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_MED,G.U.D.CALA2D_0P65_FINAL_MED,G.U.D.CALA2D_0P75_FINAL_MED,G.U.D.CALA2D_0P85_FINAL_MED,G.U.D.CALA2D_0P95_FINAL_MED,G.U.D.CALA2D_1P05_FINAL_MED";
     DDDVoltageList = "0.55,0.65,0.75,0.85,0.95,1.05";
     KeepAliveLevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VOSC_F1";
-    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:0.4GHz, MGdrv:gttap_freq:0.4GHz";
+    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:0.4GHz,MGdrv:gttap_freq:0.4GHz";
     KeepAlivePatlist = "cri_acm_virus_keepalive_ka";
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
-    PreInstance = "WriteSharedStorage(--token G.U.D.CPMIN0_F1_SCNMED --value 100)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.CPMIN0_F1_SCNMED --value 100)";
     SharedStorageSuffix = "F1";
     StepSize = 0.01;
-    VidOffset = 0.01;
+    VidOffset = 0.06;
     VidUserVarOrSpecSet = "PTH_ACM::PTH_ACM.VID";
     VoscOffset = 0.02;
     VoscPatModCfgName = "VOSC_DDET_OSC_OVRD";
@@ -623,25 +633,25 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F2_MED
 {
     Patlist = "cri_acm_voscthrcfg_med_predly9_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.MEDVG_C2";
-    CpathMinSS = "G.U.D.CPMIN0_F2_SCNMED";
+    CornerName = PTH_ACM.MEVG_C2;
+    CpathMinSS = "G.U.I.CPMIN0_F2_SCNMED";
     CtvBitFields = "MINCPTR_CPATH_DDET0:15-8";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_MED,G.U.D.CALA2D_0P65_FINAL_MED,G.U.D.CALA2D_0P75_FINAL_MED,G.U.D.CALA2D_0P85_FINAL_MED,G.U.D.CALA2D_0P95_FINAL_MED,G.U.D.CALA2D_1P05_FINAL_MED";
     DDDVoltageList = "0.55,0.65,0.75,0.85,0.95,1.05";
     KeepAliveLevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VOSC_F2";
-    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.1GHz, MGdrv:gttap_freq:1.1GHz";
+    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.1GHz,MGdrv:gttap_freq:1.1GHz";
     KeepAlivePatlist = "cri_acm_virus_keepalive_ka";
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
-    PreInstance = "WriteSharedStorage(--token G.U.D.CPMIN0_F2_SCNMED --value 100)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.CPMIN0_F2_SCNMED --value 100)";
     SharedStorageSuffix = "F2";
     StepSize = 0.01;
-    VidOffset = 0.04;
+    VidOffset = 0.12;
     VidUserVarOrSpecSet = "PTH_ACM::PTH_ACM.VID";
     VoscOffset = 0.02;
     VoscPatModCfgName = "VOSC_DDET_OSC_OVRD";
@@ -651,25 +661,25 @@ CSharpTest VoscMeasureTC VOSC_X_CTV_E_END_TAP_X_X_X_F3_MED
 {
     Patlist = "cri_acm_voscthrcfg_med_predly11_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.MEDVG_C3";
-    CpathMinSS = "G.U.D.CPMIN0_F3_SCNMED";
+    CornerName = PTH_ACM.MEVG_C3;
+    CpathMinSS = "G.U.I.CPMIN0_F3_SCNMED";
     CtvBitFields = "MINCPTR_CPATH_DDET0:15-8";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_MED,G.U.D.CALA2D_0P65_FINAL_MED,G.U.D.CALA2D_0P75_FINAL_MED,G.U.D.CALA2D_0P85_FINAL_MED,G.U.D.CALA2D_0P95_FINAL_MED,G.U.D.CALA2D_1P05_FINAL_MED";
     DDDVoltageList = "0.55,0.65,0.75,0.85,0.95,1.05";
     KeepAliveLevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VOSC_F3";
-    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.6GHz, MGdrv:gttap_freq:1.6GHz";
+    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.6GHz,MGdrv:gttap_freq:1.6GHz";
     KeepAlivePatlist = "cri_acm_virus_keepalive_ka";
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
-    PreInstance = "WriteSharedStorage(--token G.U.D.CPMIN0_F3_SCNMED --value 100)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.CPMIN0_F3_SCNMED --value 100)";
     SharedStorageSuffix = "F3";
     StepSize = 0.01;
-    VidOffset = 0.06;
+    VidOffset = 0.12;
     VidUserVarOrSpecSet = "PTH_ACM::PTH_ACM.VID";
     VoscOffset = 0.02;
     VoscPatModCfgName = "VOSC_DDET_OSC_OVRD";
@@ -679,9 +689,9 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F1_GT
 {
     Patlist = "cri_acm_vagrthrcfg_gt_predly0_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.GTRVG_C1";
+    CornerName = PTH_ACM.GTVG_C1;
     CtvBitFields = "MINCPTR_CPATH_DDET0:7-0";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_GT,G.U.D.CALA2D_0P65_FINAL_GT,G.U.D.CALA2D_0P75_FINAL_GT,G.U.D.CALA2D_0P85_FINAL_GT,G.U.D.CALA2D_0P95_FINAL_GT,G.U.D.CALA2D_1P05_FINAL_GT";
@@ -692,8 +702,9 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F1_GT
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
-    MinCptrSS = "G.U.D.MINCPTR2_F1_SCNGT";
+    MinCptrSS = "G.U.I.MINCPTR2_F1_SCNGT";
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.MINCPTR2_F1_SCNGT --value 100)";
     RecoverySS = "";
     SharedStorageSuffix = "F1";
     StepSize = 0.01;
@@ -707,9 +718,9 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F2_GT
 {
     Patlist = "cri_acm_vagrthrcfg_gt_predly9_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.GTRVG_C2";
+    CornerName = PTH_ACM.GTVG_C2;
     CtvBitFields = "MINCPTR_CPATH_DDET0:7-0";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_GT,G.U.D.CALA2D_0P65_FINAL_GT,G.U.D.CALA2D_0P75_FINAL_GT,G.U.D.CALA2D_0P85_FINAL_GT,G.U.D.CALA2D_0P95_FINAL_GT,G.U.D.CALA2D_1P05_FINAL_GT";
@@ -720,8 +731,9 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F2_GT
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
-    MinCptrSS = "G.U.D.MINCPTR2_F2_SCNGT";
+    MinCptrSS = "G.U.I.MINCPTR2_F2_SCNGT";
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.MINCPTR2_F2_SCNGT --value 100)";
     RecoverySS = "";
     SharedStorageSuffix = "F2";
     StepSize = 0.01;
@@ -735,9 +747,9 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F3_GT
 {
     Patlist = "cri_acm_vagrthrcfg_gt_predly11_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.GTRVG_C3";
+    CornerName = PTH_ACM.GTVG_C3;
     CtvBitFields = "MINCPTR_CPATH_DDET0:7-0";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_GT,G.U.D.CALA2D_0P65_FINAL_GT,G.U.D.CALA2D_0P75_FINAL_GT,G.U.D.CALA2D_0P85_FINAL_GT,G.U.D.CALA2D_0P95_FINAL_GT,G.U.D.CALA2D_1P05_FINAL_GT";
@@ -748,8 +760,9 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F3_GT
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
-    MinCptrSS = "G.U.D.MINCPTR2_F3_SCNGT";
+    MinCptrSS = "G.U.I.MINCPTR2_F3_SCNGT";
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.MINCPTR2_F3_SCNGT --value 100)";
     RecoverySS = "";
     SharedStorageSuffix = "F3";
     StepSize = 0.01;
@@ -763,21 +776,22 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F1_MED
 {
     Patlist = "cri_acm_vagrthrcfg_med_predly0_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.MEDVG_C1";
+    CornerName = PTH_ACM.MEVG_C1;
     CtvBitFields = "MINCPTR_CPATH_DDET0:7-0";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_MED,G.U.D.CALA2D_0P65_FINAL_MED,G.U.D.CALA2D_0P75_FINAL_MED,G.U.D.CALA2D_0P85_FINAL_MED,G.U.D.CALA2D_0P95_FINAL_MED,G.U.D.CALA2D_1P05_FINAL_MED";
     DDDVoltageList = "0.55,0.65,0.75,0.85,0.95,1.05";
     KeepAliveLevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGR_F1";
-    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:0.4GHz, MGdrv:gttap_freq:0.4GHz";
+    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:0.4GHz,MGdrv:gttap_freq:0.4GHz";
     KeepAlivePatlist = "cri_acm_virus_keepalive_ka";
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
-    MinCptrSS = "G.U.D.MINCPTR2_F1_SCNMED";
+    MinCptrSS = "G.U.I.MINCPTR2_F1_SCNMED";
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.MINCPTR2_F1_SCNMED --value 100)";
     RecoverySS = "";
     SharedStorageSuffix = "F1";
     StepSize = 0.01;
@@ -791,21 +805,22 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F2_MED
 {
     Patlist = "cri_acm_vagrthrcfg_med_predly9_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.MEDVG_C2";
+    CornerName = PTH_ACM.MEVG_C2;
     CtvBitFields = "MINCPTR_CPATH_DDET0:7-0";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_MED,G.U.D.CALA2D_0P65_FINAL_MED,G.U.D.CALA2D_0P75_FINAL_MED,G.U.D.CALA2D_0P85_FINAL_MED,G.U.D.CALA2D_0P95_FINAL_MED,G.U.D.CALA2D_1P05_FINAL_MED";
     DDDVoltageList = "0.55,0.65,0.75,0.85,0.95,1.05";
     KeepAliveLevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGR_F2";
-    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.1GHz, MGdrv:gttap_freq:1.1GHz";
+    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.1GHz,MGdrv:gttap_freq:1.1GHz";
     KeepAlivePatlist = "cri_acm_virus_keepalive_ka";
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
-    MinCptrSS = "G.U.D.MINCPTR2_F2_SCNMED";
+    MinCptrSS = "G.U.I.MINCPTR2_F2_SCNMED";
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.MINCPTR2_F2_SCNMED --value 100)";
     RecoverySS = "";
     SharedStorageSuffix = "F2";
     StepSize = 0.01;
@@ -819,21 +834,22 @@ CSharpTest VagrMeasureTC VAGR_X_CTV_E_END_TAP_X_X_X_F3_MED
 {
     Patlist = "cri_acm_vagrthrcfg_med_predly11_0";
     LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGRVOSC";
-    TimingsTc = "BASE::sdr1_timing_bclk_100";
+    TimingsTc = "BASE::sdr2_timing_ssnclk_400";
     BypassPort = 1;
-    CornerName = "Corners.MEDVG_C3";
+    CornerName = PTH_ACM.MEVG_C3;
     CtvBitFields = "MINCPTR_CPATH_DDET0:7-0";
     CtvCapturePins = "TDO";
     DDDCala2dMainSS = "G.U.D.CALA2D_0P55_FINAL_MED,G.U.D.CALA2D_0P65_FINAL_MED,G.U.D.CALA2D_0P75_FINAL_MED,G.U.D.CALA2D_0P85_FINAL_MED,G.U.D.CALA2D_0P95_FINAL_MED,G.U.D.CALA2D_1P05_FINAL_MED";
     DDDVoltageList = "0.55,0.65,0.75,0.85,0.95,1.05";
     KeepAliveLevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_VAGR_F3";
-    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.6GHz, MGdrv:gttap_freq:1.6GHz";
+    KeepAlivePatConfigSetPoint = "MGdrv:media_freq:1.6GHz,MGdrv:gttap_freq:1.6GHz";
     KeepAlivePatlist = "cri_acm_virus_keepalive_ka";
     MaxAllowedTimeOutLoop = 30;
     MaxCodeBit = 8;
     MaxVid = 1.11;
-    MinCptrSS = "G.U.D.MINCPTR2_F3_SCNMED";
+    MinCptrSS = "G.U.I.MINCPTR2_F3_SCNMED";
     PostInstance = "ExecuteNoCapturePlist(cri_acm_virus_keepaliveshutdown_ka)";
+    PreInstance = "WriteSharedStorage(--token G.U.I.MINCPTR2_F3_SCNMED --value 100)";
     RecoverySS = "";
     SharedStorageSuffix = "F3";
     StepSize = 0.01;
@@ -852,7 +868,7 @@ CSharpTest PrimeScreenTestTestMethod CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL
 
 CSharpTest PrimeScreenTestTestMethod CAL_X_SCREEN_E_BEGIN_TAP_X_X_X_GSDS2DFF
 {
-    BypassPort = TPRules.SDS_SDT(-1, 1);
+    BypassPort = -1;
     ScreenTestSet = "ACM_UPLOAD";
     ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/FINAL_DFF2GSDS_GSDS2DFF.json";
 }
@@ -866,7 +882,7 @@ CSharpTest PrimeScreenTestTestMethod VPG_X_SCREEN_E_END_TAP_X_X_X_SET_VID
 
 Flow TAPBABYSTEP
 {
-    FlowItem ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP
+    FlowItem ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP @EDC
     {
         Result -2
         {
@@ -883,9 +899,9 @@ Flow TAPBABYSTEP
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24970000_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_0;
+            ##EDC## SetBin b24970000_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_0;
             IncrementCounters PTH_ACM::n24970000_fail_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_0;
-            Return 0;
+            Return 1;
         }
         Result 1
         {
@@ -896,30 +912,30 @@ Flow TAPBABYSTEP
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24970002_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_2;
+            ##EDC## SetBin b24970002_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_2;
             IncrementCounters PTH_ACM::n24970002_fail_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_2;
-            Return 0;
+            Return 1;
         }
         Result 3
         {
             Property PassFail = "Fail";
-            SetBin b24970003_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_3;
+            ##EDC## SetBin b24970003_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_3;
             IncrementCounters PTH_ACM::n24970003_fail_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_3;
-            Return 0;
+            Return 1;
         }
         Result 4
         {
             Property PassFail = "Fail";
-            SetBin b24970004_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_4;
+            ##EDC## SetBin b24970004_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_4;
             IncrementCounters PTH_ACM::n24970004_fail_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_4;
-            Return 0;
+            Return 1;
         }
         Result 5
         {
             Property PassFail = "Fail";
-            SetBin b24970005_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_5;
+            ##EDC## SetBin b24970005_fail_PTH_ACM_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_5;
             IncrementCounters PTH_ACM::n24970005_fail_ACM_X_FUNC_K_BEGIN_TAP_X_X_X_TAPBABYSTEP_5;
-            Return 0;
+            Return 1;
         }
     }
     
@@ -927,7 +943,7 @@ Flow TAPBABYSTEP
 
 Flow CLAMPED_OSC_PREVPG
 {
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED @EDC
     {
         Result -2
         {
@@ -944,9 +960,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24200000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED_0;
+            ##EDC## SetBin b24200000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED_0;
             IncrementCounters PTH_ACM::n24200000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED;
         }
         Result 1
         {
@@ -957,13 +973,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24200002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED_2;
+            ##EDC## SetBin b24200002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED_2;
             IncrementCounters PTH_ACM::n24200002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF0_0P60_GTMED_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED @EDC
     {
         Result -2
         {
@@ -980,9 +996,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24210000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED_0;
+            ##EDC## SetBin b24210000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED_0;
             IncrementCounters PTH_ACM::n24210000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT;
         }
         Result 1
         {
@@ -993,13 +1009,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24210002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED_2;
+            ##EDC## SetBin b24210002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED_2;
             IncrementCounters PTH_ACM::n24210002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF1_0P60_GTMED_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT @EDC
     {
         Result -2
         {
@@ -1016,9 +1032,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24220000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT_0;
+            ##EDC## SetBin b24220000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT_0;
             IncrementCounters PTH_ACM::n24220000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT;
         }
         Result 1
         {
@@ -1029,13 +1045,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24220002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT_2;
+            ##EDC## SetBin b24220002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT_2;
             IncrementCounters PTH_ACM::n24220002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P75_GT_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT @EDC
     {
         Result -2
         {
@@ -1052,9 +1068,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24230000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT_0;
+            ##EDC## SetBin b24230000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT_0;
             IncrementCounters PTH_ACM::n24230000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED;
         }
         Result 1
         {
@@ -1065,13 +1081,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24230002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT_2;
+            ##EDC## SetBin b24230002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT_2;
             IncrementCounters PTH_ACM::n24230002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED @EDC
     {
         Result -2
         {
@@ -1088,9 +1104,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24240000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED_0;
+            ##EDC## SetBin b24240000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED_0;
             IncrementCounters PTH_ACM::n24240000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED;
         }
         Result 1
         {
@@ -1101,13 +1117,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24240002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED_2;
+            ##EDC## SetBin b24240002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED_2;
             IncrementCounters PTH_ACM::n24240002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED @EDC
     {
         Result -2
         {
@@ -1124,9 +1140,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24250000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED_0;
+            ##EDC## SetBin b24250000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED_0;
             IncrementCounters PTH_ACM::n24250000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED;
         }
         Result 1
         {
@@ -1137,13 +1153,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24250002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED_2;
+            ##EDC## SetBin b24250002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED_2;
             IncrementCounters PTH_ACM::n24250002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P55_MED_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED @EDC
     {
         Result -2
         {
@@ -1160,9 +1176,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24280000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED_0;
+            ##EDC## SetBin b24280000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED_0;
             IncrementCounters PTH_ACM::n24280000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED;
         }
         Result 1
         {
@@ -1173,13 +1189,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24280002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED_2;
+            ##EDC## SetBin b24280002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED_2;
             IncrementCounters PTH_ACM::n24280002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF0_0P55_GTMED_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED @EDC
     {
         Result -2
         {
@@ -1196,9 +1212,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24290000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED_0;
+            ##EDC## SetBin b24290000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED_0;
             IncrementCounters PTH_ACM::n24290000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT;
         }
         Result 1
         {
@@ -1209,13 +1225,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24290002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED_2;
+            ##EDC## SetBin b24290002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED_2;
             IncrementCounters PTH_ACM::n24290002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF1_0P65_GTMED_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT @EDC
     {
         Result -2
         {
@@ -1232,9 +1248,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24340000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_0;
+            ##EDC## SetBin b24340000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_0;
             IncrementCounters PTH_ACM::n24340000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT;
         }
         Result 1
         {
@@ -1245,13 +1261,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24340002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_2;
+            ##EDC## SetBin b24340002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_2;
             IncrementCounters PTH_ACM::n24340002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P75_GT_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT
+    FlowItem CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT @EDC
     {
         Result -2
         {
@@ -1268,9 +1284,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24350000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_0;
+            ##EDC## SetBin b24350000_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_0;
             IncrementCounters PTH_ACM::n24350000_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_0;
-            Return 0;
+            GoTo CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST;
         }
         Result 1
         {
@@ -1281,13 +1297,13 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24350002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_2;
+            ##EDC## SetBin b24350002_fail_PTH_ACM_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_2;
             IncrementCounters PTH_ACM::n24350002_fail_CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT_2;
-            Return 0;
+            GoTo CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST;
         }
     }
     
-    FlowItem CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST
+    FlowItem CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST @EDC
     {
         Result -2
         {
@@ -1304,9 +1320,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24270000_fail_PTH_ACM_CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_0;
+            ##EDC## SetBin b24270000_fail_PTH_ACM_CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_0;
             IncrementCounters PTH_ACM::n24270000_fail_CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_0;
-            Return 0;
+            Return 1;
         }
         Result 1
         {
@@ -1317,9 +1333,9 @@ Flow CLAMPED_OSC_PREVPG
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24270002_fail_PTH_ACM_CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_2;
+            ##EDC## SetBin b24270002_fail_PTH_ACM_CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_2;
             IncrementCounters PTH_ACM::n24270002_fail_CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_2;
-            Return 0;
+            Return 1;
         }
     }
     
@@ -1399,7 +1415,7 @@ Flow DDET2_CAL
         }
     }
     
-    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55
+    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55 @EDC
     {
         Result -2
         {
@@ -1416,9 +1432,9 @@ Flow DDET2_CAL
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24100000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_0;
+            ##EDC## SetBin b24100000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_0;
             IncrementCounters PTH_ACM::n24100000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_0;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65;
         }
         Result 1
         {
@@ -1429,13 +1445,13 @@ Flow DDET2_CAL
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24100002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_2;
+            ##EDC## SetBin b24100002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_2;
             IncrementCounters PTH_ACM::n24100002_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_2;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65;
         }
     }
     
-    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65
+    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65 @EDC
     {
         Result -2
         {
@@ -1452,9 +1468,9 @@ Flow DDET2_CAL
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24110000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_0;
+            ##EDC## SetBin b24110000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_0;
             IncrementCounters PTH_ACM::n24110000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_0;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75;
         }
         Result 1
         {
@@ -1465,13 +1481,13 @@ Flow DDET2_CAL
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24110002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_2;
+            ##EDC## SetBin b24110002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_2;
             IncrementCounters PTH_ACM::n24110002_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_2;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75;
         }
     }
     
-    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75
+    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75 @EDC
     {
         Result -2
         {
@@ -1488,9 +1504,9 @@ Flow DDET2_CAL
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24120000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75_0;
+            ##EDC## SetBin b24120000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75_0;
             IncrementCounters PTH_ACM::n24120000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75_0;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85;
         }
         Result 1
         {
@@ -1501,13 +1517,13 @@ Flow DDET2_CAL
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24120002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75_2;
+            ##EDC## SetBin b24120002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75_2;
             IncrementCounters PTH_ACM::n24120002_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75_2;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85;
         }
     }
     
-    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85
+    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85 @EDC
     {
         Result -2
         {
@@ -1524,9 +1540,9 @@ Flow DDET2_CAL
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24130000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85_0;
+            ##EDC## SetBin b24130000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85_0;
             IncrementCounters PTH_ACM::n24130000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85_0;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95;
         }
         Result 1
         {
@@ -1537,13 +1553,13 @@ Flow DDET2_CAL
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24130002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85_2;
+            ##EDC## SetBin b24130002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85_2;
             IncrementCounters PTH_ACM::n24130002_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P85_2;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95;
         }
     }
     
-    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95
+    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95 @EDC
     {
         Result -2
         {
@@ -1560,9 +1576,9 @@ Flow DDET2_CAL
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24140000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95_0;
+            ##EDC## SetBin b24140000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95_0;
             IncrementCounters PTH_ACM::n24140000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95_0;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05;
         }
         Result 1
         {
@@ -1573,13 +1589,13 @@ Flow DDET2_CAL
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24140002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95_2;
+            ##EDC## SetBin b24140002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95_2;
             IncrementCounters PTH_ACM::n24140002_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P95_2;
-            Return 0;
+            GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05;
         }
     }
     
-    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05
+    FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05 @EDC
     {
         Result -2
         {
@@ -1596,9 +1612,9 @@ Flow DDET2_CAL
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24150000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05_0;
+            ##EDC## SetBin b24150000_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05_0;
             IncrementCounters PTH_ACM::n24150000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05_0;
-            Return 0;
+            GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST;
         }
         Result 1
         {
@@ -1609,13 +1625,13 @@ Flow DDET2_CAL
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24150002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05_2;
+            ##EDC## SetBin b24150002_fail_PTH_ACM_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05_2;
             IncrementCounters PTH_ACM::n24150002_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_1P05_2;
-            Return 0;
+            GoTo DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST;
         }
     }
     
-    FlowItem DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST
+    FlowItem DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST @EDC
     {
         Result -2
         {
@@ -1632,9 +1648,9 @@ Flow DDET2_CAL
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24160000_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_0;
+            ##EDC## SetBin b24160000_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_0;
             IncrementCounters PTH_ACM::n24160000_fail_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_0;
-            Return 0;
+            Return 1;
         }
         Result 1
         {
@@ -1645,9 +1661,9 @@ Flow DDET2_CAL
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24160002_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_2;
+            ##EDC## SetBin b24160002_fail_PTH_ACM_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_2;
             IncrementCounters PTH_ACM::n24160002_fail_DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST_2;
-            Return 0;
+            Return 1;
         }
     }
     
@@ -1670,7 +1686,7 @@ Flow DIGITAL_DROOP_DETECTOR
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            Return 1;
         }
         Result 1
         {
@@ -1683,7 +1699,7 @@ Flow DIGITAL_DROOP_DETECTOR
 
 Flow SQUASH_CONTROLLER
 {
-    FlowItem SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD
+    FlowItem SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD @EDC
     {
         Result -2
         {
@@ -1700,9 +1716,9 @@ Flow SQUASH_CONTROLLER
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24300000_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_0;
+            ##EDC## SetBin b24300000_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_0;
             IncrementCounters PTH_ACM::n24300000_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_0;
-            Return 0;
+            GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
         }
         Result 1
         {
@@ -1713,13 +1729,13 @@ Flow SQUASH_CONTROLLER
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24300002_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_2;
+            ##EDC## SetBin b24300002_fail_PTH_ACM_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_2;
             IncrementCounters PTH_ACM::n24300002_fail_SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD_2;
-            Return 0;
+            GoTo SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST;
         }
     }
     
-    FlowItem SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST
+    FlowItem SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST @EDC
     {
         Result -2
         {
@@ -1736,9 +1752,9 @@ Flow SQUASH_CONTROLLER
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24310000_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0;
+            ##EDC## SetBin b24310000_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0;
             IncrementCounters PTH_ACM::n24310000_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_0;
-            Return 0;
+            Return 1;
         }
         Result 1
         {
@@ -1749,9 +1765,9 @@ Flow SQUASH_CONTROLLER
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24310002_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2;
+            ##EDC## SetBin b24310002_fail_PTH_ACM_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2;
             IncrementCounters PTH_ACM::n24310002_fail_SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST_2;
-            Return 0;
+            Return 1;
         }
     }
     
@@ -1906,7 +1922,7 @@ Flow DV_FLOW
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo DDET2_STABILITY_SHMOO;
         }
         Result 1
         {
@@ -1930,7 +1946,7 @@ Flow DV_FLOW
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo ACM_X_CTV_E_BEGIN_TAP_X_X_X_REGDUMP;
         }
         Result 1
         {
@@ -1972,9 +1988,49 @@ Flow DV_FLOW
     
 }
 
+Flow VPG_POST_PROCESS
+{
+    FlowItem VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS @EDC
+    {
+        Result -2
+        {
+            Property PassFail = "Fail";
+            SetBin b99240049_fail_PTH_ACM_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_n2;
+            Return -2;
+        }
+        Result -1
+        {
+            Property PassFail = "Fail";
+            SetBin b98240049_fail_PTH_ACM_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_n1;
+            Return -1;
+        }
+        Result 0
+        {
+            Property PassFail = "Fail";
+            ##EDC## SetBin b24510000_fail_PTH_ACM_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_0;
+            IncrementCounters PTH_ACM::n24510000_fail_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_0;
+            Return 1;
+        }
+        Result 1
+        {
+            Property PassFail = "Pass";
+            IncrementCounters PTH_ACM::p24510001_pass_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_1;
+            Return 1;
+        }
+        Result 2
+        {
+            Property PassFail = "Fail";
+            ##EDC## SetBin b24510002_fail_PTH_ACM_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_2;
+            IncrementCounters PTH_ACM::n24510002_fail_VPG_X_SCREEN_K_END_TAP_X_X_X_SCAN_VPGPOSTMEAS_2;
+            Return 1;
+        }
+    }
+    
+}
+
 Flow VPG_CORNER_UPDATE
 {
-    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1 VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1
+    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1 VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1 @EDC
     {
         Result -2
         {
@@ -1991,9 +2047,9 @@ Flow VPG_CORNER_UPDATE
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24550000_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_0;
+            ##EDC## SetBin b24550000_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_0;
             IncrementCounters PTH_ACM::n24550000_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_0;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2;
         }
         Result 1
         {
@@ -2004,13 +2060,13 @@ Flow VPG_CORNER_UPDATE
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24550002_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_2;
+            ##EDC## SetBin b24550002_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_2;
             IncrementCounters PTH_ACM::n24550002_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF1_2;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2;
         }
     }
     
-    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2 VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2
+    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2 VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2 @EDC
     {
         Result -2
         {
@@ -2027,9 +2083,9 @@ Flow VPG_CORNER_UPDATE
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24550003_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_0;
+            ##EDC## SetBin b24550003_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_0;
             IncrementCounters PTH_ACM::n24550003_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_0;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3;
         }
         Result 1
         {
@@ -2040,13 +2096,13 @@ Flow VPG_CORNER_UPDATE
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24550005_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_2;
+            ##EDC## SetBin b24550005_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_2;
             IncrementCounters PTH_ACM::n24550005_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF2_2;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3;
         }
     }
     
-    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3 VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3
+    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3 VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3 @EDC
     {
         Result -2
         {
@@ -2063,9 +2119,9 @@ Flow VPG_CORNER_UPDATE
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24550006_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3_0;
+            ##EDC## SetBin b24550006_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3_0;
             IncrementCounters PTH_ACM::n24550006_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3_0;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1;
         }
         Result 1
         {
@@ -2076,13 +2132,13 @@ Flow VPG_CORNER_UPDATE
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24550008_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3_2;
+            ##EDC## SetBin b24550008_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3_2;
             IncrementCounters PTH_ACM::n24550008_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTRF3_2;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1;
         }
     }
     
-    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1 VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1
+    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1 VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1 @EDC
     {
         Result -2
         {
@@ -2099,9 +2155,9 @@ Flow VPG_CORNER_UPDATE
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24550009_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1_0;
+            ##EDC## SetBin b24550009_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1_0;
             IncrementCounters PTH_ACM::n24550009_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1_0;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2;
         }
         Result 1
         {
@@ -2112,13 +2168,13 @@ Flow VPG_CORNER_UPDATE
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24550011_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1_2;
+            ##EDC## SetBin b24550011_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1_2;
             IncrementCounters PTH_ACM::n24550011_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF1_2;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2;
         }
     }
     
-    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2 VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2
+    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2 VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2 @EDC
     {
         Result -2
         {
@@ -2135,9 +2191,9 @@ Flow VPG_CORNER_UPDATE
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24550012_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2_0;
+            ##EDC## SetBin b24550012_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2_0;
             IncrementCounters PTH_ACM::n24550012_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2_0;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3;
         }
         Result 1
         {
@@ -2148,13 +2204,13 @@ Flow VPG_CORNER_UPDATE
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24550014_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2_2;
+            ##EDC## SetBin b24550014_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2_2;
             IncrementCounters PTH_ACM::n24550014_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF2_2;
-            Return 0;
+            GoTo VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3;
         }
     }
     
-    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3 VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3
+    FlowItem VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3 VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3 @EDC
     {
         Result -2
         {
@@ -2171,9 +2227,9 @@ Flow VPG_CORNER_UPDATE
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24550015_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3_0;
+            ##EDC## SetBin b24550015_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3_0;
             IncrementCounters PTH_ACM::n24550015_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3_0;
-            Return 0;
+            Return 1;
         }
         Result 1
         {
@@ -2184,9 +2240,9 @@ Flow VPG_CORNER_UPDATE
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24550017_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3_2;
+            ##EDC## SetBin b24550017_fail_PTH_ACM_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3_2;
             IncrementCounters PTH_ACM::n24550017_fail_VPG_X_VMIN_K_END_TAP_X_X_X_GTMF3_2;
-            Return 0;
+            Return 1;
         }
     }
     
@@ -2810,7 +2866,7 @@ Flow VAGR_MED
 
 Flow PTH_ACM_BEGIN
 {
-    FlowItem CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL
+    FlowItem CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL @EDC
     {
         Result -2
         {
@@ -2827,9 +2883,9 @@ Flow PTH_ACM_BEGIN
         Result 0
         {
             Property PassFail = "Fail";
-            SetBin b24980000_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL_0;
+            ##EDC## SetBin b24980000_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL_0;
             IncrementCounters PTH_ACM::n24980000_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL_0;
-            Return 0;
+            GoTo TAPBABYSTEP;
         }
         Result 1
         {
@@ -2840,9 +2896,9 @@ Flow PTH_ACM_BEGIN
         Result 2
         {
             Property PassFail = "Fail";
-            SetBin b24980002_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL_2;
+            ##EDC## SetBin b24980002_fail_PTH_ACM_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL_2;
             IncrementCounters PTH_ACM::n24980002_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL_2;
-            Return 0;
+            GoTo TAPBABYSTEP;
         }
     }
     
@@ -2861,7 +2917,7 @@ Flow PTH_ACM_BEGIN
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo CLAMPED_OSC_PREVPG;
         }
         Result 1
         {
@@ -2885,7 +2941,7 @@ Flow PTH_ACM_BEGIN
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo DIGITAL_DROOP_DETECTOR;
         }
         Result 1
         {
@@ -2909,7 +2965,7 @@ Flow PTH_ACM_BEGIN
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo SQUASH_CONTROLLER;
         }
         Result 1
         {
@@ -2933,7 +2989,7 @@ Flow PTH_ACM_BEGIN
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo CAL_X_SCREEN_E_BEGIN_TAP_X_X_X_GSDS2DFF;
         }
         Result 1
         {
@@ -2993,7 +3049,7 @@ Flow PTH_ACM_BEGIN
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            Return 1;
         }
         Result 1
         {
@@ -3006,6 +3062,30 @@ Flow PTH_ACM_BEGIN
 
 Flow PTH_ACM_END
 {
+    FlowItem VPG_POST_PROCESS VPG_POST_PROCESS
+    {
+        Result -2
+        {
+            Property PassFail = "Fail";
+            Return -2;
+        }
+        Result -1
+        {
+            Property PassFail = "Fail";
+            Return -1;
+        }
+        Result 0
+        {
+            Property PassFail = "Fail";
+            GoTo VPG_CORNER_UPDATE;
+        }
+        Result 1
+        {
+            Property PassFail = "Pass";
+            GoTo VPG_CORNER_UPDATE;
+        }
+    }
+    
     FlowItem VPG_CORNER_UPDATE VPG_CORNER_UPDATE
     {
         Result -2
@@ -3021,7 +3101,7 @@ Flow PTH_ACM_END
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo VPG_X_SCREEN_E_END_TAP_X_X_X_SET_VID;
         }
         Result 1
         {
@@ -3076,7 +3156,7 @@ Flow PTH_ACM_END
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo VOSC_MED;
         }
         Result 1
         {
@@ -3100,7 +3180,7 @@ Flow PTH_ACM_END
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo VAGR_GT;
         }
         Result 1
         {
@@ -3124,7 +3204,7 @@ Flow PTH_ACM_END
         Result 0
         {
             Property PassFail = "Fail";
-            Return 0;
+            GoTo VAGR_MED;
         }
         Result 1
         {
