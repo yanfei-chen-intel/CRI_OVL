@@ -1,0 +1,120 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "required": [
+        "ConfigurationSets"
+    ],
+  "properties": {
+    "ConfigurationSet": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "$ref": "#/definitions/ConfigurationSet"
+    }
+  },
+    "definitions": {
+      "ConfigurationSet": {
+        "type": "object",
+        "required": [
+          "ConfigurationName",
+          "Measurements"
+        ],
+        "properties": {
+          "ConfigurationName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ConfigurationPinGroup": {
+            "type": "string"
+          },
+          "Measurements": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "$ref": "#/definitions/Measurement"
+          }
+        }
+      },
+        "Measurement": {
+            "type": "object",
+            "required": [
+                "MeasurementGroup",
+                "Settings"
+            ],
+            "properties": {
+                "MeasurementGroup": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "MeasurementPinGroup": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "OptimalExecution": {
+                    "type": "boolean"
+                },
+                "Settings": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "$ref": "#/definitions/Setting"
+                }
+            }
+        },
+        "Setting": {
+            "type": "object",
+            "required": [
+                "Pins",
+                "PinSetting"
+            ],
+            "properties": {
+                "Pins": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minLength": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                       }
+                },
+                "PinSetting": {
+                    "type": "object",
+                    "required": [
+                        "LimitLow",
+                        "LimitHigh"
+                    ],
+                    "properties": {
+                        "VccLimitLow": {
+                            "type": "number"
+                        },
+                        "VccLimitHigh": {
+                            "type": "number"
+                        },
+                        "VssLimitLow": {
+                            "type": "number"
+                        },
+                        "VssLimitHigh": {
+                            "type": "number"
+                        },
+                        "ForceHigh": {
+                            "type": "number"
+                        },
+                        "ForceLow": {
+                            "type": "number"
+                        },
+                        "ClampHigh": {
+                            "type": "number"
+                        },
+                        "ClampLow": {
+                            "type": "number"
+                        },
+                        "IRange": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
