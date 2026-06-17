@@ -71,3 +71,36 @@ TestCondition pth_lvl_defaultExact_SHARED_VCCGT_0P95
 	Selector = defaultExact;
 }
 
+SpecificationSet pth_dicc_ssnclk300_sdr2_timing_PARAMS (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
+{
+	Time psbper = 3.3333ns; 
+}
+
+SpecificationSet pth_dicc_ssnclk200_sdr2_timing_PARAMS (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
+{
+	Time psbper = 2.5ns; 
+}
+
+TestConditionGroup pth_dicc_ssnclk300_sdr2_timing_PARAMS_TCG
+{
+	SpecificationSet = pth_dicc_ssnclk300_sdr2_timing_PARAMS;
+	Timing = __main__::sdr2_timing;
+}
+
+TestConditionGroup pth_dicc_ssnclk200_sdr2_timing_PARAMS_TCG
+{
+	SpecificationSet = pth_dicc_ssnclk200_sdr2_timing_PARAMS;
+	Timing = __main__::sdr2_timing;
+}
+
+TestCondition pth_dicc_ssnclk300_sdr2_timing
+{
+	TestConditionGroup  = pth_dicc_ssnclk300_sdr2_timing_PARAMS_TCG;
+	Selector = ssnclk_400;
+}
+
+TestCondition pth_dicc_ssnclk200_sdr2_timing
+{
+	TestConditionGroup  = pth_dicc_ssnclk200_sdr2_timing_PARAMS_TCG;
+	Selector = ssnclk_400;
+}

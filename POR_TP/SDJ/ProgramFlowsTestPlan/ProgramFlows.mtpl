@@ -3132,8 +3132,10 @@ Flow MAIN
 	}
 	FlowItem SDTBEGIN_SubFlow SDTBEGIN_SubFlow
 	{
-		Result -2 { Property PassFail = "Fail"; Return -2; }
-		Result -1 { Property PassFail = "Fail"; Return -1; }
+		Result -2 { Property PassFail = "Fail";
+			GoTo SDTALARM_Subflow; }
+		Result -1 { Property PassFail = "Fail";
+			GoTo SDTALARM_Subflow; }
 		Result 0 { Property PassFail = "Fail";
 			GoTo SDTFINAL_SubFlow; }
 		Result 1 { Property PassFail = "Pass";
