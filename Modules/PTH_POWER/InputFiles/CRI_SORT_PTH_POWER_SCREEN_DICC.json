@@ -3,88 +3,92 @@
     {
       "TestName": "DICC_INIT",
       "TestConfig": [
-        [ "INIT1",                		"Double",   "SharedStorage", "DUT.DICC_LOW_0P70",         			"SET",      "Literal",      "-999",     "INIT2",                  	"2" ],
-        [ "INIT2",                		"Double",   "SharedStorage", "DUT.DICC_MID_0P70",         			"SET",      "Literal",      "-999",     "INIT3",                 	"2" ],
-        [ "INIT3",                		"Double",   "SharedStorage", "DUT.DICC_HIGH_0P70",         			"SET",      "Literal",      "-999",     "INIT4",             		"2" ],
-        [ "INIT4",                    	"Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P70",                 "SET",      "Literal",      "-999",     "INIT5",          			"2" ],
-        [ "INIT5",                      "Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P70_UPS",             "SET",      "Literal",      "-999",     "INIT6",                    "2" ],
-        [ "INIT6",                  	"Double",   "SharedStorage", "DUT.CDYN_RSQUARE_0P70",              	"SET",      "Literal",      "-999",     "INIT7",               		"2" ],
-        [ "INIT7",                  	"Double",   "SharedStorage", "DUT.DICC_TEMP_AVG_0P70",             	"SET",      "Literal",      "-999",     "INIT8",               		"2" ],
-        [ "INIT8",                		"Double",   "SharedStorage", "DUT.DICC_LOW_0P95",         			"SET",      "Literal",      "-999",     "INIT9",                  	"2" ],
-        [ "INIT9",                		"Double",   "SharedStorage", "DUT.DICC_MID_0P95",         			"SET",      "Literal",      "-999",     "INIT10",                  	"2" ],
-        [ "INIT10",                		"Double",   "SharedStorage", "DUT.DICC_HIGH_0P95",         			"SET",      "Literal",      "-999",     "INIT11",            		"2" ],
-        [ "INIT11",                    	"Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P95",                 "SET",      "Literal",      "-999",     "INIT12",                	"2" ],
-        [ "INIT12",                      "Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P95_UPS",            "SET",      "Literal",      "-999",     "INIT13",                	"2" ],
-        [ "INIT13",                  	"Double",   "SharedStorage", "DUT.CDYN_RSQUARE_0P95",              	"SET",      "Literal",      "-999",     "INIT14",               	"2" ],
-        [ "INIT14",                  	"Double",   "SharedStorage", "DUT.DICC_TEMP_AVG_0P95",             	"SET",      "Literal",      "-999",     "1",               			"2" ]       
+        [ "INIT1", "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_LOW_0P70", "SET", "Literal", "-999", "INIT2", "2" ],
+        [ "INIT2", "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_MID_0P70", "SET", "Literal", "-999", "INIT3", "2" ],
+        [ "INIT3", "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_HIGH_0P70", "SET", "Literal", "-999", "INIT4", "2" ],
+        [ "INIT4", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P70", "SET", "Literal", "-999", "INIT5", "2" ],
+        [ "INIT5", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P70_UPS", "SET", "Literal", "-999", "INIT6", "2" ],
+        [ "INIT6", "Double", "SharedStorage", "DUT.CDYN_RSQUARE_0P70", "SET", "Literal", "-999", "INIT7", "2" ],
+        [ "INIT7", "Double", "SharedStorage", "DUT.DICC_TEMP_AVG_0P70", "SET", "Literal", "-999", "INIT8", "2" ],
+        [ "INIT8", "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_LOW_0P95", "SET", "Literal", "-999", "INIT9", "2" ],
+        [ "INIT9", "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_MID_0P95", "SET", "Literal", "-999", "INIT10", "2" ],
+        [ "INIT10", "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_HIGH_0P95", "SET", "Literal", "-999", "INIT11", "2" ],
+        [ "INIT11", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P95", "SET", "Literal", "-999", "INIT12", "2" ],
+        [ "INIT12", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P95_UPS", "SET", "Literal", "-999", "INIT13", "2" ],
+        [ "INIT13", "Double", "SharedStorage", "DUT.CDYN_RSQUARE_0P95", "SET", "Literal", "-999", "INIT14", "2" ],
+        [ "INIT14", "Double", "SharedStorage", "DUT.DICC_TEMP_AVG_0P95", "SET", "Literal", "-999", "1", "2" ]
       ]
     },
-    
+
     {
       "TestName": "DICC_POST",
-        "TestConfig": [
-            // GT_SKU status
-            //[ "PRINT_SORT_GTSKU",                       "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.GT_SKU')",                                                                                  "SORT_GTSKU_GT",                        "4" ],
-            
-            // GT0 fork flow reading
-            //[ "SORT_GTSKU_GT",                          "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "SET", "EXPRESSION",    "GetDelimitedData([G.U.S.GT_SKU],'_OP',0)",                                                                                                                                                 "PRINT_SORT_GTSKU_GT",                 	"2" ],
-            //[ "PRINT_SORT_GTSKU_GT",                    "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.SORT_GTSKU')",                                                                              "GT0_CHECK",                            "4" ],
-            
-            //[ "GT0_CHECK",                              "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "==",  "Literal",       "GT0",                                                                                                                                                                                      "CDYN_0p70_GT0_Current_Val",            "CONVERT_DICC_SCN_33_INT19_0P70" ],
-            
-            // CDYN GT0 Handling
-            //[ "CDYN_0p70_GT0_Current_Val",                        "Double", "SharedStorage", "DUT.CDYN_SLOPE_SCN_33_0P70",            "SET", "Literal", "1273",   "CDYN_0p70_GT0_Temp_Val",                            "4" ],
-            //[ "CDYN_0p70_GT0_Temp_Val",                           "Double", "SharedStorage", "DUT.DICC_GPU_TEMP_0P70_AVG",            "SET", "Literal", "-10",    "DICC_SCN_33_INT19_0p70_GT0_Current_Val",            "4" ],
-            //[ "DICC_SCN_33_INT19_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT19_0P70",   "SET", "Literal", "15",     "DICC_SCN_33_INT09_0p70_GT0_Current_Val",            "4" ],
-            //[ "DICC_SCN_33_INT09_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT09_0P70",   "SET", "Literal", "28",     "DICC_SCN_33_INT04_0p70_GT0_Current_Val",            "4" ],
-            //[ "DICC_SCN_33_INT04_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT04_0P70",   "SET", "Literal", "55",     "1",                                                 "4" ],
+      "TestConfig": [
+        // GT_SKU status
+        //[ "PRINT_SORT_GTSKU",                       "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.GT_SKU')",                                                                                  "SORT_GTSKU_GT",                        "4" ],
+
+        // GT0 fork flow reading
+        //[ "SORT_GTSKU_GT",                          "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "SET", "EXPRESSION",    "GetDelimitedData([G.U.S.GT_SKU],'_OP',0)",                                                                                                                                                 "PRINT_SORT_GTSKU_GT",                 	"2" ],
+        //[ "PRINT_SORT_GTSKU_GT",                    "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.SORT_GTSKU')",                                                                              "GT0_CHECK",                            "4" ],
+
+        //[ "GT0_CHECK",                              "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "==",  "Literal",       "GT0",                                                                                                                                                                                      "CDYN_0p70_GT0_Current_Val",            "CONVERT_DICC_SCN_33_INT19_0P70" ],
+
+        // CDYN GT0 Handling
+        //[ "CDYN_0p70_GT0_Current_Val",                        "Double", "SharedStorage", "DUT.CDYN_SLOPE_SCN_33_0P70",            "SET", "Literal", "1273",   "CDYN_0p70_GT0_Temp_Val",                            "4" ],
+        //[ "CDYN_0p70_GT0_Temp_Val",                           "Double", "SharedStorage", "DUT.DICC_GPU_TEMP_0P70_AVG",            "SET", "Literal", "-10",    "DICC_SCN_33_INT19_0p70_GT0_Current_Val",            "4" ],
+        //[ "DICC_SCN_33_INT19_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT19_0P70",   "SET", "Literal", "15",     "DICC_SCN_33_INT09_0p70_GT0_Current_Val",            "4" ],
+        //[ "DICC_SCN_33_INT09_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT09_0P70",   "SET", "Literal", "28",     "DICC_SCN_33_INT04_0p70_GT0_Current_Val",            "4" ],
+        //[ "DICC_SCN_33_INT04_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT04_0P70",   "SET", "Literal", "55",     "1",                                                 "4" ],
 
 
-            // POR Tests: Convert double format to string format
-            [ "ConvertString1", 						"String", 	"SharedStorage", "DUT.VCCGT_DICC_LOW_0P70", 			"SET", "EXPRESSION", 	"([G.U.D.DICC_LOW_0P70])", 																																								"ConvertString2", 						"2"],
-            [ "ConvertString2", 						"String", 	"SharedStorage", "DUT.VCCGT_DICC_MID_0P70", 			"SET", "EXPRESSION", 	"([G.U.D.DICC_MID_0P70])", 																																								"ConvertString3", 						"2"],
-            [ "ConvertString3", 						"String", 	"SharedStorage", "DUT.VCCGT_DICC_HIGH_0P70", 			"SET", "EXPRESSION", 	"([G.U.D.DICC_HIGH_0P70])", 																																							"DICC_SSN_FREQ",           				"2"],
+        // POR Tests: Convert double format to string format
+        [ "ConvertString1", "String", "SharedStorage", "DUT.STRING_VCCGT_HC_DICC_LOW_0P70", "SET", "EXPRESSION", "([G.U.D.VCCGT_HC_DICC_LOW_0P70])", "ConvertString2", "2" ],
+        [ "ConvertString2", "String", "SharedStorage", "DUT.STRING_VCCGT_HC_DICC_MID_0P70", "SET", "EXPRESSION", "([G.U.D.VCCGT_HC_DICC_MID_0P70])", "ConvertString3", "2" ],
+        [ "ConvertString3", "String", "SharedStorage", "DUT.STRING_VCCGT_HC_DICC_HIGH_0P70", "SET", "EXPRESSION", "([G.U.D.VCCGT_HC_DICC_HIGH_0P70])", "DICC_SSN_FREQ", "2" ],
 
-            // POR Tests: Calculate Cdyn Slope and Rsquare with POR Scan PV
-            [ "DICC_SSN_FREQ",                   		"String",   "SharedStorage", "DUT.DICC_FREQ",                       "SET", "Literal",       "200|300|400",                                                                                                                                                                       	"PIPELINE_DICC_0P70",            		"2" ],
-            [ "PIPELINE_DICC_0P70",              		"String",   "SharedStorage", "DUT.VCCGT_DICC_0P70",          		"SET", "EXPRESSION",    "[G.U.S.VCCGT_DICC_LOW_0P70] + '|' + [G.U.S.VCCGT_DICC_MID_0P70] + '|' + [G.U.S.VCCGT_DICC_HIGH_0P70]",                                                           					 	"CALC_SLOPE_DICC_0P70",          		"2" ],
-            [ "CALC_SLOPE_DICC_0P70",            		"Double",   "SharedStorage", "DUT.SLOPE_DICC_0P70",          		"SET", "EXPRESSION",    "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P70], '|'), '|', 1)",                                                                                             	"CALC_CDYN_SLOPE_0P70",          		"3" ],
-            [ "CALC_CDYN_SLOPE_0P70",            		"Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P70",          		"SET", "EXPRESSION",    "([G.U.D.SLOPE_DICC_SCN_33_0P70] * 1000)/0.70",                                                                                                                                      	"CALC_CDYN_SLOPE_UPS_0P70",      		"3" ],
-            [ "CALC_CDYN_SLOPE_UPS_0P70",        		"Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P70_UPS",      		"SET", "EXPRESSION",    "([G.U.D.SLOPE_DICC_SCN_33_0P70] * 100)/0.70",                                                                                                                                      	 "CALC_CDYN_RSQUARE_0P70",        		"3" ],
-            [ "CALC_CDYN_RSQUARE_0P70",          		"Double",   "SharedStorage", "DUT.CDYN_RSQUARE_0P70",        		"SET", "EXPRESSION",    "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P70], '|'), '|', 2)",                                                                                             	"PRINT_DICC_AVG_TEMP_0P70",             "5" ],
-           
-            // POR Tests: Print DICC data in ituff
-            [ "PRINT_DICC_AVG_TEMP_0P70",               "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_AVG_TEMP_0P70 --body_type strgval --body_data G.U.D.DICC_TEMP_AVG_0P70')",                                                        	"PRINT_DICC_LOW_0P70",         			"4" ],
-            [ "PRINT_DICC_LOW_0P70",           			"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_LOW_0P70 --body_type strgval --body_data G.U.D.DUT.DICC_LOW_0P70')",                                             				  	"PRINT_DICC_MID_0P70",         			"4" ],
-            [ "PRINT_DICC_MID_0P70",           			"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_MID_0P70 --body_type strgval --body_data G.U.D.DUT.DICC_MID_0P70')",                                            				  	"PRINT_DICC_HIGH_0P70",         		"4" ],
-            [ "PRINT_DICC_HIGH_0P70",           		"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_HIGH_0P70 --body_type strgval --body_data G.U.D.DICC_HIGH_0P70')",                                             					  	"PRINT_CDYN_0P70",         				"4" ],
-            [ "PRINT_CDYN_0P70",           				"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P70 --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P70')",                                                      		  	"PRINT_CDYN_0P70_UPS",     				"4" ],
-            [ "PRINT_CDYN_0P70_UPS",       				"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P70_UPS --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P70_UPS')",                                              		 	"PRINT_CDYN_RSQUARE_0P70",       		"4" ],
-            [ "PRINT_CDYN_RSQUARE_0P70",         		"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_RSQUARE_0P70 --body_type strgval --body_data G.U.D.CDYN_RSQUARE_0P70')",                                                  			"ConvertString4",                       "4" ],
+        // POR Tests: Calculate Cdyn Slope and Rsquare with POR Scan PV
+        [ "DICC_SSN_FREQ", "String", "SharedStorage", "DUT.DICC_FREQ", "SET", "Literal", "200|300|400", "PIPELINE_DICC_0P70", "2" ],
+        [ "PIPELINE_DICC_0P70", "String", "SharedStorage", "DUT.VCCGT_DICC_0P70", "SET", "EXPRESSION", "[G.U.S.STRING_VCCGT_HC_DICC_LOW_0P70] + '|' + [G.U.S.STRING_VCCGT_HC_DICC_MID_0P70] + '|' + [G.U.S.STRING_VCCGT_HC_DICC_HIGH_0P70]", "CALC_SLOPE_DICC_0P70", "2" ],
+        [ "CALC_SLOPE_DICC_0P70", "Double", "SharedStorage", "DUT.SLOPE_DICC_0P70", "SET", "EXPRESSION", "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P70], '|'), '|', 1)", "CALC_CDYN_SLOPE_0P70", "3" ],
+        [ "CALC_CDYN_SLOPE_0P70", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P70", "SET", "EXPRESSION", "([G.U.D.SLOPE_DICC_0P70] * 1000)/0.70", "CALC_CDYN_SLOPE_UPS_0P70", "3" ],
+        [ "CALC_CDYN_SLOPE_UPS_0P70", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P70_UPS", "SET", "EXPRESSION", "([G.U.D.SLOPE_DICC_0P70] * 100)/0.70", "CALC_CDYN_RSQUARE_0P70", "3" ],
+        [ "CALC_CDYN_RSQUARE_0P70", "Double", "SharedStorage", "DUT.CDYN_RSQUARE_0P70", "SET", "EXPRESSION", "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P70], '|'), '|', 2)", "PRINT_DICC_AVG_TEMP_0P70", "5" ],
+
+        // POR Tests: Print DICC data in ituff
+        [ "PRINT_DICC_AVG_TEMP_0P70", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_AVG_TEMP_0P70 --body_type strgval --body_data G.U.D.DICC_TEMP_AVG_0P70')", "PRINT_VCCGT_HC_DICC_LOW_0P70", "4" ],
+        [ "PRINT_VCCGT_HC_DICC_LOW_0P70", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_VCCGT_HC_DICC_LOW_0P70 --body_type strgval --body_data G.U.D.DUT.VCCGT_HC_DICC_LOW_0P70')", "PRINT_VCCGT_HC_DICC_MID_0P70", "4" ],
+        [ "PRINT_VCCGT_HC_DICC_MID_0P70", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_VCCGT_HC_DICC_MID_0P70 --body_type strgval --body_data G.U.D.DUT.VCCGT_HC_DICC_MID_0P70')", "PRINT_VCCGT_HC_DICC_HIGH_0P70", "4" ],
+        [ "PRINT_VCCGT_HC_DICC_HIGH_0P70", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_VCCGT_HC_DICC_HIGH_0P70 --body_type strgval --body_data G.U.D.VCCGT_HC_DICC_HIGH_0P70')", "PRINT_CDYN_0P70", "4" ],
+        [ "PRINT_CDYN_0P70", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P70 --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P70')", "PRINT_CDYN_0P70_UPS", "4" ],
+        [ "PRINT_CDYN_0P70_UPS", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P70_UPS --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P70_UPS')", "PRINT_CDYN_RSQUARE_0P70", "4" ],
+        [ "PRINT_CDYN_RSQUARE_0P70", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_RSQUARE_0P70 --body_type strgval --body_data G.U.D.CDYN_RSQUARE_0P70')", "ConvertString4", "4" ],
 
 
-            // POR Tests: Convert double format to string format
-            [ "ConvertString4", 						"String", 	"SharedStorage", "DUT.VCCGT_DICC_LOW_0P95", 			"SET", "EXPRESSION", 	"([G.U.D.DICC_LOW_0P95])", 																																								"ConvertString5", 						"2"],
-            [ "ConvertString5", 						"String", 	"SharedStorage", "DUT.VCCGT_DICC_MID_0P95", 			"SET", "EXPRESSION", 	"([G.U.D.DICC_MID_0P95])", 																																								"ConvertString6", 						"2"],
-            [ "ConvertString6", 						"String", 	"SharedStorage", "DUT.VCCGT_DICC_HIGH_0P95", 			"SET", "EXPRESSION", 	"([G.U.D.DICC_HIGH_0P95])", 																																							"PIPELINE_DICC_0P95",           		"2"],
+        // POR Tests: Convert double format to string format
+        [ "ConvertString4", "String", "SharedStorage", "DUT.VCCGT_VCCGT_HC_DICC_LOW_0P95", "SET", "EXPRESSION", "([G.U.D.VCCGT_HC_DICC_LOW_0P95])", "ConvertString5", "2" ],
+        [ "ConvertString5", "String", "SharedStorage", "DUT.VCCGT_VCCGT_HC_DICC_MID_0P95", "SET", "EXPRESSION", "([G.U.D.VCCGT_HC_DICC_MID_0P95])", "ConvertString6", "2" ],
+        [ "ConvertString6", "String", "SharedStorage", "DUT.VCCGT_VCCGT_HC_DICC_HIGH_0P95", "SET", "EXPRESSION", "([G.U.D.VCCGT_HC_DICC_HIGH_0P95])", "PIPELINE_DICC_0P95", "2" ],
 
-            // POR Tests: Calculate Cdyn Slope and Rsquare with POR Scan PV
-            [ "PIPELINE_DICC_0P95",              		"String",   "SharedStorage", "DUT.VCCGT_DICC_0P95",          		"SET", "EXPRESSION",    "[G.U.S.VCCGT_DICC_LOW_0P95] + '|' + [G.U.S.VCCGT_DICC_MID_0P95] + '|' + [G.U.S.VCCGT_DICC_HIGH_0P95]",                                                           						"CALC_SLOPE_DICC_0P95",          		"2" ],
-            [ "CALC_SLOPE_DICC_0P95",           		"Double",   "SharedStorage", "DUT.SLOPE_DICC_0P95",          		"SET", "EXPRESSION",    "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P95], '|'), '|', 1)",                                                                                             	"CALC_CDYN_SLOPE_0P95",          		"3" ],
-            [ "CALC_CDYN_SLOPE_0P95",            		"Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P95",          		"SET", "EXPRESSION",    "([G.U.D.SLOPE_DICC_SCN_33_0P95] * 1000)/0.70",                                                                                                                                      	"CALC_CDYN_SLOPE_UPS_0P95",      		"3" ],
-            [ "CALC_CDYN_SLOPE_UPS_0P95",        		"Double",   "SharedStorage", "DUT.CDYN_SLOPE_0P95_UPS",     		"SET", "EXPRESSION",    "([G.U.D.SLOPE_DICC_SCN_33_0P95] * 100)/0.70",                                                                                                                                        	"CALC_CDYN_RSQUARE_0P95",        		"3" ],
-            [ "CALC_CDYN_RSQUARE_0P95",          		"Double",   "SharedStorage", "DUT.CDYN_RSQUARE_0P95",        		"SET", "EXPRESSION",    "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P95], '|'), '|', 2)",                                                                                             	"PRINT_DICC_AVG_TEMP_0P95",             "5" ],
-           
-            // POR Tests: Print DICC data in ituff
-            [ "PRINT_DICC_AVG_TEMP_0P95",               "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_AVG_TEMP_0P95 --body_type strgval --body_data G.U.D.DICC_TEMP_AVG_0P95')",                                                          "PRINT_DICC_LOW_0P95",         			"4" ],
-            [ "PRINT_DICC_LOW_0P95",           			"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_LOW_0P95 --body_type strgval --body_data G.U.D.DUT.DICC_LOW_0P95')",                                             					"PRINT_DICC_MID_0P95",         			"4" ],
-            [ "PRINT_DICC_MID_0P95",           			"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_MID_0P95 --body_type strgval --body_data G.U.D.DUT.DICC_MID_0P95')",                                             					"PRINT_DICC_HIGH_0P95",         		"4" ],
-            [ "PRINT_DICC_HIGH_0P95",           		"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_HIGH_0P95 --body_type strgval --body_data G.U.D.DICC_HIGH_0P95')",                                             						"PRINT_CDYN_0P95",         				"4" ],
-            [ "PRINT_CDYN_0P95",           				"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P95 --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P95')",                                                      			"PRINT_CDYN_0P95_UPS",     				"4" ],
-            [ "PRINT_CDYN_0P95_UPS",       				"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P95_UPS --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P95_UPS')",                                              			"PRINT_CDYN_RSQUARE_0P95",       		"4" ],
-            [ "PRINT_CDYN_RSQUARE_0P95",         		"String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_RSQUARE_0P95 --body_type strgval --body_data G.U.D.CDYN_RSQUARE_0P95')",                                                  			"1",                                    "4" ]
+        // POR Tests: Calculate Cdyn Slope and Rsquare with POR Scan PV
+        [ "PIPELINE_DICC_0P95", "String", "SharedStorage", "DUT.VCCGT_DICC_0P95", "SET", "EXPRESSION", "[G.U.S.VCCGT_VCCGT_HC_DICC_LOW_0P95] + '|' + [G.U.S.VCCGT_VCCGT_HC_DICC_MID_0P95] + '|' + [G.U.S.VCCGT_VCCGT_HC_DICC_HIGH_0P95]", "CALC_SLOPE_DICC_0P95", "2" ],
+        [ "CALC_SLOPE_DICC_0P95", "Double", "SharedStorage", "DUT.SLOPE_DICC_0P95", "SET", "EXPRESSION", "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P95], '|'), '|', 1)", "CALC_CDYN_SLOPE_0P95", "3" ],
+        [ "CALC_CDYN_SLOPE_0P95", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P95", "SET", "EXPRESSION", "([G.U.D.SLOPE_DICC_0P95] * 1000)/0.70", "CALC_CDYN_SLOPE_UPS_0P95", "3" ],
+        [ "CALC_CDYN_SLOPE_UPS_0P95", "Double", "SharedStorage", "DUT.CDYN_SLOPE_0P95_UPS", "SET", "EXPRESSION", "([G.U.D.SLOPE_DICC_0P95] * 100)/0.70", "CALC_CDYN_RSQUARE_0P95", "3" ],
+        [ "CALC_CDYN_RSQUARE_0P95", "Double", "SharedStorage", "DUT.CDYN_RSQUARE_0P95", "SET", "EXPRESSION", "GetDelimitedData(LinearFit( [G.U.S.DICC_FREQ], [G.U.S.VCCGT_DICC_0P95], '|'), '|', 2)", "PRINT_DICC_AVG_TEMP_0P95", "5" ],
+
+        // POR Tests: Print DICC data in ituff
+        [ "PRINT_DICC_AVG_TEMP_0P95", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_DICC_AVG_TEMP_0P95 --body_type strgval --body_data G.U.D.DICC_TEMP_AVG_0P95')", "PRINT_VCCGT_HC_DICC_LOW_0P95", "4" ],
+        [ "PRINT_VCCGT_HC_DICC_LOW_0P95", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_VCCGT_HC_DICC_LOW_0P95 --body_type strgval --body_data G.U.D.DUT.VCCGT_HC_DICC_LOW_0P95')", "PRINT_VCCGT_HC_DICC_MID_0P95", "4" ],
+        [ "PRINT_VCCGT_HC_DICC_MID_0P95", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_VCCGT_HC_DICC_MID_0P95 --body_type strgval --body_data G.U.D.DUT.VCCGT_HC_DICC_MID_0P95')", "PRINT_VCCGT_HC_DICC_HIGH_0P95", "4" ],
+        [ "PRINT_VCCGT_HC_DICC_HIGH_0P95", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_VCCGT_HC_DICC_HIGH_0P95 --body_type strgval --body_data G.U.D.VCCGT_HC_DICC_HIGH_0P95')", "PRINT_CDYN_0P95", "4" ],
+        [ "PRINT_CDYN_0P95", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P95 --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P95')", "PRINT_CDYN_0P95_UPS", "4" ],
+        [ "PRINT_CDYN_0P95_UPS", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_SLOPE_0P95_UPS --body_type strgval --body_data G.U.D.CDYN_SLOPE_0P95_UPS')", "PRINT_CDYN_RSQUARE_0P95", "4" ],
+        [ "PRINT_CDYN_RSQUARE_0P95", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _PP_CDYN_RSQUARE_0P95 --body_type strgval --body_data G.U.D.CDYN_RSQUARE_0P95')", "PRINT_AVGTEMP1", "4" ],
+
+		//AVG TEMP
+        [ "PRINT_AVGTEMP1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _CDYN_AVG_TEMP_0P70 --body_type strgval --body_data G.U.D.DICC_TEMP_AVG_0P70')", "PRINT_AVGTEMP2", "4" ],
+        [ "PRINT_AVGTEMP2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _CDYN_AVG_TEMP_0P95 --body_type strgval --body_data G.U.D.DICC_TEMP_AVG_0P95')", "1", "4" ]
 		
-		]
+      ]
     }
   ]
 }
