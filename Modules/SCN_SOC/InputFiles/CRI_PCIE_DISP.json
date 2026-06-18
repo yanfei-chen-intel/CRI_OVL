@@ -137,7 +137,7 @@
 			"TestName": "GSDSToken_Replace_PCIE_ALLPAR_END",
 			"TestConfig": [
 				[ "COMBINE_SA_AS", "String", "SharedStorage", "G.U.S.SOC_SCN_ALLPAR_END", "SET", "EXPRESSION", "AndBitWise([G.I.S.ALL_PAR_ATPG], [G.I.S.ALL_PAR_ATSPEED])", "COMBINE_CHAIN", "2" ],
-				[ "COMBINE_CHAIN", "String", "SharedStorage", "G.U.S.SOC_SCN_ALLPAR_END", "SET", "EXPRESSION", "AndBitWise([G.I.S.SOC_SCN_ALLPAR_END], [G.I.S.ALL_PAR_CHAIN])", "ExtractPCIE", "2" ],
+				[ "COMBINE_CHAIN", "String", "SharedStorage", "G.U.S.SOC_SCN_ALLPAR_END", "SET", "EXPRESSION", "AndBitWise([G.U.S.SOC_SCN_ALLPAR_END], [G.I.S.ALL_PAR_CHAIN])", "ExtractPCIE", "2" ],
 				[ "ExtractPCIE", "String", "SharedStorage", "G.U.S.SOC_SCN_END_PCIE", "SET", "EXPRESSION", "Substring([G.U.S.SOC_SCN_ALLPAR_END], 97, 1) ", "CHECK", "2" ],
 				[ "CHECK", "String", "SharedStorage", "G.U.S.SOC_SCN_END_PCIE", "==", "Literal", "1", "PCIE_PASS", "PCIE_FAIL" ],
 				[ "PCIE_PASS", "String", "SharedStorage", "G.U.S.SOC_SCN_END_PCIE", "SET", "Literal", "1111", "NOTBIT", "2" ],
