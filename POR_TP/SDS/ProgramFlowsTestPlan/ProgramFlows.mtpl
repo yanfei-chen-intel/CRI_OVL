@@ -2648,7 +2648,7 @@ Flow INIT
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo PTH_POWER_INIT;
+			GoTo ARR_SOC_INIT;
 		}
 	}
 	FlowItem TPI_AGG_INIT TPI_AGG::TPI_AGG_INIT
@@ -2764,29 +2764,6 @@ Flow INIT
 		{
 			Property PassFail = "Pass";
 			GoTo TPI_BIN_INIT;
-		}
-	}
-	FlowItem PTH_POWER_INIT PTH_POWER::PTH_POWER_INIT
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo ARR_SOC_INIT;
 		}
 	}
 }  # End of Flow INIT
