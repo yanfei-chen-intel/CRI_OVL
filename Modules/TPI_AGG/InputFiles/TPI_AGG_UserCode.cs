@@ -14,11 +14,11 @@ namespace TPI_AGG
     {
         public string PrintEUCountToItuff()
         {
-            var ituffWritersTR = Prime.Services.DatalogService.GetItuffStrgvalWriter();
+            //var ituffWritersTR = Prime.Services.DatalogService.GetItuffStrgvalWriter();
             var ituffWriter = Prime.Services.DatalogService.GetItuffMrsltWriter();
-            const string sEUCountTokenToRead = "EUCOUNT"; //512/448/384
+            const string sEUCountTokenToRead = "EUCOUNT"; //512/496/448/384
             //const string sDECountTokenToRead = "DECOUNT";
-            const string sLPDDR_CHTokenToRead = "LPDDR_CH"; //20/16A/16B/16C/12A
+            const string sLPDDR_CHTokenToRead = "LPDDR_CH"; //20/16/12
             const string sMEDIABOXTokenToRead = "MEDIABOX"; //4/3
             const string sL3TokenToRead = "L3"; //32/24
             const string sPCIE_CHTokenToRead = "PCIE_CH";//16/0
@@ -39,11 +39,11 @@ namespace TPI_AGG
             //Prime.Services.DatalogService.WriteToItuff(ituffWriter, Prime.Base.ServiceStore<ISessionService>.Service.GetCurrentThreadSessionContextContainer());
 
             string sLPDDR_CH = Prime.Services.SharedStorageService.GetRowFromTable<string>(sLPDDR_CHTokenToRead, Prime.SharedStorageService.Context.DUT, Prime.Base.ServiceStore<ISessionService>.Service.GetCurrentThreadSessionContextContainer());
-            //int iLPDDR_CH = Convert.ToInt32(sLPDDR_CH);
-            ituffWritersTR.SetCustomTname("LPDDR_CH");
-            //ituffWriter.SetPrecision(0);
-            ituffWritersTR.SetData(sLPDDR_CH);
-            Prime.Services.DatalogService.WriteToItuff(ituffWritersTR, Prime.Base.ServiceStore<ISessionService>.Service.GetCurrentThreadSessionContextContainer());
+            int iLPDDR_CH = Convert.ToInt32(sLPDDR_CH);
+            ituffWriter.SetCustomTname("LPDDR_CH");
+            ituffWriter.SetPrecision(0);
+            ituffWriter.SetData(iLPDDR_CH);
+            Prime.Services.DatalogService.WriteToItuff(ituffWriter, Prime.Base.ServiceStore<ISessionService>.Service.GetCurrentThreadSessionContextContainer());
 
             string sMEDIABOX = Prime.Services.SharedStorageService.GetRowFromTable<string>(sMEDIABOXTokenToRead, Prime.SharedStorageService.Context.DUT, Prime.Base.ServiceStore<ISessionService>.Service.GetCurrentThreadSessionContextContainer());
             int iMEDIABOX = Convert.ToInt32(sMEDIABOX);
