@@ -4,10 +4,16 @@ ProgramStyle = Modular;
 
 TestPlan TPI_SIUP;
 
+Import "TPI_SIUP_Levels.tcg";
+
 # Test Counter Definition
 
 Counters
 {
+	n88000000_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_0,
+	n88000001_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_2,
+	n88000002_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_0,
+	n88000003_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_2,
 	n88000020_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_0,
 	n88000021_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_2,
 	n88000023_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_0,
@@ -87,6 +93,7 @@ Counters
 	n88520009_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_0,
 	n88520010_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_2,
 	n88520011_fail_SIUP_HC_DC_K_SDTEND_X_X_X_X_PH1A_NOMV_PRIME_3,
+	n88990000_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_3,
 	n88990001_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_NOMV_PRIME_3,
 	n88990002_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_3,
 	n88990003_fail_SIUP_X_DC_K_STRESS_X_X_X_X_GTSA_1500MV_PRIME_3,
@@ -102,6 +109,7 @@ Counters
 	n88990013_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P3_SPEX_4,
 	n88990014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3,
 	n88990015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4,
+	n88990016_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_3,
 	n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0,
 	n90880059_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_0,
 	n90880060_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_2,
@@ -519,6 +527,34 @@ CSharpTest PrimeApplyTestConditionTestMethod SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PR
 	TestConditionName = "pwrdn_lvl_cat0"; # USER TODO: define value
 }
 
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME
+{
+	LevelsTc = "TPI_SIUP::bf_siup_lvl_OVERRIDE_defaultExact_GT1P05";
+	Patlist = "drv_siup_pwrgood_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_cri_all.json"; # pins are >1A
+	ConfigSet = "SIUP_START_NOMV_PWRGOOD";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_PWRGD_850MV_START";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
+CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME
+{
+	LevelsTc = "TPI_SIUP::bf_siup_lvl_OVERRIDE_defaultExact_GT1P05";
+	Patlist = "drv_siup_ph1a_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	TriggerMapName = "SIUP_MEASURE_ALL_TriggerMap";
+	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/siup_cri_all.json"; # pins are >1A
+	ConfigSet = "SIUP_START_NOMV_PH1A";
+	AlarmPortRedirect = "Enabled";
+	# SharedStoragePrefix = "SIUP_PH1A_850MV_START";
+	AlarmLevelsTc = "BASE::dps_alarm_basic_allps";
+	BypassPort = -1;
+}
+
 # ###################### END SDTSTRESS
 # # Begin START Flow
 Flow TPI_SIUP_START @START_SubFlow
@@ -589,7 +625,7 @@ Flow TPI_SIUP_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME;
 		}
 		Result 2
 		{
@@ -603,6 +639,90 @@ Flow TPI_SIUP_START @START_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters TPI_SIUP::n88990002_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_3;
 			SetBin b88990002_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_NOMV_PRIME_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880004_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880002_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000000_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_0;
+			SetBin b88000000_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000001_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_2;
+			SetBin b88000001_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990000_fail_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_3;
+			SetBin b88990000_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PWRGD_VMAX_PRIME_3;
+			Return 0;
+		}
+	}
+	
+	FlowItem SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880016_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880015_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000002_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_0;
+			SetBin b88000002_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88000003_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_2;
+			SetBin b88000003_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_2;
+			Return 0;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n88990016_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_3;
+			SetBin b88990016_fail_TPI_SIUP_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_3;
 			Return 0;
 		}
 	}
