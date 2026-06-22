@@ -1,0 +1,18 @@
+Version 1.0;
+
+SpecificationSet bf_siup_lvl_OVERRIDE_defaultExact_GT1P05 (defaultExact,siup_lowv,siup_nomv) Inherits __main__::bf_siup_lvl_PARAMS
+{
+	Voltage VCCGT_prog = 1.05V;
+}
+
+TestConditionGroup bf_siup_lvl_OVERRIDE_defaultExact_GT1P05_TCG
+{
+	SpecificationSet = bf_siup_lvl_OVERRIDE_defaultExact_GT1P05;
+	Level = __main__::bf_siup_lvl;
+}
+
+TestCondition bf_siup_lvl_OVERRIDE_defaultExact_GT1P05
+{
+	TestConditionGroup  = bf_siup_lvl_OVERRIDE_defaultExact_GT1P05_TCG;
+	Selector = defaultExact;
+}
