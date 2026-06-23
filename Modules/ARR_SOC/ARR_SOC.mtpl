@@ -351,7 +351,6 @@ Counters
 	n21000707_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR13_3,
 	n21000713_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR14_0,
 	n21000714_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR14_2,
-	n21000715_fail_SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL_0,
 	n21000716_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_2,
 	n21000717_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_3,
 	n21000718_fail_SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR_4,
@@ -1137,11 +1136,9 @@ CSharpTest PrimeHvqkTestMethod ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	AlarmHandleDelay = 25;
 }
 
-CSharpTest MbistRasterRepairTC SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR
+CSharpTest PrimeMbistRasterTestMethod SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR
 {
 	BypassPort = -1;
-	FailuresToCapturePerPattern = 100;
-	FailuresToCaptureTotal = 1000;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_ubp578_lsa_lsa_vccsa_rasterautoinc_list";
 	RasterInputFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/RASTER/MBIST/MBIST_RASTER_list.json";
@@ -2916,13 +2913,6 @@ CSharpTest VminTC PCIE_X_VMAX_K_END_X_X_X_X_PARALLEL
 	BypassPort = -1;
 }
 
-CSharpTest RunCallback SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL
-{
-	BypassPort = -1;
-	Callback = "JsonRun";
-	Parameters = "./Modules/ARR_SOC/InputFiles/Raster.json";
-}
-
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0
 {
 	# LogLevel = "Enabled";
@@ -3838,32 +3828,6 @@ Flow ARR_SOC_INIT @INIT
 
 Flow RASTER
 {
-	FlowItem SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99210000_fail_ARR_SOC_SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98210000_fail_ARR_SOC_SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000715_fail_SOC_ALL_RUNCALLBACK_E_BEGIN_TAP_X_X_X_X_RASTER_ALL_0;
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-	}
 	
 	FlowItem SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR @EDC
 	{
