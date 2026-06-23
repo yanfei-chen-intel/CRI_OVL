@@ -2010,7 +2010,12 @@ Counters
 	n90420062_fail_CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_0,
 	n90420063_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_0,
 	n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2,
-	n90420066_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_PCIEFORK_0
+	n90420066_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_PCIEFORK_0,
+	n47000000_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_0,
+	n47000001_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_2,
+	n47000002_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_3,
+	n47000003_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_4,
+	n47000008_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_5
 }
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_AFMN00L_SPOFI_E_END_SSN_X_NOM_LFM
@@ -10107,6 +10112,25 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_K_END_X_X_X_X_ALLPAR
 	RequiredTagsForEvaluation = "PCIE_END_SKU";
 	Tag = "PCIE_SCN_SKU";
 	ResultSkuKey = "SOC_PCIE_END_SKU";
+}
+
+CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000
+{
+	BypassPort = -1;
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	EndVoltageLimits = "1.0"; # USER TODO: define value
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
+	StartVoltages = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600"; # USER TODO: define value
+	StepSize = 0.02; # USER TODO: define value
+	TestMode = "SingleVmin"; # USER TODO: define value
+	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
+	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
+	VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	StartVoltagesForRetry = "0.4";
+	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000 --tname_suf _VMIN)";
 }
 
 Flow LPDDR_BEGIN_SPOFI
@@ -31209,7 +31233,7 @@ Flow SCN_SOC_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000274_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_0;
 			##EDC## SetBin b47000274_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_0;
-			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+			GoTo ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000;
 		}
 		Result 1
 		{
@@ -31221,28 +31245,27 @@ Flow SCN_SOC_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000275_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_2;
 			##EDC## SetBin b47000275_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_2;
-			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+			GoTo ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000276_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_3;
 			##EDC## SetBin b47000276_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_3;
-			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+			GoTo ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000277_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_4;
 			##EDC## SetBin b47000277_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_4;
-			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+			GoTo ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000278_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_5;
-			##EDC## SetBin b47000278_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_5;
-			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+			GoTo ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000;
 		}
 	}
 	
@@ -31401,6 +31424,62 @@ Flow SCN_SOC_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			IncrementCounters SCN_SOC::n47000293_fail_ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_TFM_2400_5;
 			##EDC## SetBin b47000293_fail_SCN_SOC_ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_TFM_2400_5;
 			Return 1;
+		}
+	}
+	
+	FlowItem ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000 ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420030_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420030_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000000_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_0;
+			##EDC## SetBin b47000274_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_0;
+			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000001_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_2;
+			##EDC## SetBin b47000275_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_2;
+			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000002_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_3;
+			##EDC## SetBin b47000276_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_3;
+			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000003_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_4;
+			##EDC## SetBin b47000277_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_4;
+			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000008_fail_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000_5;
+			##EDC## SetBin b47000278_fail_SCN_SOC_ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_5;
+			GoTo ATSPEED_PARGT_VMIN_E_EXVF_X_X_X_LFM_600;
 		}
 	}
 }
