@@ -49,12 +49,16 @@ Levels vmeasurevox_setdc_lvl
 	SequenceBreak 0.001S;	
 	io_syn1p8_i3c
 	{
-		OPMode = "VM";
+		IRange = "IR40mA";
+		OPMode = "ISVM";
 		PinModeSel = "PMU";
 		StartMeasurement = True;
 		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
 		VClampHi = 4.5V;
 		VClampLo = -1.5V;
+		IForce = 3mA;
 	}	
 	SequenceBreak 0.001S;
 	io_syn1p8_i3c
@@ -241,7 +245,7 @@ Levels vmeasurevol_setdc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 4.5V;
 		VClampLo = -1.5V;
-		IForce = 2mA;
+		IForce = 3mA;
 	}	
 	SequenceBreak 0.001S;
 	io_syn1p8_i3c
@@ -383,7 +387,7 @@ Levels vmeasurevoli2c_setdc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 4.5V;
 		VClampLo = -1.5V;
-		IForce = 5mA;
+		IForce = 3mA;
 	}	
 	SequenceBreak 0.001S;
 	io_syn1p8_i2c
@@ -402,7 +406,7 @@ Levels vmeasurevoli2c_setdc_lvl
 		IClampHi = 0.04A;
 		VClampHi = 4.5V;
 		VClampLo = -1.5V;
-		IForce = 4mA;
+		IForce = 3mA;
 	}	
 	SequenceBreak 0.001S;
 	io_syn1p8_svid
