@@ -1374,10 +1374,6 @@ Counters
 	n90540159_fail_PCIE_X_PATMOD_K_END_X_X_NOM_X_G4_P0P1_TXEQ_P0_0,
 	n90540160_fail_PCIE_X_PATMOD_K_END_X_X_NOM_X_G4_P0P1_TXEQ_P1_0,
 	n90540161_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P10_QTR_SWING_0,
-	n90540162_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG_0,
-	n90540163_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING_0,
-	n90540164_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING_0,
-	n90540165_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING_0,
 	n90540166_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_SHMOO_0,
 	n90540167_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_SHMOO_0,
 	n90540170_fail_PCIE_X_PATMOD_K_END_X_X_NOM_X_G1_TXEQ_P0_0,
@@ -1448,10 +1444,6 @@ Counters
 	p54000215_pass_PCIE_X_PATMOD_E_END_X_X_MAX_X_TXEQ_P4_G5_1,
 	p54000217_pass_PCIE_X_PATMOD_E_END_X_X_MIN_X_TXEQ_P4_G5_1,
 	p54000218_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG_1,
-	p54000219_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG_1,
-	p54000220_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING_1,
-	p54000221_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING_1,
-	p54000222_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING_1,
 	p54000224_pass_PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN3_P3L3_1,
 	p54000230_pass_PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_P3L3_1,
 	p54000235_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_SHMOO_1,
@@ -6236,34 +6228,6 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
-}
-
-CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
-	SetPoint = "fs_p4";
-	BypassPort = -1;
-}
-
-CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json";
-	SetPoint = "fs_p4";
-	BypassPort = -1;
-}
-
-CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json";
-	SetPoint = "hs_p4";
-	BypassPort = -1;
-}
-
-CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json";
-	SetPoint = "fs_p4";
-	BypassPort = -1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_SHMOO
@@ -17413,12 +17377,12 @@ Flow SHORTMV
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo TX_RTERM_ALL0_DEBUG;
+			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo TX_RTERM_ALL0_DEBUG;
+			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG;
 		}
 	}
 	
@@ -17440,14 +17404,13 @@ Flow SHORTMV
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n90540033_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG_0;
-			##EDC## SetBin b90540033_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG_0;
-			GoTo BERT_GEN4_XP3L3_DEBUG;
+			GoTo TX_RTERM_ALL0_DEBUG;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_PCIE::p54000218_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG_1;
-			GoTo BERT_GEN4_XP3L3_DEBUG;
+			GoTo TX_RTERM_ALL0_DEBUG;
 		}
 	}
 	
@@ -17466,12 +17429,12 @@ Flow SHORTMV
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING;
+			GoTo BERT_GEN5_XP3L3_3QTR_SWING;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING;
+			GoTo BERT_GEN5_XP3L3_3QTR_SWING;
 		}
 	}
 	
@@ -17562,12 +17525,12 @@ Flow SHORTMV
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING;
+			GoTo BERT_GEN5_XP3L3_HALF_SWING;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING;
+			GoTo BERT_GEN5_XP3L3_HALF_SWING;
 		}
 	}
 	
@@ -17586,12 +17549,12 @@ Flow SHORTMV
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING;
+			GoTo BERT_GEN5_XP3L3_QTR_SWING;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING;
+			GoTo BERT_GEN5_XP3L3_QTR_SWING;
 		}
 	}
 	
@@ -17610,128 +17573,12 @@ Flow SHORTMV
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG;
+			GoTo BERT_GEN4_XP3L3_DEBUG;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_DEBUG;
-		}
-	}
-	
-	FlowItem PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99540330_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98540330_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_PCIE::n90540162_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG_0;
-			##EDC## SetBin b90540162_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG_0;
-			GoTo BERT_GEN5_XP3L3_DEBUG;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_PCIE::p54000219_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_DEBUG_1;
-			GoTo BERT_GEN5_XP3L3_DEBUG;
-		}
-	}
-	
-	FlowItem PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99540331_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98540331_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_PCIE::n90540163_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING_0;
-			##EDC## SetBin b90540163_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING_0;
-			GoTo BERT_GEN5_XP3L3_3QTR_SWING;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_PCIE::p54000220_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_3QTR_SWING_1;
-			GoTo BERT_GEN5_XP3L3_3QTR_SWING;
-		}
-	}
-	
-	FlowItem PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99540332_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98540332_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_PCIE::n90540164_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING_0;
-			##EDC## SetBin b90540164_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING_0;
-			GoTo BERT_GEN5_XP3L3_HALF_SWING;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_PCIE::p54000221_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_HALF_SWING_1;
-			GoTo BERT_GEN5_XP3L3_HALF_SWING;
-		}
-	}
-	
-	FlowItem PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99540333_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98540333_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SIO_PCIE::n90540165_fail_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING_0;
-			##EDC## SetBin b90540165_fail_SIO_PCIE_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING_0;
-			GoTo BERT_GEN5_XP3L3_QTR_SWING;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters SIO_PCIE::p54000222_pass_PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_QTR_SWING_1;
-			GoTo BERT_GEN5_XP3L3_QTR_SWING;
+			GoTo BERT_GEN4_XP3L3_DEBUG;
 		}
 	}
 	
