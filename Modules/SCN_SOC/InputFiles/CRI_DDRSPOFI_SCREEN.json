@@ -29,64 +29,64 @@
 		{
 			"TestName": "EnableDDRSPOFI",
 			"TestConfig": [
-				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 0, 1)", "==", "literal", "0", "Enable_DDR0_SPOFI", "Check_DDR1" ],
+				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 0, 1)", "==", "literal", "1", "Enable_DDR0_SPOFI", "Check_DDR1" ],
 				[ "Enable_DDR0_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR0", "SET", "literal", "-1", "Check_DDR1", "2" ],
 
-				[ "Check_DDR1", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 1, 1)", "==", "literal", "0", "Enable_DDR1_SPOFI", "Check_DDR2" ],
+				[ "Check_DDR1", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 1, 1)", "==", "literal", "1", "Enable_DDR1_SPOFI", "Check_DDR2" ],
 				[ "Enable_DDR1_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR1", "SET", "literal", "-1", "Check_DDR2", "2" ],
 
-				[ "Check_DDR2", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 2, 1)", "==", "literal", "0", "Enable_DDR2_SPOFI", "Check_DDR3" ],
+				[ "Check_DDR2", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 2, 1)", "==", "literal", "1", "Enable_DDR2_SPOFI", "Check_DDR3" ],
 				[ "Enable_DDR2_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR2", "SET", "literal", "-1", "Check_DDR3", "2" ],
 
-				[ "Check_DDR3", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 3, 1)", "==", "literal", "0", "Enable_DDR3_SPOFI", "Check_DDR4" ],
+				[ "Check_DDR3", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 3, 1)", "==", "literal", "1", "Enable_DDR3_SPOFI", "Check_DDR4" ],
 				[ "Enable_DDR3_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR3", "SET", "literal", "-1", "Check_DDR4", "2" ],
 
-				[ "Check_DDR4", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 4, 1)", "==", "literal", "0", "Enable_DDR4_SPOFI", "Check_DDR5" ],
+				[ "Check_DDR4", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 4, 1)", "==", "literal", "1", "Enable_DDR4_SPOFI", "Check_DDR5" ],
 				[ "Enable_DDR4_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR4", "SET", "literal", "-1", "Check_DDR5", "2" ],
 
-				[ "Check_DDR5", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 5, 1)", "==", "literal", "0", "Enable_DDR5_SPOFI", "Check_DDR6" ],
+				[ "Check_DDR5", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 5, 1)", "==", "literal", "1", "Enable_DDR5_SPOFI", "Check_DDR6" ],
 				[ "Enable_DDR5_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR5", "SET", "literal", "-1", "Check_DDR6", "2" ],
 
-				[ "Check_DDR6", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 6, 1)", "==", "literal", "0", "Enable_DDR6_SPOFI", "Check_DDR7" ],
+				[ "Check_DDR6", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 6, 1)", "==", "literal", "1", "Enable_DDR6_SPOFI", "Check_DDR7" ],
 				[ "Enable_DDR6_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR6", "SET", "literal", "-1", "Check_DDR7", "2" ],
 
-				[ "Check_DDR7", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 7, 1)", "==", "literal", "0", "Enable_DDR7_SPOFI", "Check_DDR8" ],
+				[ "Check_DDR7", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 7, 1)", "==", "literal", "1", "Enable_DDR7_SPOFI", "Check_DDR8" ],
 				[ "Enable_DDR7_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR7", "SET", "literal", "-1", "Check_DDR8", "2" ],
 
-				[ "Check_DDR8", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 8, 1)", "==", "literal", "0", "Enable_DDR8_SPOFI", "Check_DDR9" ],
+				[ "Check_DDR8", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 8, 1)", "==", "literal", "1", "Enable_DDR8_SPOFI", "Check_DDR9" ],
 				[ "Enable_DDR8_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR8", "SET", "literal", "-1", "Check_DDR9", "2" ],
 
-				[ "Check_DDR9", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 9, 1)", "==", "literal", "0", "Enable_DDR9_SPOFI", "Check_DDR10" ],
+				[ "Check_DDR9", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 9, 1)", "==", "literal", "1", "Enable_DDR9_SPOFI", "Check_DDR10" ],
 				[ "Enable_DDR9_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR9", "SET", "literal", "-1", "Check_DDR10", "2" ],
 
-				[ "Check_DDR10", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 10, 1)", "==", "literal", "0", "Enable_DDR10_SPOFI", "Check_DDR11" ],
+				[ "Check_DDR10", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 10, 1)", "==", "literal", "1", "Enable_DDR10_SPOFI", "Check_DDR11" ],
 				[ "Enable_DDR10_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR10", "SET", "literal", "-1", "Check_DDR11", "2" ],
 
-				[ "Check_DDR11", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 11, 1)", "==", "literal", "0", "Enable_DDR11_SPOFI", "Check_DDR12" ],
+				[ "Check_DDR11", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 11, 1)", "==", "literal", "1", "Enable_DDR11_SPOFI", "Check_DDR12" ],
 				[ "Enable_DDR11_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR11", "SET", "literal", "-1", "Check_DDR12", "2" ],
 
-				[ "Check_DDR12", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 12, 1)", "==", "literal", "0", "Enable_DDR12_SPOFI", "Check_DDR13" ],
-				[ "Enable_DDR12_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR10", "SET", "literal", "-1", "Check_DDR13", "2" ],
+				[ "Check_DDR12", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 12, 1)", "==", "literal", "1", "Enable_DDR12_SPOFI", "Check_DDR13" ],
+				[ "Enable_DDR12_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR12", "SET", "literal", "-1", "Check_DDR13", "2" ],
 
-				[ "Check_DDR13", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 13, 1)", "==", "literal", "0", "Enable_DDR13_SPOFI", "Check_DDR14" ],
+				[ "Check_DDR13", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 13, 1)", "==", "literal", "1", "Enable_DDR13_SPOFI", "Check_DDR14" ],
 				[ "Enable_DDR13_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR13", "SET", "literal", "-1", "Check_DDR14", "2" ],
 
-				[ "Check_DDR14", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 14, 1)", "==", "literal", "0", "Enable_DDR14_SPOFI", "Check_DDR15" ],
+				[ "Check_DDR14", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 14, 1)", "==", "literal", "1", "Enable_DDR14_SPOFI", "Check_DDR15" ],
 				[ "Enable_DDR14_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR14", "SET", "literal", "-1", "Check_DDR15", "2" ],
 
-				[ "Check_DDR15", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 15, 1)", "==", "literal", "0", "Enable_DDR15_SPOFI", "Check_DDR16" ],
+				[ "Check_DDR15", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 15, 1)", "==", "literal", "1", "Enable_DDR15_SPOFI", "Check_DDR16" ],
 				[ "Enable_DDR15_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR15", "SET", "literal", "-1", "Check_DDR16", "2" ],
 
-				[ "Check_DDR16", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 16, 1)", "==", "literal", "0", "Enable_DDR16_SPOFI", "Check_DDR17" ],
+				[ "Check_DDR16", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 16, 1)", "==", "literal", "1", "Enable_DDR16_SPOFI", "Check_DDR17" ],
 				[ "Enable_DDR16_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR16", "SET", "literal", "-1", "Check_DDR17", "2" ],
 
-				[ "Check_DDR17", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 17, 1)", "==", "literal", "0", "Enable_DDR17_SPOFI", "Check_DDR18" ],
+				[ "Check_DDR17", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 17, 1)", "==", "literal", "1", "Enable_DDR17_SPOFI", "Check_DDR18" ],
 				[ "Enable_DDR17_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR17", "SET", "literal", "-1", "Check_DDR18", "2" ],
 
-				[ "Check_DDR18", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 18, 1)", "==", "literal", "0", "Enable_DDR18_SPOFI", "Check_DDR19" ],
+				[ "Check_DDR18", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 18, 1)", "==", "literal", "1", "Enable_DDR18_SPOFI", "Check_DDR19" ],
 				[ "Enable_DDR18_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR18", "SET", "literal", "-1", "Check_DDR19", "2" ],
 
-				[ "Check_DDR19", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_SKU], 19, 1)", "==", "literal", "0", "Enable_DDR19_SPOFI", "1" ],
+				[ "Check_DDR19", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 19, 1)", "==", "literal", "1", "Enable_DDR19_SPOFI", "1" ],
 				[ "Enable_DDR19_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR19", "SET", "literal", "-1", "1", "2" ]
 
 			]
@@ -94,64 +94,64 @@
 		{
 			"TestName": "EnableDDRENDSPOFI",
 			"TestConfig": [
-				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 0, 1)", "==", "literal", "0", "Enable_DDR0_SPOFI", "Check_DDR1" ],
+				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 0, 1)", "==", "literal", "1", "Enable_DDR0_SPOFI", "Check_DDR1" ],
 				[ "Enable_DDR0_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR0", "SET", "literal", "-1", "Check_DDR1", "2" ],
 
-				[ "Check_DDR1", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 1, 1)", "==", "literal", "0", "Enable_DDR1_SPOFI", "Check_DDR2" ],
+				[ "Check_DDR1", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 1, 1)", "==", "literal", "1", "Enable_DDR1_SPOFI", "Check_DDR2" ],
 				[ "Enable_DDR1_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR1", "SET", "literal", "-1", "Check_DDR2", "2" ],
 
-				[ "Check_DDR2", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 2, 1)", "==", "literal", "0", "Enable_DDR2_SPOFI", "Check_DDR3" ],
+				[ "Check_DDR2", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 2, 1)", "==", "literal", "1", "Enable_DDR2_SPOFI", "Check_DDR3" ],
 				[ "Enable_DDR2_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR2", "SET", "literal", "-1", "Check_DDR3", "2" ],
 
-				[ "Check_DDR3", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 3, 1)", "==", "literal", "0", "Enable_DDR3_SPOFI", "Check_DDR4" ],
+				[ "Check_DDR3", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 3, 1)", "==", "literal", "1", "Enable_DDR3_SPOFI", "Check_DDR4" ],
 				[ "Enable_DDR3_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR3", "SET", "literal", "-1", "Check_DDR4", "2" ],
 
-				[ "Check_DDR4", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 4, 1)", "==", "literal", "0", "Enable_DDR4_SPOFI", "Check_DDR5" ],
+				[ "Check_DDR4", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 4, 1)", "==", "literal", "1", "Enable_DDR4_SPOFI", "Check_DDR5" ],
 				[ "Enable_DDR4_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR4", "SET", "literal", "-1", "Check_DDR5", "2" ],
 
-				[ "Check_DDR5", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 5, 1)", "==", "literal", "0", "Enable_DDR5_SPOFI", "Check_DDR6" ],
+				[ "Check_DDR5", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 5, 1)", "==", "literal", "1", "Enable_DDR5_SPOFI", "Check_DDR6" ],
 				[ "Enable_DDR5_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR5", "SET", "literal", "-1", "Check_DDR6", "2" ],
 
-				[ "Check_DDR6", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 6, 1)", "==", "literal", "0", "Enable_DDR6_SPOFI", "Check_DDR7" ],
+				[ "Check_DDR6", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 6, 1)", "==", "literal", "1", "Enable_DDR6_SPOFI", "Check_DDR7" ],
 				[ "Enable_DDR6_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR6", "SET", "literal", "-1", "Check_DDR7", "2" ],
 
-				[ "Check_DDR7", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 7, 1)", "==", "literal", "0", "Enable_DDR7_SPOFI", "Check_DDR8" ],
+				[ "Check_DDR7", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 7, 1)", "==", "literal", "1", "Enable_DDR7_SPOFI", "Check_DDR8" ],
 				[ "Enable_DDR7_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR7", "SET", "literal", "-1", "Check_DDR8", "2" ],
 
-				[ "Check_DDR8", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 8, 1)", "==", "literal", "0", "Enable_DDR8_SPOFI", "Check_DDR9" ],
+				[ "Check_DDR8", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 8, 1)", "==", "literal", "1", "Enable_DDR8_SPOFI", "Check_DDR9" ],
 				[ "Enable_DDR8_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR8", "SET", "literal", "-1", "Check_DDR9", "2" ],
 
-				[ "Check_DDR9", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 9, 1)", "==", "literal", "0", "Enable_DDR9_SPOFI", "Check_DDR10" ],
+				[ "Check_DDR9", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 9, 1)", "==", "literal", "1", "Enable_DDR9_SPOFI", "Check_DDR10" ],
 				[ "Enable_DDR9_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR9", "SET", "literal", "-1", "Check_DDR10", "2" ],
 
-				[ "Check_DDR10", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 10, 1)", "==", "literal", "0", "Enable_DDR10_SPOFI", "Check_DDR11" ],
+				[ "Check_DDR10", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 10, 1)", "==", "literal", "1", "Enable_DDR10_SPOFI", "Check_DDR11" ],
 				[ "Enable_DDR10_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR10", "SET", "literal", "-1", "Check_DDR11", "2" ],
 
-				[ "Check_DDR11", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 11, 1)", "==", "literal", "0", "Enable_DDR11_SPOFI", "Check_DDR12" ],
+				[ "Check_DDR11", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 11, 1)", "==", "literal", "1", "Enable_DDR11_SPOFI", "Check_DDR12" ],
 				[ "Enable_DDR11_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR11", "SET", "literal", "-1", "Check_DDR12", "2" ],
 
-				[ "Check_DDR12", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 12, 1)", "==", "literal", "0", "Enable_DDR12_SPOFI", "Check_DDR13" ],
-				[ "Enable_DDR12_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR10", "SET", "literal", "-1", "Check_DDR13", "2" ],
+				[ "Check_DDR12", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 12, 1)", "==", "literal", "1", "Enable_DDR12_SPOFI", "Check_DDR13" ],
+				[ "Enable_DDR12_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR12", "SET", "literal", "-1", "Check_DDR13", "2" ],
 
-				[ "Check_DDR13", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 13, 1)", "==", "literal", "0", "Enable_DDR13_SPOFI", "Check_DDR14" ],
+				[ "Check_DDR13", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 13, 1)", "==", "literal", "1", "Enable_DDR13_SPOFI", "Check_DDR14" ],
 				[ "Enable_DDR13_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR13", "SET", "literal", "-1", "Check_DDR14", "2" ],
 
-				[ "Check_DDR14", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 14, 1)", "==", "literal", "0", "Enable_DDR14_SPOFI", "Check_DDR15" ],
+				[ "Check_DDR14", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 14, 1)", "==", "literal", "1", "Enable_DDR14_SPOFI", "Check_DDR15" ],
 				[ "Enable_DDR14_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR14", "SET", "literal", "-1", "Check_DDR15", "2" ],
 
-				[ "Check_DDR15", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 15, 1)", "==", "literal", "0", "Enable_DDR15_SPOFI", "Check_DDR16" ],
+				[ "Check_DDR15", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 15, 1)", "==", "literal", "1", "Enable_DDR15_SPOFI", "Check_DDR16" ],
 				[ "Enable_DDR15_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR15", "SET", "literal", "-1", "Check_DDR16", "2" ],
 
-				[ "Check_DDR16", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 16, 1)", "==", "literal", "0", "Enable_DDR16_SPOFI", "Check_DDR17" ],
+				[ "Check_DDR16", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 16, 1)", "==", "literal", "1", "Enable_DDR16_SPOFI", "Check_DDR17" ],
 				[ "Enable_DDR16_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR16", "SET", "literal", "-1", "Check_DDR17", "2" ],
 
-				[ "Check_DDR17", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 17, 1)", "==", "literal", "0", "Enable_DDR17_SPOFI", "Check_DDR18" ],
+				[ "Check_DDR17", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 17, 1)", "==", "literal", "1", "Enable_DDR17_SPOFI", "Check_DDR18" ],
 				[ "Enable_DDR17_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR17", "SET", "literal", "-1", "Check_DDR18", "2" ],
 
-				[ "Check_DDR18", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 18, 1)", "==", "literal", "0", "Enable_DDR18_SPOFI", "Check_DDR19" ],
+				[ "Check_DDR18", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 18, 1)", "==", "literal", "1", "Enable_DDR18_SPOFI", "Check_DDR19" ],
 				[ "Enable_DDR18_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR18", "SET", "literal", "-1", "Check_DDR19", "2" ],
 
-				[ "Check_DDR19", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_GDDR_FINAL_END_SKU], 19, 1)", "==", "literal", "0", "Enable_DDR19_SPOFI", "1" ],
+				[ "Check_DDR19", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 19, 1)", "==", "literal", "1", "Enable_DDR19_SPOFI", "1" ],
 				[ "Enable_DDR19_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR19", "SET", "literal", "-1", "1", "2" ]
 
 			]
