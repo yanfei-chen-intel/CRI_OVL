@@ -197,6 +197,25 @@ Levels imeasurelgcio_setdc_lvl
 	{
 		PinModeSel = "Off";
 	}
+	SequenceBreak 0.001S;
+	SVID_CLK
+	{
+		IRange = "IR40mA";
+		OPMode = "VSIM";
+		PinModeSel = "PMU";
+		StartMeasurement = True;
+		PreMeasurementDelay = 2ms;
+		IClampLo = -0.04A;
+		IClampHi = 0.04A;
+		VClampHi = 4.5V;
+		VClampLo = -1.5V;
+		VForce = vforce;
+	}
+	SequenceBreak 0.001S;
+	SVID_CLK
+	{
+		PinModeSel = "Off";
+	}
 }
 
 Levels imeasurei2c_setdc_lvl
@@ -220,7 +239,7 @@ Levels imeasurei2c_setdc_lvl
 		PinModeSel = "Off";
 	}
 	SequenceBreak 0.001S;
-	io_syn1p8_svid
+	SVID_DATA
 	{
 		IRange = "IR40mA";
 		OPMode = "VSIM";
@@ -234,7 +253,7 @@ Levels imeasurei2c_setdc_lvl
 		VForce = vforce;
 	}
 	SequenceBreak 0.001S;
-	io_syn1p8_svid
+	SVID_DATA
 	{
 		PinModeSel = "Off";
 	}
