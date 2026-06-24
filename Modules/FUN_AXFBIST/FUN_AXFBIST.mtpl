@@ -474,7 +474,7 @@ CSharpTest VminTC AXFBIST_X_VMIN_E_END_X_X_X_X_RENDER_1200
 	SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz,MGdrv:media_freq:1.2GHz,MGdrv:gttap_freq:1.2GHz";
 	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,MGdrv:media_freq:0.4GHz,MGdrv:gttap_freq:0.4GHz";
 	SetPointsPlistMode = "Local";
-	BypassPort = -1;
+	BypassPort = 1;
 	# BypassPort = TPRules.SDS_SDT(1,-1);
 }
 
@@ -569,7 +569,7 @@ CSharpTest VminTC AXFBIST_X_VMIN_E_END_X_X_X_X_RENDER_2000
 	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz,MGdrv:media_freq:2.0GHz,MGdrv:gttap_freq:2.0GHz";
 	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,MGdrv:media_freq:0.4GHz,MGdrv:gttap_freq:0.4GHz";
 	SetPointsPlistMode = "Local";
-	BypassPort = -1;
+	BypassPort = 1;
 	# BypassPort = TPRules.SDS_SDT(1,-1);
 }
 
@@ -1735,7 +1735,7 @@ Flow FUN_AXFBIST_END @END_SubFlow @SDTEND_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo AXFBIST_VMIN_RENDER;
 		}
 		Result 2
 		{
@@ -1786,12 +1786,12 @@ Flow FUN_AXFBIST_END @END_SubFlow @SDTEND_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters FUN_AXFBIST::n23200015_fail_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_0;
 			##EDC## SetBin b23200015_fail_FUN_AXFBIST_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_0;
-			GoTo AXFBIST_VMIN_RENDER;
+			GoTo CONTROLLER;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo AXFBIST_VMIN_RENDER;
+			GoTo CONTROLLER;
 			# SetBin
 			# IncrementCounters
 		}
@@ -1800,28 +1800,28 @@ Flow FUN_AXFBIST_END @END_SubFlow @SDTEND_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters FUN_AXFBIST::n23200016_fail_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_2;
 			##EDC## SetBin b23200016_fail_FUN_AXFBIST_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_2;
-			GoTo AXFBIST_VMIN_RENDER;
+			GoTo CONTROLLER;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters FUN_AXFBIST::n23200017_fail_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_3;
 			##EDC## SetBin b23200017_fail_FUN_AXFBIST_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_3;
-			GoTo AXFBIST_VMIN_RENDER;
+			GoTo CONTROLLER;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters FUN_AXFBIST::n23200018_fail_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_4;
 			##EDC## SetBin b23200018_fail_FUN_AXFBIST_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_4;
-			GoTo AXFBIST_VMIN_RENDER;
+			GoTo CONTROLLER;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters FUN_AXFBIST::n23200019_fail_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_5;
 			##EDC## SetBin b23200019_fail_FUN_AXFBIST_AXFBIST_X_FUNC_E_END_X_X_X_X_BABY_5;
-			GoTo AXFBIST_VMIN_RENDER;
+			GoTo CONTROLLER;
 		}
 	}
 	
@@ -1924,12 +1924,12 @@ Flow FUN_AXFBIST_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo CONTROLLER;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CONTROLLER;
+			Return 1;
 		}
 	}
 }
