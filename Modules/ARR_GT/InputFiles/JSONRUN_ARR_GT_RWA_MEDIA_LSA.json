@@ -26,7 +26,7 @@
     }
   },
   "ARR_GT_MEDIA_LSA_SET_SKU": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER",
+    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU",
     "skip": false,
     "restore": true,
     "restore_patmods": true,
@@ -46,8 +46,8 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MD_DEFAULT)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
+      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_MEDIA_LSA_SET_RWA_MD_DEFAULT)",
+      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json",
       "SetPoint": "GT_DEFAULT"
     }
   },
@@ -60,31 +60,14 @@
     "stop_on_fail": false,
     "parameters": {
       "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MD_DEFAULT)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MD_DEFAULT",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MD_DEFAULT --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MD_DEFAULT": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MD_DEFAULT)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
@@ -98,31 +81,14 @@
     "stop_on_fail": false,
     "parameters": {
       "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MD_DEFAULT)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MD_DEFAULT",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MD_DEFAULT --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MD_DEFAULT": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MD_DEFAULT)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
@@ -136,17 +102,32 @@
     "stop_on_fail": false,
     "parameters": {
       "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1600_RWA_MD_DEFAULT)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MD_DEFAULT",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MD_DEFAULT --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_1700_RWA_MD_DEFAULT": {
+  "ARR_GT_MEDIA_LSA_SET_RWA_MDDPSSA_RWA1": {
+    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU",
+    "skip": false,
+    "restore": true,
+    "restore_patmods": true,
+    "restore_plist": true,
+    "stop_on_fail": false,
+    "parameters": {
+      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_MEDIA_LSA_SET_RWA_MDDPSSA_RWA1)",
+      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json",
+      "SetPoint": "MDDPSSA_RWA1"
+    }
+  },
+  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA1": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -154,18 +135,20 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1700_RWA_MD_DEFAULT)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.7GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDDPSSA_RWA1)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA1",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA1 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_1800_RWA_MD_DEFAULT": {
+  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA1": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -173,31 +156,20 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1800_RWA_MD_DEFAULT)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.8GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDDPSSA_RWA1)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA1",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA1 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA1": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA1)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA1"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA1": {
+  "ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA1": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -205,18 +177,33 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA1)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1600_RWA_MDDPSSA_RWA1)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA1",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA1 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA1": {
+  "ARR_GT_MEDIA_LSA_SET_RWA_MDDPSSA_RWA2": {
+    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU",
+    "skip": false,
+    "restore": true,
+    "restore_patmods": true,
+    "restore_plist": true,
+    "stop_on_fail": false,
+    "parameters": {
+      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_MEDIA_LSA_SET_RWA_MDDPSSA_RWA2)",
+      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json",
+      "SetPoint": "MDDPSSA_RWA2"
+    }
+  },
+  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA2": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -224,18 +211,20 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA1)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDDPSSA_RWA2)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA2",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA2 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA1": {
+  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA2": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -243,18 +232,20 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA1)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDDPSSA_RWA2)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA2",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA2 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA1": {
+  "ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA2": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -262,31 +253,33 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA1)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1600_RWA_MDDPSSA_RWA2)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA2",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA2 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA2": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
+  "ARR_GT_MEDIA_LSA_SET_RWA_MDDPSSA_RWA3": {
+    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU",
     "skip": false,
     "restore": true,
     "restore_patmods": true,
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA2)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA2"
+      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_MEDIA_LSA_SET_RWA_MDDPSSA_RWA3)",
+      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json",
+      "SetPoint": "MDDPSSA_RWA3"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA2": {
+  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA3": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -294,18 +287,20 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA2)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDDPSSA_RWA3)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA3",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDDPSSA_RWA3 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA2": {
+  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA3": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -313,18 +308,20 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA2)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDDPSSA_RWA3)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA3",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDDPSSA_RWA3 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA2": {
+  "ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA3": {
     "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
     "skip": false,
     "restore": true,
@@ -332,581 +329,30 @@
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA2)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
+      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1600_RWA_MDDPSSA_RWA3)",
+      "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+      "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
       "SetPointsPlistMode": "Global",
+      "VminResult": "ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA3",
+      "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_MEDIA_LSA_VMIN_1600_RWA_MDDPSSA_RWA3 --tname_suf _VMIN)",
       "LevelsTc": "bf_vmin_lvl_defaultExact",
       "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA2": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA2)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA3": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA3)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA3"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA3": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA3)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA3": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA3)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA3": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA3)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA3": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA3)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA4": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA4)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA4"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA4": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA4)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA4": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA4)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA4": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA4)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA4": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA4)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA5": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA5)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA5"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA5": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA5)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA5": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA5)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA5": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA5)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA5": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA5)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA6": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA6)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA6"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA6": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA6)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA6": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA6)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA6": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA6)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA6": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA6)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA7": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA7)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA7"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA7": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA7)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA7": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA7)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA7": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA7)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA7": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA7)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_SET_RWA_MDRF_RWA8": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_SET_RWA_MDRF_RWA8)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MDRF_RWA8"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0400_RWA_MDRF_RWA8": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0400_RWA_MDRF_RWA8)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_0600_RWA_MDRF_RWA8": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_0600_RWA_MDRF_RWA8)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1100_RWA_MDRF_RWA8": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1100_RWA_MDRF_RWA8)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
-      "EndVoltageLimits": "1.1",
-      "StartVoltages": "0.50"
-    }
-  },
-  "ARR_GT_MEDIA_LSA_VMIN_1500_RWA_MDRF_RWA8": {
-    "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-    "skip": false,
-    "restore": true,
-    "restore_patmods": true,
-    "restore_plist": true,
-    "stop_on_fail": false,
-    "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_MEDIA_LSA_1500_RWA_MDRF_RWA8)",
-      "SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-      "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-      "SetPointsPlistMode": "Global",
-      "LevelsTc": "bf_vmin_lvl_defaultExact",
-      "TimingsTc": "sdr1_timing_bclk_100",
-      "Patlist": "array_pbist_taptap_vccgt_hvqk_prepost_lsa_hfm_lfm_Flat_media_pmovi_fullring_list",
+      "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
       "EndVoltageLimits": "1.1",
       "StartVoltages": "0.50"
     }
   },
   "ARR_GT_MEDIA_LSA_RESET_RWA": {
-    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_PRIMEPATCONFIG",
+    "instance": "ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_PRIMEPATCONFIG",
     "skip": false,
     "restore": true,
     "restore_patmods": true,
     "restore_plist": true,
     "stop_on_fail": false,
     "parameters": {
-      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER_MEDIA_LSA_RESET_RWA)",
-      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/mgfxcacheGT_RWA.PatConfigSetPoints.json",
-      "SetPoint": "MD_DEFAULT"
+      "PreInstance": "SetAltInstanceName(ARR_GT::CTRL_X_PATMOD_E_DEDC_X_X_X_X_MEDIA_LSA_RESET_RWA_MD_DEFAULT)",
+      "ConfigurationFile": "./Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json",
+      "SetPoint": "GT_DEFAULT"
     }
-  }
+  }  
 }

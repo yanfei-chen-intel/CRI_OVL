@@ -1,5 +1,6 @@
 {
-	"instances": {
+  "instances": {
+    // LSA RENDER PMOVI
     "ARR_GT_LSA_RENDER_VMIN_0400": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
@@ -9,35 +10,18 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_0400)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:0.4GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_0400",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_0400 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_RENDER_VMIN_0600": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_0600)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:0.6GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
-      }
-    },	
     "ARR_GT_LSA_RENDER_VMIN_1200": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
@@ -46,18 +30,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_1100)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:1.2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_1200)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.2GHz,Marr:ratio_modify_GTCLK:1200MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_1200",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_1200 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_RENDER_VMIN_1800": {
+    "ARR_GT_LSA_RENDER_VMIN_1600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -65,15 +51,17 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_1800)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:1.8GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_1600)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_1600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_1600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
     "ARR_GT_LSA_RENDER_VMIN_2000": {
@@ -85,17 +73,19 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_2000)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_2000",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_2000 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_RENDER_VMIN_2400": {
+    "ARR_GT_LSA_RENDER_VMIN_2500": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -103,15 +93,17 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_2400)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.4GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_2500)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_2500",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_2500 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
     "ARR_GT_LSA_RENDER_VMIN_2600": {
@@ -123,17 +115,19 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_2600)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.6GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.6GHz,Marr:ratio_modify_GTCLK:2600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_2600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_2600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_RENDER_VMIN_2900": {
+    "ARR_GT_LSA_RENDER_VMIN_2700": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -141,18 +135,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_2900)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.9GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_2700)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.7GHz,Marr:ratio_modify_GTCLK:2700MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_2700",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_2700 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_RENDER_VMIN_3000": {
+    "ARR_GT_LSA_RENDER_VMIN_2800": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -160,55 +156,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_3000)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_2800)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.8GHz,Marr:ratio_modify_GTCLK:2800MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_RENDER_VMIN_2800",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_RENDER_VMIN_2800 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-     "ARR_GT_LSA_RENDER_VMIN_3100": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_3100)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3.1GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
-      }
-    },
-     "ARR_GT_LSA_RENDER_VMIN_3200": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_RENDER_3200)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3.2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
-      }
-    },
+    // SSA RENDER PMOVI
     "ARR_GT_SSA_RENDER_VMIN_0400": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
@@ -218,35 +179,18 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_0400)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:0.4GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_0400",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_0400 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_RENDER_VMIN_0600": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_0600)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:0.6GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
-      }
-    },	
     "ARR_GT_SSA_RENDER_VMIN_1200": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
@@ -256,17 +200,19 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_1200)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:1.2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.2GHz,Marr:ratio_modify_GTCLK:1200MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_1200",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_1200 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_RENDER_VMIN_1800": {
+    "ARR_GT_SSA_RENDER_VMIN_1600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -274,15 +220,17 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_1800)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:1.8GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_1600)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_1600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_1600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
     "ARR_GT_SSA_RENDER_VMIN_2000": {
@@ -294,17 +242,19 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_2000)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_2000",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_2000 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_RENDER_VMIN_2400": {
+    "ARR_GT_SSA_RENDER_VMIN_2500": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -312,15 +262,17 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_2400)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.4GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_2500)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_2500",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_2500 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
     "ARR_GT_SSA_RENDER_VMIN_2600": {
@@ -332,17 +284,19 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_2600)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.6GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.6GHz,Marr:ratio_modify_GTCLK:2600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_2600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_2600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_RENDER_VMIN_2900": {
+    "ARR_GT_SSA_RENDER_VMIN_2700": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -350,18 +304,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_2900)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.9GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_2700)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.7GHz,Marr:ratio_modify_GTCLK:2700MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_2700",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_2700 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_RENDER_VMIN_3000": {
+    "ARR_GT_SSA_RENDER_VMIN_2800": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -369,18 +325,21 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_3000)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_2800)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.8GHz,Marr:ratio_modify_GTCLK:2800MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_RENDER_VMIN_2800",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_RENDER_VMIN_2800 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_RENDER_VMIN_3100": {
+    // VRF RENDER PMOVI
+    "ARR_GT_VRF_RENDER_VMIN_0400": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -388,18 +347,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_3100)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3.1GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_0400)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_0400",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_0400 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_RENDER_VMIN_3200": {
+    "ARR_GT_VRF_RENDER_VMIN_1200": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -407,18 +368,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_RENDER_3200)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3.2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_1200)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.2GHz,Marr:ratio_modify_GTCLK:1200MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_1200",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_1200 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_media_ssa_gt_Flat_lfm_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-     "ARR_GT_RAM_RENDER_VMIN_0400": {
+    "ARR_GT_VRF_RENDER_VMIN_1600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -426,18 +389,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_0400)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:0.4GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_1600)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_1600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_1600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_0600": {
+    "ARR_GT_VRF_RENDER_VMIN_2000": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -445,37 +410,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_0600)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:0.6GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_2000)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_2000",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_2000 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
-      }
-    },	
-    "ARR_GT_RAM_RENDER_VMIN_1200": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_1200)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:1.2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_1800": {
+    "ARR_GT_VRF_RENDER_VMIN_2500": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -483,18 +431,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_1800)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:1.8GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_2500)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_2500",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_2500 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_2000": {
+    "ARR_GT_VRF_RENDER_VMIN_2600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -502,18 +452,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_2000)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_2600)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.6GHz,Marr:ratio_modify_GTCLK:2600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_2600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_2600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_2400": {
+    "ARR_GT_VRF_RENDER_VMIN_2700": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -521,18 +473,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_2400)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.4GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_2700)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.7GHz,Marr:ratio_modify_GTCLK:2700MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_2700",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_2700 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_2600": {
+    "ARR_GT_VRF_RENDER_VMIN_2800": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -540,18 +494,21 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_2600)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.6GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_VRF_RENDER_2800)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.8GHz,Marr:ratio_modify_GTCLK:2800MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_VRF_RENDER_VMIN_2800",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_VRF_RENDER_VMIN_2800 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_vrf_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_2900": {
+    // ALL RENDER PMOVI
+    "ARR_GT_ALL_RENDER_VMIN_0400": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -559,18 +516,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_2900)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:2.9GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_0400)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_0400",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_0400 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_3000": {
+    "ARR_GT_ALL_RENDER_VMIN_1200": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -578,18 +537,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_3000)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_1200)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.2GHz,Marr:ratio_modify_GTCLK:1200MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_1200",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_1200 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_3100": {
+    "ARR_GT_ALL_RENDER_VMIN_1600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -597,18 +558,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_3100)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3.1GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_1600)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_1600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_1600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_RENDER_VMIN_3200": {
+    "ARR_GT_ALL_RENDER_VMIN_2000": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -616,18 +579,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_RENDER_3200)",
-		"SetPointsPreInstance": "MGarr:gt_ratio_update:3.2GHz",
-        "SetPointsPostInstance": "MGarr:gt_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2000)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2000",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2000 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.2",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_MEDIA_VMIN_0400": {
+    "ARR_GT_ALL_RENDER_VMIN_2500": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -635,18 +600,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_0400)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2500)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2500",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2500 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_ssa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_MEDIA_VMIN_0600": {
+    "ARR_GT_ALL_RENDER_VMIN_2600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -654,37 +621,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_0600)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2600)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.6GHz,Marr:ratio_modify_GTCLK:2600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_ssa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
-      }
-    },	
-    "ARR_GT_SSA_MEDIA_VMIN_1100": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_1100)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_ssa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_MEDIA_VMIN_1500": {
+    "ARR_GT_ALL_RENDER_VMIN_2700": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -692,18 +642,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_1500)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2700)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.7GHz,Marr:ratio_modify_GTCLK:2700MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2700",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2700 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_ssa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_SSA_MEDIA_VMIN_1600": {
+    "ARR_GT_ALL_RENDER_VMIN_2800": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -711,18 +663,21 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_1600)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.6GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2800)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.8GHz,Marr:ratio_modify_GTCLK:2800MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2800",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2800 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_ssa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_render_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-     "ARR_GT_SSA_MEDIA_VMIN_1700": {
+    // ALL RENDER KS
+    "ARR_GT_ALL_RENDER_VMIN_0400_KS": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -730,18 +685,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_1700)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.7GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_0400_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_0400_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_0400_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_ssa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-     "ARR_GT_SSA_MEDIA_VMIN_1800": {
+    "ARR_GT_ALL_RENDER_VMIN_1200_KS": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -749,17 +706,146 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_1800)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.8GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_1200_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.2GHz,Marr:ratio_modify_GTCLK:1200MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_1200_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_1200_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_ssa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
+    "ARR_GT_ALL_RENDER_VMIN_1600_KS": {
+      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_1600_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_1600_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_1600_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
+      }
+    },
+    "ARR_GT_ALL_RENDER_VMIN_2000_KS": {
+      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2000_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2000_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2000_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
+      }
+    },
+    "ARR_GT_ALL_RENDER_VMIN_2500_KS": {
+      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2500_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2500_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2500_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
+      }
+    },
+    "ARR_GT_ALL_RENDER_VMIN_2600_KS": {
+      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2600_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.6GHz,Marr:ratio_modify_GTCLK:2600MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2600_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2600_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
+      }
+    },
+    "ARR_GT_ALL_RENDER_VMIN_2700_KS": {
+      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2700_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.7GHz,Marr:ratio_modify_GTCLK:2700MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2700_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2700_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
+      }
+    },
+    "ARR_GT_ALL_RENDER_VMIN_2800_KS": {
+      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_RENDER_2800_KS)",
+        "SetPointsPreInstance": "MGdrv:gt_freq:2.8GHz,Marr:ratio_modify_GTCLK:2800MHz",
+        "SetPointsPostInstance": "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_RENDER_VMIN_2800_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_RENDER_VMIN_2800_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "Patlist": "arr_mbist_render_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
+      }
+    },
+    // LSA MEDIA PMOVI
     "ARR_GT_LSA_MEDIA_VMIN_0400": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
@@ -769,35 +855,18 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_MEDIA_0400)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_MEDIA_VMIN_0400",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_MEDIA_VMIN_0400 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_MEDIA_VMIN_0600": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_MEDIA_0600)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
-      }
-    },	
     "ARR_GT_LSA_MEDIA_VMIN_1100": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
@@ -807,33 +876,16 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_MEDIA_1100)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_MEDIA_VMIN_1100",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_MEDIA_VMIN_1100 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
-      }
-    },
-    "ARR_GT_LSA_MEDIA_VMIN_1500": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_MEDIA_1500)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
     "ARR_GT_LSA_MEDIA_VMIN_1600": {
@@ -845,17 +897,20 @@
       "stop_on_fail": false,
       "parameters": {
         "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_MEDIA_1600)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.6GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_LSA_MEDIA_VMIN_1600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_LSA_MEDIA_VMIN_1600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_lsa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_MEDIA_VMIN_1700": {
+    // SSA MEDIA PMOVI
+    "ARR_GT_SSA_MEDIA_VMIN_0400": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -863,18 +918,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_MEDIA_1700)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.7GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_0400)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_MEDIA_VMIN_0400",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_MEDIA_VMIN_0400 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_LSA_MEDIA_VMIN_1800": {
+    "ARR_GT_SSA_MEDIA_VMIN_1100": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -882,18 +939,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_LSA_MEDIA_1800)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.8GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_1100)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_MEDIA_VMIN_1100",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_MEDIA_VMIN_1100 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_lsa_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_MEDIA_VMIN_0400": {
+    "ARR_GT_SSA_MEDIA_VMIN_1600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -901,18 +960,21 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_MEDIA_0400)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_SSA_MEDIA_1600)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_SSA_MEDIA_VMIN_1600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_SSA_MEDIA_VMIN_1600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_ssa_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_MEDIA_VMIN_0600": {
+    // ALL MEDIA PMOVI
+    "ARR_GT_ALL_MEDIA_VMIN_0400": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -920,37 +982,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_MEDIA_0600)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:0.6GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_MEDIA_0400)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_MEDIA_VMIN_0400",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_MEDIA_VMIN_0400 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
-      }
-    },	
-    "ARR_GT_RAM_MEDIA_VMIN_1100": {
-      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_MEDIA_1100)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.1GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_MEDIA_VMIN_1500": {
+    "ARR_GT_ALL_MEDIA_VMIN_1100": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -958,18 +1003,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_MEDIA_1500)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.5GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_MEDIA_1100)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_MEDIA_VMIN_1100",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_MEDIA_VMIN_1100 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_MEDIA_VMIN_1600": {
+    "ARR_GT_ALL_MEDIA_VMIN_1600": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -977,18 +1024,21 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_MEDIA_1600)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.6GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_MEDIA_1600)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_MEDIA_VMIN_1600",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_MEDIA_VMIN_1600 --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "array_mbist_media_tap_exvf_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_MEDIA_VMIN_1700": {
+    // ALL MEDIA KS
+    "ARR_GT_ALL_MEDIA_VMIN_0400_KS": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -996,18 +1046,20 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_MEDIA_1700)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.7GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_MEDIA_0400_KS)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_MEDIA_VMIN_0400_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_MEDIA_VMIN_0400_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "arr_mbist_media_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     },
-    "ARR_GT_RAM_MEDIA_VMIN_1800": {
+    "ARR_GT_ALL_MEDIA_VMIN_1100_KS": {
       "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
       "skip": false,
       "restore": true,
@@ -1015,15 +1067,38 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_RAM_MEDIA_1800)",
-		"SetPointsPreInstance": "MGarr:gtmedia_ratio_update:1.8GHz",
-        "SetPointsPostInstance": "MGarr:gtmedia_ratio_update:0.4GHz",
-		"SetPointsPlistMode": "Global",
-		"LevelsTc": "bf_vmin_lvl_defaultExact",
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_MEDIA_1100_KS)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.1GHz,MGdrv:media_freq:1.1GHz,Marr:ratio_modify_GTCLK:1100MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_MEDIA_VMIN_1100_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_MEDIA_VMIN_1100_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "array_pbist_taptap_vccgt_ks_gt_lfm_Flat_all_src_f1_render_fullring_list",
-		"EndVoltageLimits": "1.1",
-		"StartVoltages": "0.50"
+        "Patlist": "arr_mbist_media_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
+      }
+    },
+    "ARR_GT_ALL_MEDIA_VMIN_1600_KS": {
+      "instance": "ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_GT::RAM_X_VMIN_E_DEDC_X_X_X_X_ALL_MEDIA_1600_KS)",
+        "SetPointsPreInstance": "MGdrv:gttap_freq:1.6GHz,MGdrv:media_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz",
+        "SetPointsPostInstance": "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz",
+        "VminResult": "ARR_GT_ALL_MEDIA_VMIN_1600_KS",
+        "PostInstance": "PrintToItuff(--body_type mrslt --body_data G.U.D.ARR_GT_ALL_MEDIA_VMIN_1600_KS --tname_suf _VMIN)",
+        "SetPointsPlistMode": "Global",
+        "LevelsTc": "bf_vmin_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "Patlist": "arr_mbist_media_x_tap_x_ks_all_vccgt_list",
+        "EndVoltageLimits": "1.1",
+        "StartVoltages": "0.50"
       }
     }
   }

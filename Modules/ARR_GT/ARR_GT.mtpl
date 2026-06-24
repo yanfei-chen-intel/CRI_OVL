@@ -1511,7 +1511,8 @@ Counters
 	p99850026_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_1,
 	p99850027_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_2,
 	p99850028_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_1,
-	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2
+	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2,
+	n90650000_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
@@ -1822,22 +1823,6 @@ CSharpTest VminTC RAM_MEDIA_VMIN_K_EXVF_TITO_GT_MIN_TFM_1600
 	BypassPort = -1;
 }
 
-CSharpTest VminTC RAM_X_VMIN_E_DEDC_X_X_X_X
-{
-	EndVoltageLimits = "1.0";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	Patlist = "array_mbist_render_tap_exvf_all_vccgt_list";
-	StartVoltages = "0.40";
-	StepSize = 0.02;
-	TestMode = "SingleVmin";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
-	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
-}
-
 CSharpTest PatConfigTC CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
@@ -1864,20 +1849,6 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_MMV_SHMOO
 	BypassPort = 1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/JSONRUN_ARR_GT_MMV_SHMOO.json";
-}
-
-CSharpTest PrimeShmooTestMethod RAM_X_SHMOO_E_DEDC_X_X_X_X
-{
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	Patlist = "arr_mbist_render_x_tap_x_ks_all_vccgt_list";
-	XAxisParam = "psbper_prog";
-	XAxisRange = "8e-9:5e-10:9";
-	XAxisDatalogPrefix = "Nano";
-	XAxisParamType = "TimingTestCondition";
-	YAxisParam = "VCCGT_prog";
-	YAxisRange = "0.40:0.02:31";
-	YAxisParamType = "LevelsTestCondition";
 }
 
 CSharpTest VminTC RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400
@@ -1936,7 +1907,7 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_RWA_RENDER_LSA
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_E_DEDC_X_X_X_X_PRIMEPATCONFIG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_ARR_GT_RWA.PatConfigSetPoints.json";
 	SetPoint = "GT_DEFAULT";
 }
@@ -6790,6 +6761,43 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG_Stress.PatConfigSetpoints.json";
 	Tags = "'DSS32_MEDIA_STRESS'";
 	BypassPort = 1;
+}
+
+CSharpTest PrimeShmooTestMethod RAM_X_SHMOO_E_DEDC_X_X_X_X
+{
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	Patlist = "arr_mbist_render_x_tap_x_ks_all_vccgt_list";
+	XAxisParam = "psbper_prog";
+	XAxisRange = "8e-9:5e-10:9";
+	XAxisDatalogPrefix = "Nano";
+	XAxisParamType = "TimingTestCondition";
+	YAxisParam = "VCCGT_prog";
+	YAxisRange = "0.40:0.02:31";
+	YAxisParamType = "LevelsTestCondition";
+}
+
+CSharpTest VminTC RAM_X_VMIN_E_DEDC_X_X_X_X
+{
+	EndVoltageLimits = "1.0";
+	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	Patlist = "array_mbist_render_tap_exvf_all_vccgt_list";
+	StartVoltages = "0.40";
+	StepSize = 0.02;
+	TestMode = "SingleVmin";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageTargets = "VCCGT_HC";
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	BypassPort = -1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
+	Tags = "[G.U.S.GT_FRG]";
+	BypassPort = -1;
 }
 
 Flow BEGIN_PRIME_VFDM_MIN
@@ -17977,8 +17985,7 @@ Flow ARR_GT_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000082_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_0;
-			##EDC## SetBin b65000082_fail_ARR_GT_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_0;
-			Return 0;
+			GoTo VMIN_REPAIR;
 		}
 		Result 1
 		{
@@ -17999,8 +18006,7 @@ Flow ARR_GT_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65000083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_4;
-			##EDC## SetBin b65000083_fail_ARR_GT_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_4;
-			Return 0;
+			GoTo VMIN_REPAIR;
 		}
 		Result 5
 		{
@@ -20069,6 +20075,52 @@ Flow FREQ_CORNERS
 			Return 1;
 		}
 	}
+	
+	FlowItem RAM_X_VMIN_E_DEDC_X_X_X_X RAM_X_VMIN_E_DEDC_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650169_fail_ARR_GT_RAM_X_VMIN_E_DEDC_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650169_fail_ARR_GT_RAM_X_VMIN_E_DEDC_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+	}
 }
 
 Flow MMV_SHMOO
@@ -20098,6 +20150,42 @@ Flow MMV_SHMOO
 			Return 1;
 		}
 		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem RAM_X_SHMOO_E_DEDC_X_X_X_X RAM_X_SHMOO_E_DEDC_X_X_X_X @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650172_fail_ARR_GT_RAM_X_SHMOO_E_DEDC_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650172_fail_ARR_GT_RAM_X_SHMOO_E_DEDC_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 3
 		{
 			Property PassFail = "Pass";
 			Return 1;
@@ -22407,52 +22495,6 @@ Flow ARR_GT_DEDC @DEDC_SubFlow
 		}
 	}
 	
-	FlowItem RAM_X_VMIN_E_DEDC_X_X_X_X RAM_X_VMIN_E_DEDC_X_X_X_X @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99650169_fail_ARR_GT_RAM_X_VMIN_E_DEDC_X_X_X_X_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98650169_fail_ARR_GT_RAM_X_VMIN_E_DEDC_X_X_X_X_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-	}
-	
 	FlowItem CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER CTRL_X_PATMOD_E_DEDC_X_X_X_X_RENDER @EDC
 	{
 		Result -2
@@ -22552,42 +22594,6 @@ Flow ARR_GT_DEDC @DEDC_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo FREQ_CORNERS;
-		}
-	}
-	
-	FlowItem RAM_X_SHMOO_E_DEDC_X_X_X_X RAM_X_SHMOO_E_DEDC_X_X_X_X @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99650172_fail_ARR_GT_RAM_X_SHMOO_E_DEDC_X_X_X_X_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98650172_fail_ARR_GT_RAM_X_SHMOO_E_DEDC_X_X_X_X_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 2
-		{
-			Property PassFail = "Pass";
-			Return 1;
-		}
-		Result 3
-		{
-			Property PassFail = "Pass";
-			Return 1;
 		}
 	}
 	
@@ -22708,6 +22714,34 @@ Flow ARR_GT_DEDC @DEDC_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650456_fail_ARR_GT_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650456_fail_ARR_GT_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650000_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0;
+			SetBin b90650002_fail_ARR_GT_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0;
 			Return 1;
 		}
 		Result 1
