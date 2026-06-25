@@ -1,4 +1,4 @@
-<Cake OriginalMD5="876851a695a3589fbe07ef839a12f871" CurrentMD5="854887a3b5fb93513ba13e61d18b8078" SaveUser="qinsilin" LastSaveTime="5/21/2026 6:14:31 AM">
+<Cake OriginalMD5="061e90d7f7d119196345314c305c2fe4" CurrentMD5="d97a6a3359930f17490d32cfe264c894" SaveUser="qinsilin" LastSaveTime="6/25/2026 6:01:18 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -1466,6 +1466,13 @@ namespace Scripting
   <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+
+/*
+ * Change Log
+ * v1.0 - Initial Release
+ * v1.1 - add InitGSDSHVQKScreenTest input
+ */
+
 using System;
 using System.ComponentModel;
 using System.Data;
@@ -1493,12 +1500,12 @@ namespace Scripting
                 //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
                 //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
                 //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
-                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.966" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
+                GlobalConfig = new GlobalConfigs() { { @"MinVersion", @"1.3.4.966" }, { @"TPCONFIG", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"SOCKETSWITCH", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"EXPORT", @"0" }, { @"Product", @"defa" }, { @"Socket", @"trcrunner" }, { @"por_tps", @"default" } }
             }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
         }
 
         //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
-        public override string Description { get { return "-:TorchTP:-Standard:1.0 TRCHVQK used to verify b26 binning, Pre/Post equivalency setup, no recovery in POST, etc."; } }
+        public override string Description { get { return "-:TorchTP:-Standard:1.1 TRCHVQK used to verify b26 binning, Pre/Post equivalency setup, no recovery in POST, etc."; } }
 
         //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
         static string currentFolder = Environment.CurrentDirectory;
@@ -1545,6 +1552,7 @@ namespace Scripting
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_GT_EVALUATE") ;
                 HVQKconfig.TRCHVQK_IgnoreTestEquivilance.Add("STUCKAT_MEDIA_GFXSB_K_POSTHVQK_BIBO_GT_NOM_LFM_TK3") ;
                 HVQKconfig.TRCHVQK_PostHVQKRecoveryScreenTest = "TPI_AGG::CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_MATCH_SKU";
+				//HVQKconfig.TRCHVQK_InitGSDSHVQKScreenTest = "TPI_HVQK::CTRL_X_SCREEN_K_START_X_X_X_X_HVQKGSDSINIT";
                 TRCSuite.TRCHVQK(HVQKconfig);
             }
             catch (Exception verifyEX)
