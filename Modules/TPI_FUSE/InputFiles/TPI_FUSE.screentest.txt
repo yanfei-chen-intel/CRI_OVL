@@ -115,7 +115,7 @@ START_SCREEN:Write_MiniFlow
 EXEC : SetIsBurn_Zero        : STRING : SHAREDSTORAGE : U.S.ISBURN                           : SET : LITERAL : "0"                                                                  : - : Check_Standing_Die  : 7
 EXEC : Check_Standing_Die    : STRING : GLOBAL        : SCVars.SC_INTRO_METHOD               : ==  : LITERAL : "SD"                                                                 : - : 4                   : CheckProd
 EXEC : CheckProd             : STRING : GLOBAL        : SCVars.SC_INTRO_METHOD               : ==  : LITERAL : "PROD"                                                               : - : CheckLocn           : 3
-EXEC : CheckLocn             : STRING : GLOBAL        : SCVars.SC_LOCN                       : ==  : LITERAL : "119325"                                                             : - : CheckWasStress      : 3
+EXEC : CheckLocn             : STRING : GLOBAL        : SCVars.SC_LOCN                       : ==  : LITERAL : "132110"                                                             : - : CheckWasStress      : 3
 EXEC : CheckWasStress        : STRING : SHAREDSTORAGE : U.S.WASSTRESS                        : ==  : LITERAL : "1"                                                                  : - : Check_WasVCCSHIFT   : CheckIsStress
 EXEC : CheckIsStress         : STRING : SHAREDSTORAGE : U.S.ISSTRESS                         : ==  : LITERAL : "1"                                                                  : - : Write_Stress        : Check_WasVCCSHIFT
 EXEC : Write_Stress          : STRING : SHAREDSTORAGE : U.S.ISSTRESS_MASK                    : SET : LITERAL : "1"                                                                  : - : SetIsBurn_stress    : 7
@@ -193,7 +193,7 @@ START_SCREEN:Write_MiniFlow_Bin26
 EXEC : SetIsBurn_Zero     : STRING : SHAREDSTORAGE : U.S.ISBURN             : SET : LITERAL : "0"      : - : Check_Standing_Die : 3
 EXEC : Check_Standing_Die : STRING : GLOBAL        : SCVars.SC_INTRO_METHOD : ==  : LITERAL : "SD"     : - : 2                  : CheckProd
 EXEC : CheckProd          : STRING : GLOBAL        : SCVars.SC_INTRO_METHOD : ==  : LITERAL : "PROD"   : - : CheckLocn          : 2
-EXEC : CheckLocn          : STRING : GLOBAL        : SCVars.SC_LOCN         : ==  : LITERAL : "119325" : - : CheckWasBin26      : 2
+EXEC : CheckLocn          : STRING : GLOBAL        : SCVars.SC_LOCN         : ==  : LITERAL : "132110" : - : CheckWasBin26      : 2
 EXEC : CheckWasBin26      : STRING : SHAREDSTORAGE : U.S.WASBIN26           : ==  : LITERAL : "1"      : - : Check_WasVADTL     : CheckIsBin26
 EXEC : CheckIsBin26       : STRING : SHAREDSTORAGE : U.S.ISBIN26            : ==  : LITERAL : "1"      : - : Write_Bin26        : Check_WasVADTL
 EXEC : Write_Bin26        : STRING : SHAREDSTORAGE : U.S.ISBIN26_MASK       : SET : LITERAL : "1"      : - : SetIsBurn_Bin26    : 3
