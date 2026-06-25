@@ -2064,6 +2064,30 @@ Flow FAILFLOW_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
+			GoTo CLK_ALL_FAILFLOW;
+		}		
+	}
+	FlowItem CLK_ALL_FAILFLOW CLK_ALL::CLK_ALL_FAILFLOW
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo TPI_VIPR_FAILFLOW;
+		}		
+		
+		Result 1
+		{
+			Property PassFail = "Pass";
 			GoTo TPI_VIPR_FAILFLOW;
 		}		
 	}
