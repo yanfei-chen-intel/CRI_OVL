@@ -38,7 +38,7 @@ namespace TRCRunner
             }
 
             //Add POR_TP folders to this List to ignore
-            List<string> excludeFolders = new List<string>() { "AIRSORT_COLD" };
+            List<string> excludeFolders = new List<string>() { "AIRSORT_COLD", "SDJ" };
 
             //Search for Existing TP's
             List<PorTP> myTPs = new List<PorTP>();
