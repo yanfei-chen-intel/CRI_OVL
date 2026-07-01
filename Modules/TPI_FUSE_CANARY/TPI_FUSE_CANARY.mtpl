@@ -62,7 +62,16 @@ Counters
 	p99310320_pass_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_READ_1,
 	p99310330_pass_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_INITIAL_READ_FAILFLOW_1,
 	p99310331_pass_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_INITIAL_READ_FAILFLOW_2,
-	p99310415_pass_FUSE_X_FUNC_K_START_X_X_X_X_CANARY_POST_FUSE_SENSE_SB_UNBYPASS_1
+	p99310415_pass_FUSE_X_FUNC_K_START_X_X_X_X_CANARY_POST_FUSE_SENSE_SB_UNBYPASS_1,
+	n31420000_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_0,
+	p99310000_pass_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_1,
+	n31420001_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_4,
+	n31420002_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_5,
+	n31430000_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_0,
+	p99310001_pass_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_1,
+	n31430004_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_4,
+	n31430005_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_5
+
 } # End of Test Counter Definition
 
 CSharpTest PrimeFunctionalTestMethod FUSE_X_FUNC_K_START_X_X_X_X_TEST_CANARY_TEST_SORT_BUMP_UNBYPASS
@@ -172,6 +181,18 @@ CSharpTest PrimeFuseReadMaskTestMethod FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IN
 	Patlist = "cpu_fuse_read_hvm_Canary_Cap_One_bypass";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	ExecutionMode = "ExecutePattern";
+}
+CSharpTest PrimeFunctionalTestMethod FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "cpu_fuse_read_hvm_Canary_bypass";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+}
+CSharpTest PrimeFunctionalTestMethod FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact";
+	Patlist = "cpu_fuse_read_hvm_Canary_bypass";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
 
 Flow CANARY_FUSING_SORT_BYPASS_TO_UNBYPASS
@@ -428,6 +449,68 @@ Flow CANARY_FUSING_SORT_BYPASS_TO_UNBYPASS
 			Property PassFail = "Fail";
 			IncrementCounters TPI_FUSE_CANARY::n31411001_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_INITIAL_READ_FAILFLOW_3;
 			Return 0;
+		}
+	}
+	FlowItem FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC @EDC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99310007_fail_TPI_FUSE_CANARY_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98310015_fail_TPI_FUSE_CANARY_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			##EDC## SetBin b31420000_fail_TPI_FUSE_CANARY_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_0;
+			IncrementCounters TPI_FUSE_CANARY::n31420000_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_0;
+			GoTo FUSE_X_FUSEBURN_K_START_X_X_X_X_CANARY_BURN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_CANARY::p99310000_pass_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_1;
+			Return 1;
+		}
+
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CANARY::n31420001_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_4;
+			GoTo FUSE_X_FUSEBURN_K_START_X_X_X_X_CANARY_BURN;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CANARY::n31420002_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_IR_FUNC_5;
+			GoTo FUSE_X_FUSEBURN_K_START_X_X_X_X_CANARY_BURN;
+		}
+	}
+	FlowItem FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99310008_fail_TPI_FUSE_CANARY_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98310040_fail_TPI_FUSE_CANARY_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			SetBin b31430000_fail_TPI_FUSE_CANARY_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_0;
+			IncrementCounters TPI_FUSE_CANARY::n31430000_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_FUSE_CANARY::p99310001_pass_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_1;
+			Return 1;
+		}
+		
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CANARY::n31430004_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_FUSE_CANARY::n31430005_fail_FUSE_X_FUSEREAD_K_START_X_X_X_X_CANARY_RAP_FUNC_5;
+			Return 1;
 		}
 	}
 }
