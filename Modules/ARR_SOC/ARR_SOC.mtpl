@@ -804,7 +804,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY
 	# LogLevel = "Enabled";
 	SetPointsPreInstance = "MGdrv:ddr_rate:10.7gbps";
 	FailCaptureCount = 1000000;
-	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_hry_all_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	# BisrMode = "uncompress";
@@ -1044,7 +1044,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MBIST_GFXTAG_K_END_X_X_
 	BypassPort = -1;
 	Area = "LPDDR";
 	Content = "SCAN";
-	Tag = "LPDDR_ARR_SKU_END";
+	Tag = "LPDDR_ARR_END_SKU";
 	UserInput = "LPDDR_ARR_FINAL";
 	UserInputType = "RecoveryStringSharedStorageKey";
 }
@@ -1054,8 +1054,8 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_MBIST_GFXAGG_K_END_X_X_X_X_X_ARRLPDDR
 	BypassPort = -1;
 	Area = "LPDDR";
 	Content = "SCAN";
-	RequiredTagsForEvaluation = "LPDDR_ARR_SKU_END";
-	Tag = "LPDDR_ARR_SKU_END";
+	RequiredTagsForEvaluation = "LPDDR_ARR_END_SKU";
+	Tag = "LPDDR_ARR_SKU"; # if LPDDR can't EDC2KILL, then change tag to LPDDR_ARR_EDC_SKU'
 	ResultSkuKey = "ARR_SOC_LPDDR_FINAL";
 }
 
@@ -1151,7 +1151,7 @@ CSharpTest MbistRasterRepairTC SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR
 CSharpTest PrimeMbistTestMethod ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_WRITEDFF
 {
 	FailCaptureCount = 1000000;
-	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_hry_all_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	BisrMode = "uncompress";
@@ -1971,7 +1971,7 @@ CSharpTest PrimeMbistTestMethod ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY
 {
 	# LogLevel = "Enabled";
 	FailCaptureCount = 1000000;
-	LevelsTc = "ARR_SOC::bf_lvl_OVERRIDE_defaultExact_SA0730";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_hry_all_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	# BisrMode = "uncompress";
@@ -3405,7 +3405,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MBIST_GFXTAG_K_BEGIN_X_
 	BypassPort = -1;
 	Area = "LPDDR";
 	Content = "SCAN";
-	Tag = "LPDDR_ARR_SKU_BEGIN"; # TODO: USE BEGIN TAG.
+	Tag = "LPDDR_ARR_BEGIN_SKU"; # TODO: USE BEGIN TAG.
 	UserInput = "LPDDR_ARR_BEGIN";
 	UserInputType = "RecoveryStringSharedStorageKey";
 }
@@ -3415,8 +3415,8 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_MBIST_GFXAGG_K_BEGIN_X_X_X_X_ARRLPDDR
 	BypassPort = -1;
 	Area = "LPDDR";
 	Content = "SCAN";
-	RequiredTagsForEvaluation = "LPDDR_ARR_SKU_BEGIN"; # TODO: USE BEGIN TAG.
-	Tag = "LPDDR_ARR_SKU_BEGIN";
+	RequiredTagsForEvaluation = "LPDDR_ARR_BEGIN_SKU"; # TODO: USE BEGIN TAG.
+	Tag = "LPDDR_ARR_SKU"; # if LPDDR can't EDC2KILL, change to "LPDDR_ARR_EDC_SKU"'
 	ResultSkuKey = "LPDDR_ARR_BEGIN_SKU";
 }
 
@@ -3647,7 +3647,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MBIST_GFXTAG_K_END_X_X_
 	BypassPort = -1;
 	Area = "PCIE";
 	Content = "SCAN";
-	Tag = "PCIE_ARR_SKU_END";
+	Tag = "PCIE_ARR_END_SKU";
 	UserInput = "ARR_SOC_PCIE_PHY";
 	UserInputType = "RecoveryStringSharedStorageKey";
 }
@@ -3657,8 +3657,8 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_MBIST_GFXAGG_K_END_X_X_X_X_X_ARRPCIES
 	BypassPort = -1;
 	Area = "PCIE";
 	Content = "SCAN";
-	RequiredTagsForEvaluation = "PCIE_ARR_SKU_END";
-	Tag = "PCIE_ARR_SKU_END";
+	RequiredTagsForEvaluation = "PCIE_ARR_END_SKU";
+	Tag = "PCIE_ARR_SKU"; # PCIE fail binning controlled by TPI AGG
 	ResultSkuKey = "PCIE_ARR_END";
 }
 
