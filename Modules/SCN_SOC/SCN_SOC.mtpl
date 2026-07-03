@@ -3917,7 +3917,7 @@ CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_END_X_X_X_X_INITLPDDRGS
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
@@ -3929,7 +3929,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -3959,7 +3959,7 @@ CSharpTest PrimeScanHRYTestMethod CA2TF_PCIE4R_HRY_E_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_list"; # USER TODO: define value
@@ -3971,7 +3971,7 @@ CSharpTest PrimeScanHRYTestMethod ATSPEED_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanHRYTestMethod CHAIN_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_chain_full_sort_list"; # USER TODO: define value
@@ -3983,7 +3983,7 @@ CSharpTest PrimeScanHRYTestMethod CHAIN_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_chain_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -3993,9 +3993,9 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_dport_full_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_dport_stuckat_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
@@ -4003,7 +4003,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
@@ -4033,14 +4033,14 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScreenTestTestMethod CTRL_PCIE_SCREEN_K_END_X_X_X_X_PCIEAGG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_PCIE_DISP.json";
 	ScreenTestSet = "GSDSToken_Replace_PCIE_END";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_PCIE_GFXTAG_K_END_X_X_X_X_SKU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Area = "PCIE"; # USER TODO: define value
 	Content = "SCAN"; # USER TODO: define value
 	Tag = "PCIE_END_SKU"; # USER TODO: define value
@@ -4050,7 +4050,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_PCIE_GFXTAG_K_END_X_X_X
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_K_END_X_X_X_X
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Area = "PCIE"; # USER TODO: define value
 	Content = "SCAN"; # USER TODO: define value
 	RequiredTagsForEvaluation = "PCIE_END_SKU";
@@ -5042,7 +5042,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_dport_full_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_dport_stuckat_full_sort_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 500; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
@@ -10085,14 +10085,14 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_TFM_2500
 
 CSharpTest PrimeScreenTestTestMethod CTRL_PCIE_SCREEN_K_END_X_X_X_X_PCIEAGG_ALLPAR
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_PCIE_DISP.json";
 	ScreenTestSet = "GSDSToken_Replace_PCIE_ALLPAR_END";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_PCIE_GFXTAG_K_END_X_X_X_X_SKU_ALLPAR
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Area = "PCIE"; # USER TODO: define value
 	Content = "SCAN"; # USER TODO: define value
 	Tag = "PCIE_END_SKU"; # USER TODO: define value
@@ -10102,7 +10102,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_PCIE_GFXTAG_K_END_X_X_X
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_K_END_X_X_X_X_ALLPAR
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Area = "PCIE"; # USER TODO: define value
 	Content = "SCAN"; # USER TODO: define value
 	RequiredTagsForEvaluation = "PCIE_END_SKU";
