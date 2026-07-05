@@ -311,7 +311,7 @@ if __name__ == '__main__':
         print("  file_list_path : Text file listing .mtpl module paths (one per line)")
         print("  Agg_address    : Path to the SOC-level aggregate .mtpl file")
         print("  ignore_file    : Path to the ignore list text file")
-        sys.exit(1)
+        #sys.exit(1)
 
     current_dir=os.getcwd()
     file_list_path = sys.argv[1]
