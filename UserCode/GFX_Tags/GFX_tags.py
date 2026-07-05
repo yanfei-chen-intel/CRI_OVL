@@ -5,6 +5,27 @@ from datetime import datetime
 # please make sure openpyxl is installed in python Install Instruction: pip install openpyxl --proxy http://proxy-dmz.intel.com:911/
 
 SKU_TAGS=[]
+
+def _extract_assignment_value(raw_line):
+    if '=' not in raw_line:
+        return ''
+
+    value = raw_line.split('=', 1)[1]
+    # Remove inline comments like: ; # USER TODO: define value
+    value = value.split('#', 1)[0]
+    value = value.strip().rstrip(';').strip()
+
+    if len(value) >= 2 and ((value[0] == '"' and value[-1] == '"') or (value[0] == "'" and value[-1] == "'")):
+        value = value[1:-1]
+
+    return value.strip()
+
+def _extract_csv_assignment_values(raw_line):
+    value = _extract_assignment_value(raw_line)
+    if not value:
+        return []
+    return [item.strip() for item in value.split(',') if item.strip()]
+
 def extract_Gfxsb_tags(mname,start,end,content):
     line={'module':'Null','bypass':'0','Instance_name':'Null','Flow':'None','IsUnique':'NULL','Tag':'Null'}
     line['module'] = mname
@@ -14,9 +35,9 @@ def extract_Gfxsb_tags(mname,start,end,content):
             line['Instance_name']=Instance_name
             line['Flow']=Instance_name.split('_')[4].strip()
 
-        elif 'Tag' in content[index]:
-            tag=content[index].split('=')[-1][:-2].split(';')[0]
-            line['Tag'] = tag[2:-1]
+        elif content[index].split('=')[0].strip() == 'Tag':
+            tag = _extract_assignment_value(content[index])
+            line['Tag'] = tag
 
 
             if tag in SKU_TAGS:
@@ -24,13 +45,14 @@ def extract_Gfxsb_tags(mname,start,end,content):
                 SKU_TAGS.append(tag)
             else:
                 line['IsUnique']=('y')
+                SKU_TAGS.append(tag)
 
         elif 'TestPlan' in content[index]:
             module=content[index]
             line['module']=module
 
-        elif 'BypassPort' in content[index]:
-            bypass=content[index].split('=')[-1].strip().strip(';')
+        elif content[index].split('=')[0].strip() == 'BypassPort':
+            bypass = _extract_assignment_value(content[index])
             line['bypass']=bypass
 
     return list(line.values())
@@ -46,18 +68,19 @@ def extract_UserDefinition_tag(mname,start,end,content):
             line['Instance_name']=Instance_name
             line['Flow']=Instance_name.split('_')[4].strip()
 
-        elif 'Tag' in content[index]:
-            tag=content[index].split('=')[-1][:-2].split(';')[0]
-            line['Tag'] = tag[2:-1]
+        elif content[index].split('=')[0].strip() == 'Tag':
+            tag = _extract_assignment_value(content[index])
+            line['Tag'] = tag
 
             if tag in SKU_TAGS:
                 line['IsUnique']='n'
                 SKU_TAGS.append(tag)
             else:
                 line['IsUnique']=('y')
+                SKU_TAGS.append(tag)
 
-        elif 'BypassPort' in content[index]:
-            bypass=content[index].split('=')[-1].strip().strip(';')
+        elif content[index].split('=')[0].strip() == 'BypassPort':
+            bypass = _extract_assignment_value(content[index])
             line['bypass']=bypass
 
     # if line['Flow'] != 'DEDC' and line['Flow'] != 'None':
@@ -75,20 +98,18 @@ def exetract_AggEval_tags(mname,start,end,content):
             # print(Instance_name)
             line['Flow']=Instance_name.split('_')[4].strip()
 
-        elif 'RequiredTagsForEvaluation' in content[index]:
-            evaluate_tag=content[index].split('=')[-1][2:-3]
-            evaluate_tag=evaluate_tag.split(',')
-            line['evaluate_tags']=line['evaluate_tags']+evaluate_tag
+        elif content[index].split('=')[0].strip() == 'RequiredTagsForEvaluation':
+            evaluate_tag = _extract_csv_assignment_values(content[index])
+            line['evaluate_tags'] = line['evaluate_tags'] + evaluate_tag
             # print(evaluate_tag)
 
-        elif 'OptionalTagsForEvaluation' in content[index]:
-            evaluate_tag=content[index].split('=')[-1][2:-3]
-            evaluate_tag=evaluate_tag.split(',')
-            line['evaluate_tags']=line['evaluate_tags']+evaluate_tag
+        elif content[index].split('=')[0].strip() == 'OptionalTagsForEvaluation':
+            evaluate_tag = _extract_csv_assignment_values(content[index])
+            line['evaluate_tags'] = line['evaluate_tags'] + evaluate_tag
             # print(evaluate_tag)
 
-        elif 'Tag' in content[index]:
-            tag_to_write = content[index].split('=')[-1][2:].split(";")[0][0:-1]
+        elif content[index].split('=')[0].strip() == 'Tag':
+            tag_to_write = _extract_assignment_value(content[index])
             line['tag_to_write']=tag_to_write
             # print(tag_to_write)
 
@@ -103,7 +124,9 @@ def Gfxsb_UserDefinition_AggEval_start_end(content):
     for index,line in enumerate(content):
         if 'TestPlan' in line:
             TestPlan=line.split(' ')[1].strip()[:-1]
-        if 'CSharpTest PrimeGfxScoreBoardTestMethod' in line:
+        if ('CSharpTest PrimeGfxScoreBoardTestMethod' in line
+                or 'CSharpTest PrimeGfxMbistHryToTagTestMethod' in line
+                or 'CSharpTest PrimeGfxSsnScoreBoardTestMethod' in line):
             start=end=index
             while '}' not in content[end]:
                 end+=1
@@ -148,19 +171,16 @@ def exetract_TPI_AggEval_tags(mname,start,end,content):
             # print(Instance_name)
             line['Flow']=Instance_name.split('_')[4].strip()
 
-        elif 'RequiredTagsForEvaluation' in content[index]:
-            evaluate_tag=content[index].split('=')[-1][2:-3]
-            evaluate_tag=evaluate_tag.split(',')
-            line['evaluate_tags']=line['evaluate_tags']+evaluate_tag
+        elif content[index].split('=')[0].strip() == 'RequiredTagsForEvaluation':
+            evaluate_tag = _extract_csv_assignment_values(content[index])
+            line['evaluate_tags'] = line['evaluate_tags'] + evaluate_tag
 
-        elif 'OptionalTagsForEvaluation' in content[index]:
-            evaluate_tag=content[index].split('=')[-1][2:-3]
-            evaluate_tag=evaluate_tag.split(',')
-            line['evaluate_tags']=line['evaluate_tags']+evaluate_tag
+        elif content[index].split('=')[0].strip() == 'OptionalTagsForEvaluation':
+            evaluate_tag = _extract_csv_assignment_values(content[index])
+            line['evaluate_tags'] = line['evaluate_tags'] + evaluate_tag
 
-        elif 'Tag' in content[index]:
-            tag_to_write = content[index].split('=')[-1][:-2]
-            line['tag_to_write']=tag_to_write[2:-1]
+        elif content[index].split('=')[0].strip() == 'Tag':
+            line['tag_to_write'] = _extract_assignment_value(content[index])
 
     return list(line.values())
 
@@ -285,15 +305,27 @@ def Read_ignore_list_file(ignore_file):
     return ignore_list
 
 if __name__ == '__main__':
+    if len(sys.argv) < 5:
+        print("Usage: python GFX_tags.py <TP_root_path> <file_list_path> <Agg_address> <ignore_file>")
+        print("  TP_root_path   : Root folder of the test program (e.g. I:\\...\\CRISDJ2)")
+        print("  file_list_path : Text file listing .mtpl module paths (one per line)")
+        print("  Agg_address    : Path to the SOC-level aggregate .mtpl file")
+        print("  ignore_file    : Path to the ignore list text file")
+        sys.exit(1)
+
     current_dir=os.getcwd()
-    file_list_path = sys.argv[1] 
-    Agg_address = sys.argv[2]
-    ignore_file = sys.argv[3]
+    file_list_path = sys.argv[1]
+    Agg_address   = sys.argv[2]
+    ignore_file   = sys.argv[3]
+
+    if not os.path.isdir(current_dir):
+        print(f"TP root path '{current_dir}' not found or is not a directory")
+        sys.exit(1)
     if not os.path.isfile(Agg_address):
         print(f"MTPL file '{Agg_address}' not found")
         sys.exit(1)
     if not os.path.isfile(file_list_path):
-        print(f"MTPL file '{file_list_path}' not found")
+        print(f"File list '{file_list_path}' not found")
         sys.exit(1)
     if not os.path.isfile(ignore_file):
         print(f"Ignore list file '{ignore_file}' not found")
@@ -306,8 +338,20 @@ if __name__ == '__main__':
 
     with open(file_list_path, 'r', encoding='utf-8') as f:
         for line in f:
-            file = line.strip()
-            if os.path.isfile(file) and file.endswith('.mtpl'):
+            S = line.strip().strip('"').strip("'")
+            if not S or S.startswith('#'):
+                continue
+
+            # Support entries like .\Modules\...\foo.mtpl in file_list.
+            if S.startswith('.\\') or S.startswith('./'):
+                S = S[2:]
+
+            if os.path.isabs(S):
+                file = os.path.normpath(S)
+            else:
+                file = os.path.normpath(os.path.join(current_dir, S))
+
+            if os.path.isfile(file) and file.lower().endswith('.mtpl'):
                 print('Start parsing '+file+'.........')
 
                 with open(file,'r') as mtpl_file:
