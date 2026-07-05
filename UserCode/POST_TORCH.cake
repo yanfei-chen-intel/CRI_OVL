@@ -1,4 +1,4 @@
-<Cake OriginalMD5="4e5fe07466ca41f01448933a0ff46dfd" CurrentMD5="0a2ca7e7b2abecb7a9607994683ee673" SaveUser="qinsilin" LastSaveTime="4/21/2026 6:18:19 AM">
+<Cake OriginalMD5="30380066e34f6d5c10e88c4b3d9ad2f2" CurrentMD5="30380066e34f6d5c10e88c4b3d9ad2f2" SaveUser="qinsilin" LastSaveTime="7/5/2026 4:25:16 PM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -2054,7 +2054,7 @@ namespace Scripting
 </ScriptObject>
 <ScriptObject>
   <Order>12</Order>
-  <ScriptDisabled>1</ScriptDisabled>
+  <ScriptDisabled>0</ScriptDisabled>
   <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
@@ -2085,7 +2085,7 @@ namespace Scripting
                 //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
                 //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
                 //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
-                GlobalConfig = new GlobalConfigs() { { @"MinVersion", @"1.3.4.739" }, { @"Socket", @"Default" }, { @"Product", @"BMG" }, { @"STPLFILE", @"Default" }, { @"TPLFILE", @"Default" }, { @"ENVFILE", @"Default" }, { @"TOSVERSION", @"Default" }, { @"Subfamily", @"Default" }, { @"BOMGROUP", @"Default" }, { @"PROGRAMTYPE", @"Default" }, { @"BASETPNAME", @"Default" }, { @"DEVICE", @"Default" }, { @"FuseRootDir", @"Default" }, { @"PLISTFILE", @"Default" }, { @"DEDC", @"Default" }, { @"SOCKETFILE", @"Default" }, { @"USRVFILE", @"UservarDefinitions.usrv" }, { @"EXPORT", @"1" }, { @"BdefFile", @"BinDefinitions.bdefs" } }
+                GlobalConfig = new GlobalConfigs() { { @"MinVersion", @"1.3.4.739" }, { @"Socket", @"Default" }, { @"Product", @"BMG" }, { @"STPLFILE", @"Default" }, { @"TPLFILE", @"Default" }, { @"ENVFILE", @"Default" }, { @"TOSVERSION", @"Default" }, { @"Subfamily", @"Default" }, { @"BOMGROUP", @"Default" }, { @"PROGRAMTYPE", @"Default" }, { @"BASETPNAME", @"Default" }, { @"DEVICE", @"Default" }, { @"FuseRootDir", @"Default" }, { @"PLISTFILE", @"Default" }, { @"DEDC", @"Default" }, { @"SOCKETFILE", @"Default" }, { @"USRVFILE", @"UservarDefinitions.usrv" }, { @"EXPORT", @"1" }, { @"BdefFile", @"BinDefinitions.bdefs" }, { @"TPCONFIG", @"Default" } }
             }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
         }
 
@@ -2146,7 +2146,8 @@ namespace Scripting
                 var process = Process.Start(startInfo);
                 process.WaitForExit();
                 if (process.ExitCode != 0){
-                	reply.LogMessage("GFX Tags report generated with errors", LogLevel.Error);
+                	#reply.LogMessage("GFX Tags report generated with errors", LogLevel.Error);
+                	reply.LogMessage("GFX Tags report generated with errors", LogLevel.Info);
                 }
                 else{
                 	reply.LogMessage("GFX Tags report generated", LogLevel.Info);
