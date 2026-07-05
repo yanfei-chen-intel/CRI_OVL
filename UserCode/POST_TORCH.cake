@@ -1,4 +1,4 @@
-<Cake OriginalMD5="30380066e34f6d5c10e88c4b3d9ad2f2" CurrentMD5="30380066e34f6d5c10e88c4b3d9ad2f2" SaveUser="qinsilin" LastSaveTime="7/5/2026 4:25:16 PM">
+<Cake OriginalMD5="ed9d913c370b3cd338fca7fd3c21e34a" CurrentMD5="adbe7eec41915a257131d1b5fb0b780d" SaveUser="qinsilin" LastSaveTime="7/5/2026 4:37:25 PM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -2146,7 +2146,7 @@ namespace Scripting
                 var process = Process.Start(startInfo);
                 process.WaitForExit();
                 if (process.ExitCode != 0){
-                	#reply.LogMessage("GFX Tags report generated with errors", LogLevel.Error);
+                	//reply.LogMessage("GFX Tags report generated with errors", LogLevel.Error);
                 	reply.LogMessage("GFX Tags report generated with errors", LogLevel.Info);
                 }
                 else{
