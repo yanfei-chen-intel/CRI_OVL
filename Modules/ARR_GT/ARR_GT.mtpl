@@ -1464,12 +1464,11 @@ Counters
 	n90650027_fail_ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
 	n90650028_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_0,
 	n90650029_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
-	n90650030_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU_0,
 	n90650032_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE_0,
 	n90650033_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE_0,
 	n90650036_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE_0,
 	n90650037_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_MEDIA_STROBE_0,
-	n90650069_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU_0,
+	n90650069_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU_0,
 	n90650168_fail_CTRL_X_AUX_K_END_X_X_X_X_FORK_4_GT0_0,
 	n90650185_fail_CTRL_X_PATMOD_K_END_X_X_X_X_SET_SKU_0,
 	n90650186_fail_CTRL_X_SCREEN_K_EXVF_X_X_X_X_INIT_FREQ_VMIN_GSDS_0,
@@ -1554,10 +1553,10 @@ CSharpTest RunCallback CTRL_X_UF_K_INIT_X_X_X_X_PREPROCESS_GTREPAIR
 	BypassPort = 1;
 }
 
-CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
-	Tags = "'DSS32_RENDER'";
+	Tags = "'DSS32'";
 	BypassPort = -1;
 }
 
@@ -1570,7 +1569,7 @@ CSharpTest PrimeGfxMbistHryToTagTestMethod CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_HRY2TAG
 	HryMappingConfig = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_GT\\InputFiles\\GfxMbistHryToTag.gfxmbisthrytotag.json";
 	HryPassSymbols = "1,U,P";
 	HryValueKeys = "HRY_RAWSTR_MBIST";
-	Tag = "GT_ARR_SKU";
+	Tag = "GT_ARR_PMOVI_SKU";
 	TagFailSymbol = "0";
 	TagPassSymbol = "1";
 }
@@ -1581,7 +1580,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUA
 	BypassPort = -1;
 	Content = "ARRAY";
 	EndSku = "GT0";
-	OptionalTagsForEvaluation = "GT_ARR_FAILINJ_SKU";
+	OptionalTagsForEvaluation = "GT_ARR_FAILINJ_SKU,GT_ARR_PMOVI_SKU";
 	RequiredTagsForEvaluation = "GT_ARR_SKU";
 	Tag = "GT_ARR_SKU";
 }
@@ -6635,6 +6634,7 @@ CSharpTest PrimeMbistTestMethod ALL_RENDER_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM
 	FailCaptureCount = 10000000;
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
+	SetPointsPreInstance = "Gdrv:gt_freq:0.4GHz,MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	MbistTestMode = "Hry";
 }
 
@@ -6667,13 +6667,6 @@ CSharpTest VminTC ALL_MEDIA_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	StartVoltagesForRetry = "0.40";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
-}
-
-CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU
-{
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/CRI_mgfxcache_FRG.PatConfigSetpoints.json";
-	Tags = "'DSS32_MEDIA'";
 	BypassPort = -1;
 }
 
@@ -12007,53 +12000,25 @@ Flow VMIN_REPAIR
 
 Flow SETUP
 {
-	FlowItem CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU
+	FlowItem CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99650081_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU_n2;
+			SetBin b99650081_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98650081_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU_n1;
+			SetBin b98650081_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n90650069_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU_0;
-			SetBin b90650069_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_RENDER_SKU_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU;
-		}
-	}
-	
-	FlowItem CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99650420_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98650420_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n90650030_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU_0;
-			SetBin b90650030_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_MEDIA_SKU_0;
+			IncrementCounters ARR_GT::n90650069_fail_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU_0;
+			SetBin b90650069_fail_ARR_GT_CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU_0;
 			Return 0;
 		}
 		Result 1
