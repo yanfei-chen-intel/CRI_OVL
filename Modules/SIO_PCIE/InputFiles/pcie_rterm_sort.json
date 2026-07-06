@@ -1,0 +1,61 @@
+{
+	"JsonScreenConfig": [
+		{
+			"TestName": "TXRXRTERM_ISVM_SORT",
+			"TestConfig": [
+				[ "Test1", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_TX3_M_1_TXRTERM_ALL0]-[G.U.D.PCIE3_TX3_M_0_TXRTERM_ALL0])/(-0.003))+(([G.U.D.PCIE3_TX3_P_1_TXRTERM_ALL0]-[G.U.D.PCIE3_TX3_P_0_TXRTERM_ALL0])/0.003)-35.086922408", "Test2", "2" ],
+				[ "Test2", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_TX3_M_1_TXRTERM_ALL1]-[G.U.D.PCIE3_TX3_M_0_TXRTERM_ALL1])/0.003)+(([G.U.D.PCIE3_TX3_P_1_TXRTERM_ALL1]-[G.U.D.PCIE3_TX3_P_0_TXRTERM_ALL1])/(-0.003))-35.086922408", "Test3", "2" ],
+				[ "Test3", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_RX3_M_1_RXRTERM]-[G.U.D.PCIE3_RX3_M_0_RXRTERM])/0.001)-17.717413691", "Test4", "2" ],
+				[ "Test4", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_RX3_P_1_RXRTERM]-[G.U.D.PCIE3_RX3_P_0_RXRTERM])/0.001)-17.64940555", "Test5", "2" ],
+				
+				[ "Test5", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3", "SET", "EXPRESSION", "Round([G.U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3_PRE],2)", "Test6", "2" ],
+				[ "Test6", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3", "SET", "EXPRESSION", "Round([G.U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3_PRE],2)", "Test7", "2" ],
+				[ "Test7", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M", "SET", "EXPRESSION", "Round([G.U.D.RX_RTERM_TTM_PCIE3_RX3_M_PRE],2)", "Test8", "2" ],
+				[ "Test8", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P", "SET", "EXPRESSION", "Round([G.U.D.RX_RTERM_TTM_PCIE3_RX3_P_PRE],2)", "Test9", "2" ],
+				
+				[ "Test9", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TX_RTERM_ALL0_TTM_PCIE3_TX3 --body_type strgval --body_data G.U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3')", "Test10", "2" ],
+				[ "Test10", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TX_RTERM_ALL1_TTM_PCIE3_TX3 --body_type strgval --body_data G.U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3')", "Test11", "2" ],
+				[ "Test11", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _RX_RTERM_TTM_PCIE3_RX3_M --body_type strgval --body_data G.U.D.RX_RTERM_TTM_PCIE3_RX3_M')", "Test12", "2" ],
+				[ "Test12", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _RX_RTERM_TTM_PCIE3_RX3_P --body_type strgval --body_data G.U.D.RX_RTERM_TTM_PCIE3_RX3_P')", "Test13", "2" ],
+
+				[ "Test13", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3", ">", "Literal", "30", "Test14", "2" ],
+				[ "Test14", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3", "<", "Literal", "90", "Test15", "2" ],
+				[ "Test15", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3", ">", "Literal", "30", "Test16", "2" ],
+				[ "Test16", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3", "<", "Literal", "90", "Test17", "2" ],
+				
+				[ "Test17", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M", ">", "Literal", "25", "Test18", "2" ],
+				[ "Test18", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M", "<", "Literal", "55", "Test19", "2" ],
+				[ "Test19", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P", ">", "Literal", "25", "Test20", "2" ],
+				[ "Test20", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P", "<", "Literal", "55", "1", "2" ]
+			]
+		},
+		{
+			"TestName": "TXRXRTERM_SORT_PIPE",
+			"TestConfig": [
+				[ "Test1", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_TX3_M_1_TXRTERM_ALL0]-[G.U.D.PCIE3_TX3_M_0_TXRTERM_ALL0])/(-0.003))+(([G.U.D.PCIE3_TX3_P_1_TXRTERM_ALL0]-[G.U.D.PCIE3_TX3_P_0_TXRTERM_ALL0])/0.003)-35.086922408", "Test2", "2" ],
+				[ "Test2", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_TX3_M_1_TXRTERM_ALL1]-[G.U.D.PCIE3_TX3_M_0_TXRTERM_ALL1])/0.003)+(([G.U.D.PCIE3_TX3_P_1_TXRTERM_ALL1]-[G.U.D.PCIE3_TX3_P_0_TXRTERM_ALL1])/(-0.003))-35.086922408", "Test3", "2" ],
+				[ "Test3", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_RX3_M_1_RXRTERM]-[G.U.D.PCIE3_RX3_M_0_RXRTERM])/0.001)-17.717413691", "Test4", "2" ],
+				[ "Test4", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P_PRE", "SET", "EXPRESSION", "(([G.U.D.PCIE3_RX3_P_1_RXRTERM]-[G.U.D.PCIE3_RX3_P_0_RXRTERM])/0.001)-17.64940555", "Test5", "2" ],
+				
+				[ "Test5", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3", "SET", "EXPRESSION", "Round([G.U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3_PRE],2)", "Test6", "2" ],
+				[ "Test6", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3", "SET", "EXPRESSION", "Round([G.U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3_PRE],2)", "Test7", "2" ],
+				[ "Test7", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M", "SET", "EXPRESSION", "Round([G.U.D.RX_RTERM_TTM_PCIE3_RX3_M_PRE],2)", "Test8", "2" ],
+				[ "Test8", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P", "SET", "EXPRESSION", "Round([G.U.D.RX_RTERM_TTM_PCIE3_RX3_P_PRE],2)", "Test9", "2" ],
+
+				[ "Test9", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TX_RTERM_ALL0_TTM --body_type strgval --body_data 1|,PCIE3_TX3|,G.U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3')", "Test10", "2" ],
+				[ "Test10", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _TX_RTERM_ALL1_TTM --body_type strgval --body_data 1|,PCIE3_TX3|,G.U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3')", "Test11", "2" ],
+				[ "Test11", "String", "SharedStorage", "U.S.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--tname_suf _RX_RTERM_TTM --body_type strgval --body_data 2|,PCIE3_RX3_M|,G.U.D.RX_RTERM_TTM_PCIE3_RX3_M,|PCIE3_RX3_P|,G.U.D.RX_RTERM_TTM_PCIE3_RX3_P')", "Test12", "2" ],
+
+				[ "Test12", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3", ">", "Literal", "30", "Test13", "2" ],
+				[ "Test13", "Double", "SharedStorage", "U.D.TX_RTERM_ALL0_TTM_PCIE3_TX3", "<", "Literal", "90", "Test14", "2" ],
+				[ "Test14", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3", ">", "Literal", "30", "Test15", "2" ],
+				[ "Test15", "Double", "SharedStorage", "U.D.TX_RTERM_ALL1_TTM_PCIE3_TX3", "<", "Literal", "90", "Test16", "2" ],
+				
+				[ "Test16", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M", ">", "Literal", "25", "Test17", "2" ],
+				[ "Test17", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_M", "<", "Literal", "55", "Test18", "2" ],
+				[ "Test18", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P", ">", "Literal", "25", "Test19", "2" ],
+				[ "Test19", "Double", "SharedStorage", "U.D.RX_RTERM_TTM_PCIE3_RX3_P", "<", "Literal", "55", "1", "2" ]
+			]
+		}
+	]
+}
