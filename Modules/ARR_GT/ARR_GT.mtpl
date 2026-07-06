@@ -1863,8 +1863,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -6634,7 +6634,7 @@ CSharpTest PrimeMbistTestMethod ALL_RENDER_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM
 	FailCaptureCount = 10000000;
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	SetPointsPreInstance = "Gdrv:gt_freq:0.4GHz,MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	MbistTestMode = "Hry";
 }
 
@@ -6649,6 +6649,7 @@ CSharpTest PrimeMbistTestMethod ALL_MEDIA_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM
 	FailCaptureCount = 10000000;
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	MbistTestMode = "Hry";
 }
 
