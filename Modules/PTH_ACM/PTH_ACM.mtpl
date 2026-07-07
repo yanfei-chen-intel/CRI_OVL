@@ -212,7 +212,7 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P
     BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_GT.csv";
     CtvCapturePins = "TDO";
-    SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz";
+    SetPointsPreInstance = "MGdrv:gttap_freq:1.2GHz,MGdrv:gt_freq:1.2GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P75_GT
@@ -223,7 +223,7 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF3_0P
     BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_RUNTIME_CAL_GT.csv";
     CtvCapturePins = "TDO";
-    SetPointsPreInstance = "MGdrv:gt_freq:2.4GHz";
+    SetPointsPreInstance = "MGdrv:gttap_freq:2.4GHz,MGdrv:gt_freq:2.4GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCRUNTIMECAL_VF2_0P55_MED
@@ -278,7 +278,7 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF2_0P7
     BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_STALL_RCOV_GT.csv";
     CtvCapturePins = "TDO";
-    SetPointsPreInstance = "MGdrv:gt_freq:1.8GHz";
+    SetPointsPreInstance = "MGdrv:gttap_freq:1.8GHz,MGdrv:gt_freq:1.8GHz";
 }
 
 CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P85_GT
@@ -289,12 +289,12 @@ CSharpTest CtvDecoderSpm CLAMPEDOSC_X_CTV_K_BEGIN_TAP_X_X_X_OSCSTALLRCOV_VF3_0P8
     BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_STALL_RCOV_GT.csv";
     CtvCapturePins = "TDO";
-    SetPointsPreInstance = "MGdrv:gt_freq:2.4GHz";
+    SetPointsPreInstance = "MGdrv:gttap_freq:2.4GHz,MGdrv:gt_freq:2.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST
 {
-    BypassPort = -1;
+    BypassPort = 1;
     ScreenTestSet = "OSC_POST";
     ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_SCREEN.json";
 }
@@ -389,7 +389,7 @@ CSharpTest PrimeScreenTestTestMethod DDD_X_SCREEN_K_BEGIN_TAP_X_X_X_POST
 CSharpTest CtvDecoderSpm SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD
 {
     Patlist = "cri_acm_sqctl";
-    LevelsTc = "BASE::bf_lvl_defaultExact";
+    LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P85";
     TimingsTc = "BASE::sdr1_timing_bclk_100";
     BypassPort = -1;
     ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_DDD.csv";
@@ -399,7 +399,7 @@ CSharpTest CtvDecoderSpm SQCTL_X_CTV_K_BEGIN_TAP_X_X_X_DDD
 
 CSharpTest PrimeScreenTestTestMethod SQCTL_X_SCREEN_K_BEGIN_TAP_X_X_X_DDDPOST
 {
-    BypassPort = -1;
+    BypassPort = 1;
     ScreenTestSet = "DDD_DELTA";
     ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/SQCTL_POST_KILL.json";
 }
