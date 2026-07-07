@@ -2307,7 +2307,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_LPDDR_EVAL_K_BEGIN_X_X_X_X
 	Area = "LPDDR"; # USER TODO: define value
 	Content = "SCAN"; # USER TODO: define value
 	RequiredTagsForEvaluation = "LPDDR_BEGIN_SKU";
-	Tag = "LPDDR_SCN_SKU";
+	Tag = "LPDDR_SCN_EDC_SKU";
 	ResultSkuKey = "SOC_LPDDR_BEGIN_SKU";
 }
 
@@ -3905,7 +3905,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_LPDDR_EVAL_K_END_X_X_X_X
 	Area = "LPDDR"; # USER TODO: define value
 	Content = "SCAN"; # USER TODO: define value
 	RequiredTagsForEvaluation = "LPDDR_END_SKU";
-	Tag = "LPDDR_SCN_SKU";
+	Tag = "LPDDR_SCN_EDC_SKU";
 	ResultSkuKey = "SOC_LPDDR_END_SKU";
 }
 
@@ -12692,14 +12692,14 @@ Flow LPDDR_BEGIN
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR_BEGIN_SPOFI;
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR_BEGIN_SPOFI;
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
@@ -27137,14 +27137,14 @@ Flow LPDDR_END
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR_END_SPOFI;
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR_END_SPOFI;
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
