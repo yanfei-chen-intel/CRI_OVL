@@ -597,6 +597,8 @@ Counters
 	n90810073_fail_CTRL_RENDER_GFXTAG_K_END_X_GT_X_X_INJFAIL_SET_GT0_0,
 	n90810074_fail_CTRL_MEDIA_GFXTAG_K_END_X_GT_X_X_INJFAIL_SET_GT0_0,
 	n90810075_fail_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_PEID_MEDIA_0,
+	n90810076_fail_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER_0,
+	n90810077_fail_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA_0,
 	n90810080_fail_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_INIT_GSDS_0,
 	n90810081_fail_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_INIT_GSDS_2,
 	n90810085_fail_CTRL_X_AUX_K_END_X_X_X_X_GT_FORK_GT0_0,
@@ -1012,6 +1014,7 @@ Counters
 	p99810002_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_TATPG_RENDER_2,
 	p99810003_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_TATPG_MEDIA_2,
 	p99810004_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_PEID_MEDIA_2,
+	p99810005_pass_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER_1,
 	p99810008_pass_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_GT0_2,
 	p99810012_pass_CTRL_SKU_PATMOD_K_EXVF_X_X_X_X_1,
 	p99810013_pass_CTRL_X_AUX_K_END_X_X_X_X_GT_FORK_GT0_2,
@@ -1041,6 +1044,7 @@ Counters
 	p99810040_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_400_2,
 	p99810041_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2800_2,
 	p99810042_pass_CTRL_MEDIA_GFXTAG_K_BEGIN_X_GT_X_X_INJFAIL_SET_GT0_PREAMBLE_1,
+	p99810043_pass_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA_1,
 	p99810044_pass_CTRL_RENDER_GFXTAG_K_END_X_GT_X_X_INJFAIL_SET_GT0_1,
 	p99810045_pass_DIODE_X_TRAMP_K_STRESS_X_X_X_X_SOAK_SCN_3_1,
 	p99810048_pass_CTRL_MEDIA_GFXTAG_K_END_X_GT_X_X_INJFAIL_SET_GT0_1,
@@ -1341,7 +1345,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE
 	Area = "GT";
 	Tag = "GT_SCN_SKU";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GT_SCN_BEGIN_EDC_DIAG,GT_SCN_BEGIN_RENDER_EDC_ATPG,GT_SCN_BEGIN_RENDER_EDC_TATPG,GT_SCN_BEGIN_RENDER_EDC_INJFAIL,GT_SCN_BEGIN_MEDIA_EDC_ATPG,GT_SCN_BEGIN_MEDIA_EDC_TATPG,GT_SCN_BEGIN_MEDIA_EDC_INJFAIL,CHAIN_RENDER_EDC,CHAIN_MEDIA_EDC,GT_SCN_BEGIN_RENDER_EDC_PREAMBLE,GT_SCN_BEGIN_MEDIA_EDC_PREAMBLE";
+	OptionalTagsForEvaluation = "GT_SCN_BEGIN_EDC_DIAG,GT_SCN_BEGIN_RENDER_ATPG,GT_SCN_BEGIN_RENDER_TATPG,GT_SCN_BEGIN_RENDER_EDC_INJFAIL,GT_SCN_BEGIN_MEDIA_ATPG,GT_SCN_BEGIN_MEDIA_TATPG,GT_SCN_BEGIN_MEDIA_EDC_INJFAIL,CHAIN_RENDER,CHAIN_MEDIA,GT_SCN_BEGIN_RENDER_EDC_PREAMBLE,GT_SCN_BEGIN_MEDIA_EDC_PREAMBLE";
 	RequiredTagsForEvaluation = "GT_SCN_SKU";
 	ResultSkuKey = "GT_SCN_SKU_BEGIN";
 }
@@ -1351,7 +1355,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_TR
 	Area = "GT";
 	Tag = "GT_SCN_SKU";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GT_SCN_END_RENDER_REC_ATPG_EDC,GT_SCN_END_RENDER_COM_ATPG_EDC,GT_SCN_END_RENDER_REC_TATPG_EDC,GT_SCN_END_RENDER_COM_TATPG_EDC,GT_SCN_END_MEDIA_REC_ATPG_EDC,GT_SCN_END_MEDIA_COM_ATPG_EDC,GT_SCN_END_MEDIA_REC_TATPG_EDC,GT_SCN_END_MEDIA_COM_TATPG_EDC,GT_SCN_END_RENDER_ATPG_SEC_EDC,GT_SCN_END_MEDIA_REC_ATPG_SEC_EDC,GT_SCN_END_RENDER_REC_TATPG_SEC_EDC,GT_SCN_END_MEDIA_REC_TATPG_SEC_EDC";
+	OptionalTagsForEvaluation = "GT_SCN_END_RENDER_REC_ATPG,GT_SCN_END_RENDER_COM_ATPG,GT_SCN_END_RENDER_REC_TATPG,GT_SCN_END_RENDER_COM_TATPG,GT_SCN_END_MEDIA_REC_ATPG,GT_SCN_END_MEDIA_COM_ATPG,GT_SCN_END_MEDIA_REC_TATPG,GT_SCN_END_MEDIA_COM_TATPG,GT_SCN_END_RENDER_ATPG_SEC,GT_SCN_END_MEDIA_REC_ATPG_SEC,GT_SCN_END_RENDER_REC_TATPG_SEC,GT_SCN_END_MEDIA_REC_TATPG_SEC";
 	RequiredTagsForEvaluation = "GT_SCN_SKU";
 	FailRecoveryGroupsKey = "GT_SCN_FRG";
 }
@@ -1375,7 +1379,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUAT
 	Area = "GT";
 	Tag = "GT_SCN_SKU";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GT_SCN_PREHVQK_RENDER_EDC,GT_SCN_PREHVQK_MEDIA_EDC,SA_SCN_PREHVQK_RENDER_EDC,SA_SCN_PREHVQK_MEDIA_EDC,GT_SCN_PREHVQK_RENDER_SCBD_EDC,GT_SCN_PREHVQK_MEDIA_SCBD_EDC";
+	OptionalTagsForEvaluation = "GT_SCN_PREHVQK_RENDER,GT_SCN_PREHVQK_MEDIA,SA_SCN_PREHVQK_RENDER,SA_SCN_PREHVQK_MEDIA";
 	RequiredTagsForEvaluation = "GT_SCN_SKU";
 }
 
@@ -1682,7 +1686,7 @@ CSharpTest PatConfigTC CTRL_SKU_PATMOD_K_EXVF_X_X_X_X
 {
 	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "[G.U.S.GT_FRG]";
+	Tags = "'NONE',[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
 }
 
@@ -2936,9 +2940,9 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_GFXSB_K_END_SNI_GT_NOM_L
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_RENDER_ATPG
 {
-	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1577'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_RENDER_TATPG
@@ -2950,39 +2954,37 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_RENDER_TATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_MEDIA_ATPG
 {
-	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1934','1938','1941'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_MEDIA_TATPG
 {
 	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1934','1938','1941'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RENDER_ATPG
 {
-	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "[G.U.S.GT_FRG]";
-	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1577'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_MEDIA_ATPG
 {
-	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "[G.U.S.GT_FRG]";
-	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1934','1938','1941'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_ATPG
 {
-	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1577'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_COM_TATPG
@@ -3008,9 +3010,9 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_TATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_ATPG
 {
-	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1934','1938','1941'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_COM_TATPG
@@ -3031,14 +3033,14 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_TATPG
 {
 	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	Tags = "'1934','1938','1941'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_ATPG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	Tags = "'PARGB','PARL2'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG
@@ -3050,9 +3052,9 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE'";
+	Tags = "'PARSMSAG'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG
@@ -4619,6 +4621,20 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_MEDIA_ATPG_0400
 	BypassPort = -1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/DEDC/PerEIDShmoo/JsonRun_SHMOO_MEDIA_TATPG_0400_PerEID.json";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER
+{
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1577'";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA
+{
+	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1934','1938','1941'";
 }
 
 Flow GT_BEGIN_MEDIA
@@ -12637,12 +12653,12 @@ Flow SCN_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo GT_EXVF_MEDIA;
+			GoTo CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo GT_EXVF_MEDIA;
+			GoTo CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA;
 		}
 	}
 	
@@ -12684,13 +12700,13 @@ Flow SCN_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90810090_fail_CTRL_SKU_PATMOD_K_EXVF_X_X_X_X_0;
 			SetBin b90810090_fail_SCN_GT_CTRL_SKU_PATMOD_K_EXVF_X_X_X_X_0;
-			GoTo GT_EXVF_RENDER;
+			GoTo CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99810012_pass_CTRL_SKU_PATMOD_K_EXVF_X_X_X_X_1;
-			GoTo GT_EXVF_RENDER;
+			GoTo CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER;
 		}
 	}
 	
@@ -12727,6 +12743,64 @@ Flow SCN_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 			IncrementCounters SCN_GT::n90810015_fail_CTRL_X_SCREEN_K_EXVF_X_X_X_X_SCN_GM_SETDFF_2;
 			SetBin b90810015_fail_SCN_GT_CTRL_X_SCREEN_K_EXVF_X_X_X_X_SCN_GM_SETDFF_2;
 			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99820470_fail_SCN_GT_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98820263_fail_SCN_GT_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90810076_fail_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER_0;
+			SetBin b90810076_fail_SCN_GT_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER_0;
+			GoTo GT_EXVF_RENDER;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99810005_pass_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER_1;
+			GoTo GT_EXVF_RENDER;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99820472_fail_SCN_GT_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98820264_fail_SCN_GT_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90810077_fail_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA_0;
+			SetBin b90810077_fail_SCN_GT_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA_0;
+			GoTo GT_EXVF_MEDIA;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99810043_pass_CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA_1;
+			GoTo GT_EXVF_MEDIA;
 		}
 	}
 }
