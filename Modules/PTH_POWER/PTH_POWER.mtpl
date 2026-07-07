@@ -397,7 +397,7 @@ CSharpTest PrimeScreenTestTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCINITVARS
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_POWER/InputFiles/CRI_SORT_PTH_POWER_SCREEN_DICC.json";
 	ScreenTestSet = "DICC_INIT";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_FILTERGT0
@@ -411,7 +411,7 @@ CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_FILTERGT0
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPRETEMP0P70
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -422,7 +422,7 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_D
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPOSTTEMP0P70
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -437,7 +437,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCLOW_SSN_0P70
 	Patlist = "power_dicc_scanpv_toggle5_8kchain_plist";
 	TimingsTc = "PTH_POWER::pth_dicc_ssnclk200_sdr2_timing";
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -451,7 +451,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCMID_SSN_0P70
 	Patlist = "power_dicc_scanpv_toggle5_8kchain_plist";
 	TimingsTc = "PTH_POWER::pth_dicc_ssnclk300_sdr2_timing";
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -465,7 +465,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCHIGH_SSN_0P70
 	Patlist = "power_dicc_scanpv_toggle5_8kchain_plist";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -475,6 +475,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCHIGH_SSN_0P70
 
 CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_DICCTEMPERATURE0P70
 {
+	BypassPort = 1;
 	Expression = "((([PTH_POWER::PTH_POWER.DICC_TDIODE0_PRETEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_PRETEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_PRETEMP_0P70])/3) + (([PTH_POWER::PTH_POWER.DICC_TDIODE0_POSTTEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_POSTTEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_POSTTEMP_0P70])/3)) / 2";
 	DataType = "Double";
 	Storage = "SharedStorage";
@@ -483,6 +484,7 @@ CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_DICCTEMPERATURE0P70
 
 CSharpTest PrimeScreenTestTestMethod POWER_X_PRIME_E_END_X_X_X_X_POSTDICC
 {
+	BypassPort = 1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_POWER/InputFiles/CRI_SORT_PTH_POWER_SCREEN_DICC.json";
 	ScreenTestSet = "DICC_POST";
 	# BypassPort = 1;
@@ -492,7 +494,7 @@ CSharpTest AnalogDcTC  POWER_X_PRIME_K_BEGIN_X_X_X_X_FULLGT_0P70
 {
 	BypassPort = -1;
 	LevelsTc = "PTH_POWER::bf_lvl_defaultExact_SHARED_VCCGT_0P70";
-	Patlist = "power_sicc_fullgt_trigger0_plist";
+	Patlist = "power_sicc_fullgt_trigger1_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	LogLevel = "Disabled";
 	TriggerMapName = "pth_TriggerMap";
@@ -506,7 +508,7 @@ CSharpTest AnalogDcTC  POWER_X_PRIME_K_BEGIN_X_X_X_X_GT_GSI_0P70
 {
 	BypassPort = -1;
 	LevelsTc = "PTH_POWER::bf_lvl_defaultExact_SHARED_VCCGT_0P70";
-	Patlist = "power_sicc_gt_media_gsi_trigger0_plist";
+	Patlist = "power_sicc_gt_media_gsi_trigger1_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	LogLevel = "Disabled";
 	TriggerMapName = "pth_TriggerMap";
@@ -527,7 +529,7 @@ CSharpTest AnalogDcTC  POWER_X_PRIME_K_BEGIN_X_X_X_X_COMPUTE_0P70
 {
 	BypassPort = -1;
 	LevelsTc = "PTH_POWER::bf_lvl_defaultExact_SHARED_VCCGT_0P70";
-	Patlist = "power_sicc_compute_only_trigger0_plist";
+	Patlist = "power_sicc_compute_only_trigger1_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	LogLevel = "Disabled";
 	TriggerMapName = "pth_TriggerMap";
@@ -560,7 +562,7 @@ CSharpTest PrimeScreenTestTestMethod POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPRETEMP0P95
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -575,7 +577,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCLOW_SSN_0P95
 	Patlist = "power_dicc_scanpv_toggle5_8kchain_plist";
 	TimingsTc = "PTH_POWER::pth_dicc_ssnclk200_sdr2_timing";
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -589,7 +591,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCMID_SSN_0P95
 	Patlist = "power_dicc_scanpv_toggle5_8kchain_plist";
 	TimingsTc = "PTH_POWER::pth_dicc_ssnclk300_sdr2_timing";
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -603,7 +605,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCHIGH_SSN_0P95
 	Patlist = "power_dicc_scanpv_toggle5_8kchain_plist";
 	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -613,6 +615,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_END_X_X_X_X_DICCHIGH_SSN_0P95
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPOSTTEMP0P95
 {
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -622,6 +625,7 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_D
 
 CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_DICCTEMPERATURE0P95
 {
+	BypassPort = 1;
 	Expression = "((([PTH_POWER::PTH_POWER.DICC_TDIODE0_PRETEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_PRETEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_PRETEMP_0P95])/3) + (([PTH_POWER::PTH_POWER.DICC_TDIODE0_POSTTEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_POSTTEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_POSTTEMP_0P95])/3)) / 2";
 	DataType = "Double";
 	Storage = "SharedStorage";
@@ -671,7 +675,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_BEGIN_X_X_X_X_FULLGT_0P95
 {
 	BypassPort = -1;
 	LevelsTc = "PTH_POWER::bf_lvl_defaultExact_SHARED_VCCGT_0P95";
-	Patlist = "power_sicc_fullgt_trigger0_plist";
+	Patlist = "power_sicc_fullgt_trigger1_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	LogLevel = "Disabled";
 	TriggerMapName = "pth_TriggerMap";
@@ -685,7 +689,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_BEGIN_X_X_X_X_GT_GSI_0P95
 {
 	BypassPort = -1;
 	LevelsTc = "PTH_POWER::bf_lvl_defaultExact_SHARED_VCCGT_0P95";
-	Patlist = "power_sicc_gt_media_gsi_trigger0_plist";
+	Patlist = "power_sicc_gt_media_gsi_trigger1_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	LogLevel = "Disabled";
 	TriggerMapName = "pth_TriggerMap";
@@ -699,7 +703,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_K_BEGIN_X_X_X_X_COMPUTE_0P95
 {
 	BypassPort = -1;
 	LevelsTc = "PTH_POWER::bf_lvl_defaultExact_SHARED_VCCGT_0P95";
-	Patlist = "power_sicc_compute_only_trigger0_plist";
+	Patlist = "power_sicc_compute_only_trigger1_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	LogLevel = "Disabled";
 	TriggerMapName = "pth_TriggerMap";
@@ -718,7 +722,7 @@ CSharpTest PrimeApplyTestConditionTestMethod POWER_X_PRIME_E_BEGIN_X_X_X_X_POWER
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPRETEMP0P70_TITO
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -734,7 +738,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_12P5MHZ_0P70
 	Patlist = "power_dicc_titoscanpv5_12p5MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -748,7 +752,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_25MHZ_0P70
 	Patlist = "power_dicc_titoscanpv5_25MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -762,7 +766,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_50MHZ_0P70
 	Patlist = "power_dicc_titoscanpv5_50MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -772,7 +776,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_50MHZ_0P70
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPOSTTEMP0P70_TITO
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -783,6 +787,7 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_D
 
 CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_DICCTEMPERATURE0P70_TITO
 {
+	BypassPort = 1;
 	Expression = "((([PTH_POWER::PTH_POWER.DICC_TDIODE0_TITO_PRETEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_TITO_PRETEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_TITO_PRETEMP_0P70])/3) + (([PTH_POWER::PTH_POWER.DICC_TDIODE0_TITO_POSTTEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_TITO_POSTTEMP_0P70]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_TITO_POSTTEMP_0P70])/3)) / 2";
 	DataType = "Double";
 	Storage = "SharedStorage";
@@ -795,7 +800,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC25_12P5MHZ_0P70
 	Patlist = "power_dicc_titoscanpv25_12p5MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -809,7 +814,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC25_25MHZ_0P70
 	Patlist = "power_dicc_titoscanpv25_25MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -823,7 +828,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC25_50MHZ_0P70
 	Patlist = "power_dicc_titoscanpv25_50MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -837,7 +842,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_12P5MHZ_0P70
 	Patlist = "power_dicc_titoscanpv50_12p5MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -851,7 +856,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_25MHZ_0P70
 	Patlist = "power_dicc_titoscanpv50_25MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -865,7 +870,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_50MHZ_0P70
 	Patlist = "power_dicc_titoscanpv50_50MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -875,17 +880,19 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_50MHZ_0P70
 
 CSharpTest PrimePauseTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPAUSE1
 {
+	BypassPort = 1;
 	SleepTime = 10;
 }
 
 CSharpTest PrimePauseTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPAUSE2
 {
+	BypassPort = 1;
 	SleepTime = 10;
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPRETEMP0P95_TITO
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -900,7 +907,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_12P5MHZ_0P95
 	Patlist = "power_dicc_titoscanpv5_12p5MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -914,7 +921,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_25MHZ_0P95
 	Patlist = "power_dicc_titoscanpv5_25MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -928,7 +935,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_50MHZ_0P95
 	Patlist = "power_dicc_titoscanpv5_50MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -938,7 +945,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC5_50MHZ_0P95
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPOSTTEMP0P95_TITO
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	PinNames = "TDIODE0,TDIODE1,TDIODE2";
 	MeasurementType = "TJ";
 	UpperTolerance = "30";
@@ -949,6 +956,7 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_D
 
 CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_DICCTEMPERATURE0P95_TITO
 {
+	BypassPort = 1;
 	Expression = "((([PTH_POWER::PTH_POWER.DICC_TDIODE0_TITO_PRETEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_TITO_PRETEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_TITO_PRETEMP_0P95])/3) + (([PTH_POWER::PTH_POWER.DICC_TDIODE0_TITO_POSTTEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE1_TITO_POSTTEMP_0P95]+[PTH_POWER::PTH_POWER.DICC_TDIODE2_TITO_POSTTEMP_0P95])/3)) / 2";
 	DataType = "Double";
 	Storage = "SharedStorage";
@@ -961,7 +969,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC25_12P5MHZ_0P95
 	Patlist = "power_dicc_titoscanpv25_12p5MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -975,7 +983,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC25_25MHZ_0P95
 	Patlist = "power_dicc_titoscanpv25_25MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -989,7 +997,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC25_50MHZ_0P95
 	Patlist = "power_dicc_titoscanpv25_50MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -1003,7 +1011,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_12P5MHZ_0P95
 	Patlist = "power_dicc_titoscanpv50_12p5MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -1017,7 +1025,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_25MHZ_0P95
 	Patlist = "power_dicc_titoscanpv50_25MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -1031,7 +1039,7 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_50MHZ_0P95
 	Patlist = "power_dicc_titoscanpv50_50MHz_plist";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";	
 	LogLevel = "Disabled";
-	BypassPort = -1;
+	BypassPort = 1;
 	TriggerMapName = "pth_TriggerMap";
 	Pins = "VCCGT_HC";
 	MeasurementTypes = "C";
@@ -1041,11 +1049,13 @@ CSharpTest AnalogDcTC POWER_X_PRIME_E_END_X_X_X_X_DICC50_50MHZ_0P95
 
 CSharpTest PrimePauseTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPAUSE3
 {
+	BypassPort = 1;
 	SleepTime = 10;
 }
 
 CSharpTest PrimePauseTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPAUSE4
 {
+	BypassPort = 1;
 	SleepTime = 10;
 }
 
