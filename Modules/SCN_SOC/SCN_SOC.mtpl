@@ -4838,7 +4838,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_9P6G
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_9P6G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
@@ -4908,7 +4908,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_10P7
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_SCNHRY.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
@@ -12978,7 +12978,7 @@ Flow LPDDR_BEGIN
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G;
+			GoTo CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP;
 			# SetBin
 			# IncrementCounters
 		}
@@ -13238,7 +13238,7 @@ Flow LPDDR_BEGIN
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_RESULT;
+			GoTo CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G;
 			# SetBin
 			# IncrementCounters
 		}
