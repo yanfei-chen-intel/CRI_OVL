@@ -3106,7 +3106,7 @@ CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN3_P0P1
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN4_P0P1
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/SIO_PCIE_SCREEN.json";
 	ScreenTestSet = "PCIE_GEN4_P0P1";
@@ -3146,7 +3146,7 @@ CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN3_P2P3
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN4_P2P3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	# LogLevel = "Enabled";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/SIO_PCIE_SCREEN.json";
 	ScreenTestSet = "PCIE_GEN4_P2P3";
@@ -3162,7 +3162,7 @@ CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN5_P2P3_INT
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_COMBINEPCIE
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	# LogLevel = "Enabled";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/SIO_PCIE_SCREEN.json";
 	ScreenTestSet = "PCIE_Combine";
@@ -3504,7 +3504,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN5
 CSharpTest RunCallback PCIE_X_RUNCB_E_END_X_X_NOM_X_SHMOO
 {
 	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_SHMOO_JsonRun.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_SHMOO_VCCSAPCIE.json";
 }
 
 CSharpTest PrimeShmooTestMethod PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO
@@ -3915,7 +3915,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_INTLPBK_GEN5_P0
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_BERT_GEN5_XP3L3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3989,7 +3989,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_P3L3_
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN5_XP3L3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4019,7 +4019,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN5_P3L3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN5_XP3L3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -21180,7 +21180,7 @@ Flow AFE_NOM
 		}
 	}
 	
-	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1 PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1 @EDC
+	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1 PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1
 	{
 		Result -2
 		{
@@ -21198,7 +21198,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54032077_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_0;
-			##EDC## SetBin b54032077_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_0;
+			SetBin b54032077_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_0;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1;
 		}
 		Result 1
@@ -21211,33 +21211,33 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54032078_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_2;
-			##EDC## SetBin b54032078_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_2;
+			SetBin b54032078_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_2;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54032079_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_3;
-			##EDC## SetBin b54032079_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_3;
+			SetBin b54032079_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_3;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54032080_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_4;
-			##EDC## SetBin b54032080_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_4;
+			SetBin b54032080_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_4;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54032081_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_5;
-			##EDC## SetBin b54032081_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_5;
+			SetBin b54032081_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_SIGDET_GEN1_5;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1;
 		}
 	}
 	
-	FlowItem PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1 PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1 @EDC
+	FlowItem PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1 PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1
 	{
 		Result -2
 		{
@@ -21255,7 +21255,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54020036_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_0;
-			##EDC## SetBin b54020036_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_0;
+			SetBin b54020036_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_0;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -21272,7 +21272,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54020037_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_2;
-			##EDC## SetBin b54020037_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_2;
+			SetBin b54020037_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_2;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -21281,7 +21281,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54020038_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_3;
-			##EDC## SetBin b54020038_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_3;
+			SetBin b54020038_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_3;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -21290,7 +21290,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54020039_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_4;
-			##EDC## SetBin b54020039_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_4;
+			SetBin b54020039_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_4;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -21299,14 +21299,14 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54020040_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_5;
-			##EDC## SetBin b54020040_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_5;
+			SetBin b54020040_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_TXDC_GEN1_5;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1;
 			# SetBin
 			# IncrementCounters
 		}
 	}
 	
-	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1 PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1 @EDC
+	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1 PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1
 	{
 		Result -2
 		{
@@ -21324,7 +21324,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54040479_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_0;
-			##EDC## SetBin b54040479_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_0;
+			SetBin b54040479_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_0;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1;
 		}
 		Result 1
@@ -21337,33 +21337,33 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54040480_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_2;
-			##EDC## SetBin b54040480_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_2;
+			SetBin b54040480_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_2;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54040496_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_3;
-			##EDC## SetBin b54040496_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_3;
+			SetBin b54040496_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_3;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54040498_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_4;
-			##EDC## SetBin b54040498_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_4;
+			SetBin b54040498_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_4;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54040499_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_5;
-			##EDC## SetBin b54040499_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_5;
+			SetBin b54040499_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_RXDET_GEN1_5;
 			GoTo PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1;
 		}
 	}
 	
-	FlowItem PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5 PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5 @EDC
+	FlowItem PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5 PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5
 	{
 		Result -2
 		{
@@ -21381,7 +21381,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54160042_fail_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_0;
-			##EDC## SetBin b54160042_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_0;
+			SetBin b54160042_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_0;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -21398,7 +21398,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54160079_fail_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_2;
-			##EDC## SetBin b54160079_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_2;
+			SetBin b54160079_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_2;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -21407,7 +21407,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54160080_fail_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_3;
-			##EDC## SetBin b54160080_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_3;
+			SetBin b54160080_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_3;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -21416,7 +21416,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54160081_fail_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_4;
-			##EDC## SetBin b54160081_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_4;
+			SetBin b54160081_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_4;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -21425,14 +21425,14 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54160082_fail_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_5;
-			##EDC## SetBin b54160082_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_5;
+			SetBin b54160082_fail_SIO_PCIE_PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5_5;
 			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
 	}
 	
-	FlowItem PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1 PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1 @EDC
+	FlowItem PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1 PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1
 	{
 		Result -2
 		{
@@ -21450,7 +21450,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54050015_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_0;
-			##EDC## SetBin b54050015_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_0;
+			SetBin b54050015_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_0;
 			GoTo PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5;
 		}
 		Result 1
@@ -21463,28 +21463,28 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54050016_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_2;
-			##EDC## SetBin b54050016_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_2;
+			SetBin b54050016_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_2;
 			GoTo PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54050017_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_3;
-			##EDC## SetBin b54050017_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_3;
+			SetBin b54050017_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_3;
 			GoTo PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54050018_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_4;
-			##EDC## SetBin b54050018_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_4;
+			SetBin b54050018_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_4;
 			GoTo PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54050013_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_5;
-			##EDC## SetBin b54050013_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_5;
+			SetBin b54050013_fail_SIO_PCIE_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_5;
 			GoTo PCIE_X_CTV_K_END_X_X_NOM_X_CALREAD_GEN5;
 		}
 	}
@@ -25611,7 +25611,7 @@ Flow LOOPBACK_NOM
 		}
 	}
 	
-	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1 @EDC
+	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1
 	{
 		Result -2
 		{
@@ -25629,7 +25629,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000027_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_0;
-			##EDC## SetBin b54000027_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_0;
+			SetBin b54000027_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_0;
 			GoTo PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P0_G1;
 		}
 		Result 1
@@ -25642,33 +25642,33 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000028_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_2;
-			##EDC## SetBin b54000028_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_2;
+			SetBin b54000028_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_2;
 			GoTo PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P0_G1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000029_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_3;
-			##EDC## SetBin b54000029_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_3;
+			SetBin b54000029_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_3;
 			GoTo PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P0_G1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000030_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_4;
-			##EDC## SetBin b54000030_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_4;
+			SetBin b54000030_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_4;
 			GoTo PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P0_G1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000031_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_5;
-			##EDC## SetBin b54000031_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_5;
+			SetBin b54000031_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1_5;
 			GoTo PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P0_G1;
 		}
 	}
 	
-	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2 @EDC
+	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2
 	{
 		Result -2
 		{
@@ -25686,7 +25686,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000182_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_0;
-			##EDC## SetBin b54000182_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_0;
+			SetBin b54000182_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_0;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -25703,7 +25703,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000185_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_2;
-			##EDC## SetBin b54000185_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_2;
+			SetBin b54000185_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_2;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -25712,7 +25712,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000186_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_3;
-			##EDC## SetBin b54000186_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_3;
+			SetBin b54000186_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_3;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -25721,7 +25721,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000187_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_4;
-			##EDC## SetBin b54000187_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_4;
+			SetBin b54000187_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_4;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1;
 			# SetBin
 			# IncrementCounters
@@ -25730,14 +25730,14 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000188_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_5;
-			##EDC## SetBin b54000188_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_5;
+			SetBin b54000188_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2_5;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1;
 			# SetBin
 			# IncrementCounters
 		}
 	}
 	
-	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3 @EDC
+	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3
 	{
 		Result -2
 		{
@@ -25755,7 +25755,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000344_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_0;
-			##EDC## SetBin b54000344_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_0;
+			SetBin b54000344_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_0;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2;
 			# SetBin
 			# IncrementCounters
@@ -25772,7 +25772,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000345_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_2;
-			##EDC## SetBin b54000345_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_2;
+			SetBin b54000345_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_2;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2;
 			# SetBin
 			# IncrementCounters
@@ -25781,7 +25781,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000346_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_3;
-			##EDC## SetBin b54000346_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_3;
+			SetBin b54000346_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_3;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2;
 			# SetBin
 			# IncrementCounters
@@ -25790,7 +25790,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000347_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_4;
-			##EDC## SetBin b54000347_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_4;
+			SetBin b54000347_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_4;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2;
 			# SetBin
 			# IncrementCounters
@@ -25799,7 +25799,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000348_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_5;
-			##EDC## SetBin b54000348_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_5;
+			SetBin b54000348_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3_5;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2;
 			# SetBin
 			# IncrementCounters
