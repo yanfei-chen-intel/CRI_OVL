@@ -1,0 +1,111 @@
+{
+  "HRYLength": 3,
+  "GroupCount": 1,
+  "Patterns": [
+    {
+      "PatternRegex": "cri_pre.*|.*UNC_.*pll_.*|.*UNC_ccu*|.*(?:te|init).*|cri_pst.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 0,
+                  "HRYPrint": "PREBURST"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PatternRegex": "precat|.*a_bisr_bisrwrite_x_s.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 0,
+                  "HRYPrint": "PSTBURST"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PatternRegex": ".*mert.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 1,
+                  "HRYPrint": "MERT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PatternRegex": ".*psfsgunit.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 2,
+                  "HRYPrint": "PSFSGUNIT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PatternRegex": ".*powerdown_gracefully.*",
+      "Groups": [
+        {
+          "GroupNumber": 0,
+          "Pins": [
+            {
+              "PinRegex": "[0-9a-zA-Z]",
+              "Shifts": [
+                {
+                  "ShiftStart": 0,
+                  "ShiftEnd": 99999,
+                  "HRYIndex": 0,
+                  "HRYPrint": "Graceful"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
