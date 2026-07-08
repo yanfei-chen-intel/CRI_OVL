@@ -7,6 +7,7 @@ ProgramStyle = Modular;
 TestPlan SCN_GT;
 
 Import "SCN_GT.usrv";
+Import "SCN_GT_Timing.tcg";
 
 # Test Counter Definition
 
@@ -1280,7 +1281,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_ATPG_SEC_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7001";
 	SetPointsPlistMode = "Global";
 }
@@ -1409,7 +1410,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_BEGIN_SNE_GT_NOM_LFM_LOOPBACK
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_loopback_mediagroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1428,7 +1429,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_BEGIN_SNE_GT_NOM_LFM_PROXY_TATPG
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_proxyatspeed_mediagroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1447,7 +1448,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_BEGIN_SNE_GT_NOM_LFM_PROXY_ATPG
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_proxystuckat_mediagroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1466,7 +1467,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_BEGIN_SNE_GT_NOM_LFM_CONT
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_continuity_mediagroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1485,7 +1486,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_BEGIN_SNE_GT_NOM_LFM_LOOPBACK
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_loopback_rendergroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1504,7 +1505,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_BEGIN_SNE_GT_NOM_LFM_PROXY_TATPG
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_proxyatspeed_rendergroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1523,7 +1524,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_BEGIN_SNE_GT_NOM_LFM_PROXY_ATPG
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_proxystuckat_rendergroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1542,7 +1543,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_BEGIN_SNE_GT_NOM_LFM_CONT
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_continuity_rendergroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1568,7 +1569,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_GFXSB_K_BEGIN_SNI_GT_N
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_BEGIN_RENDER_TATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7010";
 	BypassPort = -1;
 }
@@ -1577,7 +1578,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1600,7 +1601,7 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1622,7 +1623,7 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1651,7 +1652,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_TATPG_SEC_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7014";
 	SetPointsPlistMode = "Local";
 }
@@ -1668,7 +1669,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_REC_TATPG_SEC_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7015";
 	SetPointsPlistMode = "Global";
 }
@@ -1739,7 +1740,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1762,7 +1763,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1785,7 +1786,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1808,7 +1809,7 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_SA_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1839,7 +1840,7 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -1871,7 +1872,7 @@ CSharpTest PrimeShmooTestMethod CTRL_X_SHMOO_E_DEDC_X_X_X_X_FLOATING
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	XAxisParam = "psbper_prog";
 	XAxisRange = "8e-9:5e-10:9";
@@ -1894,7 +1895,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CTRL_X_GFXSB_E_DEDC_X_X_X_X_FLOATING
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "SCN_GT_BEGIN_STUCKAT_RENDER_NORAM_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = 1;
 }
 
@@ -1952,7 +1953,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_GFXSB_K_BEGIN_SNI_GT_N
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_BEGIN_RENDER_ATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7021";
 	BypassPort = -1;
 }
@@ -1970,7 +1971,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_GFXSB_K_BEGIN_SNI_GT_NO
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_BEGIN_MEDIA_ATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7022";
 }
 
@@ -1987,7 +1988,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_GFXSB_K_BEGIN_SNI_GT_NO
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_BEGIN_MEDIA_TATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7023";
 }
 
@@ -2003,7 +2004,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_GFXSB_K_END_SNI_GT_NOM
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_REC_ATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7024";
 }
@@ -2020,7 +2021,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_GFXSB_K_END_SNI_GT_NOM
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_REC_TATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7025";
 }
@@ -2037,7 +2038,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_GFXSB_K_END_SNI_GT_NOM_
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_ATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7026";
 }
@@ -2054,7 +2055,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_GFXSB_K_END_SNI_GT_NOM_
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_TATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7027";
 }
@@ -2071,7 +2072,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_ATPG_SEC_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7028";
 	SetPointsPlistMode = "Local";
 }
@@ -2080,7 +2081,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2103,7 +2104,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2135,7 +2136,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_GFXSB_K_POSTHVQK_SNI_G
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_POSTHVQK_RENDER_SCBD_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7031";
 }
 
@@ -2152,7 +2153,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_GFXSB_K_POSTHVQK_SNI_GT
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_POSTHVQK_MEDIA_SCBD_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7032";
 }
 
@@ -2161,7 +2162,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_COM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "scngt_gpu_10pc_stuckat_rendercom_x_x_sni400p_x_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_com_atpg.hvqk.config.json";
 	BypassPort = 1;
 	DtsConfigurationName = "topdie_scn_gt_render_com";
@@ -2172,7 +2173,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_MEDIA_HVQK_E_STRESS_SNI_X_MAX_LFM_COM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "scngt_gpu_10pc_stuckat_mediacom_x_x_sni400p_x_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_media_com_atpg.hvqk.config.json";
 	BypassPort = 1;
 	DtsConfigurationName = "topdie_scn_gt_media_com";
@@ -2203,7 +2204,7 @@ CSharpTest VminTC DIAG_RENDER_SCBD_K_BEGIN_SNI_GT_NOM_LFM_INJFAIL
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2222,7 +2223,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_BEGIN_SNI_GT_NOM_LFM_INJFAIL
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2248,7 +2249,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CHAIN_MEDIA_GFXSB_K_BEGIN_SNI_GT_NOM_
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "CHAIN_MEDIA_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7035";
 	BypassPort = -1;
 }
@@ -2257,8 +2258,8 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_chain_mediagroup_x_x_sne400p_x_list"; # USER TODO: define value
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400"; # USER TODO: define value
-	TotalFailCaptureCount = 15000; # max_packet = 25000;
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
+	TotalFailCaptureCount = 20000; # max_packet = 25000;
 	PerPatternFailCaptureCount = 3000;
 }
 
@@ -2266,8 +2267,8 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_dport_mediagroup_x_x_sne400p_dport_list"; # USER TODO: define value
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400"; # USER TODO: define value
-	TotalFailCaptureCount = 150000; # max_packet = 25000;
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
+	TotalFailCaptureCount = 20000; # max_packet = 25000;
 	PerPatternFailCaptureCount = 30000;
 }
 
@@ -2282,7 +2283,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CHAIN_RENDER_GFXSB_K_BEGIN_SNI_GT_NOM
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "CHAIN_RENDER_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7036";
 	BypassPort = -1;
 }
@@ -2291,8 +2292,8 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_chain_rendergroup_x_x_sne400p_x_list"; # USER TODO: define value
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400"; # USER TODO: define value
-	TotalFailCaptureCount = 15000; # max_packet = 25000;
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
+	TotalFailCaptureCount = 20000; # max_packet = 25000;
 	PerPatternFailCaptureCount = 3000;
 }
 
@@ -2300,8 +2301,8 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_dport_rendergroup_x_x_sne400p_dport_list"; # USER TODO: define value
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400"; # USER TODO: define value
-	TotalFailCaptureCount = 150000; # max_packet = 25000;
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
+	TotalFailCaptureCount = 20000; # max_packet = 25000;
 	PerPatternFailCaptureCount = 30000;
 }
 
@@ -2320,7 +2321,7 @@ CSharpTest PrimeScoreboardTestMethod STUCKAT_ALL_SB_K_END_SNI_GT_NOM_LFM_CHAIN_S
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "scngt_gpu_multi_alltrad_rendersegchain_x_x_sni400p_x_list";
 	MaxFailsNum = 100;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7037";
 	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global)";
@@ -2345,7 +2346,7 @@ CSharpTest PrimeScoreboardTestMethod STUCKAT_ALL_SB_K_END_SNI_GT_NOM_LFM_CHAIN_S
 	LevelsTc = "BASE::bf_lvl_g100Max";
 	Patlist = "scngt_gpu_multi_alltrad_rendersegchain_x_x_sni400p_x_list";
 	MaxFailsNum = 100;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7038";
 	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global)";
@@ -2395,7 +2396,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_MEDIA_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_CA1_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7039";
 }
 
@@ -2412,7 +2413,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_MEDIA_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_REC_CA2_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7040";
 }
 
@@ -2429,7 +2430,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_RENDER_GFXSB_K_END_SNI_GT_NOM_L
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_REC_CA1_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7041";
 }
 
@@ -2446,7 +2447,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_GFXSB_K_END_SNI_GT_NOM_L
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_REC_CA2_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7042";
 }
 
@@ -2472,7 +2473,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_REC
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "scngt_gpu_10pc_stuckat_render_x_x_sni400p_x_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_rec_atpg.hvqk.config.json";
 	BypassPort = 1;
 	DtsConfigurationName = "topdie_scn_gt_render_rec";
@@ -2500,7 +2501,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_MEDIA_HVQK_E_STRESS_SNI_X_MAX_LFM_REC
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "scngt_gpu_10pc_stuckat_media_x_x_sni400p_x_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_media_rec_atpg.hvqk.config.json";
 	BypassPort = 1;
 	DtsConfigurationName = "topdie_scn_gt_media_rec";
@@ -2528,7 +2529,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_REC_L2
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "scngt_gpu_10pc_stuckat_rendercom_x_x_sni400p_x_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_recL2_atpg.hvqk.config.json";
 	BypassPort = 1;
 	DtsConfigurationName = "topdie_scn_gt_render_rec";
@@ -2539,7 +2540,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_REC_S0
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "scngt_gpu_10pc_stuckat_rendercom_x_x_sni400p_x_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_recS01_atpg.hvqk.config.json";
 	BypassPort = 1;
 	DtsConfigurationName = "topdie_scn_gt_render_rec";
@@ -2550,7 +2551,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_REC_S2
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "scngt_gpu_10pc_stuckat_rendercom_x_x_sni400p_x_list";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_recS23_atpg.hvqk.config.json";
 	BypassPort = 1;
 	DtsConfigurationName = "topdie_scn_gt_render_rec";
@@ -2598,7 +2599,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_GFXSB_K_PREHVQK_SNI_GT
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_PREHVQK_RENDER_SCBD_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7045";
 }
 
@@ -2615,7 +2616,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_GFXSB_K_PREHVQK_SNI_GT_
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_PREHVQK_MEDIA_SCBD_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7046";
 }
 
@@ -2643,7 +2644,7 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2664,7 +2665,7 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_GT_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2705,7 +2706,7 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2727,7 +2728,7 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_stuckat_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2781,7 +2782,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_BEGIN_SNE_GT_NOM_LFM_PROXY_CHAIN
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_proxychain_rendergroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2800,7 +2801,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_BEGIN_SNE_GT_NOM_LFM_PROXY_CHAIN
 	BypassPort = -1;
 	MaxFailsNum = 200;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_proxychain_mediagroup_x_x_sne400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -2826,7 +2827,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_GFXSB_K_END_SNI_GT_NOM
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_COM_ATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7053";
 }
@@ -2843,7 +2844,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_GFXSB_K_END_SNI_GT_NOM
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_COM_TATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7054";
 }
@@ -2860,7 +2861,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_GFXSB_K_END_SNI_GT_NOM_
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_COM_ATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7055";
 }
@@ -2877,7 +2878,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_GFXSB_K_END_SNI_GT_NOM_
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_COM_TATPG_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BypassPort = -1;
 	BaseNumbers = "7056";
 }
@@ -2895,7 +2896,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_RENDER_GFXSB_K_END_SNI_GT_NOM_L
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_COM_CA1_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7057";
 }
 
@@ -2912,7 +2913,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_MEDIA_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_COM_CA1_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7058";
 }
 
@@ -2929,7 +2930,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_MEDIA_GFXSB_K_END_SNI_GT_NOM_LF
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_MEDIA_COM_CA2_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7059";
 }
 
@@ -2946,7 +2947,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_GFXSB_K_END_SNI_GT_NOM_L
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_END_RENDER_COM_CA2_FAIL";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7060";
 }
 
@@ -3152,7 +3153,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3180,7 +3181,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3208,7 +3209,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3236,7 +3237,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3264,7 +3265,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3292,7 +3293,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3320,7 +3321,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3348,7 +3349,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3413,7 +3414,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_400_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3441,7 +3442,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1100_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3469,7 +3470,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1600_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_mediacom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3488,7 +3489,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_COM
 {
 	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3509,7 +3510,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_COM
 {
 	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3530,7 +3531,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_COM
 {
 	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3551,7 +3552,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3574,7 +3575,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_COM
 {
 	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3595,7 +3596,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_COM
 {
 	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3616,7 +3617,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1100_COM
 {
 	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3637,7 +3638,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_COM
 {
 	BypassPort = 1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3658,7 +3659,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3681,7 +3682,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3704,7 +3705,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3727,7 +3728,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3748,7 +3749,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3769,7 +3770,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3790,7 +3791,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3813,7 +3814,7 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3834,7 +3835,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3857,7 +3858,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3880,7 +3881,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3903,7 +3904,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3924,7 +3925,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1100_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3945,7 +3946,7 @@ CSharpTest VminTC DIAG_MEDIA_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3966,7 +3967,7 @@ CSharpTest VminTC DIAG_RENDER_SCBD_K_END_SNI_GT_NOM_LFM_INJFAIL
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_rendergroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -3995,7 +3996,7 @@ CSharpTest VminTC DIAG_MEDIA_SCBD_K_END_SNI_GT_NOM_LFM_INJFAIL
 {
 	BypassPort = -1;
 	ExecutionMode = "SearchWithScoreboard";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_injfailall_mediagroup_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4033,7 +4034,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_IN
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4049,7 +4050,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4085,7 +4086,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MEDIA_GFXTAG_K_BEGIN_X_
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4101,7 +4102,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4117,7 +4118,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_L
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4133,7 +4134,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4149,7 +4150,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_L
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4165,7 +4166,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4181,7 +4182,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_L
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4197,7 +4198,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_RENDER_SCBD_K_END_SNI_GT_MAX_LF
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4213,7 +4214,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4229,7 +4230,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_RENDER_SCBD_K_END_SNI_GT_MAX_LF
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4245,7 +4246,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA1TF_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4261,7 +4262,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_SCBD_K_END_SNI_GT_MAX_LF
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4277,7 +4278,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4293,7 +4294,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_SCBD_K_END_SNI_GT_MAX_LF
 CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4315,7 +4316,7 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_SHMOO_RENDER_ATPG_REC
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_COM
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4331,7 +4332,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_REC
 {
 	BypassPort = 1;
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Area = "GT";
@@ -4402,7 +4403,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4421,7 +4422,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4440,7 +4441,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4459,7 +4460,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4478,7 +4479,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4497,7 +4498,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4516,7 +4517,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4535,7 +4536,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4554,7 +4555,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_400_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4573,7 +4574,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1100_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
@@ -4592,7 +4593,7 @@ CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_1600_REC
 {
 	BypassPort = -1;
 	ExecutionMode = "Search";
-	TimingsTc = "BASE::sdr2_timing_ssnclk_400";
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_80fg_atspeed_media_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
