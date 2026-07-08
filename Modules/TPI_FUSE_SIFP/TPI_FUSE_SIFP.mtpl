@@ -43,12 +43,14 @@ Counters
 
 CSharpTest PrimeScreenTestTestMethod FUSE_SIFP_SCREEN_K_FINAL_X_X_X_X_RESET_ALL_STATUS
 {
+	BypassPort = 1;
 	ScreenTestSet = "Reset_All_Status";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/SIFP.screentest.txt";
 }
 
 CSharpTest PrimeScreenTestTestMethod FUSE_SIFP_IR_K_FINAL_X_X_X_X_MINIFLOW
 {
+	BypassPort = 1;
 	ScreenTestSet = "IFP_PREBURN_FLOW";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/SIFP.screentest.txt";
 }
@@ -64,6 +66,7 @@ CSharpTest PrimeFuseReadMaskTestMethod FUSE_SIFP_IR_K_FINAL_X_X_X_X
 	Patlist = "cpu_fuse_read_ifp_x_unbypass";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	ExecutionMode = "ExecutePattern";
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFuseBurnMaskTestMethod FUSE_SIFP_BURN_K_FINAL_X_X_X_X
@@ -77,6 +80,7 @@ CSharpTest PrimeFuseBurnMaskTestMethod FUSE_SIFP_BURN_K_FINAL_X_X_X_X
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/SIFP.fuseBurnVoltageFile.json";
 	SkipPatternExecute = "DISABLED";
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFuseReadMaskTestMethod FUSE_SIFP_RAP_K_FINAL_X_X_X_X
@@ -89,6 +93,7 @@ CSharpTest PrimeFuseReadMaskTestMethod FUSE_SIFP_RAP_K_FINAL_X_X_X_X
 	Patlist = "cpu_fuse_read_ifp_x_unbypass";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	ExecutionMode = "ExecutePattern";
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFuseReadMaskTestMethod FUSE_OEMIFP_IR_K_FINAL_X_X_X_X
@@ -102,6 +107,7 @@ CSharpTest PrimeFuseReadMaskTestMethod FUSE_OEMIFP_IR_K_FINAL_X_X_X_X
 	Patlist = "cpu_fuse_read_oemifp_x_unbypass";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	ExecutionMode = "ExecutePattern";
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFuseBurnMaskTestMethod FUSE_OEMIFP_BURN_K_FINAL_X_X_X_X
@@ -115,6 +121,7 @@ CSharpTest PrimeFuseBurnMaskTestMethod FUSE_OEMIFP_BURN_K_FINAL_X_X_X_X
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_FUSE_SIFP/InputFiles/SIFP.fuseBurnVoltageFile.json";
 	SkipPatternExecute = "DISABLED";
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFuseReadMaskTestMethod FUSE_OEMIFP_RAP_K_FINAL_X_X_X_X
@@ -127,6 +134,7 @@ CSharpTest PrimeFuseReadMaskTestMethod FUSE_OEMIFP_RAP_K_FINAL_X_X_X_X
 	Patlist = "cpu_fuse_read_oemifp_x_unbypass";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	ExecutionMode = "ExecutePattern";
+	BypassPort = 1;
 }
 
 # TODO add content here
