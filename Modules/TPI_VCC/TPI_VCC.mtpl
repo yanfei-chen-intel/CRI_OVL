@@ -293,6 +293,7 @@ CSharpTest PrimeSortVccContinuityTestMethod CONT_ALL_DC_K_START_X_X_X_X
 
 CSharpTest PrimeSortVccContinuityTestMethod CONT_ALL_DC_K_FINAL_X_X_X_X
 {
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VCC/InputFiles/primevcc_level_mode_start_final.json";
 	# ConfigSet = "COLD_FINAL_ALL_LEVELMODE";
 	ConfigSet = "COLD_START_ALL_LEVELMODE"; # use same limit as start before HVQK enable
@@ -2726,7 +2727,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 		}
 	}
 	
-	FlowItem CONT_ALL_DC_K_FINAL_X_X_X_X CONT_ALL_DC_K_FINAL_X_X_X_X
+	FlowItem CONT_ALL_DC_K_FINAL_X_X_X_X CONT_ALL_DC_K_FINAL_X_X_X_X @EDC
 	{
 		Result -2
 		{
@@ -2745,7 +2746,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010000_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_0;
 			IncrementCounters TPI_VCC::n80010000_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_0;
-			SetBin b80010000_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_0;
+			##EDC## SetBin b80010000_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_0;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 1
@@ -2758,7 +2759,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010001_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_2;
 			IncrementCounters TPI_VCC::n80010001_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_2;
-			SetBin b80010001_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_2;
+			##EDC## SetBin b80010001_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_2;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 3
@@ -2766,7 +2767,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010012_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_3;
 			IncrementCounters TPI_VCC::n80010012_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_3;
-			SetBin b80010012_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_3;
+			##EDC## SetBin b80010012_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_3;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 4
@@ -2774,7 +2775,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010013_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_4;
 			IncrementCounters TPI_VCC::n80010013_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_4;
-			SetBin b80010013_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_4;
+			##EDC## SetBin b80010013_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_4;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 5
@@ -2782,7 +2783,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010014_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_5;
 			IncrementCounters TPI_VCC::n80010014_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_5;
-			SetBin b80010014_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_5;
+			##EDC## SetBin b80010014_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_5;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 6
@@ -2790,7 +2791,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010015_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_6;
 			IncrementCounters TPI_VCC::n80010015_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_6;
-			SetBin b80010015_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_6;
+			##EDC## SetBin b80010015_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_6;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 7
@@ -2798,7 +2799,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010016_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_7;
 			IncrementCounters TPI_VCC::n80010016_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_7;
-			SetBin b80010016_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_7;
+			##EDC## SetBin b80010016_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_7;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 8
@@ -2806,7 +2807,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010017_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_8;
 			IncrementCounters TPI_VCC::n80010017_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_8;
-			SetBin b80010017_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_8;
+			##EDC## SetBin b80010017_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_8;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 9
@@ -2814,7 +2815,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010018_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_9;
 			IncrementCounters TPI_VCC::n80010018_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_9;
-			SetBin b80010018_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_9;
+			##EDC## SetBin b80010018_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_9;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 10
@@ -2822,7 +2823,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010019_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_10;
 			IncrementCounters TPI_VCC::n80010019_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_10;
-			SetBin b80010019_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_10;
+			##EDC## SetBin b80010019_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_10;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 11
@@ -2830,7 +2831,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010020_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_11;
 			IncrementCounters TPI_VCC::n80010020_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_11;
-			SetBin b80010020_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_11;
+			##EDC## SetBin b80010020_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_11;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 12
@@ -2838,7 +2839,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010021_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_12;
 			IncrementCounters TPI_VCC::n80010021_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_12;
-			SetBin b80010021_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_12;
+			##EDC## SetBin b80010021_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_12;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 13
@@ -2846,7 +2847,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010024_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_13;
 			IncrementCounters TPI_VCC::n80010024_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_13;
-			SetBin b80010024_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_13;
+			##EDC## SetBin b80010024_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_13;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 14
@@ -2854,7 +2855,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010025_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_14;
 			IncrementCounters TPI_VCC::n80010025_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_14;
-			SetBin b80010025_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_14;
+			##EDC## SetBin b80010025_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_14;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 15
@@ -2862,7 +2863,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010026_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_15;
 			IncrementCounters TPI_VCC::n80010026_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_15;
-			SetBin b80010026_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_15;
+			##EDC## SetBin b80010026_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_15;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 16
@@ -2870,7 +2871,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010027_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_16;
 			IncrementCounters TPI_VCC::n80010027_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_16;
-			SetBin b80010027_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_16;
+			##EDC## SetBin b80010027_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_16;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 17
@@ -2878,7 +2879,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010028_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_17;
 			IncrementCounters TPI_VCC::n80010028_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_17;
-			SetBin b80010028_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_17;
+			##EDC## SetBin b80010028_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_17;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 18
@@ -2886,7 +2887,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010029_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_18;
 			IncrementCounters TPI_VCC::n80010029_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_18;
-			SetBin b80010029_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_18;
+			##EDC## SetBin b80010029_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_18;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 19
@@ -2894,7 +2895,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010030_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_19;
 			IncrementCounters TPI_VCC::n80010030_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_19;
-			SetBin b80010030_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_19;
+			##EDC## SetBin b80010030_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_19;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 20
@@ -2902,7 +2903,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010031_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_20;
 			IncrementCounters TPI_VCC::n80010031_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_20;
-			SetBin b80010031_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_20;
+			##EDC## SetBin b80010031_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_20;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 21
@@ -2910,7 +2911,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010034_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_21;
 			IncrementCounters TPI_VCC::n80010034_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_21;
-			SetBin b80010034_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_21;
+			##EDC## SetBin b80010034_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_21;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 22
@@ -2918,7 +2919,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010035_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_22;
 			IncrementCounters TPI_VCC::n80010035_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_22;
-			SetBin b80010035_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_22;
+			##EDC## SetBin b80010035_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_22;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 23
@@ -2926,7 +2927,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010036_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_23;
 			IncrementCounters TPI_VCC::n80010036_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_23;
-			SetBin b80010036_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_23;
+			##EDC## SetBin b80010036_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_23;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 24
@@ -2934,7 +2935,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010037_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_24;
 			IncrementCounters TPI_VCC::n80010037_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_24;
-			SetBin b80010037_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_24;
+			##EDC## SetBin b80010037_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_24;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 25
@@ -2942,7 +2943,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010050_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_25;
 			IncrementCounters TPI_VCC::n80010050_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_25;
-			SetBin b80010050_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_25;
+			##EDC## SetBin b80010050_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_25;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 26
@@ -2950,7 +2951,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010051_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_26;
 			IncrementCounters TPI_VCC::n80010051_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_26;
-			SetBin b80010051_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_26;
+			##EDC## SetBin b80010051_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_26;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 27
@@ -2958,7 +2959,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010054_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_27;
 			IncrementCounters TPI_VCC::n80010054_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_27;
-			SetBin b80010054_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_27;
+			##EDC## SetBin b80010054_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_27;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 28
@@ -2966,7 +2967,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010055_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_28;
 			IncrementCounters TPI_VCC::n80010055_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_28;
-			SetBin b80010055_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_28;
+			##EDC## SetBin b80010055_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_28;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 29
@@ -2974,7 +2975,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010058_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_29;
 			IncrementCounters TPI_VCC::n80010057_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_29;
-			SetBin b80010057_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_29;
+			##EDC## SetBin b80010057_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_29;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 30
@@ -2982,7 +2983,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010058_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_30;
 			IncrementCounters TPI_VCC::n80010002_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_30;
-			SetBin b80010002_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_30;
+			##EDC## SetBin b80010002_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_30;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 31
@@ -2990,7 +2991,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010058_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_31;
 			IncrementCounters TPI_VCC::n80010003_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_31;
-			SetBin b80010003_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_31;
+			##EDC## SetBin b80010003_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_31;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 32
@@ -2998,7 +2999,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010058_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_32;
 			IncrementCounters TPI_VCC::n80010004_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_32;
-			SetBin b80010004_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_32;
+			##EDC## SetBin b80010004_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_32;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 33
@@ -3006,7 +3007,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010058_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_33;
 			IncrementCounters TPI_VCC::n80010005_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_33;
-			SetBin b80010005_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_33;
+			##EDC## SetBin b80010005_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_33;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 34
@@ -3014,7 +3015,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010058_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_34;
 			IncrementCounters TPI_VCC::n80010006_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_34;
-			SetBin b80010006_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_34;
+			##EDC## SetBin b80010006_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_34;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 		Result 35
@@ -3022,7 +3023,7 @@ Flow TPI_VCC_FINAL @FINAL_SubFlow
 			Property PassFail = "Fail";
 			# SetBin b80010058_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_35;
 			IncrementCounters TPI_VCC::n80010007_fail_CONT_ALL_DC_K_FINAL_X_X_X_X_35;
-			SetBin b80010007_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_35;
+			##EDC## SetBin b80010007_fail_TPI_VCC_CONT_ALL_DC_K_FINAL_X_X_X_X_35;
 			GoTo CONT_X_PWRDWN_K_FINAL_X_X_X_X_PRIME;
 		}
 	}
