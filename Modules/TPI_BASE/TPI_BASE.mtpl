@@ -1595,6 +1595,34 @@ Flow TPI_BASE_START @START_SubFlow
 		}
 	}
 	
+	FlowItem CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940062_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940064_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94000088_fail_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_0;
+			SetBin b94000088_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_START_X_X_X_X_PRIME_SIGFILECHK;
+		}
+	}
+	
 	FlowItem CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER @EDC
 	{
 		Result -2
@@ -1714,32 +1742,192 @@ Flow TPI_BASE_START @START_SubFlow
 			GoTo CTRL_X_SAMPLE_E_START_X_X_X_X_WAFER;
 		}
 	}
-	
-	FlowItem CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER
+}
+
+Flow TPI_BASE_LOTENDFLOW @LOTENDFLOW
+{
+	FlowItem CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_DATALOG2 CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_DATALOG2
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99940062_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_n2;
-			Return -2;
+			SetBin b99940023_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_DATALOG2_n2;
+			GoTo CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98940064_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_n1;
-			Return -1;
+			SetBin b98940023_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_DATALOG2_n1;
+			GoTo CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_BASE::n94000088_fail_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_0;
-			SetBin b94000088_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_0;
+			IncrementCounters TPI_BASE::n90940023_fail_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_DATALOG2_0;
+			SetBin b90940023_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_DATALOG2_0;
 			Return 0;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_SCREEN_K_START_X_X_X_X_PRIME_SIGFILECHK;
+			GoTo CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE;
+		}
+	}
+	
+	FlowItem CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940024_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE_n2;
+			Return 1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940024_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE_n1;
+			Return 1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n90940024_fail_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE_0;
+			SetBin b90940024_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTENDFLOW_X_X_X_X_END_FINALIZE_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+}
+
+Flow TPI_BASE_LOTSTARTFLOW @LOTSTARTFLOW
+{
+	FlowItem CTRL_X_AUX_K_LOTSTARTFLOW_X_X_X_X_SET_WAFERID CTRL_X_AUX_K_LOTSTARTFLOW_X_X_X_X_SET_WAFERID
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940025_fail_TPI_BASE_CTRL_X_AUX_K_LOTSTARTFLOW_X_X_X_X_SET_WAFERID_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940025_fail_TPI_BASE_CTRL_X_AUX_K_LOTSTARTFLOW_X_X_X_X_SET_WAFERID_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94900008_fail_CTRL_X_AUX_K_LOTSTARTFLOW_X_X_X_X_SET_WAFERID_0;
+			SetBin b94900008_fail_TPI_BASE_CTRL_X_AUX_K_LOTSTARTFLOW_X_X_X_X_SET_WAFERID_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP;
+		}
+	}
+	
+	FlowItem CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940029_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940029_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94900013_fail_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP_0;
+			SetBin b94900013_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94900005_fail_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP_2;
+			SetBin b94900005_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_SETUP_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940030_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940030_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94900015_fail_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG_0;
+			SetBin b94900015_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SETUP_K_LOTSTARTFLOW_X_X_X_X_PRIMEPROFILER;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94900016_fail_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG_2;
+			SetBin b94900016_fail_TPI_BASE_CTRL_X_ITUFF_K_LOTSTARTFLOW_X_X_X_X_START_DATALOG_2;
+			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_SETUP_K_LOTSTARTFLOW_X_X_X_X_PRIMEPROFILER CTRL_X_SETUP_K_LOTSTARTFLOW_X_X_X_X_PRIMEPROFILER
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940031_fail_TPI_BASE_CTRL_X_SETUP_K_LOTSTARTFLOW_X_X_X_X_PRIMEPROFILER_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940031_fail_TPI_BASE_CTRL_X_SETUP_K_LOTSTARTFLOW_X_X_X_X_PRIMEPROFILER_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94900000_fail_CTRL_X_SETUP_K_LOTSTARTFLOW_X_X_X_X_PRIMEPROFILER_0;
+			SetBin b94900000_fail_TPI_BASE_CTRL_X_SETUP_K_LOTSTARTFLOW_X_X_X_X_PRIMEPROFILER_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
 		}
 	}
 }
@@ -2153,7 +2341,7 @@ Flow TPI_BASE_SDTFINAL @SDTFINAL_SubFlow
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99940096_fail_TPI_BASE_CTRL_X_BINTRACE_K_SDTFINAL_X_X_X_X_START_n2;
+		 SetBin b99940096_fail_TPI_BASE_CTRL_X_BINTRACE_K_SDTFINAL_X_X_X_X_START_n2;
 			Return -2;
 		}
 		Result -1
