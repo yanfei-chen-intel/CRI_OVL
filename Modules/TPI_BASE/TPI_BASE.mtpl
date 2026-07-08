@@ -26,6 +26,7 @@ Counters
 	n90949950_fail_CTRL_X_AUX_E_MAIN_X_X_X_X_DUMMYVARIABLE_0,
 	n90949951_fail_CTRL_X_AUX_E_MAIN_X_X_X_X_DUMMYVARIABLE_2,
 	n90949997_fail_CTRL_X_REPORT_E_ALARM_X_X_X_X_ALARM_PRIMEBIN99_0,
+	n94000088_fail_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_0,
 	n94020003_fail_CTRL_X_SCREEN_K_START_X_X_X_X_PRIME_DIEPOS_CALC_4,
 	n94140001_fail_DFFX_X_AUX_K_TESTPLANENDFLOW_X_X_X_X_CHECKGOODDFFULT_0,
 	n94300000_fail_CTRL_X_BINTRACE_K_SDTFINAL_X_X_X_X_START_0,
@@ -565,6 +566,14 @@ CSharpTest PrimeAlarmReportTestMethod CTRL_X_REPORT_E_SDTALARM_X_X_X_X_ALARM_PRI
 CSharpTest RunCallback CTRL_X_UF_K_START_X_X_X_X_MEMUSE
 {
 	Callback = "PrimeMemorySnapshot";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER
+{
+	Expression = "0"; # USER TODO: define value
+	DataType = "Integer";
+	Storage = "SharedStorage";
+	ResultToken = "G.U.I.PROFILER_ENABLE";
 }
 
 Flow TPI_BASE_MAIN @MAIN
@@ -1575,7 +1584,7 @@ Flow TPI_BASE_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_SCREEN_K_START_X_X_X_X_PRIME_SIGFILECHK;
+			GoTo CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER;
 		}
 		Result 2
 		{
@@ -1583,6 +1592,34 @@ Flow TPI_BASE_START @START_SubFlow
 			IncrementCounters TPI_BASE::n53900015_fail_DFFX_X_AUX_K_START_X_X_X_X_INITBADDIEDFFFLAG_2;
 			SetBin b53900015_fail_TPI_BASE_DFFX_X_AUX_K_START_X_X_X_X_INITBADDIEDFFFLAG_2;
 			Return 0;
+		}
+	}
+	
+	FlowItem CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99940062_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98940064_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_BASE::n94000088_fail_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_0;
+			SetBin b94000088_fail_TPI_BASE_CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SCREEN_K_START_X_X_X_X_PRIME_SIGFILECHK;
 		}
 	}
 	
@@ -2116,7 +2153,7 @@ Flow TPI_BASE_SDTFINAL @SDTFINAL_SubFlow
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99940096_fail_TPI_BASE_CTRL_X_BINTRACE_K_SDTFINAL_X_X_X_X_START_n2;
+		 SetBin b99940096_fail_TPI_BASE_CTRL_X_BINTRACE_K_SDTFINAL_X_X_X_X_START_n2;
 			Return -2;
 		}
 		Result -1
