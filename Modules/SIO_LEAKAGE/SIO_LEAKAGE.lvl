@@ -617,7 +617,7 @@ LevelsTestCondition SurvivabilityHi_Cold_lvl
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
-    io_survivability_3
+    pec
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -629,6 +629,21 @@ LevelsTestCondition SurvivabilityHi_Cold_lvl
         IRange = "IR2uA";
         IClampHi = 2e-06A;
         IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+	prochotb
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.32097V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -690,9 +705,9 @@ LevelsTestCondition SurvivabilityLo_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR100uA";
-        IClampHi = 0.0001A;
-        IClampLo = -0.0001A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -705,9 +720,9 @@ LevelsTestCondition SurvivabilityLo_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR100uA";
-        IClampHi = 0.0001A;
-        IClampLo = -0.0001A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -801,7 +816,7 @@ LevelsTestCondition SurvivabilityLo_Cold_lvl
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
-    io_survivability_3
+    pec
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -813,6 +828,21 @@ LevelsTestCondition SurvivabilityLo_Cold_lvl
         IRange = "IR2uA";
         IClampHi = 2e-06A;
         IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+	prochotb
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR40mA";
+        IClampHi = 0.04A;
+        IClampLo = -0.04A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -874,9 +904,9 @@ LevelsTestCondition HighzHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.89097V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -970,7 +1000,7 @@ LevelsTestCondition HighzHi_Cold_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_ddr7
+    io_ddr7_nowck
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -984,7 +1014,21 @@ LevelsTestCondition HighzHi_Cold_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
-    io_ddr32
+	io_ddr7_wck
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.5507V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    io_ddr32_nowck
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -996,6 +1040,20 @@ LevelsTestCondition HighzHi_Cold_lvl
         IRange = "IR2uA";
         IClampHi = 2e-06A;
         IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+	io_ddr32_wck
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.5507V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
     ddr_cs
@@ -1007,9 +1065,9 @@ LevelsTestCondition HighzHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.1557V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
 }
@@ -1130,9 +1188,9 @@ LevelsTestCondition HighzLo_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
     io_ddr32
@@ -1144,9 +1202,9 @@ LevelsTestCondition HighzLo_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
     ddr_cs
@@ -1176,9 +1234,9 @@ LevelsTestCondition I2CHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.89097V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -1242,9 +1300,9 @@ LevelsTestCondition DdrRstnHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.1557V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
 }
@@ -1278,9 +1336,9 @@ LevelsTestCondition SnpsRxHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7882V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 15ms;
     }
     SequenceBreak 0;
@@ -1293,9 +1351,9 @@ LevelsTestCondition SnpsRxHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7882V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 10ms;
     }
 }
@@ -1344,9 +1402,9 @@ LevelsTestCondition SnpsTxHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7882V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 15ms;
     }
     SequenceBreak 0;
@@ -1359,9 +1417,9 @@ LevelsTestCondition SnpsTxHi_Cold_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7882V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 10ms;
     }
 }
@@ -5137,7 +5195,7 @@ LevelsTestCondition SurvivabilityHi_Cold_VMin_lvl
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
-    io_survivability_3
+    pec
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -5149,6 +5207,21 @@ LevelsTestCondition SurvivabilityHi_Cold_VMin_lvl
         IRange = "IR2uA";
         IClampHi = 2e-06A;
         IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+	prochotb
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 1.16003V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -5210,9 +5283,9 @@ LevelsTestCondition SurvivabilityLo_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR100uA";
-        IClampHi = 0.0001A;
-        IClampLo = -0.0001A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -5225,9 +5298,9 @@ LevelsTestCondition SurvivabilityLo_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR100uA";
-        IClampHi = 0.0001A;
-        IClampLo = -0.0001A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -5321,7 +5394,7 @@ LevelsTestCondition SurvivabilityLo_Cold_VMin_lvl
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
-    io_survivability_3
+    pec
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -5333,6 +5406,21 @@ LevelsTestCondition SurvivabilityLo_Cold_VMin_lvl
         IRange = "IR2uA";
         IClampHi = 2e-06A;
         IClampLo = -2e-06A;
+        PreMeasurementDelay = 1ms;
+    }
+    SequenceBreak 0;
+	prochotb
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.0V;
+        IRange = "IR40mA";
+        IClampHi = 0.04A;
+        IClampLo = -0.04A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -5394,9 +5482,9 @@ LevelsTestCondition HighzHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.67303V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -5490,7 +5578,7 @@ LevelsTestCondition HighzHi_Cold_VMin_lvl
         PreMeasurementDelay = 0.5ms;
     }
     SequenceBreak 0;
-    io_ddr7
+    io_ddr7_nowck
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -5504,7 +5592,21 @@ LevelsTestCondition HighzHi_Cold_VMin_lvl
         IClampLo = -2e-06A;
         PreMeasurementDelay = 0.5ms;
     }
-    io_ddr32
+	io_ddr7_wck
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.48305V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
+        PreMeasurementDelay = 0.5ms;
+    }
+    io_ddr32_nowck
     {
         StartMeasurement = True;
         OPMode = "VSIM";
@@ -5516,6 +5618,20 @@ LevelsTestCondition HighzHi_Cold_VMin_lvl
         IRange = "IR2uA";
         IClampHi = 2e-06A;
         IClampLo = -2e-06A;
+        PreMeasurementDelay = 0.5ms;
+    }
+	io_ddr32_wck
+    {
+        StartMeasurement = True;
+        OPMode = "VSIM";
+        PinModeSel = "PMU";
+        SamplingCount = 1;
+        SamplingRatio = 1;
+        SamplingMode = "Average";
+        VForce = 0.48305V;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
     ddr_cs
@@ -5527,9 +5643,9 @@ LevelsTestCondition HighzHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.01518V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
 }
@@ -5650,9 +5766,9 @@ LevelsTestCondition HighzLo_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
     io_ddr32
@@ -5664,9 +5780,9 @@ LevelsTestCondition HighzLo_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.0V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
     ddr_cs
@@ -5696,9 +5812,9 @@ LevelsTestCondition I2CHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.67303V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 1ms;
     }
     SequenceBreak 0;
@@ -5762,9 +5878,9 @@ LevelsTestCondition DdrRstnHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 1.01518V;
-        IRange = "IR2uA";
-        IClampHi = 2e-06A;
-        IClampLo = -2e-06A;
+        IRange = "IR100uA";
+        IClampHi = 0.0001A;
+        IClampLo = -0.0001A;
         PreMeasurementDelay = 0.5ms;
     }
 }
@@ -5798,9 +5914,9 @@ LevelsTestCondition SnpsRxHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7118V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 15ms;
     }
     SequenceBreak 0;
@@ -5813,9 +5929,9 @@ LevelsTestCondition SnpsRxHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7118V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 10ms;
     }
 }
@@ -5864,9 +5980,9 @@ LevelsTestCondition SnpsTxHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7118V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 15ms;
     }
     SequenceBreak 0;
@@ -5879,9 +5995,9 @@ LevelsTestCondition SnpsTxHi_Cold_VMin_lvl
         SamplingRatio = 1;
         SamplingMode = "Average";
         VForce = 0.7118V;
-        IRange = "IR10uA";
-        IClampHi = 1e-05A;
-        IClampLo = -1e-05A;
+        IRange = "IR2uA";
+        IClampHi = 2e-06A;
+        IClampLo = -2e-06A;
         PreMeasurementDelay = 10ms;
     }
 }
@@ -5918,3 +6034,4 @@ LevelsTestCondition SnpsTxLo_Cold_VMin_lvl
         PreMeasurementDelay = 10ms;
     }
 }
+

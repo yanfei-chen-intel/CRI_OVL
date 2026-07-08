@@ -1374,7 +1374,7 @@ Flow RESET_LI_KILL_NOM
 		}
 	}
 	
-	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS
+	FlowItem RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS @EDC
 	{
 		Result -2
 		{
@@ -1392,8 +1392,8 @@ Flow RESET_LI_KILL_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19200000_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_0;
-			SetBin b19200000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_0;
-			Return 0;
+			##EDC## SetBin b19200000_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_0;
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL;
 		}
 		Result 1
 		{
@@ -1404,29 +1404,29 @@ Flow RESET_LI_KILL_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19200001_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_2;
-			SetBin b19200001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_2;
-			Return 0;
+			##EDC## SetBin b19200001_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_2;
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19200002_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_3;
-			SetBin b19200002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_3;
-			Return 0;
+			##EDC## SetBin b19200002_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_3;
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19200003_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_4;
-			SetBin b19200003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_4;
-			Return 0;
+			##EDC## SetBin b19200003_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_4;
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19200004_fail_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_5;
-			SetBin b19200004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_5;
-			Return 0;
+			##EDC## SetBin b19200004_fail_DRT_RESET_RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PCODELESS_5;
+			GoTo RESET_FC_FUNC_K_BEGIN_X_X_NOM_X_PH2_PLL;
 		}
 	}
 	
@@ -2204,7 +2204,7 @@ Flow DRT_RESET_BEGIN
 		Result 0
 		{
 			Property PassFail = "Fail";
-			Return 1;
+			Return 0;
 		}
 		Result 1
 		{
@@ -2242,7 +2242,7 @@ Flow DRT_RESET_BEGIN
 		Result 0
 		{
 			Property PassFail = "Fail";
-			Return 1;
+			Return 0;
 		}
 		Result 1
 		{
@@ -3111,7 +3111,7 @@ Flow DRT_RESET_POSTHVQK
 
 Flow DRT_RESET_PREHVQK
 {
-	FlowItem RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM
+	FlowItem RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM @EDC
 	{
 		Result -2
 		{
@@ -3129,8 +3129,8 @@ Flow DRT_RESET_PREHVQK
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000015_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_0;
-			SetBin b19000015_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_0;
-			Return 1;
+			##EDC## SetBin b19000015_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_0;
+			GoTo RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM;
 		}
 		Result 1
 		{
@@ -3141,33 +3141,33 @@ Flow DRT_RESET_PREHVQK
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000016_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_2;
-			SetBin b19000016_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_2;
-			Return 1;
+			##EDC## SetBin b19000016_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_2;
+			GoTo RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000017_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_3;
-			SetBin b19000017_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_3;
-			Return 1;
+			##EDC## SetBin b19000017_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_3;
+			GoTo RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000018_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_4;
-			SetBin b19000018_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_4;
-			Return 1;
+			##EDC## SetBin b19000018_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_4;
+			GoTo RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000019_fail_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_5;
-			SetBin b19000019_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_5;
-			Return 1;
+			##EDC## SetBin b19000019_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_SA_X_LFM_5;
+			GoTo RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM;
 		}
 	}
 	
-	FlowItem RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM
+	FlowItem RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM @EDC
 	{
 		Result -2
 		{
@@ -3185,7 +3185,7 @@ Flow DRT_RESET_PREHVQK
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000020_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_0;
-			SetBin b19000020_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_0;
+			##EDC## SetBin b19000020_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_0;
 			Return 1;
 		}
 		Result 1
@@ -3197,28 +3197,28 @@ Flow DRT_RESET_PREHVQK
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000022_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_2;
-			SetBin b19000022_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_2;
+			##EDC## SetBin b19000022_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_2;
 			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000023_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_3;
-			SetBin b19000023_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_3;
+			##EDC## SetBin b19000023_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000024_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_4;
-			SetBin b19000024_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_4;
+			##EDC## SetBin b19000024_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters DRT_RESET::n19000025_fail_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_5;
-			SetBin b19000025_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_5;
+			##EDC## SetBin b19000025_fail_DRT_RESET_RESET_FC_VMIN_K_PREHVQK_X_GT_X_LFM_5;
 			Return 1;
 		}
 	}

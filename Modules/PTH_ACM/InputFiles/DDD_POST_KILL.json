@@ -1,246 +1,7 @@
 {
-  "JsonScreenConfig": [
-	{
-      "TestName": "DDD_POST_COLD",
-		"TestConfig": [
-			//## DDD Kill and Fusing Voltage Point ##//
-			[ "V0", "Double", "SharedStorage", "DUT.DDD_V0", "SET", "Uservar", "PTH_ACM::PTH_ACM.V0", "V1", "2" ],
-			[ "V1", "Double", "SharedStorage", "DUT.DDD_V1", "SET", "Uservar", "PTH_ACM::PTH_ACM.V1", "V2", "2" ],
-			[ "V2", "Double", "SharedStorage", "DUT.DDD_V2", "SET", "Uservar", "PTH_ACM::PTH_ACM.V2", "V3", "2" ],
-			[ "V3", "Double", "SharedStorage", "DUT.DDD_V3", "SET", "Uservar", "PTH_ACM::PTH_ACM.V3", "V4", "2" ],
-			[ "V4", "Double", "SharedStorage", "DUT.DDD_V4", "SET", "Uservar", "PTH_ACM::PTH_ACM.V4", "V5", "2" ],
-			[ "V5", "Double", "SharedStorage", "DUT.DDD_V5", "SET", "Uservar", "PTH_ACM::PTH_ACM.V5", "CALA2D_V0_0_CHECKMIN_GT", "2" ],
-			// Pick best pre_dly values to be fused
-			// If encounter 2 pre-dly settings that can be chosen, always choose the lowest pre-dly settings hence higher CALA2D_PRE offset
-			// ############# 0P55 V0 ##############
-			[ "CALA2D_V0_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_9_CHECKMIN_GT", "CALA2D_V0_0_FINAL_GT" ],
-			[ "CALA2D_V0_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_B_CHECKMIN_GT", "CALA2D_V0_9_FINAL_GT" ],
-			[ "CALA2D_V0_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_D_CHECKMIN_GT", "CALA2D_V0_B_FINAL_GT" ],
-			[ "CALA2D_V0_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_F_CHECKMIN_GT", "CALA2D_V0_D_FINAL_GT" ],
-			[ "CALA2D_V0_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P55_GT", ">=", "Literal", "253", "0", "CALA2D_V0_F_FINAL_GT" ],
-
-			[ "CALA2D_V0_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V0_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V0_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V0_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V0_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
-
-			[ "CALA2D_V0_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_9_CHECKMIN_MED", "CALA2D_V0_0_FINAL_MED" ],
-			[ "CALA2D_V0_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_B_CHECKMIN_MED", "CALA2D_V0_9_FINAL_MED" ],
-			[ "CALA2D_V0_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_D_CHECKMIN_MED", "CALA2D_V0_B_FINAL_MED" ],
-			[ "CALA2D_V0_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_F_CHECKMIN_MED", "CALA2D_V0_D_FINAL_MED" ],
-			[ "CALA2D_V0_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P55_MED", ">=", "Literal", "253", "0", "CALA2D_V0_F_FINAL_MED" ],
-
-			[ "CALA2D_V0_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V0_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V0_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V0_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V0_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
-
-			// ############# 0P65 V1 ##############
-			[ "CALA2D_V1_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_9_CHECKMIN_GT", "CALA2D_V1_0_FINAL_GT" ],
-			[ "CALA2D_V1_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_B_CHECKMIN_GT", "CALA2D_V1_9_FINAL_GT" ],
-			[ "CALA2D_V1_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_D_CHECKMIN_GT", "CALA2D_V1_B_FINAL_GT" ],
-			[ "CALA2D_V1_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_F_CHECKMIN_GT", "CALA2D_V1_D_FINAL_GT" ],
-			[ "CALA2D_V1_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P65_GT", ">=", "Literal", "253", "0", "CALA2D_V1_F_FINAL_GT" ],
-
-			[ "CALA2D_V1_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V1_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V1_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V1_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V1_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
-
-			[ "CALA2D_V1_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_9_CHECKMIN_MED", "CALA2D_V1_0_FINAL_MED" ],
-			[ "CALA2D_V1_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_B_CHECKMIN_MED", "CALA2D_V1_9_FINAL_MED" ],
-			[ "CALA2D_V1_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_D_CHECKMIN_MED", "CALA2D_V1_B_FINAL_MED" ],
-			[ "CALA2D_V1_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_F_CHECKMIN_MED", "CALA2D_V1_D_FINAL_MED" ],
-			[ "CALA2D_V1_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P65_MED", ">=", "Literal", "253", "0", "CALA2D_V1_F_FINAL_MED" ],
-
-			[ "CALA2D_V1_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V1_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V1_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V1_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V1_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
-
-
-			// ############# 0P75 V2 ##############
-			[ "CALA2D_V2_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_9_CHECKMIN_GT", "CALA2D_V2_0_FINAL_GT" ],
-			[ "CALA2D_V2_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_B_CHECKMIN_GT", "CALA2D_V2_9_FINAL_GT" ],
-			[ "CALA2D_V2_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_D_CHECKMIN_GT", "CALA2D_V2_B_FINAL_GT" ],
-			[ "CALA2D_V2_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_F_CHECKMIN_GT", "CALA2D_V2_D_FINAL_GT" ],
-			[ "CALA2D_V2_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P75_GT", ">=", "Literal", "253", "0", "CALA2D_V2_F_FINAL_GT" ],
-
-			[ "CALA2D_V2_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V2_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V2_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V2_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V2_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
-
-			[ "CALA2D_V2_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_9_CHECKMIN_MED", "CALA2D_V2_0_FINAL_MED" ],
-			[ "CALA2D_V2_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_B_CHECKMIN_MED", "CALA2D_V2_9_FINAL_MED" ],
-			[ "CALA2D_V2_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_D_CHECKMIN_MED", "CALA2D_V2_B_FINAL_MED" ],
-			[ "CALA2D_V2_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_F_CHECKMIN_MED", "CALA2D_V2_D_FINAL_MED" ],
-			[ "CALA2D_V2_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P75_MED", ">=", "Literal", "253", "0", "CALA2D_V2_F_FINAL_MED" ],
-
-			[ "CALA2D_V2_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V2_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V2_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V2_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V2_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
-
-			// ############# 0P85 V3 ##############
-			[ "CALA2D_V3_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_9_CHECKMIN_GT", "CALA2D_V3_0_FINAL_GT" ],
-			[ "CALA2D_V3_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_B_CHECKMIN_GT", "CALA2D_V3_9_FINAL_GT" ],
-			[ "CALA2D_V3_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_D_CHECKMIN_GT", "CALA2D_V3_B_FINAL_GT" ],
-			[ "CALA2D_V3_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_F_CHECKMIN_GT", "CALA2D_V3_D_FINAL_GT" ],
-			[ "CALA2D_V3_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P85_GT", ">=", "Literal", "253", "0", "CALA2D_V3_F_FINAL_GT" ],
-
-			[ "CALA2D_V3_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V3_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V3_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V3_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V3_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
-
-			[ "CALA2D_V3_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_9_CHECKMIN_MED", "CALA2D_V3_0_FINAL_MED" ],
-			[ "CALA2D_V3_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_B_CHECKMIN_MED", "CALA2D_V3_9_FINAL_MED" ],
-			[ "CALA2D_V3_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_D_CHECKMIN_MED", "CALA2D_V3_B_FINAL_MED" ],
-			[ "CALA2D_V3_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_F_CHECKMIN_MED", "CALA2D_V3_D_FINAL_MED" ],
-			[ "CALA2D_V3_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P85_MED", ">=", "Literal", "253", "0", "CALA2D_V3_F_FINAL_MED" ],
-
-			[ "CALA2D_V3_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V3_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V3_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V3_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V3_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
-
-			// ############# 0P95 V4 ##############
-			[ "CALA2D_V4_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_9_CHECKMIN_GT", "CALA2D_V4_0_FINAL_GT" ],
-			[ "CALA2D_V4_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_B_CHECKMIN_GT", "CALA2D_V4_9_FINAL_GT" ],
-			[ "CALA2D_V4_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_D_CHECKMIN_GT", "CALA2D_V4_B_FINAL_GT" ],
-			[ "CALA2D_V4_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_F_CHECKMIN_GT", "CALA2D_V4_D_FINAL_GT" ],
-			[ "CALA2D_V4_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P95_GT", ">=", "Literal", "253", "0", "CALA2D_V4_F_FINAL_GT" ],
-
-			[ "CALA2D_V4_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V4_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V4_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V4_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V4_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
-
-			[ "CALA2D_V4_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_9_CHECKMIN_MED", "CALA2D_V4_0_FINAL_MED" ],
-			[ "CALA2D_V4_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_B_CHECKMIN_MED", "CALA2D_V4_9_FINAL_MED" ],
-			[ "CALA2D_V4_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_D_CHECKMIN_MED", "CALA2D_V4_B_FINAL_MED" ],
-			[ "CALA2D_V4_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_F_CHECKMIN_MED", "CALA2D_V4_D_FINAL_MED" ],
-			[ "CALA2D_V4_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P95_MED", ">=", "Literal", "253", "0", "CALA2D_V4_F_FINAL_MED" ],
-
-			[ "CALA2D_V4_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V4_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V4_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V4_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
-			[ "CALA2D_V4_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
-
-			// ############# 1P05 V5 ##############
-			[ "CALA2D_V5_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_9_CHECKMIN_GT", "CALA2D_V5_0_FINAL_GT" ],
-			[ "CALA2D_V5_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_B_CHECKMIN_GT", "CALA2D_V5_9_FINAL_GT" ],
-			[ "CALA2D_V5_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_D_CHECKMIN_GT", "CALA2D_V5_B_FINAL_GT" ],
-			[ "CALA2D_V5_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_F_CHECKMIN_GT", "CALA2D_V5_D_FINAL_GT" ],
-			[ "CALA2D_V5_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_1P05_GT", ">=", "Literal", "253", "0", "CALA2D_V5_F_FINAL_GT" ],
-
-			[ "CALA2D_V5_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V5_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V5_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V5_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
-			[ "CALA2D_V5_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
-
-			[ "CALA2D_V5_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_9_CHECKMIN_MED", "CALA2D_V5_0_FINAL_MED" ],
-			[ "CALA2D_V5_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_B_CHECKMIN_MED", "CALA2D_V5_9_FINAL_MED" ],
-			[ "CALA2D_V5_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_D_CHECKMIN_MED", "CALA2D_V5_B_FINAL_MED" ],
-			[ "CALA2D_V5_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_F_CHECKMIN_MED", "CALA2D_V5_D_FINAL_MED" ],
-			[ "CALA2D_V5_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_1P05_MED", ">=", "Literal", "253", "0", "CALA2D_V5_F_FINAL_MED" ],
-
-			[ "CALA2D_V5_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
-			[ "CALA2D_V5_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
-			[ "CALA2D_V5_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
-			[ "CALA2D_V5_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
-			[ "CALA2D_V5_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
-
-			//# Pre_dly			offset			inv
-			//#  0					0						0-255 inv
-			//#  8					64					64-319 inv
-			//#  9					128					128-383 inv
-			//#  a - 10			192					192-447 inv
-			//#  b - 11			256					256-511 inv
-			//#  c - 12			320					320-575 inv
-			//#  d - 13			384					384-649 inv
-			//#  e - 14			448					448-703 inv
-			//#  f - 15			512					512-767 inv
-
-			//kill cala2d V0-V5 GT & MEDIA
-
-			[ "CALA2D_V0_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", ">=", "Literal", "0", "CALA2D_V1_GT_LSL", "0" ],
-			[ "CALA2D_V1_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", ">=", "Literal", "0", "CALA2D_V2_GT_LSL", "0" ],
-			[ "CALA2D_V2_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", ">=", "Literal", "0", "CALA2D_V3_GT_LSL", "0" ],
-			[ "CALA2D_V3_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", ">=", "Literal", "0", "CALA2D_V4_GT_LSL", "0" ],
-			[ "CALA2D_V4_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", ">=", "Literal", "0", "CALA2D_V5_GT_LSL", "0" ],
-			[ "CALA2D_V5_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", ">=", "Literal", "0", "CALA2D_V0_GT_USL", "0" ],
-
-			[ "CALA2D_V0_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "<=", "Literal", "767", "CALA2D_V1_GT_USL", "0" ],
-			[ "CALA2D_V1_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "<=", "Literal", "767", "CALA2D_V2_GT_USL", "0" ],
-			[ "CALA2D_V2_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "<=", "Literal", "767", "CALA2D_V3_GT_USL", "0" ],
-			[ "CALA2D_V3_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "<=", "Literal", "767", "CALA2D_V4_GT_USL", "0" ],
-			[ "CALA2D_V4_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "<=", "Literal", "767", "CALA2D_V5_GT_USL", "0" ],
-			[ "CALA2D_V5_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "<=", "Literal", "767", "CALA2D_V0_MED_LSL", "0" ],
-
-			[ "CALA2D_V0_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", ">=", "Literal", "0", "CALA2D_V1_MED_LSL", "0" ],
-			[ "CALA2D_V1_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", ">=", "Literal", "0", "CALA2D_V2_MED_LSL", "0" ],
-			[ "CALA2D_V2_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", ">=", "Literal", "0", "CALA2D_V3_MED_LSL", "0" ],
-			[ "CALA2D_V3_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", ">=", "Literal", "0", "CALA2D_V4_MED_LSL", "0" ],
-			[ "CALA2D_V4_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", ">=", "Literal", "0", "CALA2D_V5_MED_LSL", "0" ],
-			[ "CALA2D_V5_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", ">=", "Literal", "0", "CALA2D_V0_MED_USL", "0" ],
-
-			[ "CALA2D_V0_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "<=", "Literal", "767", "CALA2D_V1_MED_USL", "0" ],
-			[ "CALA2D_V1_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "<=", "Literal", "767", "CALA2D_V2_MED_USL", "0" ],
-			[ "CALA2D_V2_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "<=", "Literal", "767", "CALA2D_V3_MED_USL", "0" ],
-			[ "CALA2D_V3_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "<=", "Literal", "767", "CALA2D_V4_MED_USL", "0" ],
-			[ "CALA2D_V4_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "<=", "Literal", "767", "CALA2D_V5_MED_USL", "0" ],
-			[ "CALA2D_V5_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "<=", "Literal", "767", "Kill_1", "0" ],
-
-			//kill CORRELATION COEFFICIENT V0-V5 GT & MEDIA
-			[ "Kill_1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('QuadraticCorrelationCoefficient', '--ss_suffix=GT --xsamples=DDD_V0,DDD_V1,DDD_V2,DDD_V3,DDD_V4,DDD_V5 --ysamples=CALA2D_0P55_FINAL_GT,CALA2D_0P65_FINAL_GT,CALA2D_0P75_FINAL_GT,CALA2D_0P85_FINAL_GT,CALA2D_0P95_FINAL_GT,CALA2D_1P05_FINAL_GT --precision=6  --datalogsuffix=GT')", "Kill_2", "2" ],
-			[ "Kill_2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('QuadraticCorrelationCoefficient', '--ss_suffix=MED --xsamples=DDD_V0,DDD_V1,DDD_V2,DDD_V3,DDD_V4,DDD_V5 --ysamples=CALA2D_0P55_FINAL_MED,CALA2D_0P65_FINAL_MED,CALA2D_0P75_FINAL_MED,CALA2D_0P85_FINAL_MED,CALA2D_0P95_FINAL_MED,CALA2D_1P05_FINAL_MED --precision=6  --datalogsuffix=MED')", "Kill_1_0", "2" ],
-
-			[ "Kill_1_0", "Double", "SharedStorage", "DUT.R_GT", ">=", "Literal", "0.90", "Kill_2_0", "0" ],
-			[ "Kill_2_0", "Double", "SharedStorage", "DUT.R_MED", ">=", "Literal", "0.90", "DDET2_CAL_V0_GT_DFF", "0" ],
-
-
-			//Set to DFF POR Voltage Points
-			[ "DDET2_CAL_V0_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV0", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P55_FINAL_GT])", "DDET2_CAL_V1_GT_DFF", "2" ],
-			[ "DDET2_CAL_V1_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV1", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P65_FINAL_GT])", "DDET2_CAL_V2_GT_DFF", "2" ],
-			[ "DDET2_CAL_V2_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV2", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P75_FINAL_GT])", "DDET2_CAL_V3_GT_DFF", "2" ],
-			[ "DDET2_CAL_V3_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV3", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P85_FINAL_GT])", "DDET2_CAL_V4_GT_DFF", "2" ],
-			[ "DDET2_CAL_V4_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV4", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P95_FINAL_GT])", "DDET2_CAL_V5_GT_DFF", "2" ],
-			[ "DDET2_CAL_V5_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV5", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_1P05_FINAL_GT])", "DDET2_CAL_V0_MED_DFF", "2" ],
-			[ "DDET2_CAL_V0_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV0", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P55_FINAL_MED])", "DDET2_CAL_V1_MED_DFF", "2" ],
-			[ "DDET2_CAL_V1_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV1", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P65_FINAL_MED])", "DDET2_CAL_V2_MED_DFF", "2" ],
-			[ "DDET2_CAL_V2_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV2", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P75_FINAL_MED])", "DDET2_CAL_V3_MED_DFF", "2" ],
-			[ "DDET2_CAL_V3_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV3", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P85_FINAL_MED])", "DDET2_CAL_V4_MED_DFF", "2" ],
-			[ "DDET2_CAL_V4_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV4", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P95_FINAL_MED])", "DDET2_CAL_V5_MED_DFF", "2" ],
-			[ "DDET2_CAL_V5_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV5", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_1P05_FINAL_MED])", "DDET2_CAL_V0_VOLTAGE_DFF_GT", "2" ],
-
-			//Set to DFF V0 and V4 Voltage (0.55 and 1.05)
-			[ "DDET2_CAL_V0_VOLTAGE_DFF_GT", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV0G", "SET", "EXPRESSION", "ToInt32(550/2.5)", "DDET2_CAL_V5_VOLTAGE_DFF_GT", "2" ], //code = v0 / 2.5mV)
-			[ "DDET2_CAL_V5_VOLTAGE_DFF_GT", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV5G", "SET", "EXPRESSION", "ToInt32(1050/2.5)", "DDET2_CAL_V0_VOLTAGE_DFF_MED", "2" ], //code = v5 / 2.5mV)
-			[ "DDET2_CAL_V0_VOLTAGE_DFF_MED", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV0M", "SET", "EXPRESSION", "ToInt32(550/2.5)", "DDET2_CAL_V5_VOLTAGE_DFF_MED", "2" ], //code = v0 / 2.5mV)
-			[ "DDET2_CAL_V5_VOLTAGE_DFF_MED", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV5M", "SET", "EXPRESSION", "ToInt32(1050/2.5)", "PRINT_DFF_DDDGT", "2" ], //code = v5 / 2.5mV)
-
-			//Print DDD final dff
-			[ "PRINT_DFF_DDDGT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_GT_ACDDV0,|,G.U.I.DFF_GT_ACDDV1,|,G.U.I.DFF_GT_ACDDV2,|,G.U.I.DFF_GT_ACDDV3,|,G.U.I.DFF_GT_ACDDV4,|,G.U.I.DFF_GT_ACDDV5 --tname_suf  _DDD_DFF_V0|V1|V2|V3|V4|V5_CALA2D_GT')", "PRINT_DFF_DDDMED", "2" ],
-			[ "PRINT_DFF_DDDMED", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_MED_ACDDV0,|,G.U.I.DFF_MED_ACDDV1,|,G.U.I.DFF_MED_ACDDV2,|,G.U.I.DFF_MED_ACDDV3,|,G.U.I.DFF_MED_ACDDV4,|,G.U.I.DFF_MED_ACDDV5 --tname_suf  _DDD_DFF_V0|V1|V2|V3|V4|V5_CALA2D_MEDIA')", "PRINT_DFF_VOLT", "2" ],
-			[ "PRINT_DFF_VOLT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_GT_ACDDV0G,|,G.U.I.DFF_GT_ACDDV5G,|,G.U.I.DFF_MED_ACDDV0M,|,G.U.I.DFF_MED_ACDDV5M --tname_suf  _DDD_DFF_VLO|VHI_GT_MEDIA')", "1", "2" ]
-
-		]
-    },
-    {
-      "TestName": "DDD_POST_HOT",
+	"JsonScreenConfig": [
+		{
+			"TestName": "DDD_POST_COLD",
 			"TestConfig": [
 				//## DDD Kill and Fusing Voltage Point ##//
 				[ "V0", "Double", "SharedStorage", "DUT.DDD_V0", "SET", "Uservar", "PTH_ACM::PTH_ACM.V0", "V1", "2" ],
@@ -248,7 +9,45 @@
 				[ "V2", "Double", "SharedStorage", "DUT.DDD_V2", "SET", "Uservar", "PTH_ACM::PTH_ACM.V2", "V3", "2" ],
 				[ "V3", "Double", "SharedStorage", "DUT.DDD_V3", "SET", "Uservar", "PTH_ACM::PTH_ACM.V3", "V4", "2" ],
 				[ "V4", "Double", "SharedStorage", "DUT.DDD_V4", "SET", "Uservar", "PTH_ACM::PTH_ACM.V4", "V5", "2" ],
-				[ "V5", "Double", "SharedStorage", "DUT.DDD_V5", "SET", "Uservar", "PTH_ACM::PTH_ACM.V5", "CALA2D_V0_0_CHECKMIN_GT", "2" ],
+				[ "V5", "Double", "SharedStorage", "DUT.DDD_V5", "SET", "Uservar", "PTH_ACM::PTH_ACM.V5", "0_CALA2D_V0_0_CHECKMIN_GT", "2" ],
+
+				// Ensure not 0
+				[ "0_CALA2D_V0_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V1_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V1_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V2_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V2_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V3_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V3_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V4_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V4_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V5_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V5_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_1P05_GT", ">=", "Literal", "1", "CALA2D_V0_0_CHECKMIN_GT", "0" ],
+
 				// Pick best pre_dly values to be fused
 				// If encounter 2 pre-dly settings that can be chosen, always choose the lowest pre-dly settings hence higher CALA2D_PRE offset
 				// ############# 0P55 V0 ##############
@@ -415,40 +214,317 @@
 
 				//kill cala2d V0-V5 GT & MEDIA
 
-				[ "CALA2D_V0_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", ">=", "Literal", "0", "CALA2D_V1_GT_LSL", "0" ],
-				[ "CALA2D_V1_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", ">=", "Literal", "0", "CALA2D_V2_GT_LSL", "0" ],
-				[ "CALA2D_V2_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", ">=", "Literal", "0", "CALA2D_V3_GT_LSL", "0" ],
-				[ "CALA2D_V3_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", ">=", "Literal", "0", "CALA2D_V4_GT_LSL", "0" ],
-				[ "CALA2D_V4_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", ">=", "Literal", "0", "CALA2D_V5_GT_LSL", "0" ],
-				[ "CALA2D_V5_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", ">=", "Literal", "0", "CALA2D_V0_GT_USL", "0" ],
+				[ "CALA2D_V0_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", ">=", "Literal", "37", "CALA2D_V1_GT_LSL", "0" ],
+				[ "CALA2D_V1_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", ">=", "Literal", "183", "CALA2D_V2_GT_LSL", "0" ],
+				[ "CALA2D_V2_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", ">=", "Literal", "225", "CALA2D_V3_GT_LSL", "0" ],
+				[ "CALA2D_V3_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", ">=", "Literal", "262", "CALA2D_V4_GT_LSL", "0" ],
+				[ "CALA2D_V4_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", ">=", "Literal", "286", "CALA2D_V5_GT_LSL", "0" ],
+				[ "CALA2D_V5_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", ">=", "Literal", "304", "CALA2D_V0_GT_USL", "0" ],
 
-				[ "CALA2D_V0_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "<=", "Literal", "767", "CALA2D_V1_GT_USL", "0" ],
-				[ "CALA2D_V1_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "<=", "Literal", "767", "CALA2D_V2_GT_USL", "0" ],
-				[ "CALA2D_V2_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "<=", "Literal", "767", "CALA2D_V3_GT_USL", "0" ],
-				[ "CALA2D_V3_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "<=", "Literal", "767", "CALA2D_V4_GT_USL", "0" ],
-				[ "CALA2D_V4_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "<=", "Literal", "767", "CALA2D_V5_GT_USL", "0" ],
-				[ "CALA2D_V5_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "<=", "Literal", "767", "CALA2D_V0_MED_LSL", "0" ],
+				[ "CALA2D_V0_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "<=", "Literal", "271", "CALA2D_V1_GT_USL", "0" ],
+				[ "CALA2D_V1_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "<=", "Literal", "259", "CALA2D_V2_GT_USL", "0" ],
+				[ "CALA2D_V2_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "<=", "Literal", "309", "CALA2D_V3_GT_USL", "0" ],
+				[ "CALA2D_V3_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "<=", "Literal", "350", "CALA2D_V4_GT_USL", "0" ],
+				[ "CALA2D_V4_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "<=", "Literal", "382", "CALA2D_V5_GT_USL", "0" ],
+				[ "CALA2D_V5_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "<=", "Literal", "402", "CALA2D_V0_MED_LSL", "0" ],
 
-				[ "CALA2D_V0_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", ">=", "Literal", "0", "CALA2D_V1_MED_LSL", "0" ],
-				[ "CALA2D_V1_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", ">=", "Literal", "0", "CALA2D_V2_MED_LSL", "0" ],
-				[ "CALA2D_V2_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", ">=", "Literal", "0", "CALA2D_V3_MED_LSL", "0" ],
-				[ "CALA2D_V3_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", ">=", "Literal", "0", "CALA2D_V4_MED_LSL", "0" ],
-				[ "CALA2D_V4_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", ">=", "Literal", "0", "CALA2D_V5_MED_LSL", "0" ],
-				[ "CALA2D_V5_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", ">=", "Literal", "0", "CALA2D_V0_MED_USL", "0" ],
+				[ "CALA2D_V0_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", ">=", "Literal", "37", "CALA2D_V1_MED_LSL", "0" ],
+				[ "CALA2D_V1_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", ">=", "Literal", "183", "CALA2D_V2_MED_LSL", "0" ],
+				[ "CALA2D_V2_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", ">=", "Literal", "225", "CALA2D_V3_MED_LSL", "0" ],
+				[ "CALA2D_V3_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", ">=", "Literal", "261", "CALA2D_V4_MED_LSL", "0" ],
+				[ "CALA2D_V4_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", ">=", "Literal", "286", "CALA2D_V5_MED_LSL", "0" ],
+				[ "CALA2D_V5_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", ">=", "Literal", "304", "CALA2D_V0_MED_USL", "0" ],
 
-				[ "CALA2D_V0_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "<=", "Literal", "767", "CALA2D_V1_MED_USL", "0" ],
-				[ "CALA2D_V1_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "<=", "Literal", "767", "CALA2D_V2_MED_USL", "0" ],
-				[ "CALA2D_V2_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "<=", "Literal", "767", "CALA2D_V3_MED_USL", "0" ],
-				[ "CALA2D_V3_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "<=", "Literal", "767", "CALA2D_V4_MED_USL", "0" ],
-				[ "CALA2D_V4_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "<=", "Literal", "767", "CALA2D_V5_MED_USL", "0" ],
-				[ "CALA2D_V5_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "<=", "Literal", "767", "Kill_1", "0" ],
+				[ "CALA2D_V0_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "<=", "Literal", "271", "CALA2D_V1_MED_USL", "0" ],
+				[ "CALA2D_V1_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "<=", "Literal", "261", "CALA2D_V2_MED_USL", "0" ],
+				[ "CALA2D_V2_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "<=", "Literal", "311", "CALA2D_V3_MED_USL", "0" ],
+				[ "CALA2D_V3_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "<=", "Literal", "353", "CALA2D_V4_MED_USL", "0" ],
+				[ "CALA2D_V4_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "<=", "Literal", "384", "CALA2D_V5_MED_USL", "0" ],
+				[ "CALA2D_V5_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "<=", "Literal", "404", "Kill_1", "0" ],
 
 				//kill CORRELATION COEFFICIENT V0-V5 GT & MEDIA
 				[ "Kill_1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('QuadraticCorrelationCoefficient', '--ss_suffix=GT --xsamples=DDD_V0,DDD_V1,DDD_V2,DDD_V3,DDD_V4,DDD_V5 --ysamples=CALA2D_0P55_FINAL_GT,CALA2D_0P65_FINAL_GT,CALA2D_0P75_FINAL_GT,CALA2D_0P85_FINAL_GT,CALA2D_0P95_FINAL_GT,CALA2D_1P05_FINAL_GT --precision=6  --datalogsuffix=GT')", "Kill_2", "2" ],
 				[ "Kill_2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('QuadraticCorrelationCoefficient', '--ss_suffix=MED --xsamples=DDD_V0,DDD_V1,DDD_V2,DDD_V3,DDD_V4,DDD_V5 --ysamples=CALA2D_0P55_FINAL_MED,CALA2D_0P65_FINAL_MED,CALA2D_0P75_FINAL_MED,CALA2D_0P85_FINAL_MED,CALA2D_0P95_FINAL_MED,CALA2D_1P05_FINAL_MED --precision=6  --datalogsuffix=MED')", "Kill_1_0", "2" ],
 
-				[ "Kill_1_0", "Double", "SharedStorage", "DUT.R_GT", ">=", "Literal", "0.90", "Kill_2_0", "0" ],
-				[ "Kill_2_0", "Double", "SharedStorage", "DUT.R_MED", ">=", "Literal", "0.90", "DDET2_CAL_V0_GT_DFF", "0" ],
+				[ "Kill_1_0", "Double", "SharedStorage", "DUT.R_GT", ">=", "Literal", "0.95", "Kill_2_0", "0" ],
+				[ "Kill_2_0", "Double", "SharedStorage", "DUT.R_MED", ">=", "Literal", "0.95", "DDET2_CAL_V0_GT_DFF", "0" ],
+
+
+				//Set to DFF POR Voltage Points
+				[ "DDET2_CAL_V0_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV0", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P55_FINAL_GT])", "DDET2_CAL_V1_GT_DFF", "2" ],
+				[ "DDET2_CAL_V1_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV1", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P65_FINAL_GT])", "DDET2_CAL_V2_GT_DFF", "2" ],
+				[ "DDET2_CAL_V2_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV2", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P75_FINAL_GT])", "DDET2_CAL_V3_GT_DFF", "2" ],
+				[ "DDET2_CAL_V3_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV3", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P85_FINAL_GT])", "DDET2_CAL_V4_GT_DFF", "2" ],
+				[ "DDET2_CAL_V4_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV4", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P95_FINAL_GT])", "DDET2_CAL_V5_GT_DFF", "2" ],
+				[ "DDET2_CAL_V5_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV5", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_1P05_FINAL_GT])", "DDET2_CAL_V0_MED_DFF", "2" ],
+				[ "DDET2_CAL_V0_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV0", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P55_FINAL_MED])", "DDET2_CAL_V1_MED_DFF", "2" ],
+				[ "DDET2_CAL_V1_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV1", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P65_FINAL_MED])", "DDET2_CAL_V2_MED_DFF", "2" ],
+				[ "DDET2_CAL_V2_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV2", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P75_FINAL_MED])", "DDET2_CAL_V3_MED_DFF", "2" ],
+				[ "DDET2_CAL_V3_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV3", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P85_FINAL_MED])", "DDET2_CAL_V4_MED_DFF", "2" ],
+				[ "DDET2_CAL_V4_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV4", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P95_FINAL_MED])", "DDET2_CAL_V5_MED_DFF", "2" ],
+				[ "DDET2_CAL_V5_MED_DFF", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV5", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_1P05_FINAL_MED])", "DDET2_CAL_V0_VOLTAGE_DFF_GT", "2" ],
+
+				//Set to DFF V0 and V4 Voltage (0.55 and 1.05)
+				[ "DDET2_CAL_V0_VOLTAGE_DFF_GT", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV0G", "SET", "EXPRESSION", "ToInt32(550/2.5)", "DDET2_CAL_V5_VOLTAGE_DFF_GT", "2" ], //code = v0 / 2.5mV)
+				[ "DDET2_CAL_V5_VOLTAGE_DFF_GT", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV5G", "SET", "EXPRESSION", "ToInt32(1050/2.5)", "DDET2_CAL_V0_VOLTAGE_DFF_MED", "2" ], //code = v5 / 2.5mV)
+				[ "DDET2_CAL_V0_VOLTAGE_DFF_MED", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV0M", "SET", "EXPRESSION", "ToInt32(550/2.5)", "DDET2_CAL_V5_VOLTAGE_DFF_MED", "2" ], //code = v0 / 2.5mV)
+				[ "DDET2_CAL_V5_VOLTAGE_DFF_MED", "Integer", "SharedStorage", "DUT.DFF_MED_ACDDV5M", "SET", "EXPRESSION", "ToInt32(1050/2.5)", "PRINT_DFF_DDDGT", "2" ], //code = v5 / 2.5mV)
+
+				//Print DDD final dff
+				[ "PRINT_DFF_DDDGT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_GT_ACDDV0,|,G.U.I.DFF_GT_ACDDV1,|,G.U.I.DFF_GT_ACDDV2,|,G.U.I.DFF_GT_ACDDV3,|,G.U.I.DFF_GT_ACDDV4,|,G.U.I.DFF_GT_ACDDV5 --tname_suf  _DDD_DFF_V0|V1|V2|V3|V4|V5_CALA2D_GT')", "PRINT_DFF_DDDMED", "2" ],
+				[ "PRINT_DFF_DDDMED", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_MED_ACDDV0,|,G.U.I.DFF_MED_ACDDV1,|,G.U.I.DFF_MED_ACDDV2,|,G.U.I.DFF_MED_ACDDV3,|,G.U.I.DFF_MED_ACDDV4,|,G.U.I.DFF_MED_ACDDV5 --tname_suf  _DDD_DFF_V0|V1|V2|V3|V4|V5_CALA2D_MEDIA')", "PRINT_DFF_VOLT", "2" ],
+				[ "PRINT_DFF_VOLT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_GT_ACDDV0G,|,G.U.I.DFF_GT_ACDDV5G,|,G.U.I.DFF_MED_ACDDV0M,|,G.U.I.DFF_MED_ACDDV5M --tname_suf  _DDD_DFF_VLO|VHI_GT_MEDIA')", "1", "2" ]
+
+			]
+		},
+		{
+			"TestName": "DDD_POST_HOT",
+			"TestConfig": [
+				//## DDD Kill and Fusing Voltage Point ##//
+				[ "V0", "Double", "SharedStorage", "DUT.DDD_V0", "SET", "Uservar", "PTH_ACM::PTH_ACM.V0", "V1", "2" ],
+				[ "V1", "Double", "SharedStorage", "DUT.DDD_V1", "SET", "Uservar", "PTH_ACM::PTH_ACM.V1", "V2", "2" ],
+				[ "V2", "Double", "SharedStorage", "DUT.DDD_V2", "SET", "Uservar", "PTH_ACM::PTH_ACM.V2", "V3", "2" ],
+				[ "V3", "Double", "SharedStorage", "DUT.DDD_V3", "SET", "Uservar", "PTH_ACM::PTH_ACM.V3", "V4", "2" ],
+				[ "V4", "Double", "SharedStorage", "DUT.DDD_V4", "SET", "Uservar", "PTH_ACM::PTH_ACM.V4", "V5", "2" ],
+				[ "V5", "Double", "SharedStorage", "DUT.DDD_V5", "SET", "Uservar", "PTH_ACM::PTH_ACM.V5", "0_CALA2D_V0_0_CHECKMIN_GT", "2" ],
+
+				// Ensure not 0
+				[ "0_CALA2D_V0_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V0_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V0_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P55_GT", ">=", "Literal", "1", "0_CALA2D_V1_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V1_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V1_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V1_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P65_GT", ">=", "Literal", "1", "0_CALA2D_V2_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V2_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V2_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V2_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P75_GT", ">=", "Literal", "1", "0_CALA2D_V3_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V3_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V3_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V3_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P85_GT", ">=", "Literal", "1", "0_CALA2D_V4_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V4_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V4_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V4_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P95_GT", ">=", "Literal", "1", "0_CALA2D_V5_0_CHECKMIN_GT", "0" ],
+
+				[ "0_CALA2D_V5_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_9_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_B_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_D_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_1P05_GT", ">=", "Literal", "1", "0_CALA2D_V5_F_CHECKMIN_GT", "0" ],
+				[ "0_CALA2D_V5_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_1P05_GT", ">=", "Literal", "1", "CALA2D_V0_0_CHECKMIN_GT", "0" ],
+
+				// Pick best pre_dly values to be fused
+				// If encounter 2 pre-dly settings that can be chosen, always choose the lowest pre-dly settings hence higher CALA2D_PRE offset
+				// ############# 0P55 V0 ##############
+				[ "CALA2D_V0_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_9_CHECKMIN_GT", "CALA2D_V0_0_FINAL_GT" ],
+				[ "CALA2D_V0_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_B_CHECKMIN_GT", "CALA2D_V0_9_FINAL_GT" ],
+				[ "CALA2D_V0_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_D_CHECKMIN_GT", "CALA2D_V0_B_FINAL_GT" ],
+				[ "CALA2D_V0_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P55_GT", ">=", "Literal", "253", "CALA2D_V0_F_CHECKMIN_GT", "CALA2D_V0_D_FINAL_GT" ],
+				[ "CALA2D_V0_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P55_GT", ">=", "Literal", "253", "0", "CALA2D_V0_F_FINAL_GT" ],
+
+				[ "CALA2D_V0_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V0_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V0_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V0_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V0_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P55_GT]", "CALA2D_V0_0_CHECKMIN_MED", "0" ],
+
+				[ "CALA2D_V0_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_9_CHECKMIN_MED", "CALA2D_V0_0_FINAL_MED" ],
+				[ "CALA2D_V0_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_B_CHECKMIN_MED", "CALA2D_V0_9_FINAL_MED" ],
+				[ "CALA2D_V0_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_D_CHECKMIN_MED", "CALA2D_V0_B_FINAL_MED" ],
+				[ "CALA2D_V0_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P55_MED", ">=", "Literal", "253", "CALA2D_V0_F_CHECKMIN_MED", "CALA2D_V0_D_FINAL_MED" ],
+				[ "CALA2D_V0_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P55_MED", ">=", "Literal", "253", "0", "CALA2D_V0_F_FINAL_MED" ],
+
+				[ "CALA2D_V0_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V0_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V0_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V0_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V0_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P55_MED]", "CALA2D_V1_0_CHECKMIN_GT", "0" ],
+
+				// ############# 0P65 V1 ##############
+				[ "CALA2D_V1_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_9_CHECKMIN_GT", "CALA2D_V1_0_FINAL_GT" ],
+				[ "CALA2D_V1_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_B_CHECKMIN_GT", "CALA2D_V1_9_FINAL_GT" ],
+				[ "CALA2D_V1_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_D_CHECKMIN_GT", "CALA2D_V1_B_FINAL_GT" ],
+				[ "CALA2D_V1_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P65_GT", ">=", "Literal", "253", "CALA2D_V1_F_CHECKMIN_GT", "CALA2D_V1_D_FINAL_GT" ],
+				[ "CALA2D_V1_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P65_GT", ">=", "Literal", "253", "0", "CALA2D_V1_F_FINAL_GT" ],
+
+				[ "CALA2D_V1_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V1_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V1_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V1_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V1_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P65_GT]", "CALA2D_V1_0_CHECKMIN_MED", "0" ],
+
+				[ "CALA2D_V1_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_9_CHECKMIN_MED", "CALA2D_V1_0_FINAL_MED" ],
+				[ "CALA2D_V1_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_B_CHECKMIN_MED", "CALA2D_V1_9_FINAL_MED" ],
+				[ "CALA2D_V1_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_D_CHECKMIN_MED", "CALA2D_V1_B_FINAL_MED" ],
+				[ "CALA2D_V1_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P65_MED", ">=", "Literal", "253", "CALA2D_V1_F_CHECKMIN_MED", "CALA2D_V1_D_FINAL_MED" ],
+				[ "CALA2D_V1_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P65_MED", ">=", "Literal", "253", "0", "CALA2D_V1_F_FINAL_MED" ],
+
+				[ "CALA2D_V1_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V1_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V1_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V1_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V1_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P65_MED]", "CALA2D_V2_0_CHECKMIN_GT", "0" ],
+
+
+				// ############# 0P75 V2 ##############
+				[ "CALA2D_V2_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_9_CHECKMIN_GT", "CALA2D_V2_0_FINAL_GT" ],
+				[ "CALA2D_V2_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_B_CHECKMIN_GT", "CALA2D_V2_9_FINAL_GT" ],
+				[ "CALA2D_V2_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_D_CHECKMIN_GT", "CALA2D_V2_B_FINAL_GT" ],
+				[ "CALA2D_V2_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P75_GT", ">=", "Literal", "253", "CALA2D_V2_F_CHECKMIN_GT", "CALA2D_V2_D_FINAL_GT" ],
+				[ "CALA2D_V2_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P75_GT", ">=", "Literal", "253", "0", "CALA2D_V2_F_FINAL_GT" ],
+
+				[ "CALA2D_V2_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V2_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V2_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V2_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V2_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P75_GT]", "CALA2D_V2_0_CHECKMIN_MED", "0" ],
+
+				[ "CALA2D_V2_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_9_CHECKMIN_MED", "CALA2D_V2_0_FINAL_MED" ],
+				[ "CALA2D_V2_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_B_CHECKMIN_MED", "CALA2D_V2_9_FINAL_MED" ],
+				[ "CALA2D_V2_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_D_CHECKMIN_MED", "CALA2D_V2_B_FINAL_MED" ],
+				[ "CALA2D_V2_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P75_MED", ">=", "Literal", "253", "CALA2D_V2_F_CHECKMIN_MED", "CALA2D_V2_D_FINAL_MED" ],
+				[ "CALA2D_V2_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P75_MED", ">=", "Literal", "253", "0", "CALA2D_V2_F_FINAL_MED" ],
+
+				[ "CALA2D_V2_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V2_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V2_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V2_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V2_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P75_MED]", "CALA2D_V3_0_CHECKMIN_GT", "0" ],
+
+				// ############# 0P85 V3 ##############
+				[ "CALA2D_V3_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_9_CHECKMIN_GT", "CALA2D_V3_0_FINAL_GT" ],
+				[ "CALA2D_V3_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_B_CHECKMIN_GT", "CALA2D_V3_9_FINAL_GT" ],
+				[ "CALA2D_V3_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_D_CHECKMIN_GT", "CALA2D_V3_B_FINAL_GT" ],
+				[ "CALA2D_V3_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P85_GT", ">=", "Literal", "253", "CALA2D_V3_F_CHECKMIN_GT", "CALA2D_V3_D_FINAL_GT" ],
+				[ "CALA2D_V3_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P85_GT", ">=", "Literal", "253", "0", "CALA2D_V3_F_FINAL_GT" ],
+
+				[ "CALA2D_V3_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V3_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V3_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V3_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V3_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P85_GT]", "CALA2D_V3_0_CHECKMIN_MED", "0" ],
+
+				[ "CALA2D_V3_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_9_CHECKMIN_MED", "CALA2D_V3_0_FINAL_MED" ],
+				[ "CALA2D_V3_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_B_CHECKMIN_MED", "CALA2D_V3_9_FINAL_MED" ],
+				[ "CALA2D_V3_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_D_CHECKMIN_MED", "CALA2D_V3_B_FINAL_MED" ],
+				[ "CALA2D_V3_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P85_MED", ">=", "Literal", "253", "CALA2D_V3_F_CHECKMIN_MED", "CALA2D_V3_D_FINAL_MED" ],
+				[ "CALA2D_V3_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P85_MED", ">=", "Literal", "253", "0", "CALA2D_V3_F_FINAL_MED" ],
+
+				[ "CALA2D_V3_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V3_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V3_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V3_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V3_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P85_MED]", "CALA2D_V4_0_CHECKMIN_GT", "0" ],
+
+				// ############# 0P95 V4 ##############
+				[ "CALA2D_V4_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_9_CHECKMIN_GT", "CALA2D_V4_0_FINAL_GT" ],
+				[ "CALA2D_V4_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_B_CHECKMIN_GT", "CALA2D_V4_9_FINAL_GT" ],
+				[ "CALA2D_V4_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_D_CHECKMIN_GT", "CALA2D_V4_B_FINAL_GT" ],
+				[ "CALA2D_V4_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P95_GT", ">=", "Literal", "253", "CALA2D_V4_F_CHECKMIN_GT", "CALA2D_V4_D_FINAL_GT" ],
+				[ "CALA2D_V4_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P95_GT", ">=", "Literal", "253", "0", "CALA2D_V4_F_FINAL_GT" ],
+
+				[ "CALA2D_V4_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V4_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V4_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V4_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V4_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P95_GT]", "CALA2D_V4_0_CHECKMIN_MED", "0" ],
+
+				[ "CALA2D_V4_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_9_CHECKMIN_MED", "CALA2D_V4_0_FINAL_MED" ],
+				[ "CALA2D_V4_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_B_CHECKMIN_MED", "CALA2D_V4_9_FINAL_MED" ],
+				[ "CALA2D_V4_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_D_CHECKMIN_MED", "CALA2D_V4_B_FINAL_MED" ],
+				[ "CALA2D_V4_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_0P95_MED", ">=", "Literal", "253", "CALA2D_V4_F_CHECKMIN_MED", "CALA2D_V4_D_FINAL_MED" ],
+				[ "CALA2D_V4_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_0P95_MED", ">=", "Literal", "253", "0", "CALA2D_V4_F_FINAL_MED" ],
+
+				[ "CALA2D_V4_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V4_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V4_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V4_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
+				[ "CALA2D_V4_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_0P95_MED]", "CALA2D_V5_0_CHECKMIN_GT", "0" ],
+
+				// ############# 1P05 V5 ##############
+				[ "CALA2D_V5_0_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_9_CHECKMIN_GT", "CALA2D_V5_0_FINAL_GT" ],
+				[ "CALA2D_V5_9_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_B_CHECKMIN_GT", "CALA2D_V5_9_FINAL_GT" ],
+				[ "CALA2D_V5_B_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_D_CHECKMIN_GT", "CALA2D_V5_B_FINAL_GT" ],
+				[ "CALA2D_V5_D_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_1P05_GT", ">=", "Literal", "253", "CALA2D_V5_F_CHECKMIN_GT", "CALA2D_V5_D_FINAL_GT" ],
+				[ "CALA2D_V5_F_CHECKMIN_GT", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_1P05_GT", ">=", "Literal", "253", "0", "CALA2D_V5_F_FINAL_GT" ],
+
+				[ "CALA2D_V5_0_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V5_9_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V5_B_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V5_D_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
+				[ "CALA2D_V5_F_FINAL_GT", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_1P05_GT]", "CALA2D_V5_0_CHECKMIN_MED", "0" ],
+
+				[ "CALA2D_V5_0_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_0_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_9_CHECKMIN_MED", "CALA2D_V5_0_FINAL_MED" ],
+				[ "CALA2D_V5_9_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_9_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_B_CHECKMIN_MED", "CALA2D_V5_9_FINAL_MED" ],
+				[ "CALA2D_V5_B_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_11_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_D_CHECKMIN_MED", "CALA2D_V5_B_FINAL_MED" ],
+				[ "CALA2D_V5_D_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_13_1P05_MED", ">=", "Literal", "253", "CALA2D_V5_F_CHECKMIN_MED", "CALA2D_V5_D_FINAL_MED" ],
+				[ "CALA2D_V5_F_CHECKMIN_MED", "Double", "SharedStorage", "DUT.CALA2D_PRE_15_1P05_MED", ">=", "Literal", "253", "0", "CALA2D_V5_F_FINAL_MED" ],
+
+				[ "CALA2D_V5_0_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_0_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
+				[ "CALA2D_V5_9_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_9_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
+				[ "CALA2D_V5_B_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_11_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
+				[ "CALA2D_V5_D_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_13_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
+				[ "CALA2D_V5_F_FINAL_MED", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "SET", "EXPRESSION", "[G.U.D.CALA2D_PST_15_1P05_MED]", "CALA2D_V0_GT_LSL", "0" ],
+
+				//# Pre_dly			offset			inv
+				//#  0					0						0-255 inv
+				//#  8					64					64-319 inv
+				//#  9					128					128-383 inv
+				//#  a - 10			192					192-447 inv
+				//#  b - 11			256					256-511 inv
+				//#  c - 12			320					320-575 inv
+				//#  d - 13			384					384-649 inv
+				//#  e - 14			448					448-703 inv
+				//#  f - 15			512					512-767 inv
+
+				//kill cala2d V0-V5 GT & MEDIA
+
+				[ "CALA2D_V0_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", ">=", "Literal", "37", "CALA2D_V1_GT_LSL", "0" ],
+				[ "CALA2D_V1_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", ">=", "Literal", "183", "CALA2D_V2_GT_LSL", "0" ],
+				[ "CALA2D_V2_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", ">=", "Literal", "225", "CALA2D_V3_GT_LSL", "0" ],
+				[ "CALA2D_V3_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", ">=", "Literal", "262", "CALA2D_V4_GT_LSL", "0" ],
+				[ "CALA2D_V4_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", ">=", "Literal", "286", "CALA2D_V5_GT_LSL", "0" ],
+				[ "CALA2D_V5_GT_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", ">=", "Literal", "304", "CALA2D_V0_GT_USL", "0" ],
+
+				[ "CALA2D_V0_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_GT", "<=", "Literal", "271", "CALA2D_V1_GT_USL", "0" ],
+				[ "CALA2D_V1_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_GT", "<=", "Literal", "259", "CALA2D_V2_GT_USL", "0" ],
+				[ "CALA2D_V2_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_GT", "<=", "Literal", "309", "CALA2D_V3_GT_USL", "0" ],
+				[ "CALA2D_V3_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_GT", "<=", "Literal", "350", "CALA2D_V4_GT_USL", "0" ],
+				[ "CALA2D_V4_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_GT", "<=", "Literal", "382", "CALA2D_V5_GT_USL", "0" ],
+				[ "CALA2D_V5_GT_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_GT", "<=", "Literal", "402", "CALA2D_V0_MED_LSL", "0" ],
+
+				[ "CALA2D_V0_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", ">=", "Literal", "37", "CALA2D_V1_MED_LSL", "0" ],
+				[ "CALA2D_V1_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", ">=", "Literal", "183", "CALA2D_V2_MED_LSL", "0" ],
+				[ "CALA2D_V2_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", ">=", "Literal", "225", "CALA2D_V3_MED_LSL", "0" ],
+				[ "CALA2D_V3_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", ">=", "Literal", "261", "CALA2D_V4_MED_LSL", "0" ],
+				[ "CALA2D_V4_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", ">=", "Literal", "286", "CALA2D_V5_MED_LSL", "0" ],
+				[ "CALA2D_V5_MED_LSL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", ">=", "Literal", "304", "CALA2D_V0_MED_USL", "0" ],
+
+				[ "CALA2D_V0_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P55_FINAL_MED", "<=", "Literal", "271", "CALA2D_V1_MED_USL", "0" ],
+				[ "CALA2D_V1_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P65_FINAL_MED", "<=", "Literal", "261", "CALA2D_V2_MED_USL", "0" ],
+				[ "CALA2D_V2_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P75_FINAL_MED", "<=", "Literal", "311", "CALA2D_V3_MED_USL", "0" ],
+				[ "CALA2D_V3_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P85_FINAL_MED", "<=", "Literal", "353", "CALA2D_V4_MED_USL", "0" ],
+				[ "CALA2D_V4_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_0P95_FINAL_MED", "<=", "Literal", "384", "CALA2D_V5_MED_USL", "0" ],
+				[ "CALA2D_V5_MED_USL", "Double", "SharedStorage", "DUT.CALA2D_1P05_FINAL_MED", "<=", "Literal", "404", "Kill_1", "0" ],
+
+				//kill CORRELATION COEFFICIENT V0-V5 GT & MEDIA
+				[ "Kill_1", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('QuadraticCorrelationCoefficient', '--ss_suffix=GT --xsamples=DDD_V0,DDD_V1,DDD_V2,DDD_V3,DDD_V4,DDD_V5 --ysamples=CALA2D_0P55_FINAL_GT,CALA2D_0P65_FINAL_GT,CALA2D_0P75_FINAL_GT,CALA2D_0P85_FINAL_GT,CALA2D_0P95_FINAL_GT,CALA2D_1P05_FINAL_GT --precision=6  --datalogsuffix=GT')", "Kill_2", "2" ],
+				[ "Kill_2", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('QuadraticCorrelationCoefficient', '--ss_suffix=MED --xsamples=DDD_V0,DDD_V1,DDD_V2,DDD_V3,DDD_V4,DDD_V5 --ysamples=CALA2D_0P55_FINAL_MED,CALA2D_0P65_FINAL_MED,CALA2D_0P75_FINAL_MED,CALA2D_0P85_FINAL_MED,CALA2D_0P95_FINAL_MED,CALA2D_1P05_FINAL_MED --precision=6  --datalogsuffix=MED')", "Kill_1_0", "2" ],
+
+				[ "Kill_1_0", "Double", "SharedStorage", "DUT.R_GT", ">=", "Literal", "0.95", "Kill_2_0", "0" ],
+				[ "Kill_2_0", "Double", "SharedStorage", "DUT.R_MED", ">=", "Literal", "0.95", "DDET2_CAL_V0_GT_DFF", "0" ],
 
 				//Set to DFF POR Voltage Points
 				[ "DDET2_CAL_V0_GT_DFF", "Integer", "SharedStorage", "DUT.DFF_GT_ACDDV0", "SET", "EXPRESSION", "ToInt32([G.U.D.CALA2D_0P55_FINAL_GT])", "DDET2_CAL_V1_GT_DFF", "2" ],
@@ -482,6 +558,6 @@
 				[ "PRINT_DFF_VOLT", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_GT_ACDDV0G,|,G.U.I.DFF_GT_ACDDV5G,|,G.U.I.DFF_MED_ACDDV0M,|,G.U.I.DFF_MED_ACDDV5M --tname_suf  _DDD_DFF_VLO|VHI_GT_MEDIA')", "PRINT_DFF_TEMP", "2" ],
 				[ "PRINT_DFF_TEMP", "String", "SharedStorage", "DUT.DUMMY", "SET", "EXPRESSION", "ExecCallback('PrintToItuff', '--body_type strgval --body_data G.U.I.DFF_GT_ACDDTLOG,|,G.U.I.DFF_GT_ACDDTHIG,|,G.U.I.DFF_MED_ACDDTLOM,|,G.U.I.DFF_MED_ACDDTHIM --tname_suf  _DDD_DFF_TEMPLO|TEMPHI_GT_MEDIA')", "1", "2" ]
 			]
-    }
-  ]
+		}
+	]
 }
