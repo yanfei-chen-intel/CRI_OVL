@@ -1,0 +1,19 @@
+Version 1.0;
+
+#lpddr7_drv_offset =3nS
+SpecificationSet sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
+{
+	Time lpddr7_drv_offset = 3nS;
+}
+
+TestConditionGroup sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns_TCG
+{
+	SpecificationSet = sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns;
+	Timing = __main__::sdr2_timing;
+}
+
+TestCondition sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns
+{
+	TestConditionGroup  = sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns_TCG;
+	Selector = ssnclk_400;
+}
