@@ -442,7 +442,7 @@ CSharpTest AuxiliaryTC POWER_X_PRIME_E_END_X_X_X_X_FILTERGT0
 	DataType = "String";
 	Storage = "SharedStorage";
 	ResultPort = "[R]=='GT0'?2:1";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPRETEMP0P70
@@ -572,7 +572,7 @@ CSharpTest PrimeScreenTestTestMethod POWER_X_PRIME_K_END_X_X_X_X_DICCKILL
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_POWER/InputFiles/CRI_SORT_PTH_POWER_DICC_KILL_SDS.json";
 	ScreenTestSet = "DICC_KILL_SDS";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeScreenTestTestMethod POWER_X_PRIME_K_BEGIN_X_X_X_X_SICC_GSDS2DFF
@@ -586,7 +586,7 @@ CSharpTest PrimeScreenTestTestMethod POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_POWER/InputFiles/CRI_SORT_POWER_GSDS2DFF.json";
 	ScreenTestSet = "DICC_GSDS2DFF";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod POWER_X_PRIME_E_END_X_X_X_X_DICCPRETEMP0P95
@@ -4098,7 +4098,7 @@ Flow PTH_POWER_END @END
 		}
 	}
 	
-	FlowItem POWER_X_PRIME_K_END_X_X_X_X_DICCKILL POWER_X_PRIME_K_END_X_X_X_X_DICCKILL @EDC
+	FlowItem POWER_X_PRIME_K_END_X_X_X_X_DICCKILL POWER_X_PRIME_K_END_X_X_X_X_DICCKILL
 	{
 		Result -2
 		{
@@ -4116,7 +4116,7 @@ Flow PTH_POWER_END @END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_POWER::n18180001_fail_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_0;
-			##EDC## SetBin b18180001_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_0;
+			SetBin b18180001_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_0;
 			GoTo POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF;
 		}
 		Result 1
@@ -4129,35 +4129,35 @@ Flow PTH_POWER_END @END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_POWER::n18180002_fail_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_2;
-			##EDC## SetBin b18180002_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_2;
+			SetBin b18180002_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_2;
 			GoTo POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_POWER::n18180003_fail_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_3;
-			##EDC## SetBin b18180003_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_3;
+			SetBin b18180003_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_3;
 			GoTo POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_POWER::n18180004_fail_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_4;
-			##EDC## SetBin b18180004_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_4;
+			SetBin b18180004_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_4;
 			GoTo POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_POWER::n18180005_fail_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_5;
-			##EDC## SetBin b18180005_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_5;
+			SetBin b18180005_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_5;
 			GoTo POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters PTH_POWER::n18180006_fail_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_6;
-			##EDC## SetBin b18180006_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_6;
+			SetBin b18180006_fail_PTH_POWER_POWER_X_PRIME_K_END_X_X_X_X_DICCKILL_6;
 			GoTo POWER_X_PRIME_K_END_X_X_X_X_DICC_GSDS2DFF;
 		}
 	}
