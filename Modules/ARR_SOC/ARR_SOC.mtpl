@@ -532,6 +532,7 @@ Counters
 	n26610006_fail_SSA_ALL_VMIN_K_POSTHVQK_TAP_SA_MIN_LFM_0,
 	n26610018_fail_SSA_ALL_VMIN_K_POSTHVQK_TAP_SA_MIN_LFM_2,
 	n26610019_fail_SSA_ALL_VMIN_K_POSTHVQK_TAP_SA_MIN_LFM_3,
+	n61000000_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_0,
 	n61000001_fail_SSA_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_4,
 	n61000002_fail_SSA_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM_5,
 	n61000007_fail_SSA_ALL_VMIN_K_END_TAP_SA_MIN_LFM_PARALLEL_4,
@@ -546,7 +547,6 @@ Counters
 	n61000074_fail_PCIE_X_VMIN_K_END_X_X_X_X_PARALLEL_3,
 	n61000075_fail_PCIE_X_VMIN_K_END_X_X_X_X_PARALLEL_4,
 	n61000076_fail_PCIE_X_VMIN_K_END_X_X_X_X_PARALLEL_5,
-	n61000215_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_0,
 	n61000216_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_2,
 	n61000217_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_3,
 	n61000218_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_4,
@@ -3829,7 +3829,6 @@ Flow ARR_SOC_INIT @INIT
 
 Flow RASTER
 {
-	
 	FlowItem SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR @EDC
 	{
 		Result -2
@@ -7572,7 +7571,6 @@ Flow VMAX_REPAIR
 
 Flow ARR_SOC_STRESS @STRESS_SubFlow
 {
-	
 	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN
 	{
 		Result -2
@@ -7600,6 +7598,7 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
 		}
 	}
+	
 	FlowItem CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET
 	{
 		Result -2
@@ -9581,7 +9580,8 @@ Flow PCIE
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n61000215_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_0;
+			IncrementCounters ARR_SOC::n61000000_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_0;
+			SetBin b61000000_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_0;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY0;
 		}
 		Result 1
@@ -9593,24 +9593,28 @@ Flow PCIE
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000216_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_2;
+			SetBin b61000216_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_2;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000217_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_3;
+			SetBin b61000217_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_3;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000218_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_4;
+			SetBin b61000218_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_4;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000219_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_5;
+			SetBin b61000219_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY0_5;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY0;
 		}
 	}
@@ -9633,6 +9637,7 @@ Flow PCIE
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000791_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_0;
+			SetBin b61000791_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_0;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY1;
 		}
 		Result 1
@@ -9644,24 +9649,28 @@ Flow PCIE
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000621_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_2;
+			SetBin b61000621_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_2;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000622_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_3;
+			SetBin b61000622_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_3;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000623_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_4;
+			SetBin b61000623_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_4;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000792_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_5;
+			SetBin b61000792_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY1_5;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY1;
 		}
 	}
@@ -9684,6 +9693,7 @@ Flow PCIE
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000752_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_0;
+			SetBin b61000752_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_0;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY2;
 		}
 		Result 1
@@ -9695,24 +9705,28 @@ Flow PCIE
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000753_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_2;
+			SetBin b61000753_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_2;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY2;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000754_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_3;
+			SetBin b61000754_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_3;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY2;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000755_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_4;
+			SetBin b61000755_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_4;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY2;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000756_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_5;
+			SetBin b61000756_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY2_5;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY2;
 		}
 	}
@@ -9735,6 +9749,7 @@ Flow PCIE
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000770_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_0;
+			SetBin b61000770_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_0;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY3;
 		}
 		Result 1
@@ -9746,24 +9761,28 @@ Flow PCIE
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000771_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_2;
+			SetBin b61000771_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_2;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY3;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000772_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_3;
+			SetBin b61000772_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_3;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY3;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000773_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_4;
+			SetBin b61000773_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_4;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY3;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n61000774_fail_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_5;
+			SetBin b61000774_fail_ARR_SOC_ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3_5;
 			GoTo ALL_X_AUX_K_END_X_X_NOM_X_PCIEPHY3;
 		}
 	}
