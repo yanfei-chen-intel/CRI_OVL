@@ -70,20 +70,17 @@
       "TestName": "DICC_POST",
       "TestConfig": [
         // GT_SKU status
-        //[ "PRINT_SORT_GTSKU",                       "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.GT_SKU')",                                                                                  "SORT_GTSKU_GT",                        "4" ],
+        [ "PRINT_SORT_GTSKU",                       "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.GT_SKU')",                                                                                  "SORT_GTSKU_GT",                        "4" ],
 
         // GT0 fork flow reading
-        //[ "SORT_GTSKU_GT",                          "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "SET", "EXPRESSION",    "GetDelimitedData([G.U.S.GT_SKU],'_OP',0)",                                                                                                                                                 "PRINT_SORT_GTSKU_GT",                 	"2" ],
-        //[ "PRINT_SORT_GTSKU_GT",                    "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.SORT_GTSKU')",                                                                              "GT0_CHECK",                            "4" ],
+        [ "SORT_GTSKU_GT",                          "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "SET", "EXPRESSION",    "GetDelimitedData([G.U.S.GT_SKU],'_OP',0)",                                                                                                                                                 "PRINT_SORT_GTSKU_GT",                 	"2" ],
+        [ "PRINT_SORT_GTSKU_GT",                    "String",   "SharedStorage", "DUT.DUMMY",                           "SET", "EXPRESSION",    "ExecCallback('PrintToItuff', '--tname_suf _PP_SORT_GTSKU --body_type strgval --body_data G.U.S.SORT_GTSKU')",                                                                              "GT0_CHECK",                            "4" ],
 
-        //[ "GT0_CHECK",                              "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "==",  "Literal",       "GT0",                                                                                                                                                                                      "CDYN_0p70_GT0_Current_Val",            "CONVERT_DICC_SCN_33_INT19_0P70" ],
+        [ "GT0_CHECK",                              "String",   "SharedStorage", "DUT.SORT_GTSKU",                      "==",  "Literal",       "GT0",                                                                                                                                                                                      "CDYN_0p70_GT0_Current_Val",            "ConvertString1" ],
 
         // CDYN GT0 Handling
-        //[ "CDYN_0p70_GT0_Current_Val",                        "Double", "SharedStorage", "DUT.CDYN_SLOPE_SCN_33_0P70",            "SET", "Literal", "1273",   "CDYN_0p70_GT0_Temp_Val",                            "4" ],
-        //[ "CDYN_0p70_GT0_Temp_Val",                           "Double", "SharedStorage", "DUT.DICC_GPU_TEMP_0P70_AVG",            "SET", "Literal", "-10",    "DICC_SCN_33_INT19_0p70_GT0_Current_Val",            "4" ],
-        //[ "DICC_SCN_33_INT19_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT19_0P70",   "SET", "Literal", "15",     "DICC_SCN_33_INT09_0p70_GT0_Current_Val",            "4" ],
-        //[ "DICC_SCN_33_INT09_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT09_0P70",   "SET", "Literal", "28",     "DICC_SCN_33_INT04_0p70_GT0_Current_Val",            "4" ],
-        //[ "DICC_SCN_33_INT04_0p70_GT0_Current_Val",           "Double", "SharedStorage", "DUT.VCCGT_HC_DICC_SCN_33_INT04_0P70",   "SET", "Literal", "55",     "1",                                                 "4" ],
+        [ "CDYN_0p70_GT0_Current_Val",                        "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P70",            "SET", "Literal", "212",   "CDYN_0p70_GT0_Temp_Val",                            "4" ],
+        [ "CDYN_0p70_GT0_Temp_Val",                           "Double", "SharedStorage", "DUT.DICC_TEMP_AVG_TITO_0P70",            "SET", "Literal", "-10",    "1",            "4" ],
 
 
         // POR Tests: Convert double format to string format
