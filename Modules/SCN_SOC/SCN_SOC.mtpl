@@ -2119,7 +2119,7 @@ CSharpTest RunCallback STUCKAT_X_DEDC_E_DEDC_X_X_X_X_AFMN
 {
 	BypassPort = 1;
 	Callback = "JsonRun"; # USER TODO: define value
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_AFMN_INDV.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_DEDC_ATSPEED_2.json";
 }
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_X_SPOFI_E_BEGIN_X_X_NOM_X_DIAG
@@ -2183,7 +2183,7 @@ CSharpTest RunCallback STUCKAT_X_DEDC_E_DEDC_X_X_X_X_1
 {
 	BypassPort = 1;
 	Callback = "JsonRun"; # USER TODO: define value
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_RMX.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_DEDC_CHAIN_3.json";
 }
 
 CSharpTest PrimeShmooTestMethod STUCKAT_X_SHMOO_E_DEDC_X_X_X_X_1
@@ -2204,35 +2204,35 @@ CSharpTest RunCallback STUCKAT_X_DEDC_E_DEDC_X_X_X_X_GTFAB
 {
 	BypassPort = 1;
 	Callback = "JsonRun"; # USER TODO: define value
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_FAB2.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_DEDC_ATSPEED_3.json";
 }
 
 CSharpTest RunCallback STUCKAT_X_DEDC_E_DEDC_X_X_X_X_LPDDR
 {
 	BypassPort = 1;
 	Callback = "JsonRun"; # USER TODO: define value
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_LPDDR.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_DEDC_CHAIN_1.json";
 }
 
 CSharpTest RunCallback STUCKAT_X_DEDC_E_DEDC_X_X_X_X_FAB
 {
 	BypassPort = 1;
 	Callback = "JsonRun"; # USER TODO: define value
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_FAB_INDV.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_DEDC_CHAIN_2.json";
 }
 
 CSharpTest RunCallback STUCKAT_X_DEDC_E_DEDC_X_X_X_X_MISC1
 {
 	BypassPort = 1;
 	Callback = "JsonRun"; # USER TODO: define value
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_MISC_INDV.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_DEDC_STUCKAT_2.json";
 }
 
 CSharpTest RunCallback STUCKAT_X_DEDC_E_DEDC_X_X_X_X_MISC2
 {
 	BypassPort = 1;
 	Callback = "JsonRun"; # USER TODO: define value
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_MISC2.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/JsonRun_Shmoo_DEDC_STUCKAT_3.json";
 }
 
 CSharpTest PrimeScanHRYTestMethod STUCKAT_AFMN00L_HRY_K_END_SSN_X_NOM_LFM
@@ -22449,14 +22449,14 @@ Flow LPDDR_END
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR_END_SPOFI;
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR_END_SPOFI;
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
@@ -27028,7 +27028,7 @@ Flow SCN_SOC_DEDC @DEDC_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo STUCKAT_X_DEDC_E_DEDC_X_X_X_X_1;
 		}
 	}
 }
