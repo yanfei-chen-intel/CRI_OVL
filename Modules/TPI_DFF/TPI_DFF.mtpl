@@ -18,7 +18,9 @@ Counters
 	n53900009_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_2,
 	n53900010_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_0,
 	n53900011_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE_2,
-	n90530001_fail_DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME_0
+	n90530001_fail_DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME_0,
+	n90530053_fail_TPI_DFF_CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0_0,
+	n53900010_fail_TPI_DFF_CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0_2
 } # End of Test Counter Definition
 
 CSharpTest PrimeDffReadTestMethod DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT
@@ -72,11 +74,52 @@ CSharpTest PrimeAuxiliaryTestMethod DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PR
 	ResultToken = "G.U.S.GOODDFFULT";
 }
 
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0
+{
+	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='GT0'?2:1";
+}
+
 Flow TPI_DFF_FINAL @FINAL_SubFlow
 {
-	FlowItem DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE @EDC
+	
+	FlowItem CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0 CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0
 	{
 		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99530420_fail_TPI_DFF_CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98530420_fail_TPI_DFF_CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0_n1;
+			Return -1;
+		}
+		Result 0
+		{	
+			Property PassFail = "Fail";
+			IncrementCounters TPI_DFF::n90530053_fail_TPI_DFF_CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0_0;
+			SetBin b90530003_fail_TPI_DFF_CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_DFF::n53900010_fail_TPI_DFF_CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0_2;
+			Return 1;	
+		}
+	}
+	FlowItem DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE
+	{
+		Result -2	
 		{
 			Property PassFail = "Fail";
 			SetBin b99530001_fail_TPI_DFF_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_n2;
@@ -92,7 +135,7 @@ Flow TPI_DFF_FINAL @FINAL_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_DFF::n53900001_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_0;
-			##EDC## SetBin b53900001_fail_TPI_DFF_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_0;
+			SetBin b53900001_fail_TPI_DFF_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_0;
 			Return 0;
 		}
 		Result 1
@@ -104,7 +147,7 @@ Flow TPI_DFF_FINAL @FINAL_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_DFF::n53900009_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_2;
-			##EDC## SetBin b53900009_fail_TPI_DFF_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_2;
+			SetBin b53900009_fail_TPI_DFF_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_2;
 			Return 0;
 		}
 	}
