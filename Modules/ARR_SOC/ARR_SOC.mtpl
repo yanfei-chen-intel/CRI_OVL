@@ -1002,7 +1002,7 @@ CSharpTest VminTC SOC_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2350";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RX
@@ -1029,14 +1029,14 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_END_X_X_NOM_X_ARRSOCCOMBINE
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_DEDC_SHMOO
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JSONRUN_ARR_SOC_SHMOO.json";
 }
 
 CSharpTest PrimeShmooTestMethod ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_max_mems0_all_vccsa_list";
@@ -1047,6 +1047,7 @@ CSharpTest PrimeShmooTestMethod ALL_X_SHMOO_E_DEDC_X_X_X_X_PRIME
 	YAxisParam = "VCCSA_prog";
 	YAxisRange = "0.40:0.02:31";
 	YAxisParamType = "LevelsTestCondition";
+	LogLevel = "Enabled";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MBIST_GFXTAG_K_END_X_X_X_X_ARRLPDDRSKU
@@ -3592,7 +3593,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR3
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_LPDDR_PERPHY
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Callback = "JsonRun";
 	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/JsonRun_ARR_SOC_Vmin.json";
 }
