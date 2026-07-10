@@ -9166,10 +9166,8 @@ Flow LPDDR_BEGIN_SPOFI
 		}
 		Result 2
 		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n90420018_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_2;
-			SetBin b90420018_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_2;
-			GoTo CHAIN_LPDDR_SPOFI_E_BEGIN_SSN_X_NOM_LFM_LPDDR0;
+			Property PassFail = "Pass";
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}
@@ -11677,14 +11675,14 @@ Flow LPDDR_BEGIN
 		Result 2
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo LPDDR_BEGIN_SPOFI;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo LPDDR_BEGIN_SPOFI;
 			# SetBin
 			# IncrementCounters
 		}
@@ -17652,10 +17650,8 @@ Flow LPDDR_END_SPOFI
 		}
 		Result 2
 		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n90420023_fail_CTRL_LPDDR_SCREEN_K_END_X_X_X_X_SPOFI_2;
-			SetBin b90420023_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_END_X_X_X_X_SPOFI_2;
-			GoTo CHAIN_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_LPDDR0;
+			Property PassFail = "Pass";
+			Return 1;
 			# SetBin
 			# IncrementCounters
 		}

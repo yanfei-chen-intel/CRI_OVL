@@ -29,6 +29,9 @@
 		{
 			"TestName": "EnableDDRSPOFI",
 			"TestConfig": [
+				[ "Extract_All_1", "string", "SharedStorage", "G.U.S.ALL_1", "SET", "EXPRESSION", "Replace([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], \"0\", \"\")", "check_all_1", "2" ],
+				[ "check_all_1", "string", "EXPRESSION", "Length([G.U.S.ALL_1])", "<", "literal", "5", "Check_DDR0", "2" ],
+
 				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 0, 1)", "==", "literal", "1", "Enable_DDR0_SPOFI", "Check_DDR1" ],
 				[ "Enable_DDR0_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR0", "SET", "literal", "-1", "Check_DDR1", "2" ],
 
@@ -94,6 +97,9 @@
 		{
 			"TestName": "EnableDDRENDSPOFI",
 			"TestConfig": [
+				[ "Extract_All_1", "string", "SharedStorage", "G.U.S.ALL_1", "SET", "EXPRESSION", "Replace([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], \"0\", \"\")", "check_all_1", "2" ],
+				[ "check_all_1", "string", "EXPRESSION", "Length([G.U.S.ALL_1])", "<", "literal", "5", "Check_DDR0", "2" ],
+
 				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 0, 1)", "==", "literal", "1", "Enable_DDR0_SPOFI", "Check_DDR1" ],
 				[ "Enable_DDR0_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR0", "SET", "literal", "-1", "Check_DDR1", "2" ],
 
