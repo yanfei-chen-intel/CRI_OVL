@@ -29,8 +29,70 @@
 		{
 			"TestName": "EnableDDRSPOFI",
 			"TestConfig": [
-				[ "Extract_All_1", "string", "SharedStorage", "G.U.S.ALL_1", "SET", "EXPRESSION", "Replace([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], \"0\", \"\")", "check_all_1", "2" ],
-				[ "check_all_1", "string", "EXPRESSION", "Length([G.U.S.ALL_1])", "<", "literal", "5", "Check_DDR0", "2" ],
+				[ "Init_All_1_Count", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "literal", "0", "CountBit0", "2" ],
+
+				[ "CountBit0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 0, 1)", "==", "literal", "1", "AddBit0", "CountBit1" ],
+				[ "AddBit0", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit1", "2" ],
+
+				[ "CountBit1", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 1, 1)", "==", "literal", "1", "AddBit1", "CountBit2" ],
+				[ "AddBit1", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit2", "2" ],
+
+				[ "CountBit2", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 2, 1)", "==", "literal", "1", "AddBit2", "CountBit3" ],
+				[ "AddBit2", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit3", "2" ],
+
+				[ "CountBit3", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 3, 1)", "==", "literal", "1", "AddBit3", "CountBit4" ],
+				[ "AddBit3", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit4", "2" ],
+
+				[ "CountBit4", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 4, 1)", "==", "literal", "1", "AddBit4", "CountBit5" ],
+				[ "AddBit4", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit5", "2" ],
+
+				[ "CountBit5", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 5, 1)", "==", "literal", "1", "AddBit5", "CountBit6" ],
+				[ "AddBit5", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit6", "2" ],
+
+				[ "CountBit6", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 6, 1)", "==", "literal", "1", "AddBit6", "CountBit7" ],
+				[ "AddBit6", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit7", "2" ],
+
+				[ "CountBit7", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 7, 1)", "==", "literal", "1", "AddBit7", "CountBit8" ],
+				[ "AddBit7", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit8", "2" ],
+
+				[ "CountBit8", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 8, 1)", "==", "literal", "1", "AddBit8", "CountBit9" ],
+				[ "AddBit8", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit9", "2" ],
+
+				[ "CountBit9", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 9, 1)", "==", "literal", "1", "AddBit9", "CountBit10" ],
+				[ "AddBit9", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit10", "2" ],
+
+				[ "CountBit10", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 10, 1)", "==", "literal", "1", "AddBit10", "CountBit11" ],
+				[ "AddBit10", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit11", "2" ],
+
+				[ "CountBit11", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 11, 1)", "==", "literal", "1", "AddBit11", "CountBit12" ],
+				[ "AddBit11", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit12", "2" ],
+
+				[ "CountBit12", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 12, 1)", "==", "literal", "1", "AddBit12", "CountBit13" ],
+				[ "AddBit12", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit13", "2" ],
+
+				[ "CountBit13", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 13, 1)", "==", "literal", "1", "AddBit13", "CountBit14" ],
+				[ "AddBit13", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit14", "2" ],
+
+				[ "CountBit14", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 14, 1)", "==", "literal", "1", "AddBit14", "CountBit15" ],
+				[ "AddBit14", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit15", "2" ],
+
+				[ "CountBit15", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 15, 1)", "==", "literal", "1", "AddBit15", "CountBit16" ],
+				[ "AddBit15", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit16", "2" ],
+
+				[ "CountBit16", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 16, 1)", "==", "literal", "1", "AddBit16", "CountBit17" ],
+				[ "AddBit16", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit17", "2" ],
+
+				[ "CountBit17", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 17, 1)", "==", "literal", "1", "AddBit17", "CountBit18" ],
+				[ "AddBit17", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit18", "2" ],
+
+				[ "CountBit18", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 18, 1)", "==", "literal", "1", "AddBit18", "CountBit19" ],
+				[ "AddBit18", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit19", "2" ],
+
+				[ "CountBit19", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 19, 1)", "==", "literal", "1", "AddBit19", "check_all_1" ],
+				[ "AddBit19", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "check_all_1", "2" ],
+
+				[ "check_all_1", "INTEGER", "EXPRESSION", "[G.U.I.ALL_1_COUNT]", "<", "literal", "5", "Check_DDR0", "2" ],
+
 
 				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], 0, 1)", "==", "literal", "1", "Enable_DDR0_SPOFI", "Check_DDR1" ],
 				[ "Enable_DDR0_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR0", "SET", "literal", "-1", "Check_DDR1", "2" ],
@@ -97,8 +159,70 @@
 		{
 			"TestName": "EnableDDRENDSPOFI",
 			"TestConfig": [
-				[ "Extract_All_1", "string", "SharedStorage", "G.U.S.ALL_1", "SET", "EXPRESSION", "Replace([G.U.S.SOC_SCN_LPDDR_FINAL_SKU], \"0\", \"\")", "check_all_1", "2" ],
-				[ "check_all_1", "string", "EXPRESSION", "Length([G.U.S.ALL_1])", "<", "literal", "5", "Check_DDR0", "2" ],
+				[ "Init_All_1_Count", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "literal", "0", "CountBit0", "2" ],
+
+				[ "CountBit0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 0, 1)", "==", "literal", "1", "AddBit0", "CountBit1" ],
+				[ "AddBit0", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit1", "2" ],
+
+				[ "CountBit1", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 1, 1)", "==", "literal", "1", "AddBit1", "CountBit2" ],
+				[ "AddBit1", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit2", "2" ],
+
+				[ "CountBit2", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 2, 1)", "==", "literal", "1", "AddBit2", "CountBit3" ],
+				[ "AddBit2", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit3", "2" ],
+
+				[ "CountBit3", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 3, 1)", "==", "literal", "1", "AddBit3", "CountBit4" ],
+				[ "AddBit3", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit4", "2" ],
+
+				[ "CountBit4", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 4, 1)", "==", "literal", "1", "AddBit4", "CountBit5" ],
+				[ "AddBit4", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit5", "2" ],
+
+				[ "CountBit5", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 5, 1)", "==", "literal", "1", "AddBit5", "CountBit6" ],
+				[ "AddBit5", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit6", "2" ],
+
+				[ "CountBit6", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 6, 1)", "==", "literal", "1", "AddBit6", "CountBit7" ],
+				[ "AddBit6", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit7", "2" ],
+
+				[ "CountBit7", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 7, 1)", "==", "literal", "1", "AddBit7", "CountBit8" ],
+				[ "AddBit7", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit8", "2" ],
+
+				[ "CountBit8", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 8, 1)", "==", "literal", "1", "AddBit8", "CountBit9" ],
+				[ "AddBit8", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit9", "2" ],
+
+				[ "CountBit9", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 9, 1)", "==", "literal", "1", "AddBit9", "CountBit10" ],
+				[ "AddBit9", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit10", "2" ],
+
+				[ "CountBit10", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 10, 1)", "==", "literal", "1", "AddBit10", "CountBit11" ],
+				[ "AddBit10", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit11", "2" ],
+
+				[ "CountBit11", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 11, 1)", "==", "literal", "1", "AddBit11", "CountBit12" ],
+				[ "AddBit11", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit12", "2" ],
+
+				[ "CountBit12", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 12, 1)", "==", "literal", "1", "AddBit12", "CountBit13" ],
+				[ "AddBit12", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit13", "2" ],
+
+				[ "CountBit13", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 13, 1)", "==", "literal", "1", "AddBit13", "CountBit14" ],
+				[ "AddBit13", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit14", "2" ],
+
+				[ "CountBit14", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 14, 1)", "==", "literal", "1", "AddBit14", "CountBit15" ],
+				[ "AddBit14", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit15", "2" ],
+
+				[ "CountBit15", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 15, 1)", "==", "literal", "1", "AddBit15", "CountBit16" ],
+				[ "AddBit15", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit16", "2" ],
+
+				[ "CountBit16", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 16, 1)", "==", "literal", "1", "AddBit16", "CountBit17" ],
+				[ "AddBit16", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit17", "2" ],
+
+				[ "CountBit17", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 17, 1)", "==", "literal", "1", "AddBit17", "CountBit18" ],
+				[ "AddBit17", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit18", "2" ],
+
+				[ "CountBit18", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 18, 1)", "==", "literal", "1", "AddBit18", "CountBit19" ],
+				[ "AddBit18", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "CountBit19", "2" ],
+
+				[ "CountBit19", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 19, 1)", "==", "literal", "1", "AddBit19", "check_all_1" ],
+				[ "AddBit19", "Int", "SharedStorage", "G.U.I.ALL_1_COUNT", "SET", "EXPRESSION", "([G.U.I.ALL_1_COUNT]+1)", "check_all_1", "2" ],
+
+				[ "check_all_1", "INTEGER", "EXPRESSION", "[G.U.I.ALL_1_COUNT]", "<", "literal", "5", "Check_DDR0", "2" ],
+
 
 				[ "Check_DDR0", "Int", "EXPRESSION", "Substring([G.U.S.SOC_SCN_LPDDR_FINAL_END_SKU], 0, 1)", "==", "literal", "1", "Enable_DDR0_SPOFI", "Check_DDR1" ],
 				[ "Enable_DDR0_SPOFI", "Int", "GLOBAL", "SCN_SOC::SCN_SOC.SPOFI_DDR0", "SET", "literal", "-1", "Check_DDR1", "2" ],
