@@ -2867,6 +2867,10 @@ SpecificationSet lbcal_lvl_PARAMS (VSIM)
 {
 }
 
+SpecificationSet pwrdn_final_lvl_PARAMS (cat0)
+{
+}
+
 SpecificationSet pwrdn_lvl_PARAMS (cat0)
 {
 }
@@ -5089,6 +5093,12 @@ TestConditionGroup lbcal_lvl_TCG
 	Level = __main__::lbcal_lvl;
 }
 
+TestConditionGroup pwrdn_final_lvl_TCG
+{
+	SpecificationSet = pwrdn_final_lvl_PARAMS;
+	Level = __main__::pwrdn_final_lvl;
+}
+
 TestConditionGroup pwrdn_lvl_TCG
 {
 	SpecificationSet = pwrdn_lvl_PARAMS;
@@ -5507,6 +5517,12 @@ TestCondition lbcal_lvl_VSIM
 {
 	TestConditionGroup = lbcal_lvl_TCG;
 	Selector = VSIM;
+}
+
+TestCondition pwrdn_final_lvl_cat0
+{
+	TestConditionGroup = pwrdn_final_lvl_TCG;
+	Selector = cat0;
 }
 
 TestCondition pwrdn_lvl_cat0
