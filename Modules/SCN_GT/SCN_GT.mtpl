@@ -8,6 +8,7 @@ TestPlan SCN_GT;
 
 Import "SCN_GT.usrv";
 Import "SCN_GT_Timing.tcg";
+Import "SCN_GT_Levels.tcg";
 
 # Test Counter Definition
 
@@ -1344,7 +1345,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE
 	Area = "GT";
 	Tag = "GT_SCN_SKU";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GT_SCN_BEGIN_DIAG,GT_SCN_BEGIN_RENDER_ATPG,GT_SCN_BEGIN_RENDER_TATPG,GT_SCN_BEGIN_RENDER_EDC_INJFAIL,GT_SCN_BEGIN_MEDIA_ATPG,GT_SCN_BEGIN_MEDIA_TATPG,GT_SCN_BEGIN_MEDIA_EDC_INJFAIL,CHAIN_RENDER,CHAIN_MEDIA,GT_SCN_BEGIN_RENDER_PREAMBLE,GT_SCN_BEGIN_MEDIA_PREAMBLE";
+	OptionalTagsForEvaluation = "GT_SCN_BEGIN_DIAG,GT_SCN_BEGIN_RENDER_ATPG,GT_SCN_BEGIN_RENDER_TATPG,GT_SCN_BEGIN_RENDER_INJFAIL,GT_SCN_BEGIN_MEDIA_ATPG,GT_SCN_BEGIN_MEDIA_TATPG,GT_SCN_BEGIN_MEDIA_INJFAIL,CHAIN_RENDER,CHAIN_MEDIA,GT_SCN_BEGIN_RENDER_PREAMBLE,GT_SCN_BEGIN_MEDIA_PREAMBLE";
 	RequiredTagsForEvaluation = "GT_SCN_SKU";
 	ResultSkuKey = "GT_SCN_SKU_BEGIN";
 }
@@ -3554,7 +3555,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
-	StartVoltages = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM";
+	StartVoltages = "0.5";
 	EndVoltageLimits = "1.1";
 	StepSize = 0.02;
 	VoltageTargets = "VCCGT_HC";
@@ -3793,7 +3794,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
-	StartVoltages = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC";
+	StartVoltages = "0.5";
 	EndVoltageLimits = "1.1";
 	StepSize = 0.02;
 	VoltageTargets = "VCCGT_HC";
@@ -4024,17 +4025,17 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_IN
 	Area = "GT";
 	Tag = "GT_SCN_SKU";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GT_SCN_END_RENDER_INJFAIL_EDC,GT_SCN_END_MEDIA_INJFAIL_EDC";
+	OptionalTagsForEvaluation = "GT_SCN_END_RENDER_INJFAIL,GT_SCN_END_MEDIA_INJFAIL";
 	RequiredTagsForEvaluation = "GT_SCN_SKU";
 	FailRecoveryGroupsKey = "GT_SCN_FRG";
 }
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_ATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4047,10 +4048,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_ATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4083,10 +4084,10 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MEDIA_GFXTAG_K_BEGIN_X_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_ATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4099,10 +4100,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_ATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4115,10 +4116,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_L
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_TATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4131,10 +4132,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_TATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4147,10 +4148,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_L
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_TATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4163,10 +4164,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_TATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -12521,7 +12522,7 @@ Flow SCN_GT_END @END_SubFlow @SDTEND_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL @EDC
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL
 	{
 		Result -2
 		{
@@ -12539,7 +12540,7 @@ Flow SCN_GT_END @END_SubFlow @SDTEND_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820198_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_0;
-			##EDC## SetBin b90820198_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_0;
+			SetBin b90820198_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_0;
 			GoTo GT_END_RENDER;
 		}
 		Result 1
@@ -12558,28 +12559,28 @@ Flow SCN_GT_END @END_SubFlow @SDTEND_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82090002_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_3;
-			##EDC## SetBin b82090002_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_3;
+			SetBin b82090002_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_3;
 			GoTo GT_END_RENDER;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820199_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_4;
-			##EDC## SetBin b90820199_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_4;
+			SetBin b90820199_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_4;
 			GoTo GT_END_RENDER;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820200_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_5;
-			##EDC## SetBin b90820200_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_5;
+			SetBin b90820200_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_5;
 			GoTo GT_END_RENDER;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820201_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_6;
-			##EDC## SetBin b90820201_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_6;
+			SetBin b90820201_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_6;
 			GoTo GT_END_RENDER;
 		}
 	}
