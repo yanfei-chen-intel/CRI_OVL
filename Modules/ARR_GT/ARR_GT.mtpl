@@ -1511,7 +1511,9 @@ Counters
 	p99850027_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_2,
 	p99850028_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_1,
 	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2,
-	n90650000_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0
+	n90650000_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0,
+	n65000083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_3,
+	n65001331_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
@@ -6603,7 +6605,7 @@ CSharpTest VminTC ALL_RENDER_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_RENDER_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN";
-	StartVoltagesForRetry = "0.40";
+	StartVoltagesForRetry = "0.46";
 	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -6665,7 +6667,7 @@ CSharpTest VminTC ALL_MEDIA_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_MEDIA_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN";
-	StartVoltagesForRetry = "0.40";
+	StartVoltagesForRetry = "0.46";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -17965,7 +17967,8 @@ Flow ARR_GT_BEGIN @BEGIN_SubFlow
 		}
 		Result 3
 		{
-			Property PassFail = "Pass";
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n65000083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_3;
 			GoTo VMIN_REPAIR;
 		}
 		Result 4
@@ -19409,8 +19412,8 @@ Flow ARR_GT_END @END_SubFlow @SDTEND_SubFlow
 		}
 		Result 3
 		{
-			Property PassFail = "Pass";
-			# IncrementCounters ARR_GT::n65001331_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3;
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n65001331_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3;
 			# SetBin b65001331_fail_ARR_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3;
 			Return 1;
 		}
@@ -19952,7 +19955,7 @@ Flow ARR_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 		}
 	}
 	
-	FlowItem RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000 RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000 @EDC
+	FlowItem RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000 RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000
 	{
 		Result -2
 		{
@@ -19970,7 +19973,7 @@ Flow ARR_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050055_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_0;
-			##EDC## SetBin b63050055_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_0;
+			SetBin b63050055_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_0;
 			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
 		}
 		Result 1
@@ -19982,28 +19985,28 @@ Flow ARR_GT_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050056_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_2;
-			##EDC## SetBin b63050056_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_2;
+			SetBin b63050056_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_2;
 			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050057_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_3;
-			##EDC## SetBin b63050057_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_3;
+			SetBin b63050057_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_3;
 			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050058_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_4;
-			##EDC## SetBin b63050058_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_4;
+			SetBin b63050058_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_4;
 			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n63050059_fail_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_5;
-			##EDC## SetBin b63050059_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_5;
+			SetBin b63050059_fail_ARR_GT_RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_HFM_2000_5;
 			GoTo CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN;
 		}
 	}
