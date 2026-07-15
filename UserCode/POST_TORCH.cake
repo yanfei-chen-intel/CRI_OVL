@@ -1,4 +1,4 @@
-<Cake OriginalMD5="b9fb66db4797087a3956d9f1c63349b3" CurrentMD5="042b5553b06319a10d797d11dd163b61" SaveUser="qinsilin" LastSaveTime="7/14/2026 12:18:11 PM">
+<Cake OriginalMD5="dec2b4e8fb0d280f17f675702f49ca60" CurrentMD5="3df693d0816956b58fe99d48d67761c4" SaveUser="qinsilin" LastSaveTime="7/15/2026 8:55:20 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -1404,7 +1404,7 @@ namespace Scripting
 </ScriptObject>
 <ScriptObject>
   <Order>6</Order>
-  <ScriptDisabled>0</ScriptDisabled>
+  <ScriptDisabled>1</ScriptDisabled>
   <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
@@ -2204,7 +2204,7 @@ namespace Scripting
                 //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
                 //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
                 //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
-                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPCONFIG", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.919" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" }, { @"USRVFILE", @"default" } }
+                GlobalConfig = new GlobalConfigs() { { @"MinVersion", @"1.3.4.739" }, { @"Socket", @"Default" }, { @"Product", @"BMG" }, { @"STPLFILE", @"Default" }, { @"TPLFILE", @"Default" }, { @"ENVFILE", @"Default" }, { @"TOSVERSION", @"Default" }, { @"Subfamily", @"Default" }, { @"BOMGROUP", @"Default" }, { @"PROGRAMTYPE", @"Default" }, { @"BASETPNAME", @"Default" }, { @"DEVICE", @"Default" }, { @"FuseRootDir", @"Default" }, { @"PLISTFILE", @"Default" }, { @"DEDC", @"Default" }, { @"SOCKETFILE", @"Default" }, { @"USRVFILE", @"UservarDefinitions.usrv" }, { @"EXPORT", @"1" }, { @"BdefFile", @"BinDefinitions.bdefs" }, { @"TPCONFIG", @"Default" } }
             }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
         }
 
@@ -2220,7 +2220,7 @@ namespace Scripting
             {
                 string stplFile = GlobalConfig.GetValuebyKey(GlobalSuite.Globals.STPLFILE);
                 TpExportToolsConfig config = new TpExportToolsConfig();
-                //config.ModulesToAlwaysIgnore = new List&lt;string&gt;() { "TPI_DFF_PXX" }; //optional config. Default is empty list.
+                config.ModulesToAlwaysIgnore = new List&lt;string&gt;() { "TPI_DFF" }; //optional config. Default is empty list.
                 //config.PrintIgnoredModules = true; //default is true, prints out ignored modules to the console
                 //config.ModuleCheck = new List&lt;string&gt;() { "ARR", "SCN" }; //overrides default list of modules where if 2+ match DFF will stay how it is setup. Default is ARR/FUN/SCN
 
