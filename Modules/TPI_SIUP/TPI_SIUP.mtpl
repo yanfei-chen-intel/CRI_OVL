@@ -110,6 +110,7 @@ Counters
 	n88990014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3,
 	n88990015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4,
 	n88990016_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_3,
+	n90880030_fail_SIUP_X_PATMOD_K_STRESS_X_X_X_X_X_0,
 	n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0,
 	n90880059_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_0,
 	n90880060_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_2,
@@ -120,6 +121,7 @@ Counters
 	n99990002_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_3,
 	n99990003_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_3,
 	n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_3,
+	p90880006_pass_SIUP_X_PATMOD_K_STRESS_X_X_X_X_X_1,
 	p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1,
 	p90880095_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_1,
 	p99880098_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1
@@ -555,6 +557,13 @@ CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME
 	BypassPort = -1;
 }
 
+CSharpTest PrimePatConfigTestMethod SIUP_X_PATMOD_K_STRESS_X_X_X_X_X
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/SIUP_PatConfig.json"; # TOOD: put in actual config file (json)
+	SetPoint = "SIUP_STRESS_TRIGGER_WAITING_TIME_MODIFY"; # USER TODO: define value
+	BypassPort = -1;
+}
+
 # ###################### END SDTSTRESS
 # # Begin START Flow
 Flow TPI_SIUP_START @START_SubFlow
@@ -785,13 +794,13 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_SIUP::n90880094_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_0;
-			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV;
+			GoTo SIUP_X_PATMOD_K_STRESS_X_X_X_X_X;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters TPI_SIUP::p90880095_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_1;
-			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV;
+			GoTo SIUP_X_PATMOD_K_STRESS_X_X_X_X_X;
 		}
 	}
 	
@@ -1831,6 +1840,35 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 			Property PassFail = "Pass";
 			IncrementCounters TPI_SIUP::p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1;
 			Return 1;
+		}
+	}
+	
+	FlowItem SIUP_X_PATMOD_K_STRESS_X_X_X_X_X SIUP_X_PATMOD_K_STRESS_X_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880030_fail_TPI_SIUP_SIUP_X_PATMOD_K_STRESS_X_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880030_fail_TPI_SIUP_SIUP_X_PATMOD_K_STRESS_X_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n90880030_fail_SIUP_X_PATMOD_K_STRESS_X_X_X_X_X_0;
+			SetBin b90880030_fail_TPI_SIUP_SIUP_X_PATMOD_K_STRESS_X_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIUP::p90880006_pass_SIUP_X_PATMOD_K_STRESS_X_X_X_X_X_1;
+			GoTo SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV;
 		}
 	}
 }
