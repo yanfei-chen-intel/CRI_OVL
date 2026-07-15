@@ -163,7 +163,7 @@ Counters
 	n65000080_fail_LSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP556_9,
 	n65000081_fail_LSA_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP556_0,
 	n65000082_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_0,
-	n65000083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_4,
+	n65000083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_3,
 	n65000084_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_5,
 	n65000085_fail_SSA_RENDER_REPAIR_E_BEGIN_X_X_MIN_X_BIRA_BP556_0,
 	n65000086_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_6,
@@ -1131,6 +1131,8 @@ Counters
 	n65001054_fail_LSA_RENDER_HRY_E_STRESS_X_X_MAX_X_PREHRY_5,
 	n65001055_fail_VRF_RENDER_HRY_E_STRESS_X_X_MAX_X_PREHRY_5,
 	n65001056_fail_LSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_PREHRY_5,
+	n65001108_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_4,
+	n65001331_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3,
 	n65010000_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3,
 	n65010001_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0,
 	n65010002_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2,
@@ -1464,6 +1466,7 @@ Counters
 	n90650027_fail_ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
 	n90650028_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_0,
 	n90650029_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
+	n90650030_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0,
 	n90650032_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE_0,
 	n90650033_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_MEDIA_STROBE_0,
 	n90650036_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE_0,
@@ -1510,10 +1513,7 @@ Counters
 	p99850026_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_1,
 	p99850027_pass_CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_4_GT0_2,
 	p99850028_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_1,
-	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2,
-	n90650000_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0,
-	n65000083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_3,
-	n65001331_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3
+	p99850029_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_4_GT0_2
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
@@ -4097,7 +4097,7 @@ CSharpTest PrimeMbistTestMethod ALL_X_HRY_E_BEGIN_X_X_NOM_X_INITIALIZE
 	FailCaptureCount = 10000000;
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	MbistTestMode = "Initialize";	
+	MbistTestMode = "Initialize";
 }
 
 CSharpTest VminTC ALL_RENDER_SCBD_K_END_X_X_NOM_X_KS
@@ -4139,7 +4139,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_K_END_X_X_NOM_X_KS
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod ALL_MEDIA_GFXTAG_K_END_X_X_X_X_KS
@@ -4165,7 +4165,7 @@ CSharpTest VminTC LSA_RENDER_SCBD_K_END_X_X_NOM_X_KS
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC SSA_RENDER_SCBD_K_END_X_X_NOM_X_KS
@@ -4181,7 +4181,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_K_END_X_X_NOM_X_KS
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC VRF_RENDER_SCBD_K_END_X_X_NOM_X_KS
@@ -4197,7 +4197,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_K_END_X_X_NOM_X_KS
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";		
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC LSA_MEDIA_SCBD_K_END_X_X_NOM_X_KS
@@ -4213,7 +4213,7 @@ CSharpTest VminTC LSA_MEDIA_SCBD_K_END_X_X_NOM_X_KS
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";		
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC SSA_MEDIA_SCBD_K_END_X_X_NOM_X_KS
@@ -4229,7 +4229,7 @@ CSharpTest VminTC SSA_MEDIA_SCBD_K_END_X_X_NOM_X_KS
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod LSA_RENDER_GFXTAG_K_END_X_X_X_X_KS
@@ -4295,7 +4295,7 @@ CSharpTest VminTC ALL_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod ALL_RENDER_GFXTAG_K_END_X_X_X_X_KS_VMAX
@@ -4321,7 +4321,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_K_END_X_X_MAX_X_KS
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";		
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod ALL_MEDIA_GFXTAG_K_END_X_X_X_X_KS_VMAX
@@ -4347,7 +4347,7 @@ CSharpTest VminTC LSA_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC SSA_RENDER_SCBD_K_END_X_X_MAX_X_KS
@@ -4363,7 +4363,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC VRF_RENDER_SCBD_K_END_X_X_MAX_X_KS
@@ -4379,7 +4379,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC LSA_MEDIA_SCBD_K_END_X_X_MAX_X_KS
@@ -4395,7 +4395,7 @@ CSharpTest VminTC LSA_MEDIA_SCBD_K_END_X_X_MAX_X_KS
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";		
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest VminTC SSA_MEDIA_SCBD_K_END_X_X_MAX_X_KS
@@ -4411,7 +4411,7 @@ CSharpTest VminTC SSA_MEDIA_SCBD_K_END_X_X_MAX_X_KS
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
-	VoltageTargets = "VCCGT_HC";	
+	VoltageTargets = "VCCGT_HC";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod LSA_RENDER_GFXTAG_K_END_X_X_X_X_KS_VMAX
@@ -17974,7 +17974,7 @@ Flow ARR_GT_BEGIN @BEGIN_SubFlow
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65000083_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_4;
+			IncrementCounters ARR_GT::n65001108_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_ARRSKUEVALUATE_4;
 			GoTo VMIN_REPAIR;
 		}
 		Result 5
@@ -19413,8 +19413,8 @@ Flow ARR_GT_END @END_SubFlow @SDTEND_SubFlow
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n65001331_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3;
 			# SetBin b65001331_fail_ARR_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3;
+			IncrementCounters ARR_GT::n65001331_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_ARRSKUEVALUATE_3;
 			Return 1;
 		}
 		Result 4
@@ -22709,8 +22709,8 @@ Flow ARR_GT_DEDC @DEDC_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n90650000_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0;
-			SetBin b90650002_fail_ARR_GT_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0;
+			IncrementCounters ARR_GT::n90650030_fail_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0;
+			SetBin b90650030_fail_ARR_GT_CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU_0;
 			Return 1;
 		}
 		Result 1
