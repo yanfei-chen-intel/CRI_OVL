@@ -492,7 +492,7 @@ CSharpTest PrimeGfxEvaluateTestMethod LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVAL
 # DC tests.
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMRXODT
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_rxrterm_odt_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
@@ -507,7 +507,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMRXODT
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_PROCESSRXODT
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "RX_ODT_VNOM";
 	# LogLevel = "Enabled";
@@ -526,7 +526,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGRXODT
 
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pd_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
@@ -541,7 +541,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPD
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_PROCESSTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "TX_PD_VNOM";
 	# LogLevel = "Enabled";
@@ -549,7 +549,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_PROCESSTXD
 
 CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
@@ -560,7 +560,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGTXDSPD
 
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pu_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
@@ -575,7 +575,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPU
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_PROCESSTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "TX_PU_VNOM";
 	# LogLevel = "Enabled";
@@ -583,7 +583,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_PROCESSTXD
 
 CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
@@ -594,7 +594,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_K_END_X_X_NOM_X_SETBINNINGTXDSPU
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_CALCODEREADOUT_9P6G
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_9p6";
@@ -680,7 +680,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_EXTLPBK_AL
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_CALCODEREADOUT_10P7G
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
@@ -776,7 +776,7 @@ CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_MIN_X_REGISTERREAD
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_9P6G
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_9p6";
@@ -863,7 +863,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_EXTLPBK_AL
 # DC tests.
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMRXODT
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_rxrterm_odt_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
@@ -878,7 +878,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMRXODT
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_PROCESSRXODT
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "RX_ODT_VNOM";
 	# LogLevel = "Enabled";
@@ -897,7 +897,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGRXODT
 
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pd_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
@@ -912,7 +912,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMTXDSPD
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_PROCESSTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "TX_PD_VNOM";
 	# LogLevel = "Enabled";
@@ -920,7 +920,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_PROCESSTXD
 
 CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
@@ -931,7 +931,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGTXDSPD
 
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pu_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
@@ -946,7 +946,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MIN_X_RTERMTXDSPU
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_PROCESSTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "TX_PU_VNOM";
 	# LogLevel = "Enabled";
@@ -954,7 +954,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_PROCESSTXD
 
 CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
@@ -965,7 +965,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGTXDSPU
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_10P7G
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
@@ -1061,7 +1061,7 @@ CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREAD
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_9P6G
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_9p6";
@@ -1148,7 +1148,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_EXTLPBK_AL
 # DC tests.
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMRXODT
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_rxrterm_odt_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
@@ -1163,7 +1163,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMRXODT
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_PROCESSRXODT
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "RX_ODT_VNOM";
 	# LogLevel = "Enabled";
@@ -1182,7 +1182,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGRXODT
 
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pd_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
@@ -1197,7 +1197,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMTXDSPD
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_PROCESSTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "TX_PD_VNOM";
 	# LogLevel = "Enabled";
@@ -1205,7 +1205,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_PROCESSTXD
 
 CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGTXDSPD
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
@@ -1216,7 +1216,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGTXDSPD
 
 CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "MIO_LPDDR5X::measure_txrterm_pu_vsim_dc_lvl";
 	HighLimits = "0.04A,0.04A,0.04A,0.04A,0.04A,0.04A";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
@@ -1231,7 +1231,7 @@ CSharpTest PGMFuncDcTC LPDDR5X_X_FUNCDC_E_END_X_X_MAX_X_RTERMTXDSPU
 
 CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_PROCESSTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DC_PostProcess.json";
 	ScreenTestSet = "TX_PU_VNOM";
 	# LogLevel = "Enabled";
@@ -1239,7 +1239,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_PROCESSTXD
 
 CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGTXDSPU
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SetBinning.json";
 	LowLimit = 25;
 	HighLimit = 80;
@@ -1250,7 +1250,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGTXDSPU
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_10P7G
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
