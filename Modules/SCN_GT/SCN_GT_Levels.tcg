@@ -1,0 +1,19 @@
+Version 1.0;
+
+#Vmax VCCGT 1.05V
+SpecificationSet bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_prog = 1.05V;
+}
+
+TestConditionGroup bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05_TCG
+{
+	SpecificationSet = bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05;
+	Level = __main__::bf_lvl;
+}
+
+TestCondition bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05
+{
+	TestConditionGroup  = bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05_TCG;
+	Selector = defaultExact;
+}
