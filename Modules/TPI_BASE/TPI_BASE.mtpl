@@ -577,14 +577,6 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_START_X_X_X_X_INITPROFILER
 	ResultToken = "G.U.I.PROFILER_ENABLE";
 }
 
-CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/SIUP_PatConfig.json"; # TOOD: put in actual config file (json)
-	SetPoint = "SIUP_STRESS_TRIGGER_WAITING_TIME_MODIFY"; # USER TODO: define value
-    # Plist = "drv_siup_ph1a_stress_trigger_list";
-	BypassPort = -1;
-}
-
 Flow TPI_BASE_MAIN @MAIN
 {
 	FlowItem CTRL_X_AUX_E_MAIN_X_X_X_X_DUMMYVARIABLE CTRL_X_AUX_E_MAIN_X_X_X_X_DUMMYVARIABLE @EDC
@@ -1065,7 +1057,7 @@ Flow TPI_BASE_INIT @INIT
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP;
+			Return 1;
 		}
 	}
 	
@@ -1302,34 +1294,6 @@ Flow TPI_BASE_INIT @INIT
 			IncrementCounters TPI_BASE::n94660006_fail_CTRL_X_SCREEN_K_INIT_X_X_X_X_PRIME_SET_D1C_D1D_SAMPLING_2;
 			SetBin b94660006_fail_TPI_BASE_CTRL_X_SCREEN_K_INIT_X_X_X_X_PRIME_SET_D1C_D1D_SAMPLING_2;
 			Return 0;
-		}
-	}
-	
-	FlowItem CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99940120_fail_TPI_BASE_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98940120_fail_TPI_BASE_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_BASE::n94880001_fail_TPI_BASE_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP_0;
-			SetBin b94880001_fail_TPI_BASE_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_SIUP_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			Return 1;
 		}
 	}
 }
