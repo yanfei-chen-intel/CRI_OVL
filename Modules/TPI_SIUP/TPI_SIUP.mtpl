@@ -110,6 +110,7 @@ Counters
 	n88990014_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P55_SPEX_3,
 	n88990015_fail_SIUP_X_DC_K_STRESS_X_X_X_X_SA1P2_GT1P6_SPEX_4,
 	n88990016_fail_SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME_3,
+	n90880030_fail_SIUP_X_PATMOD_K_INIT_X_X_X_X_X_0,
 	n90880048_fail_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_0,
 	n90880059_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_0,
 	n90880060_fail_SIUP_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_2,
@@ -120,6 +121,7 @@ Counters
 	n99990002_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV_3,
 	n99990003_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV_3,
 	n99990004_fail_SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV_3,
+	p90880006_pass_SIUP_X_PATMOD_K_INIT_X_X_X_X_X_1,
 	p90880033_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_STOP_1,
 	p90880095_pass_CTRL_X_PROFILE_E_STRESS_X_X_X_X_PINPROFILER_START_1,
 	p99880098_pass_CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0_PRIME_1
@@ -439,7 +441,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1400MV
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_sa1p2_gt1p3";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	# Patlist = "drv_siup_ph1a_trigger_list";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	Patlist = "drv_siup_ph1a_trigger_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.3:0.025:4"; # search to 1.375v
 	XAxisParamType = "LevelsTestCondition";
@@ -451,8 +453,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1500MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_sa1p2_gt1p4";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	# Patlist = "drv_siup_ph1a_trigger_list";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	Patlist = "drv_siup_ph1a_trigger_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.4:0.025:4"; # 1.4 to 1.475
 	XAxisParamType = "LevelsTestCondition";
@@ -463,9 +464,8 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1200MV
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_sa1p2_gtnom";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	# Patlist = "drv_siup_ph1a_trigger_list";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";;
+	Patlist = "drv_siup_ph1a_trigger_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.1:0.025:4"; # 1.1 to 1.175
 	XAxisParamType = "LevelsTestCondition";
@@ -477,8 +477,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1600MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_sa1p2_gt1p5";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	# Patlist = "drv_siup_ph1a_trigger_list";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	Patlist = "drv_siup_ph1a_trigger_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.5:0.025:4"; # 1.5 to 1.575
 	XAxisParamType = "LevelsTestCondition";
@@ -490,8 +489,7 @@ CSharpTest PrimeShmooTestMethod SIUP_X_SHMOO_E_STRESS_X_X_X_X_GT_1300MV
 	BypassPort = -1;
 	LevelsTc = "BASE::siup_shmoo_stress_lvl_sa1p2_gt1p2";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	# Patlist = "drv_siup_ph1a_trigger_list";
-	Patlist = "drv_siup_ph1a_stress_trigger_list";
+	Patlist = "drv_siup_ph1a_trigger_list";
 	XAxisParam = "VCCGT_prog";
 	XAxisRange = "1.2:0.025:4"; # 1.2 to 1.275
 	XAxisParamType = "LevelsTestCondition";
@@ -555,7 +553,49 @@ CSharpTest PrimeSortSiupTestMethod SIUP_HC_DC_K_START_X_X_X_X_PH1A_VMAX_PRIME
 	BypassPort = -1;
 }
 
+CSharpTest PrimePatConfigTestMethod SIUP_X_PATMOD_K_INIT_X_X_X_X_X
+{
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_SIUP/InputFiles/SIUP_PatConfig.json"; # TOOD: put in actual config file (json)
+	SetPoint = "SIUP_STRESS_TRIGGER_WAITING_TIME_MODIFY"; # USER TODO: define value
+    # Plist = "drv_siup_ph1a_stress_trigger_list";
+	BypassPort = -1;
+}
+
 # ###################### END SDTSTRESS
+# # INITIALIZATION FLOW
+Flow TPI_SIUP_INIT @INIT_SubFlow
+{
+    FlowItem SIUP_X_PATMOD_K_INIT_X_X_X_X_X SIUP_X_PATMOD_K_INIT_X_X_X_X_X
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99880030_fail_TPI_SIUP_SIUP_X_PATMOD_K_INIT_X_X_X_X_X_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98880030_fail_TPI_SIUP_SIUP_X_PATMOD_K_INIT_X_X_X_X_X_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_SIUP::n90880030_fail_SIUP_X_PATMOD_K_INIT_X_X_X_X_X_0;
+			SetBin b90880030_fail_TPI_SIUP_SIUP_X_PATMOD_K_INIT_X_X_X_X_X_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters TPI_SIUP::p90880006_pass_SIUP_X_PATMOD_K_INIT_X_X_X_X_X_1;
+			Return 1;
+		}
+	}
+
+}
+
 # # Begin START Flow
 Flow TPI_SIUP_START @START_SubFlow
 {
@@ -1833,6 +1873,8 @@ Flow TPI_SIUP_STRESS @STRESS_SubFlow
 			Return 1;
 		}
 	}
+	
+	
 }
 
 # Result 4
