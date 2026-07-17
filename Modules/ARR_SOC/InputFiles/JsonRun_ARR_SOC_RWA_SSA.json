@@ -112,6 +112,34 @@
         "StartVoltages": "0.50"
       }
     },
+    "ARR_SOC::ALL_X_PATMOD_E_DEDC_X_X_X_X_RWA3_SADUL": {
+      "skip": false,
+      "instance": "ARR_SOC::ALL_X_PATMOD_E_DEDC_X_X_X_X_RX",
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_SOC::ALL_X_PATMOD_E_DEDC_X_X_X_X_RWA3_SADUL",
+        "SetPoint": "SADUL_RWA3"
+      }
+    },
+    "ARR_SOC::SSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_SADUL_RWA3": {
+      "skip": false,
+      "instance": "ARR_SOC::SOC_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM",
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "PreInstance": "SetAltInstanceName(ARR_SOC::SSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_SADUL_RWA3)",
+        "Patlist": "arr_mbist_soc_x_tap_x_ks_ssa_dedc_vccsa_list",
+        "LevelsTc": "bf_lvl_defaultExact",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "EndVoltageLimits": "1",
+        "StartVoltages": "0.50"
+      }
+    },
     "ARR_SOC::ALL_X_PATMOD_E_DEDC_X_X_X_X_RWADEFAULT_SSA": {
       "skip": false,
       "instance": "ARR_SOC::ALL_X_PATMOD_E_DEDC_X_X_X_X_RX",
@@ -124,7 +152,7 @@
         "SetPoint": "SOC_DEFAULT"
       }
     },
-    "ARR_SOC::SSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_SOC_DEFAULT": {
+    "ARR_SOC::SSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_SOC_DEFAULT_SSA": {
       "skip": false,
       "instance": "ARR_SOC::SOC_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM",
       "restore": true,
@@ -132,7 +160,7 @@
       "restore_plist": true,
       "stop_on_fail": false,
       "parameters": {
-        "PreInstance": "SetAltInstanceName(ARR_SOC::SSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_SOC_DEFAULT)",
+        "PreInstance": "SetAltInstanceName(ARR_SOC::SSA_ALL_VMIN_E_DEDC_TAP_SA_MIN_LFM_SOC_DEFAULT_SSA)",
         "Patlist": "arr_mbist_soc_x_tap_x_ks_ssa_dedc_vccsa_list",
         "LevelsTc": "bf_lvl_defaultExact",
         "TimingsTc": "sdr1_timing_bclk_100",
