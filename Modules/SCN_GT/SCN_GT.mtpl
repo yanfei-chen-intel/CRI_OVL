@@ -8,6 +8,7 @@ TestPlan SCN_GT;
 
 Import "SCN_GT.usrv";
 Import "SCN_GT_Timing.tcg";
+Import "SCN_GT_Levels.tcg";
 
 # Test Counter Definition
 
@@ -83,18 +84,14 @@ Counters
 	n81050022_fail_CHAIN_RENDER_GFXSB_K_BEGIN_SNI_GT_NOM_LFM_5,
 	n81050023_fail_CHAIN_RENDER_GFXSB_K_BEGIN_SNI_GT_NOM_LFM_6,
 	n81050024_fail_CHAIN_RENDER_GFXSB_K_BEGIN_SNI_GT_NOM_LFM_7,
+	n81060000_fail_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0,
+	n81060001_fail_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2,
+	n81060008_fail_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0,
+	n81060009_fail_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2,
 	n81061600_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0,
 	n81061602_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2,
-	n81061603_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_3,
-	n81061604_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_4,
-	n81061605_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_5,
-	n81061606_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_6,
 	n81061610_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0,
 	n81061612_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2,
-	n81061613_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_3,
-	n81061614_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_4,
-	n81061615_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_5,
-	n81061616_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_6,
 	n81061680_fail_CHAIN_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0,
 	n81061682_fail_CHAIN_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2,
 	n81061690_fail_DPORT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0,
@@ -1049,6 +1046,8 @@ Counters
 	p99810044_pass_CTRL_RENDER_GFXTAG_K_END_X_GT_X_X_INJFAIL_SET_GT0_1,
 	p99810045_pass_DIODE_X_TRAMP_K_STRESS_X_X_X_X_SOAK_SCN_3_1,
 	p99810048_pass_CTRL_MEDIA_GFXTAG_K_END_X_GT_X_X_INJFAIL_SET_GT0_1,
+	p99810049_pass_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_1,
+	p99810050_pass_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_1,
 	p99810059_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_FULLCONTENT_SHMOO_2,
 	p99810060_pass_CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2,
 	p99810069_pass_CTRL_MEDIA_GFXTAG_K_BEGIN_X_GT_X_X_INJFAIL_SET_GT0_1,
@@ -1346,7 +1345,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE
 	Area = "GT";
 	Tag = "GT_SCN_SKU";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GT_SCN_BEGIN_DIAG,GT_SCN_BEGIN_RENDER_ATPG,GT_SCN_BEGIN_RENDER_TATPG,GT_SCN_BEGIN_RENDER_EDC_INJFAIL,GT_SCN_BEGIN_MEDIA_ATPG,GT_SCN_BEGIN_MEDIA_TATPG,GT_SCN_BEGIN_MEDIA_EDC_INJFAIL,CHAIN_RENDER,CHAIN_MEDIA,GT_SCN_BEGIN_RENDER_PREAMBLE,GT_SCN_BEGIN_MEDIA_PREAMBLE";
+	OptionalTagsForEvaluation = "GT_SCN_BEGIN_DIAG,GT_SCN_BEGIN_RENDER_ATPG,GT_SCN_BEGIN_RENDER_TATPG,GT_SCN_BEGIN_RENDER_INJFAIL,GT_SCN_BEGIN_MEDIA_ATPG,GT_SCN_BEGIN_MEDIA_TATPG,GT_SCN_BEGIN_MEDIA_INJFAIL,CHAIN_RENDER,CHAIN_MEDIA,GT_SCN_BEGIN_RENDER_PREAMBLE,GT_SCN_BEGIN_MEDIA_PREAMBLE";
 	RequiredTagsForEvaluation = "GT_SCN_SKU";
 	ResultSkuKey = "GT_SCN_SKU_BEGIN";
 }
@@ -1608,7 +1607,7 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM
 	StartVoltages = "STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM";
 	EndVoltageLimits = "0.9";
 	StepSize = 0.02;
-	LimitGuardband = "0.76-[STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM]";
+	LimitGuardband = "0.76-[STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM]";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM --tname_suf _VMIN)";
@@ -1695,7 +1694,7 @@ CSharpTest PatConfigTC CTRL_SKU_PATMOD_K_EXVF_X_X_X_X
 {
 	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'NONE',[G.U.S.GT_FRG]";
+	Tags = "[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
 }
 
@@ -1847,7 +1846,7 @@ CSharpTest VminTC STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM
 	StartVoltages = "STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_GT_X_X_LFM";
 	EndVoltageLimits = "0.9";
 	StepSize = 0.02;
-	LimitGuardband = "0.76-[STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_SA_X_X_LFM]";
+	LimitGuardband = "0.76-[STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_GT_X_X_LFM]";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM --tname_suf _VMIN)";
@@ -2953,7 +2952,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_GFXSB_K_END_SNI_GT_NOM_L
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_RENDER_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1577'";
 }
@@ -2967,7 +2966,7 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_RENDER_TATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_MEDIA_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1934','1938','1941'";
 }
@@ -2976,26 +2975,26 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_MEDIA_TATPG
 {
 	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'1934','1938','1941'";
+	Tags = "'1934'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RENDER_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1577'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_MEDIA_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'1934','1938','1941'";
+	Tags = "'1934'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1577'";
 }
@@ -3023,7 +3022,7 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_REC_TATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1934','1938','1941'";
 }
@@ -3045,15 +3044,15 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_COM_ATPG
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_REC_TATPG
 {
 	BypassPort = 1;
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'1934','1938','1941'";
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
+	Tags = "'1934'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "'PARGB','PARL2'";
+	Tags = "'NONE'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG
@@ -3065,7 +3064,7 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'PARSMSAG'";
 }
@@ -3556,7 +3555,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM
 	Patlist = "scngt_gpu_80fg_atspeed_rendercom_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
-	StartVoltages = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM";
+	StartVoltages = "0.5";
 	EndVoltageLimits = "1.1";
 	StepSize = 0.02;
 	VoltageTargets = "VCCGT_HC";
@@ -3795,7 +3794,7 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC
 	Patlist = "scngt_gpu_80fg_atspeed_render_x_x_sni400p_x_list";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	TestMode = "SingleVmin";
-	StartVoltages = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC";
+	StartVoltages = "0.5";
 	EndVoltageLimits = "1.1";
 	StepSize = 0.02;
 	VoltageTargets = "VCCGT_HC";
@@ -4026,17 +4025,17 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_IN
 	Area = "GT";
 	Tag = "GT_SCN_SKU";
 	Content = "SCAN";
-	OptionalTagsForEvaluation = "GT_SCN_END_RENDER_INJFAIL_EDC,GT_SCN_END_MEDIA_INJFAIL_EDC";
+	OptionalTagsForEvaluation = "GT_SCN_END_RENDER_INJFAIL,GT_SCN_END_MEDIA_INJFAIL";
 	RequiredTagsForEvaluation = "GT_SCN_SKU";
 	FailRecoveryGroupsKey = "GT_SCN_FRG";
 }
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_ATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4049,10 +4048,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_ATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4085,10 +4084,10 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_MEDIA_GFXTAG_K_BEGIN_X_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_ATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4101,10 +4100,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_ATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4117,10 +4116,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_SCBD_K_END_SNI_GT_MAX_L
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_TATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4133,10 +4132,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_TATPG_COM";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4149,10 +4148,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_L
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_RENDER_VMAX_TATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4165,10 +4164,10 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_REC
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	Patlist = "scngt_gpu_multi_stuckat_rendercom_x_x_sni400p_x_list";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_defaultExact_GT1P05";
 	Area = "GT";
 	Tag = "GT_SCN_END_MEDIA_VMAX_TATPG_REC";
 	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
@@ -4664,6 +4663,24 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA
 	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1934','1938','1941'";
+}
+
+CSharpTest PrimeScanSPOFITestMethod STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	Patlist = "scngt_gpu_multi_stuckat_mediagroup_x_x_sne400p_x_list"; # USER TODO: define value
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
+	TotalFailCaptureCount = 15000; # max_packet = 25000;
+	PerPatternFailCaptureCount = 3000;
+}
+
+CSharpTest PrimeScanSPOFITestMethod STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
+{
+	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	Patlist = "scngt_gpu_multi_stuckat_rendergroup_x_x_sne400p_x_list"; # USER TODO: define value
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
+	TotalFailCaptureCount = 15000; # max_packet = 25000;
+	PerPatternFailCaptureCount = 3000;
 }
 
 Flow GT_BEGIN_MEDIA
@@ -6917,49 +6934,49 @@ Flow GT_END_SEC
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829120_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_0;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99829121_pass_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_1;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99829122_pass_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_2;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82549123_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_3;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829124_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_4;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829125_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_5;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829126_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_6;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n81549127_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_7;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
 		}
 	}
 	
@@ -7045,49 +7062,49 @@ Flow GT_END_SEC
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829180_fail_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_0;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99829181_pass_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_1;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99829182_pass_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_2;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82549183_fail_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_3;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829184_fail_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_4;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829185_fail_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_5;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90829186_fail_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_6;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n81549187_fail_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER_7;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_ATPG;
 		}
 	}
 	
@@ -7109,49 +7126,49 @@ Flow GT_END_SEC
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820252_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_0;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99820133_pass_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_1;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99820134_pass_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_2;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82540025_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_3;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820253_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_4;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820254_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_5;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820255_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_6;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n81540001_fail_STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_7;
-			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_RENDER_SEC_TATPG;
+			GoTo CTRL_X_PATMOD_K_END_X_X_X_X_GT_MEDIA_SEC_TATPG;
 		}
 	}
 	
@@ -7309,7 +7326,7 @@ Flow GT_EXVF_MEDIA
 		}
 	}
 	
-	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM @EDC
+	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM
 	{
 		Result -2
 		{
@@ -7327,7 +7344,7 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240005_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_0;
-			##EDC## SetBin b87240005_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_0;
+			SetBin b87240005_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_0;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC;
 		}
 		Result 1
@@ -7340,47 +7357,47 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240006_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_2;
-			##EDC## SetBin b87240006_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_2;
+			SetBin b87240006_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_2;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240007_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_3;
-			##EDC## SetBin b87240007_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_3;
+			SetBin b87240007_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_3;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240008_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_4;
-			##EDC## SetBin b87240008_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_4;
+			SetBin b87240008_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_4;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240009_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_5;
-			##EDC## SetBin b87240009_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_5;
+			SetBin b87240009_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_5;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240050_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_6;
-			##EDC## SetBin b87240050_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_6;
+			SetBin b87240050_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_6;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240051_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_7;
-			##EDC## SetBin b87240051_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_7;
+			SetBin b87240051_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_COM_7;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC;
 		}
 	}
 	
-	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM @EDC
+	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM
 	{
 		Result -2
 		{
@@ -7398,7 +7415,7 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240010_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_0;
-			##EDC## SetBin b87240010_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_0;
+			SetBin b87240010_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_0;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 1
@@ -7411,42 +7428,42 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240011_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_2;
-			##EDC## SetBin b87240011_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_2;
+			SetBin b87240011_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_2;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240012_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_3;
-			##EDC## SetBin b87240012_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_3;
+			SetBin b87240012_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_3;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240013_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_4;
-			##EDC## SetBin b87240013_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_4;
+			SetBin b87240013_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_4;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240014_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_5;
-			##EDC## SetBin b87240014_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_5;
+			SetBin b87240014_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_5;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240052_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_6;
-			##EDC## SetBin b87240052_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_6;
+			SetBin b87240052_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_6;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240053_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_7;
-			##EDC## SetBin b87240053_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_7;
+			SetBin b87240053_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_7;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 	}
@@ -7707,7 +7724,7 @@ Flow GT_EXVF_MEDIA
 		}
 	}
 	
-	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC @EDC
+	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC
 	{
 		Result -2
 		{
@@ -7725,7 +7742,7 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240076_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_0;
-			##EDC## SetBin b87240076_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_0;
+			SetBin b87240076_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_0;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM;
 		}
 		Result 1
@@ -7738,47 +7755,47 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240077_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_2;
-			##EDC## SetBin b87240077_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_2;
+			SetBin b87240077_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_2;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240078_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_3;
-			##EDC## SetBin b87240078_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_3;
+			SetBin b87240078_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_3;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240079_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_4;
-			##EDC## SetBin b87240079_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_4;
+			SetBin b87240079_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_4;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240080_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_5;
-			##EDC## SetBin b87240080_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_5;
+			SetBin b87240080_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_5;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240081_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_6;
-			##EDC## SetBin b87240081_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_6;
+			SetBin b87240081_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_6;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240082_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_7;
-			##EDC## SetBin b87240082_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_7;
+			SetBin b87240082_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F2_1100_80FG_REC_7;
 			GoTo ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM;
 		}
 	}
 	
-	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC @EDC
+	FlowItem ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC
 	{
 		Result -2
 		{
@@ -7796,7 +7813,7 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240083_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_0;
-			##EDC## SetBin b87240083_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_0;
+			SetBin b87240083_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_0;
 			Return 1;
 		}
 		Result 1
@@ -7809,42 +7826,42 @@ Flow GT_EXVF_MEDIA
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240084_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_2;
-			##EDC## SetBin b87240084_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_2;
+			SetBin b87240084_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_2;
 			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240085_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_3;
-			##EDC## SetBin b87240085_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_3;
+			SetBin b87240085_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240086_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_4;
-			##EDC## SetBin b87240086_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_4;
+			SetBin b87240086_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240087_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_5;
-			##EDC## SetBin b87240087_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_5;
+			SetBin b87240087_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240088_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_6;
-			##EDC## SetBin b87240088_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_6;
+			SetBin b87240088_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_6;
 			Return 1;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240089_fail_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_7;
-			##EDC## SetBin b87240089_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_7;
+			SetBin b87240089_fail_SCN_GT_ATSPEED_MEDIA_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_7;
 			Return 1;
 		}
 	}
@@ -8108,7 +8125,7 @@ Flow GT_EXVF_RENDER
 		}
 	}
 	
-	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM @EDC
+	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM
 	{
 		Result -2
 		{
@@ -8127,7 +8144,7 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240030_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_0;
-			##EDC## SetBin b87240030_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_0;
+			SetBin b87240030_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_0;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 1
@@ -8140,42 +8157,42 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240031_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_2;
-			##EDC## SetBin b87240031_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_2;
+			SetBin b87240031_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_2;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240032_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_3;
-			##EDC## SetBin b87240032_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_3;
+			SetBin b87240032_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_3;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240033_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_4;
-			##EDC## SetBin b87240033_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_4;
+			SetBin b87240033_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_4;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240034_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_5;
-			##EDC## SetBin b87240034_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_5;
+			SetBin b87240034_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_5;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240056_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_6;
-			##EDC## SetBin b87240056_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_6;
+			SetBin b87240056_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_6;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240057_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_7;
-			##EDC## SetBin b87240057_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_7;
+			SetBin b87240057_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM_7;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC;
 		}
 	}
@@ -8444,7 +8461,7 @@ Flow GT_EXVF_RENDER
 		}
 	}
 	
-	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM @EDC
+	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM
 	{
 		Result -2
 		{
@@ -8463,7 +8480,7 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240060_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_0;
-			##EDC## SetBin b87240060_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_0;
+			SetBin b87240060_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_0;
 			Return 1;
 		}
 		Result 1
@@ -8476,42 +8493,42 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240061_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_2;
-			##EDC## SetBin b87240061_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_2;
+			SetBin b87240061_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_2;
 			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240062_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_3;
-			##EDC## SetBin b87240062_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_3;
+			SetBin b87240062_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240063_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_4;
-			##EDC## SetBin b87240063_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_4;
+			SetBin b87240063_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240064_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_5;
-			##EDC## SetBin b87240064_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_5;
+			SetBin b87240064_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240065_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_6;
-			##EDC## SetBin b87240065_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_6;
+			SetBin b87240065_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_6;
 			Return 1;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240066_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_7;
-			##EDC## SetBin b87240066_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_7;
+			SetBin b87240066_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM_7;
 			Return 1;
 		}
 	}
@@ -8644,7 +8661,7 @@ Flow GT_EXVF_RENDER
 		}
 	}
 	
-	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC @EDC
+	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC
 	{
 		Result -2
 		{
@@ -8663,7 +8680,7 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240097_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_0;
-			##EDC## SetBin b87240097_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_0;
+			SetBin b87240097_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_0;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM;
 		}
 		Result 1
@@ -8676,42 +8693,42 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240098_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_2;
-			##EDC## SetBin b87240098_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_2;
+			SetBin b87240098_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_2;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240099_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_3;
-			##EDC## SetBin b87240099_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_3;
+			SetBin b87240099_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_3;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240100_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_4;
-			##EDC## SetBin b87240100_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_4;
+			SetBin b87240100_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_4;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240101_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_5;
-			##EDC## SetBin b87240101_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_5;
+			SetBin b87240101_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_5;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240102_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_6;
-			##EDC## SetBin b87240102_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_6;
+			SetBin b87240102_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_6;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240103_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_7;
-			##EDC## SetBin b87240103_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_7;
+			SetBin b87240103_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC_7;
 			GoTo ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM;
 		}
 	}
@@ -8980,7 +8997,7 @@ Flow GT_EXVF_RENDER
 		}
 	}
 	
-	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC @EDC
+	FlowItem ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC
 	{
 		Result -2
 		{
@@ -8999,7 +9016,7 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240069_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_0;
-			##EDC## SetBin b87240069_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_0;
+			SetBin b87240069_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_0;
 			Return 1;
 		}
 		Result 1
@@ -9012,42 +9029,42 @@ Flow GT_EXVF_RENDER
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240070_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_2;
-			##EDC## SetBin b87240070_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_2;
+			SetBin b87240070_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_2;
 			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240071_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_3;
-			##EDC## SetBin b87240071_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_3;
+			SetBin b87240071_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240072_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_4;
-			##EDC## SetBin b87240072_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_4;
+			SetBin b87240072_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240073_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_5;
-			##EDC## SetBin b87240073_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_5;
+			SetBin b87240073_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240074_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_6;
-			##EDC## SetBin b87240074_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_6;
+			SetBin b87240074_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_6;
 			Return 1;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n87240075_fail_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_7;
-			##EDC## SetBin b87240075_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_7;
+			SetBin b87240075_fail_SCN_GT_ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC_7;
 			Return 1;
 		}
 	}
@@ -9144,7 +9161,7 @@ Flow MEIDA_CHAIN_DPORT
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99811671_pass_CHAIN_MEDIA_GFXSB_K_BEGIN_SNI_GT_NOM_LFM_1;
-			Return 1;
+			GoTo STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM;
 		}
 		Result 2
 		{
@@ -9256,6 +9273,40 @@ Flow MEIDA_CHAIN_DPORT
 			Return 1;
 		}
 	}
+	
+	FlowItem STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99820473_fail_SCN_GT_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98820266_fail_SCN_GT_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n81060000_fail_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99810049_pass_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n81060001_fail_STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2;
+			Return 1;
+		}
+	}
 }
 
 Flow RENDER_CHAIN_DPORT
@@ -9285,7 +9336,7 @@ Flow RENDER_CHAIN_DPORT
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99811591_pass_CHAIN_RENDER_GFXSB_K_BEGIN_SNI_GT_NOM_LFM_1;
-			Return 1;
+			GoTo STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM;
 		}
 		Result 2
 		{
@@ -9363,34 +9414,6 @@ Flow RENDER_CHAIN_DPORT
 			##EDC## SetBin b81061602_fail_SCN_GT_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2;
 			GoTo DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM;
 		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061603_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_3;
-			##EDC## SetBin b81061603_fail_SCN_GT_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_3;
-			GoTo DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061604_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_4;
-			##EDC## SetBin b81061604_fail_SCN_GT_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_4;
-			GoTo DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061605_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_5;
-			##EDC## SetBin b81061605_fail_SCN_GT_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_5;
-			GoTo DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM;
-		}
-		Result 6
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061606_fail_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_6;
-			##EDC## SetBin b81061606_fail_SCN_GT_CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_6;
-			GoTo DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM;
-		}
 	}
 	
 	FlowItem DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM @EDC
@@ -9425,28 +9448,40 @@ Flow RENDER_CHAIN_DPORT
 			IncrementCounters SCN_GT::n81061612_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2;
 			Return 1;
 		}
-		Result 3
+	}
+	
+	FlowItem STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM @EDC
+	{
+		Result -2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061613_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_3;
+			SetBin b99820474_fail_SCN_GT_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98820270_fail_SCN_GT_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n81060008_fail_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0;
+			##EDC## SetBin b81060008_fail_SCN_GT_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_0;
 			Return 1;
 		}
-		Result 4
+		Result 1
 		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061614_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_4;
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99810050_pass_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_1;
 			Return 1;
 		}
-		Result 5
+		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061615_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_5;
-			Return 1;
-		}
-		Result 6
-		{
-			Property PassFail = "Fail";
-			IncrementCounters SCN_GT::n81061616_fail_DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_6;
+			IncrementCounters SCN_GT::n81060009_fail_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2;
+			##EDC## SetBin b81060009_fail_SCN_GT_STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_2;
 			Return 1;
 		}
 	}
@@ -12487,7 +12522,7 @@ Flow SCN_GT_END @END_SubFlow @SDTEND_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL @EDC
+	FlowItem CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL
 	{
 		Result -2
 		{
@@ -12505,7 +12540,7 @@ Flow SCN_GT_END @END_SubFlow @SDTEND_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820198_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_0;
-			##EDC## SetBin b90820198_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_0;
+			SetBin b90820198_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_0;
 			GoTo GT_END_RENDER;
 		}
 		Result 1
@@ -12524,28 +12559,28 @@ Flow SCN_GT_END @END_SubFlow @SDTEND_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82090002_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_3;
-			##EDC## SetBin b82090002_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_3;
+			SetBin b82090002_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_3;
 			GoTo GT_END_RENDER;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820199_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_4;
-			##EDC## SetBin b90820199_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_4;
+			SetBin b90820199_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_4;
 			GoTo GT_END_RENDER;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820200_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_5;
-			##EDC## SetBin b90820200_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_5;
+			SetBin b90820200_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_5;
 			GoTo GT_END_RENDER;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820201_fail_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_6;
-			##EDC## SetBin b90820201_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_6;
+			SetBin b90820201_fail_SCN_GT_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_INJFAIL_6;
 			GoTo GT_END_RENDER;
 		}
 	}
@@ -13582,7 +13617,7 @@ Flow SCN_GT_PREHVQK @PREHVQK_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE @EDC
+	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE
 	{
 		Result -2
 		{
@@ -13600,7 +13635,7 @@ Flow SCN_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820216_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_0;
-			##EDC## SetBin b90820216_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_0;
+			SetBin b90820216_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_0;
 			Return 1;
 		}
 		Result 1
@@ -13619,28 +13654,28 @@ Flow SCN_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82070002_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_3;
-			##EDC## SetBin b82070002_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_3;
+			SetBin b82070002_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820217_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_4;
-			##EDC## SetBin b90820217_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_4;
+			SetBin b90820217_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820218_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_5;
-			##EDC## SetBin b90820218_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_5;
+			SetBin b90820218_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820219_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_6;
-			##EDC## SetBin b90820219_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_6;
+			SetBin b90820219_fail_SCN_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_GT_EVALUATE_6;
 			Return 1;
 		}
 	}

@@ -1,4 +1,4 @@
-<Cake OriginalMD5="12c3a26e63c1d9af7219e558eae8d531" CurrentMD5="55c8e19fc203ed49980d99957302e149" SaveUser="chenyanf" LastSaveTime="7/7/2026 2:01:36 AM">
+<Cake OriginalMD5="dec2b4e8fb0d280f17f675702f49ca60" CurrentMD5="3df693d0816956b58fe99d48d67761c4" SaveUser="qinsilin" LastSaveTime="7/15/2026 8:55:20 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -1404,7 +1404,7 @@ namespace Scripting
 </ScriptObject>
 <ScriptObject>
   <Order>6</Order>
-  <ScriptDisabled>0</ScriptDisabled>
+  <ScriptDisabled>1</ScriptDisabled>
   <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
@@ -2171,6 +2171,94 @@ namespace Scripting
   <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
 //css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+
+/*
+ * Change Log
+ * v1.0 - Initial Release
+ */
+
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Cake.Scripting;
+using Cake.Scripting.OTPL;
+using System.Diagnostics;
+using System.Collections.Generic;
+
+namespace Scripting
+{
+    public class DffMvTP : ScriptMethodBase
+    {
+
+        [STAThread]
+        static public void Main(string[] args)
+        {
+            //When Doing Debug Set to a location containing what you are debugging
+            currentFolder = @"";
+
+            //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
+            ScriptReply reply = new DffMvTP //Update this to Match Script Name above for debug in VS
+            {
+                //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
+                //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
+                //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
+                GlobalConfig = new GlobalConfigs() { { @"MinVersion", @"1.3.4.739" }, { @"Socket", @"Default" }, { @"Product", @"BMG" }, { @"STPLFILE", @"Default" }, { @"TPLFILE", @"Default" }, { @"ENVFILE", @"Default" }, { @"TOSVERSION", @"Default" }, { @"Subfamily", @"Default" }, { @"BOMGROUP", @"Default" }, { @"PROGRAMTYPE", @"Default" }, { @"BASETPNAME", @"Default" }, { @"DEVICE", @"Default" }, { @"FuseRootDir", @"Default" }, { @"PLISTFILE", @"Default" }, { @"DEDC", @"Default" }, { @"SOCKETFILE", @"Default" }, { @"USRVFILE", @"UservarDefinitions.usrv" }, { @"EXPORT", @"1" }, { @"BdefFile", @"BinDefinitions.bdefs" }, { @"TPCONFIG", @"Default" } }
+            }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
+        }
+
+        //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
+        public override string Description { get { return "-:TorchTP:-Standard:1.0 DffMvTP turn DFF KILL off for missing modules in MV TPs"; } }
+
+        //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
+        static string currentFolder = Environment.CurrentDirectory;
+
+        public override ScriptReply ExecuteVerify(ScriptReply reply)
+        {
+            try
+            {
+                string stplFile = GlobalConfig.GetValuebyKey(GlobalSuite.Globals.STPLFILE);
+                TpExportToolsConfig config = new TpExportToolsConfig();
+                config.ModulesToAlwaysIgnore = new List&lt;string&gt;() { "TPI_DFF" }; //optional config. Default is empty list.
+                //config.PrintIgnoredModules = true; //default is true, prints out ignored modules to the console
+                //config.ModuleCheck = new List&lt;string&gt;() { "ARR", "SCN" }; //overrides default list of modules where if 2+ match DFF will stay how it is setup. Default is ARR/FUN/SCN
+
+                TpExportTools export = new TpExportTools(ref reply, config, currentFolder);
+                export.DffMvTP(stplFile);
+            }
+            catch (Exception verifyEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+
+        public override ScriptReply ExecuteScript(ScriptReply reply)
+        {
+            try
+            {
+            }
+            catch (Exception executeEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(executeEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+    }
+}
+</Script>
+</ScriptObject>
+<ScriptObject>
+  <Order>14</Order>
+  <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
+  <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
+//css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
 using System;
 using System.ComponentModel;
 using System.Data;
@@ -2242,7 +2330,7 @@ namespace Scripting
 </Script>
 </ScriptObject>
 <ScriptObject>
-  <Order>14</Order>
+  <Order>15</Order>
   <ScriptDisabled>0</ScriptDisabled>
   <ScriptLanguage>csharp</ScriptLanguage>
   <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */

@@ -2631,6 +2631,31 @@ Flow INIT
 		Result 1
 		{
 			Property PassFail = "Pass";
+			GoTo TPI_SIUP_INIT;
+		}		
+	}
+
+	FlowItem TPI_SIUP_INIT TPI_SIUP::TPI_SIUP_INIT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return  -1;
+		}		
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 0;
+		}		
+		
+		Result 1
+		{
+			Property PassFail = "Pass";
 			GoTo ARR_GT_INIT;
 		}		
 	}
