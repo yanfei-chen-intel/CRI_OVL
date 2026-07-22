@@ -1694,7 +1694,7 @@ CSharpTest PatConfigTC CTRL_SKU_PATMOD_K_EXVF_X_X_X_X
 {
 	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_FRG_DISABLE.ptc.PatConfigSetPoints.json";
-	Tags = "[G.U.S.GT_FRG]";
+	Tags = "'NONE',[G.U.S.GT_FRG]";
 	PreInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.GT_FRG --tname_suf _FRG)";
 }
 
@@ -4653,14 +4653,14 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_MEDIA_ATPG_0400
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_EXVF_X_GT_X_X_RENDER
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1577'";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_EID_DISABLE.ptc.PatConfigSetPoints.json";
 	Tags = "'1934','1938','1941'";
 }
