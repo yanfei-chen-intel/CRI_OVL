@@ -6,8 +6,6 @@ ProgramStyle = Modular;
 
 TestPlan TPI_AGG;
 
-
-
 # Test Counter Definition
 
 Counters
@@ -46,6 +44,8 @@ Counters
 	n90860010_fail_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_3,
 	n90860012_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0,
 	n90860013_fail_CTRL_GT_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0,
+	n90860014_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0_0,
+	n90860015_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0,
 	n90860016_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_SCN_TAG_0,
 	n90860017_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_MIO_TAG_0,
 	n90860018_fail_CTRL_SOC_GFXTAG_K_START_X_X_X_X_INIT_SOC_TAG_0,
@@ -177,8 +177,7 @@ Counters
 	p90860095_pass_CTRL_X_SCREEN_K_BEGIN_X_X_X_X_COMPARE_SOC_SKU_2,
 	p90860096_pass_CTRL_X_SCREEN_K_FINAL_X_X_X_X_SET_DLCPVARS_2,
 	p90860097_pass_CTRL_X_SCREEN_K_END_X_X_X_X_COMPARE_SOC_SKU_2,
-	p99861081_pass_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_1,
-	n90860014_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0
+	p99861081_pass_CTRL_X_GFXTAG_K_BEGIN_X_X_X_X_SET_UPDATED_GT_TAG_1
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_LPDDR_GFXAGG_K_SDTSTART_X_X_X_X_EVALUATE
@@ -768,6 +767,13 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_START_X_
 	Area = "LPDDR";
 	Content = "SCAN";
 	UserInputType = "SkuName";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0
+{
+	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]=='GT0'?2:1";
 }
 
 Flow TPI_AGG_INIT @INIT @SDTINIT
@@ -2587,6 +2593,39 @@ Flow TPI_AGG_FINAL @FINAL_SubFlow @SDTFINAL_SubFlow
 
 Flow TPI_AGG_POSTHVQK @POSTHVQK_SubFlow
 {
+	FlowItem CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0 CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99860420_fail_TPI_AGG_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98860420_fail_TPI_AGG_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_AGG::n90860014_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0_0;
+			SetBin b90860014_fail_TPI_AGG_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_4_GT0_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
 	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_GT_SKU
 	{
 		Result -2
@@ -3509,8 +3548,8 @@ Flow TPI_AGG_START @START_SubFlow @SDTSTART_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_AGG::n90860014_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
-			SetBin b90860011_fail_TPI_AGG_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			IncrementCounters TPI_AGG::n90860015_fail_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
+			SetBin b90860015_fail_TPI_AGG_CTRL_LPDDR_GFXTAG_K_START_X_X_X_X_INIT_ARR_TAG_0;
 			Return 0;
 		}
 		Result 1
