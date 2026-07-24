@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="DrngTC" MetaData="dll=DrngTC" />
+    <Imports>
+      <FileName>PrimeFunctionalTestMethod.xml</FileName>
+      <FileName>DrngTCCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>PrimeFunctionalTestMethod</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="DrngVersion" descriptions="Gets or sets the DRNG version.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>DRNG_43</Choice>
+          <Choice>DRNG_50</Choice>
+        </Choices>
+        <Default>DRNG_43</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="Mode" descriptions="Gets or sets the execution mode.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>FUNCTIONAL</Choice>
+          <Choice>FUNCTIONAL_METRICS</Choice>
+          <Choice>HEALTH_COUNT</Choice>
+          <Choice>COLLISION</Choice>
+          <Choice>METRICS</Choice>
+          <Choice>METRICS_NOXOR</Choice>
+          <Choice>COLLISION_AND_HEALTH</Choice>
+          <Choice>ALL</Choice>
+        </Choices>
+        <Default>FUNCTIONAL</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="ModeOrder" descriptions="Gets or sets the comma-separated mode order when executing ALL">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="CollisionDataSize" descriptions="Gets or sets the register size for collision data chunks. Example: 128 vs 256bits; split in 4 chunks.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>256</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="HealthCountLimits" descriptions="Gets or sets the comma-separated health count limits. dnoxor_lo,dnoxor_hi,dxor_lo,dxor_hi.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="CollisionStart" descriptions="The index of the first CTV bit to use for Collision data.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>0</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="HealthCountStart" descriptions="The index of the first CTV bit to use for Health Count data.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>0</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="MetricsStart" descriptions="The index of the first CTV bit to use for Metrics data.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>0</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="MetricsStart_NOXOR" descriptions="The index of the first CTV bit to use for Metrics NOXOR data.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>0</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="ExpectedCtvSize" descriptions="The expected number of CTV to capture. Instance will fail if the actual number of CTV does not match. Set to -1 to disable the check.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+    </Parameters>
+    <ExitPorts>
+      <ExitPort>
+        <PortNumber>1</PortNumber>
+        <PortType>Pass</PortType>
+        <PortDescriptions>Passed.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>0</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Failed.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>2</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Failed HEALTH_COUNT.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>3</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Failed COLLISION.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>4</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Failed FUNCTIONAL_METRICS.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-1</PortNumber>
+        <PortType>Error</PortType>
+        <PortDescriptions>PORT FAIL FOR SW ERROR CONDITION</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-2</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>PORT FAIL FOR HW ALARM CONDITION</PortDescriptions>
+      </ExitPort>
+    </ExitPorts>
+  </TestLibrary>
+</TestLibraryInterfaces>

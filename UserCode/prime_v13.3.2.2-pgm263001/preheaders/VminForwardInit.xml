@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="VminForwardInit" MetaData="dll=SkuManager" />
+    <Imports>
+      <FileName>TestMethodBase.xml</FileName>
+      <FileName>VminForwardInitCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>TestMethodBase</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="IgnoredCornerList" descriptions="Corners to ignore in Vmin Export token.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="Domains" descriptions="List of selected domains to process.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="UpdateLimitCheck" descriptions="Indicates if need to update Limit Check values.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>FALSE</Choice>
+          <Choice>TRUE</Choice>
+        </Choices>
+        <Default>FALSE</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="UpdateFLWD" descriptions="Indicates if need to update FLWD values.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>FALSE</Choice>
+          <Choice>TRUE</Choice>
+        </Choices>
+        <Default>FALSE</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="PrintToItuff" descriptions="Indicates if need to print values to ITUFF.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>FALSE</Choice>
+          <Choice>TRUE</Choice>
+        </Choices>
+        <Default>FALSE</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="VminGB" descriptions="GB to be applied to the vmin values saved into the limit check tokens.">
+        <Type>
+          <Tester>Double</Tester>
+          <TestProgram>Double</TestProgram>
+        </Type>
+        <Default>0.0</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="DFFPrefix" descriptions="DFF Prefix per location.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="ReadDffOptype" descriptions="read DFF optype.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="ReadDffDieID" descriptions="read DFF DieID.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+    </Parameters>
+    <ExitPorts>
+      <ExitPort>
+        <PortNumber>1</PortNumber>
+        <PortType>Pass</PortType>
+        <PortDescriptions>PASS PORT</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>0</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>FAIL PORT</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-1</PortNumber>
+        <PortType>Error</PortType>
+        <PortDescriptions>PORT FAIL FOR SW ERROR CONDITION</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-2</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>PORT FAIL FOR HW ALARM CONDITION</PortDescriptions>
+      </ExitPort>
+    </ExitPorts>
+  </TestLibrary>
+</TestLibraryInterfaces>

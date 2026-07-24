@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="ArrayRepair_EDRAM" MetaData="dll=ArrayRepair" />
+    <Imports>
+      <FileName>PrimeArrayRepairTestMethod.xml</FileName>
+      <FileName>ArrayRepair_EDRAMCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>PrimeArrayRepairTestMethod</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="RepairAlgo" descriptions="Gets or sets Repair mode.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>HOT</Choice>
+          <Choice>COLD</Choice>
+        </Choices>
+        <Default>COLD</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="EnableRepair" descriptions="Gets or sets Repair mode.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>ENABLE</Choice>
+          <Choice>DISABLE</Choice>
+        </Choices>
+        <Default>ENABLE</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="EnableRaster" descriptions="Gets or sets Raster mode.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>REDUCED_RASTER</Choice>
+          <Choice>DISABLE</Choice>
+        </Choices>
+        <Default>REDUCED_RASTER</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="RowMustFixThreshold" descriptions="Gets or sets Defect Threshold for Must Fix.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>3</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="RowNonMustFixThreshold" descriptions="Gets or sets Defect Threshold for Non-Must Fix.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>2</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="IoFixThreshold" descriptions="Gets or sets Defect Threshold for IO Fix.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>4</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="MaxDefectsToProcess" descriptions="Gets or sets Max Number of Defects to Process Per DB.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>5000</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="SimFile" descriptions="Gets or sets simulation input file. When it's empty data will be taken normally from defects parser and resources file. But when it's populated, it will be parsed and repair algorithm will take the data from it. Note that these things will be affected when using SimFile: ArrayLoopCallback(), DefectParserCallback() and RepairCallback().">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>File</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="PatconfigAGUSMIN" descriptions="Gets or sets Patmod configuration for label AGU_S_MIN.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="PatconfigAGUSMAX" descriptions="Gets or sets Patmod configuration for label AGU_S_MAX.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+    </Parameters>
+    <ExitPorts>
+      <ExitPort>
+        <PortNumber>0</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Array solution is not the expected one from the sim expected data.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>1</PortNumber>
+        <PortType>Pass</PortType>
+        <PortDescriptions>CArray solution matches the sim expected data.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-1</PortNumber>
+        <PortType>Error</PortType>
+        <PortDescriptions>PORT FAIL FOR SW ERROR CONDITION</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-2</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>PORT FAIL FOR HW ALARM CONDITION</PortDescriptions>
+      </ExitPort>
+    </ExitPorts>
+  </TestLibrary>
+</TestLibraryInterfaces>

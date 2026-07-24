@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="HPTPSetupScan" MetaData="dll=HPTPSetupScan" />
+    <Imports>
+      <FileName>TestMethodBase.xml</FileName>
+      <FileName>HPTPSetupScanCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>TestMethodBase</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="ExecutionMode" descriptions="Gets or sets ExeMode(TERMSHIFTCODE_PATMOD, TIMING_OVERRIDE or ALL).">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>ALL</Choice>
+          <Choice>TERMSHIFTCODE_PATMOD</Choice>
+          <Choice>TIMING_OVERRIDE</Choice>
+        </Choices>
+        <Default>ALL</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="PatmodConfiguration" descriptions="Gets or sets the configuration to patch the termination codes in the timing calibration pattern.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="PDDeemphasisCode" descriptions="Gets or sets the value for the deemphasis pull down code that will be shifted on the calibration test, can be a number or a GlobalStorage variable.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="PDResistorCode" descriptions="Gets or sets the value for the resistor pull down code that will be shifted on the calibration test, can be a number or a GlobalStorage variable.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="PUDeemphasisCode" descriptions="Gets or sets the value for the deemphasis pull up code that will be shifted on the calibration test, can be a number or a GlobalStorage variable.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="PUResistorCode" descriptions="Gets or sets the value for the resistor pull up code that will be shifted on the calibration test, can be a number or a GlobalStorage variable.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="RtermResistorCode" descriptions="Gets or sets the value for the resistor rx termination code that will be shifted on the calibration test, can be a number or a GlobalStorage variable.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="TimingOverrideDriveParam" descriptions="Gets or sets the name of the global drive offset parameter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="TimingOverrideDriveValue" descriptions="Gets or sets the value for the global drive offset param, can be a number or a GlobalStorage variable, either SharedstorageToken or hardcoded.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="TimingOverrideStrobeParams" descriptions="Gets or sets comma separated params of the name of the per-pin strobe offset parameter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="TimingOverrideStrobeValues" descriptions="Gets or sets comma separated values for the name of the per-pin strobe offset param, can be a number or a GlobalStorage variable, either SharedstorageToken or hardcoded.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="TimingsTc" descriptions="Gets or sets TimingsTc for plist execution.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>TimingCondition</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+    </Parameters>
+    <ExitPorts>
+      <ExitPort>
+        <PortNumber>1</PortNumber>
+        <PortType>Pass</PortType>
+        <PortDescriptions>PASS PORT.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>0</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>FAIL PORT.</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-1</PortNumber>
+        <PortType>Error</PortType>
+        <PortDescriptions>PORT FAIL FOR SW ERROR CONDITION</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-2</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>PORT FAIL FOR HW ALARM CONDITION</PortDescriptions>
+      </ExitPort>
+    </ExitPorts>
+  </TestLibrary>
+</TestLibraryInterfaces>

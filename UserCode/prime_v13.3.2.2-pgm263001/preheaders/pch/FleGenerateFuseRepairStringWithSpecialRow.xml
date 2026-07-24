@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="FleGenerateFuseRepairStringWithSpecialRow" MetaData="dll=FlePrimeTestMethods" />
+    <Imports>
+      <FileName>TestMethodBase.xml</FileName>
+      <FileName>FleGenerateFuseRepairStringWithSpecialRowCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>TestMethodBase</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="Register" descriptions="Gets or sets the mandatory parameter of Fuse Register.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="FuseChassis" descriptions="Gets or sets the mandatory FuseChassis parameter. e.g.:CH3= Chassis 3.0, CH21 = Fuse Chassis 2.1, CH4 = Fuse Chassis 4.0.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="Process" descriptions="Gets or sets the mandatory Process parameter. e.g.:10NM = Intel 10nm process , N3 = TSMC N3 process, 5NM = Intel 5nm process.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="OutputFuseStringLocation" descriptions="Gets or sets the OutputFuseStringLocation Parameter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>Uservar</Choice>
+          <Choice>SharedStorage</Choice>
+        </Choices>
+        <Default>SharedStorage</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="FuseReadTokenName" descriptions="Gets or sets the mandatory parameter of FuseReadTokenName.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="OutputSpecialRowsLocation" descriptions="Gets or sets the OutputFuseStringLocation Paramter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>Uservar</Choice>
+          <Choice>SharedStorage</Choice>
+        </Choices>
+        <Default>SharedStorage</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="SpecialRowTokenName" descriptions="Gets or sets the mandatory parameter of FuseReadTokenName.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="SplitSpecialRows" descriptions="Gets or sets the SplitSpecialRows parameter. YES means the final repair string will be split to data and configuration areas.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>Yes</Choice>
+          <Choice>No</Choice>
+        </Choices>
+        <Default>No</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="CalculateEcc" descriptions="Gets or sets the CalculateEcc parameter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>Yes</Choice>
+          <Choice>No</Choice>
+        </Choices>
+        <Default>No</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="NumOfRowInArray" descriptions="Gets or sets the NumOfRowInArray parameter. Specify the number of rows in 1K array.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>32</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="NumOfColInArray" descriptions="Gets or sets the numOfColInArray parameter. Specify the number of columns  in 1K array.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>32</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="DataLog" descriptions="Gets or sets the PrintToiTuff parameter. Print to iTuff failing bits info.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>On</Choice>
+          <Choice>Off</Choice>
+        </Choices>
+        <Default>Off</Default>
+        <Optional />
+      </Parameter>
+    </Parameters>
+    <ExitPorts>
+      <ExitPort>
+        <PortNumber>4</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Fail!</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>3</PortNumber>
+        <PortType>Pass</PortType>
+        <PortDescriptions>Pass!</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>2</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Fail!</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>1</PortNumber>
+        <PortType>Pass</PortType>
+        <PortDescriptions>Pass!</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>0</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>Fail!</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-1</PortNumber>
+        <PortType>Error</PortType>
+        <PortDescriptions>PORT FAIL FOR SW ERROR CONDITION</PortDescriptions>
+      </ExitPort>
+      <ExitPort>
+        <PortNumber>-2</PortNumber>
+        <PortType>Fail</PortType>
+        <PortDescriptions>PORT FAIL FOR HW ALARM CONDITION</PortDescriptions>
+      </ExitPort>
+    </ExitPorts>
+  </TestLibrary>
+</TestLibraryInterfaces>

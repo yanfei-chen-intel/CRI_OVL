@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="SFMFuseCaptureCSRScreenTest" MetaData="dll=FUS_UNITINFO" />
+    <Imports>
+      <FileName>PrimeFunctionalTestMethod.xml</FileName>
+      <FileName>SFMFuseCaptureCSRScreenTestCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>PrimeFunctionalTestMethod</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="PICVersion" descriptions="Gets or sets PIC version.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>PIC4</Choice>
+          <Choice>PIC6</Choice>
+          <Choice>PIC7</Choice>
+        </Choices>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="SetFlow" descriptions="Gets or sets Flow.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>None</Choice>
+          <Choice>StatusSet</Choice>
+          <Choice>UnlockSet</Choice>
+        </Choices>
+        <AlwaysRequired />
+      </Parameter>
+    </Parameters>
+    <ExitPorts />
+  </TestLibrary>
+</TestLibraryInterfaces>

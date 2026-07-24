@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="SFMCheckEccStatisticsStatus" MetaData="dll=FUS_FUSEREAD" />
+    <Imports>
+      <FileName>PrimeFunctionalTestMethod.xml</FileName>
+      <FileName>SFMCheckEccStatisticsStatusCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>PrimeFunctionalTestMethod</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="SetPoint" descriptions="Gets or sets the Fab Process.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>Intel_10nm</Choice>
+          <Choice>TSMC</Choice>
+        </Choices>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="NumberOfCorrectableError" descriptions="Gets or sets the No Correctable Error.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+    </Parameters>
+    <ExitPorts />
+  </TestLibrary>
+</TestLibraryInterfaces>

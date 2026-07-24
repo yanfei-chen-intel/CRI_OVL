@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="DedcRVCallbackTC" MetaData="dll=DedcRVCallbackTC" />
+    <Imports>
+      <FileName>PrimeRvCallbacksRegistrarTestMethod.xml</FileName>
+      <FileName>DedcRVCallbackTCCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>PrimeRvCallbacksRegistrarTestMethod</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="ForceFlow" descriptions="Gets or sets whether to enable or disable this configuration.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>ENABLE</Choice>
+          <Choice>DISABLE</Choice>
+        </Choices>
+        <Default>DISABLE</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="BinOverride" descriptions="Gets or sets whether to enable or disable this configuration.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>DISABLE</Choice>
+          <Choice>TPIE</Choice>
+          <Choice>NATIVE_MTT</Choice>
+        </Choices>
+        <Default>NATIVE_MTT</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="TestTimeSoftCap" descriptions="Gets or sets Max Test time to disable additional data collection. FF will finish. Default value is 0 to indicate infinite test time is allowed.">
+        <Type>
+          <Tester>Integer</Tester>
+          <TestProgram>Integer</TestProgram>
+        </Type>
+        <Default>-1</Default>
+        <Optional />
+      </Parameter>
+      <Parameter name="UseLegacyBinning" descriptions="Gets or sets the legacy binning mode.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Choices>
+          <Choice>ENABLE</Choice>
+          <Choice>DISABLE</Choice>
+        </Choices>
+        <Default>ENABLE</Default>
+        <Optional />
+      </Parameter>
+    </Parameters>
+    <ExitPorts />
+  </TestLibrary>
+</TestLibraryInterfaces>

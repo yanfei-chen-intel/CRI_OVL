@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestLibraryInterfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://vtsm.intel.com/2009/TestLibraryInterfaces file:///C:/Intel/hdmt/hdmtOS_3.9.0.1_Release/TOSRelease/bin/release/TestLibraryInterfaces.xsd" xmlns="http://vtsm.intel.com/2009/TestLibraryInterfaces">
+  <TestLibrary name="PrimeTestInstance">
+    <TestClass name="SFMFUSEBURNFuseReadMask" MetaData="dll=FUS_FUSEBURN" />
+    <Imports>
+      <FileName>PrimeFuseReadMaskTestMethod.xml</FileName>
+      <FileName>SFMFUSEBURNFuseReadMaskCommonParams.xml</FileName>
+    </Imports>
+    <PublicBases>
+      <BaseName>PrimeFuseReadMaskTestMethod</BaseName>
+    </PublicBases>
+    <Parameters>
+      <Parameter name="ExpectedPort" descriptions="Gets or sets the expected port if the mask compare returns true. Can define single or multiple name with comma delimiter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="ExceptionPort" descriptions="Gets or sets the expected port if all mask(s) compare returns false. Can define single or multiple name with comma delimiter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+      <Parameter name="FuseReadGlobal" descriptions="Gets or sets the input parameter as UserVar for FLE to consume.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <Default />
+        <Optional />
+      </Parameter>
+      <Parameter name="FuseMaskName" descriptions="Gets or sets fuse string mask(s). Can define single or multiple name with comma delimiter.">
+        <Type>
+          <Tester>String</Tester>
+          <TestProgram>String</TestProgram>
+        </Type>
+        <AlwaysRequired />
+      </Parameter>
+    </Parameters>
+    <ExitPorts />
+  </TestLibrary>
+</TestLibraryInterfaces>
