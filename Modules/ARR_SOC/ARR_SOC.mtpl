@@ -760,7 +760,8 @@ Counters
 	n90219938_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR18_0,
 	n90219939_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR19_0,
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
-	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2
+	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
+	n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_0
 	# TODO add counters here
 }
 
@@ -3760,6 +3761,13 @@ CSharpTest VminTC LSA_X_VMAX_K_END_TAP_X_X_LFM_UKP13
 	BaseNumbers = "2474";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_FRG.PatConfigSetPoints.json";
+	Tags = "'ARR_SOC_STRESS'";
+	BypassPort = -1;
 }
 
 # TODO add content here
@@ -7633,12 +7641,12 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210016_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
 			SetBin b90210016_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
-			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO;
 		}
 	}
 	
@@ -7912,6 +7920,33 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		{
 			Property PassFail = "Pass";
 			Return 1;
+		}
+	}
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650420_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650420_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_0;
+			SetBin b90210002_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_0;
+			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
 		}
 	}
 }
