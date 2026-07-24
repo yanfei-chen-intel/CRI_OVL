@@ -333,7 +333,7 @@ Counters
 	n21000605_fail_CTRL_MBIST_GFXAGG_K_END_X_X_X_X_X_ARRLPDDRSKU_4,
 	n21000606_fail_ALL_X_PATMOD_E_DEDC_X_X_X_X_RESET_0,
 	n21000610_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3,
-	n21000612_fail_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3,
+	n21000612_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12_3,
 	n21000614_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR8_3,
 	n21000624_fail_ALL_X_VMIN_K_END_X_X_NOM_X_DDR0_2,
 	n21000625_fail_ALL_X_VMIN_K_END_X_X_NOM_X_DDR0_3,
@@ -679,7 +679,7 @@ Counters
 	n90210112_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_8,
 	n90210113_fail_ALL_X_VMAX_E_STRESS_X_SA_MAX_LFM_POSTHRY_9,
 	n90210609_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
-	n90210611_fail_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0,
+	n90210611_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12_0,
 	n90210612_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0_4,
 	n90210613_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0_5,
 	n90210614_fail_ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR1_4,
@@ -760,7 +760,10 @@ Counters
 	n90219938_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR18_0,
 	n90219939_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR19_0,
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
-	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2
+	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
+	n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_0,
+	n90210030_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR_0,
+	n21000087_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR_3
 	# TODO add counters here
 }
 
@@ -1118,7 +1121,7 @@ CSharpTest PrimeHvqkTestMethod LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_hvqk_lsa_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_LSA.hvqk.config.json";
+	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_LSA_ROM.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
@@ -1135,12 +1138,12 @@ CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	AlarmHandleDelay = 25;
 }
 
-CSharpTest PrimeHvqkTestMethod ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
+CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "arr_mbist_soc_x_tap_x_hvqk_rom_vccsa_list";
+	Patlist = "arr_mbist_soc_x_tap_x_hvqk_mems_ssa_vccsa_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_ROM.hvqk.config.json";
+	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_SSA_UKP12.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
@@ -3760,6 +3763,24 @@ CSharpTest VminTC LSA_X_VMAX_K_END_TAP_X_X_LFM_UKP13
 	BaseNumbers = "2474";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_FRG.PatConfigSetPoints.json";
+	Tags = "'ARR_SOC_STRESS'";
+	BypassPort = 1;
+}
+
+CSharpTest PrimeHvqkTestMethod LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR
+{
+	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
+	Patlist = "arr_mbist_soc_x_tap_x_hvqk_mems_lsa_vccsa_list";
+	TimingsTc = "BASE::sdr1_timing_bclk_100";
+	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/HVQK_ARR_SOC_CACHE_LSA_LPDDR.hvqk.config.json";
+	SetPointsPlistMode = "Global";
+	BypassPort = -1;
+	AlarmHandleDelay = 25;
 }
 
 # TODO add content here
@@ -7633,12 +7654,12 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210016_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
 			SetBin b90210016_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_0;
-			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO;
 		}
 	}
 	
@@ -7688,23 +7709,23 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210077_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0;
-			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000898_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3;
-			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR;
 		}
 	}
 	
@@ -7726,44 +7747,44 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n90210609_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0;
-			GoTo ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_SOC::n21000610_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3;
-			GoTo ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12;
 		}
 	}
 	
-	FlowItem ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS @EDC
+	FlowItem SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12 SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12 @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99210122_fail_ARR_SOC_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_n2;
+			SetBin b99210122_fail_ARR_SOC_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98210122_fail_ARR_SOC_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_n1;
+			SetBin b98210122_fail_ARR_SOC_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n90210611_fail_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_0;
+			IncrementCounters ARR_SOC::n90210611_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12_0;
 			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU;
 		}
 		Result 1
@@ -7779,7 +7800,7 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_SOC::n21000612_fail_ROM_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_3;
+			IncrementCounters ARR_SOC::n21000612_fail_SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_UKP12_3;
 			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU;
 		}
 	}
@@ -7912,6 +7933,71 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 		{
 			Property PassFail = "Pass";
 			Return 1;
+		}
+	}
+	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99650420_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98650420_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210015_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_0;
+			SetBin b90210002_fail_ARR_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO_0;
+			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_ALL_PATMOD_K_STRESS_X_X_X_X_PATMODIFYSET;
+		}
+	}
+	
+	FlowItem LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210030_fail_ARR_SOC_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210030_fail_ARR_SOC_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210030_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR_0;
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n21000087_fail_LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR_3;
+			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS;
 		}
 	}
 }
