@@ -2022,12 +2022,12 @@ CSharpTest VminTC RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500
 CSharpTest PrimeHvqkTestMethod SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_Dtshvqk_stress_gt_lfm_Flat_x_fullring_list";
+	Patlist = "arr_mbist_render_x_tap_x_hvqk_ssa_vccgt_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_RENDER_SSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_all_array_gt";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_EXVF_X_X_X_X_SETDFF_ARR_VMIN
@@ -2345,45 +2345,45 @@ CSharpTest VminTC RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM
 CSharpTest PrimeHvqkTestMethod LSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_Dtshvqk_stress_gt_lfm_Flat_x_fullring_list";
+	Patlist = "arr_mbist_render_x_tap_x_hvqk_lsa_vccgt_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_RENDER_LSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_all_array_gt";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeHvqkTestMethod VRF_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_Dtshvqk_stress_gt_lfm_Flat_x_fullring_list";
+	Patlist = "arr_mbist_render_x_tap_x_hvqk_vrf_vccgt_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_RENDER_VRF.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_all_array_gt";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeHvqkTestMethod SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_Dtshvqk_stress_gt_lfm_Flat_x_fullring_list";
+	Patlist = "arr_mbist_media_x_tap_x_hvqk_ssa_vccgt_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_MEDIA_SSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_all_array_gt";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeHvqkTestMethod LSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "array_pbist_taptap_vccgt_Dtshvqk_stress_gt_lfm_Flat_x_fullring_list";
+	Patlist = "arr_mbist_media_x_tap_x_hvqk_lsa_vccgt_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_MEDIA_LSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_all_array_gt";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP554
@@ -30123,7 +30123,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 	}
 	
