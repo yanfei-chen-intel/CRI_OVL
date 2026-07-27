@@ -1330,14 +1330,14 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_END_X_X_X_X_GT_FORK_GT0
 {
 	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
 	ResultPort = "[R]=='GT0'?2:1";
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global,MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
 }
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_PREHVQK_X_X_X_X_FORK_GT0
 {
 	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
 	ResultPort = "[R]=='GT0'?2:1";
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global,MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
 }
 
 CSharpTest PrimeGfxEvaluateTestMethod CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE
@@ -1588,8 +1588,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_COM
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7011";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -1612,8 +1612,8 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM
 	VminResult = "STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM --tname_suf _VMIN)";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	BaseNumbers = "7012";
 	# StartVoltagesForRetry = "0.4";
 }
@@ -1633,8 +1633,8 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM
 	VminResult = "STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7013";
 }
@@ -1711,14 +1711,14 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_FORK_GT0
 {
 	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
 	ResultPort = "[R]=='GT0'?2:1";
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global,MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_INIT_GSDS
 {
 	ScreenTestSet = "INIT_GSDS_TOKEN";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/SCREEN/GFXSCAN_GT_INIT_GSDS_SCREEN_TEST.json";
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global,MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
 }
 
 CSharpTest PrimePauseTestMethod CTRL_X_PAUSE_E_STRESS_X_X_X_X_SCN_1
@@ -2091,8 +2091,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.66";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7029";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -2114,8 +2114,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.80";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7030";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -2163,7 +2163,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_COM
 	Patlist = "scngt_gpu_10pc_stuckat_rendercom_x_x_sni400p_x_list";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_com_atpg.hvqk.config.json";
-	BypassPort = 1;
+	BypassPort = -1;
 	DtsConfigurationName = "topdie_scn_gt_render_com";
 }
 
@@ -2174,7 +2174,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_MEDIA_HVQK_E_STRESS_SNI_X_MAX_LFM_COM
 	Patlist = "scngt_gpu_10pc_stuckat_mediacom_x_x_sni400p_x_list";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_media_com_atpg.hvqk.config.json";
-	BypassPort = 1;
+	BypassPort = -1;
 	DtsConfigurationName = "topdie_scn_gt_media_com";
 }
 
@@ -2323,7 +2323,7 @@ CSharpTest PrimeScoreboardTestMethod STUCKAT_ALL_SB_K_END_SNI_GT_NOM_LFM_CHAIN_S
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7037";
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global)";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_ALL_UF_K_END_X_GT_X_X_SET_CHAIN_SEG_ATPG_0900
@@ -2348,7 +2348,7 @@ CSharpTest PrimeScoreboardTestMethod STUCKAT_ALL_SB_K_END_SNI_GT_NOM_LFM_CHAIN_S
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7038";
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global)";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_ALL_UF_K_END_X_GT_X_X_SET_CHAIN_SEG_ATPG_1050
@@ -2464,7 +2464,7 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_FORK_GT0
 {
 	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
 	ResultPort = "[R]=='GT0'?2:1";
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gt_freq:0.4GHz:Global,MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:media_freq:0.4GHz:Global)";
 }
 
 # Generated by GenAI
@@ -2474,7 +2474,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_REC
 	Patlist = "scngt_gpu_10pc_stuckat_render_x_x_sni400p_x_list";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_rec_atpg.hvqk.config.json";
-	BypassPort = 1;
+	BypassPort = -1;
 	DtsConfigurationName = "topdie_scn_gt_render_rec";
 }
 
@@ -2502,7 +2502,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_MEDIA_HVQK_E_STRESS_SNI_X_MAX_LFM_REC
 	Patlist = "scngt_gpu_10pc_stuckat_media_x_x_sni400p_x_list";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_media_rec_atpg.hvqk.config.json";
-	BypassPort = 1;
+	BypassPort = -1;
 	DtsConfigurationName = "topdie_scn_gt_media_rec";
 }
 
@@ -2654,8 +2654,8 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM
 	VminResult = "STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7047";
 }
@@ -2717,8 +2717,8 @@ CSharpTest VminTC STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM
 	VminResult = "STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM --tname_suf _VMIN)";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	BaseNumbers = "7049";
 	# StartVoltagesForRetry = "0.4";
 }
@@ -3163,8 +3163,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_1200
@@ -3191,8 +3191,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.2GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_1600
@@ -3219,8 +3219,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2000
@@ -3247,8 +3247,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2500
@@ -3275,8 +3275,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2600
@@ -3303,8 +3303,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2700
@@ -3331,8 +3331,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.7GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.7GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_DEDC_X_X_X_X_CHECK_VMIN_RENDER_2800
@@ -3359,8 +3359,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_COM
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.8GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.8GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_RENDER_TATPG_0400
@@ -3498,8 +3498,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_COM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_COM --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7061";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -3519,8 +3519,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_COM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_COM --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7062";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -3540,8 +3540,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_COM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_COM --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7063";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -3562,8 +3562,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.80";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7064";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -3584,8 +3584,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_COM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_COM --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7065";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -3669,8 +3669,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_REC
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F1_400_80FG_REC --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.5";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7069";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -3692,8 +3692,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F3_1600_80FG_REC --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.66";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7070";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -3715,8 +3715,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_REC
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_REC --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.80";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7071";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -3737,8 +3737,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_REC
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_400_REC --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7072";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -3758,8 +3758,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_REC
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_1600_REC --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7073";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -3779,8 +3779,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_REC
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2500_REC --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7074";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -3801,8 +3801,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC
 	VminResult = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2000_80FG_REC --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.80";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7075";
 	# DtsConfiguration = SCN_GT_TPRules.DTSOFF_DTSON("","topdie_all_ctv");
@@ -3823,8 +3823,8 @@ CSharpTest VminTC DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_REC
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_REC";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.DIAG_RENDER_VMIN_K_EXVF_SNI_GT_NOM_LFM_INJFAIL_2000_REC --tname_suf _VMIN)";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
 	BaseNumbers = "7076";
 	FeatureSwitchSettings = "print_scoreboard_counters";
@@ -4413,8 +4413,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_400_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_REC
@@ -4432,8 +4432,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1200_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.2GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.2GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_REC
@@ -4451,8 +4451,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_1600_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_REC
@@ -4470,8 +4470,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2000_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_REC
@@ -4489,8 +4489,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2500_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_REC
@@ -4508,8 +4508,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2600_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.6GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.6GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_REC
@@ -4527,8 +4527,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2700_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.7GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.7GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_REC
@@ -4546,8 +4546,8 @@ CSharpTest VminTC ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_REC
 	VminResult = "ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_COM";
 	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_RENDER_VMIN_E_DEDC_SNI_GT_X_X_2800_COM --tname_suf _VMIN)";
 	StartVoltagesForRetry = "0.4";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.8GHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.8GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
 }
 
 CSharpTest VminTC ATSPEED_MEDIA_VMIN_E_DEDC_SNI_GT_X_X_400_REC

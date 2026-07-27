@@ -1642,7 +1642,7 @@ CSharpTest VminTC ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -1659,7 +1659,7 @@ CSharpTest VminTC ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
-	StartVoltagesForRetry = "0.40";
+	StartVoltagesForRetry = "0.46";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -1704,7 +1704,7 @@ CSharpTest VminTC ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -1835,7 +1835,7 @@ CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_FREQ_VMIN
 {
 	BypassPort = 1;
 	Callback = "JsonRun";
-	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/JSONRUN_ARR_GT_FREQ_VMIN.json";
+	Parameters = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/JSONRUN_ARR_gttap_freq_VMIN.json";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_DEDC_X_X_X_X_SET_SKU
@@ -1865,8 +1865,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -1922,8 +1922,8 @@ CSharpTest PrimeVminSearchTestMethod RAM_X_VMIN_E_DEDC_X_X_X_X_PRIMEVMINSEARCH
 	StepSize = 0.02;
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -1992,8 +1992,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_1600
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_1600";
 	StartVoltagesForRetry = "0.50";
-	SetPointsPreInstance = "MGdrv:gt_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,Marr:ratio_modify_GTCLK:1600MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -2011,8 +2011,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_TFM_2500";
 	StartVoltagesForRetry = "0.64";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz,Marr:ratio_modify_GTCLK:2500MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -2317,7 +2317,7 @@ CSharpTest VminTC RAM_RENDER_VMIN_K_BEGIN_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_K_BEGIN_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -4109,7 +4109,7 @@ CSharpTest VminTC ALL_RENDER_SCBD_K_END_X_X_NOM_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "0.9";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4161,7 +4161,7 @@ CSharpTest VminTC LSA_RENDER_SCBD_K_END_X_X_NOM_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "0.9";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4177,7 +4177,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_K_END_X_X_NOM_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "0.9";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4193,7 +4193,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_K_END_X_X_NOM_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "0.9";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "0.9";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4291,7 +4291,7 @@ CSharpTest VminTC ALL_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "1.05";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4343,7 +4343,7 @@ CSharpTest VminTC LSA_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "1.05";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4359,7 +4359,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "1.05";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4375,7 +4375,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_K_END_X_X_MAX_X_KS
 	BypassPort = -1;
 	EndVoltageLimits = "1.05";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	StartVoltages = "1.05";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
@@ -4477,7 +4477,7 @@ CSharpTest VminTC LSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "LSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4505,7 +4505,7 @@ CSharpTest VminTC SSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "SSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4533,7 +4533,7 @@ CSharpTest VminTC VRF_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "VRF_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4616,7 +4616,7 @@ CSharpTest VminTC LSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "LSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4643,7 +4643,7 @@ CSharpTest VminTC SSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "SSA_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4670,7 +4670,7 @@ CSharpTest VminTC VRF_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "VRF_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4752,7 +4752,7 @@ CSharpTest VminTC LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4770,7 +4770,7 @@ CSharpTest VminTC SSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "SSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -4788,7 +4788,7 @@ CSharpTest VminTC VRF_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "VRF_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM";
 	StartVoltagesForRetry = "0.40";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -5896,9 +5896,9 @@ CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
@@ -5912,9 +5912,9 @@ CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeHvqkTestMethod ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM
@@ -5964,7 +5964,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -5980,7 +5980,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -5996,7 +5996,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6012,7 +6012,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6028,7 +6028,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6044,7 +6044,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6060,7 +6060,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6076,7 +6076,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6092,7 +6092,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6108,7 +6108,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6124,7 +6124,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6140,7 +6140,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6156,7 +6156,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6172,7 +6172,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6188,7 +6188,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6204,7 +6204,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6220,7 +6220,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6236,7 +6236,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6252,7 +6252,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6268,7 +6268,7 @@ CSharpTest VminTC VRF_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6284,7 +6284,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6300,7 +6300,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6316,7 +6316,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6332,7 +6332,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6348,7 +6348,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P50
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6364,7 +6364,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6380,7 +6380,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6396,7 +6396,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6412,7 +6412,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P52
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6428,7 +6428,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6444,7 +6444,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6460,7 +6460,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6476,7 +6476,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P54
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6492,7 +6492,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6508,7 +6508,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6524,7 +6524,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6540,7 +6540,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE11_0P56
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6556,7 +6556,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE00_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6572,7 +6572,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE01_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6588,7 +6588,7 @@ CSharpTest VminTC SSA_RENDER_SCBD_E_DEDC_X_X_X_X_WRITE10_0P58
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = 1;
 }
@@ -6606,7 +6606,7 @@ CSharpTest VminTC ALL_RENDER_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "ALL_RENDER_VMIN_E_BEGIN_X_X_X_X_FAILINJ_VMIN";
 	StartVoltagesForRetry = "0.46";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -6636,7 +6636,7 @@ CSharpTest PrimeMbistTestMethod ALL_RENDER_HRY_E_BEGIN_X_X_X_X_FAILINJ_NOM
 	FailCaptureCount = 10000000;
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "\\CRI_A\\HRY\\MBIST\\MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	MbistTestMode = "Hry";
 }
 
@@ -6693,7 +6693,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6
 	VoltageTargets = "VCCGT_HC";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest VminTC ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
@@ -6709,7 +6709,7 @@ CSharpTest VminTC ALL_MEDIA_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
 	VoltageTargets = "VCCGT_HC";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest VminTC RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_2000
@@ -6725,8 +6725,8 @@ CSharpTest VminTC RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_2000
 	VoltageTargets = "VCCGT_HC";
 	VminResult = "RAM_RENDER_VMIN_K_EXVF_TITO_GT_MIN_HFM_2000";
 	StartVoltagesForRetry = "0.64";
-	SetPointsPreInstance = "MGdrv:gt_freq:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz,Marr:ratio_modify_GTCLK:2000MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -6783,8 +6783,8 @@ CSharpTest VminTC RAM_X_VMIN_E_DEDC_X_X_X_X
 	TestMode = "SingleVmin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	SetPointsPreInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
-	SetPointsPostInstance = "MGdrv:gt_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
 }
@@ -22758,7 +22758,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE @EDC
+	FlowItem CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE
 	{
 		Result -2
 		{
@@ -22776,7 +22776,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650192_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
-			##EDC## SetBin b90650192_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
+			SetBin b90650192_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_0;
 			Return 1;
 		}
 		Result 1
@@ -22788,40 +22788,40 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650021_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_2;
-			##EDC## SetBin b26650021_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_2;
+			SetBin b26650021_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_2;
 			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650000_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
-			##EDC## SetBin b26650000_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
+			SetBin b26650000_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650028_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
-			##EDC## SetBin b26650028_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
+			SetBin b26650028_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650194_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
-			##EDC## SetBin b90650194_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
+			SetBin b90650194_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650195_fail_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
-			##EDC## SetBin b90650195_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
+			SetBin b90650195_fail_ARR_GT_CTRL_X_GFXAGG_K_POSTHVQK_X_X_X_X_EVALUATE_6;
 			Return 1;
 		}
 	}
 	
-	FlowItem ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM @EDC
+	FlowItem ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	{
 		Result -2
 		{
@@ -22839,7 +22839,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650100_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
-			##EDC## SetBin b26650100_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
+			SetBin b26650100_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -22851,33 +22851,33 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650002_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
-			##EDC## SetBin b26650002_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
+			SetBin b26650002_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650003_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
-			##EDC## SetBin b26650003_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
+			SetBin b26650003_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650004_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
-			##EDC## SetBin b26650004_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
+			SetBin b26650004_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650005_fail_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
-			##EDC## SetBin b26650005_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
+			SetBin b26650005_fail_ARR_GT_ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 	}
 	
-	FlowItem ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM @EDC
+	FlowItem ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 	{
 		Result -2
 		{
@@ -22895,7 +22895,7 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650101_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
-			##EDC## SetBin b26650101_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
+			SetBin b26650101_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -22907,28 +22907,28 @@ Flow ARR_GT_POSTHVQK @POSTHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650006_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
-			##EDC## SetBin b26650006_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
+			SetBin b26650006_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650007_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
-			##EDC## SetBin b26650007_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
+			SetBin b26650007_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650008_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
-			##EDC## SetBin b26650008_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
+			SetBin b26650008_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n26650009_fail_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
-			##EDC## SetBin b26650009_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
+			SetBin b26650009_fail_ARR_GT_ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_POSTHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 	}
@@ -23475,7 +23475,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		}
 	}
 	
-	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE @EDC
+	FlowItem CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE
 	{
 		Result -2
 		{
@@ -23493,7 +23493,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650202_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
-			##EDC## SetBin b90650202_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
+			SetBin b90650202_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_0;
 			Return 1;
 		}
 		Result 1
@@ -23510,33 +23510,33 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010000_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
-			##EDC## SetBin b65010000_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
+			SetBin b65010000_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650203_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
-			##EDC## SetBin b90650203_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
+			SetBin b90650203_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650204_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
-			##EDC## SetBin b90650204_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
+			SetBin b90650204_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650205_fail_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
-			##EDC## SetBin b90650205_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
+			SetBin b90650205_fail_ARR_GT_CTRL_X_GFXAGG_K_PREHVQK_X_X_X_X_EVALUATE_6;
 			Return 1;
 		}
 	}
 	
-	FlowItem ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM @EDC
+	FlowItem ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 	{
 		Result -2
 		{
@@ -23554,7 +23554,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010001_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
-			##EDC## SetBin b65010001_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
+			SetBin b65010001_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -23566,33 +23566,33 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010002_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
-			##EDC## SetBin b65010002_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
+			SetBin b65010002_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010003_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
-			##EDC## SetBin b65010003_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
+			SetBin b65010003_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010004_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
-			##EDC## SetBin b65010004_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
+			SetBin b65010004_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010005_fail_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
-			##EDC## SetBin b65010005_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
+			SetBin b65010005_fail_ARR_GT_ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_SSA_FAIL_SET_GT0;
 		}
 	}
 	
-	FlowItem ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM @EDC
+	FlowItem ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 	{
 		Result -2
 		{
@@ -23610,7 +23610,7 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010006_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
-			##EDC## SetBin b65010006_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
+			SetBin b65010006_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_0;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 1
@@ -23622,28 +23622,28 @@ Flow ARR_GT_PREHVQK @PREHVQK_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010007_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
-			##EDC## SetBin b65010007_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
+			SetBin b65010007_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_2;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010008_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
-			##EDC## SetBin b65010008_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
+			SetBin b65010008_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_3;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010009_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
-			##EDC## SetBin b65010009_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
+			SetBin b65010009_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_4;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010010_fail_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
-			##EDC## SetBin b65010010_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
+			SetBin b65010010_fail_ARR_GT_ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_5;
 			GoTo CTRL_X_GFXTAG_K_PREHVQK_X_X_X_X_LSA_FAIL_SET_GT0;
 		}
 	}
@@ -30125,7 +30125,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
+			GoTo ALL_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 	}
 	
@@ -30153,7 +30153,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_UNMASK_RENDER_STROBE;
+			Return 1;
 		}
 	}
 	
