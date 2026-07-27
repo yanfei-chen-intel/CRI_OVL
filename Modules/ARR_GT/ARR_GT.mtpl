@@ -2372,7 +2372,7 @@ CSharpTest PrimeHvqkTestMethod SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_MEDIA_SSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_arr_gt_all_media";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeHvqkTestMethod LSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
@@ -2383,7 +2383,7 @@ CSharpTest PrimeHvqkTestMethod LSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/HVQK_ARR_GT_MEDIA_LSA.hvqk.config.json";
 	SetPointsPlistMode = "Global";
 	DtsConfigurationName = "topdie_arr_gt_all_media";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeMbistTestMethod SSA_RENDER_REPAIR_E_BEGIN_X_X_NOM_X_BIRA_BP554
@@ -29854,19 +29854,19 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650023_fail_LSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_0;
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
 			# SetBin
 			# IncrementCounters
 		}
@@ -29874,7 +29874,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650024_fail_LSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_3;
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
 			# SetBin
 			# IncrementCounters
 		}
@@ -30118,7 +30118,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 	}
 	
