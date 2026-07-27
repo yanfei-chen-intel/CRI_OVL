@@ -1959,29 +1959,6 @@ Flow DEBUG
 
 Flow MV
 {
-	FlowItem DEBUG DEBUG
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			GoTo SHMOO;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo SHMOO;
-		}
-	}
 	
 	FlowItem SHMOO SHMOO
 	{
@@ -2004,6 +1981,29 @@ Flow MV
 		{
 			Property PassFail = "Pass";
 			Return 1; # USER TODO: define value
+		}
+	}
+	FlowItem DEBUG DEBUG
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo SHMOO;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SHMOO;
 		}
 	}
 }
