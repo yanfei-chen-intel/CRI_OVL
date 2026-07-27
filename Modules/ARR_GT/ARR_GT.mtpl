@@ -5889,18 +5889,18 @@ CSharpTest PrimeMbistTestMethod LSA_MEDIA_HRY_E_STRESS_X_X_MAX_X_POSTHRY
 
 CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6
 {
-	EndVoltageLimits = "1.6";
+	EndVoltageLimits = "1.1";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Patlist = "arr_mbist_render_x_tap_x_failinj_all_vccgt_list";
-	PreInstance = "ApplyPatternTriggerMap(HVQK_GT_1600MV)";
-	StartVoltages = "1.6";
+	PreInstance = "ApplyPatternTriggerMap(HVQK_GT_1600MV,arr_mbist_render_x_tap_x_failinj_all_vccgt_list)";
+	StartVoltages = "0.5";
 	StepSize = 0.02;
 	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5
@@ -29766,19 +29766,19 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650021_fail_VRF_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_0;
-			GoTo SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
 			# SetBin
 			# IncrementCounters
 		}
@@ -29786,7 +29786,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650003_fail_VRF_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3;
-			GoTo SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
 			# SetBin
 			# IncrementCounters
 		}
@@ -29922,41 +29922,36 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010176_fail_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_0;
-			##EDC## SetBin b65010176_fail_ARR_GT_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_0;
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010177_fail_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_2;
-			##EDC## SetBin b65010177_fail_ARR_GT_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_2;
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010178_fail_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_3;
-			##EDC## SetBin b65010178_fail_ARR_GT_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_3;
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010179_fail_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_4;
-			##EDC## SetBin b65010179_fail_ARR_GT_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_4;
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010180_fail_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_5;
-			##EDC## SetBin b65010180_fail_ARR_GT_ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6_5;
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 		}
 	}
 	
@@ -30073,19 +30068,19 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650028_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_0;
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -30093,7 +30088,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650029_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_3;
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -30123,7 +30118,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 	}
 	
@@ -30314,7 +30309,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P6;
+			GoTo ALL_RENDER_SCBD_E_STRESS_X_X_X_X_FAILINJ_1P5;
 		}
 	}
 	
