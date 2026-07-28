@@ -6800,7 +6800,7 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_E_DEDC_X_X_X_X_SET_SKU
 
 CSharpTest PrimePauseTestMethod CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	SleepTime = 500; # USER TODO: define value
 }
 
@@ -30068,19 +30068,19 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650028_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_0;
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 			# SetBin
 			# IncrementCounters
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -30088,7 +30088,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n90650029_fail_ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_3;
-			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
 			# SetBin
 			# IncrementCounters
 		}
@@ -30118,7 +30118,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
+			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
 		}
 	}
 	
@@ -30337,7 +30337,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESET_RWA4HVQK;
+			GoTo CTRL_X_PAUSE_E_STRESS_X_X_X_X_ARR;
 		}
 	}
 	
@@ -30392,27 +30392,27 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
+			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
+			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
+			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 		Result 4
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
+			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 		Result 5
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASK_RENDER_STROBE;
+			GoTo ALL_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 		}
 	}
 }
