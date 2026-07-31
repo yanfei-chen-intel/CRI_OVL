@@ -1968,8 +1968,8 @@ CSharpTest PrimeScanHRYTestMethod CA2TF_AFMN21R_HRY_E_END_SSN_X_NOM_LFM
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
-	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -1987,8 +1987,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:1.6GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
-	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:1.6GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -2006,8 +2006,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
-	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -2714,7 +2714,7 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_K_BEGIN_X_X_X_X
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_VMIN_GSDS
 {
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq_gm:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/VminGSDS_initial.json";
 	ScreenTestSet = "Initialize_PRE_vmin_GSDSTOKEN";
 }
@@ -2769,14 +2769,14 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 
 CSharpTest PrimeScreenTestTestMethod CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS
 {
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq_gm:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/VminGSDS_initial.json";
 	ScreenTestSet = "Initialize_POST_vmin_GSDSTOKEN";
 }
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_END_X_X_X_X_INITLPDDRGSTRING
 {
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq_gm:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN_END";
 }
@@ -3326,7 +3326,7 @@ CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_INIT_X_X_X_X_X
 
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING
 {
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq_gm:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN";
 }
@@ -3374,7 +3374,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_PCIE4RPH0_SPOFI_E_END_SSN_X_NOM_LFM
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
@@ -3455,7 +3455,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_10P7G
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:9.6gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:9.6gbps,MGdrv:fabpll_freq:1700MHz";
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_stuckat_full_sort_list"; # USER TODO: define value
@@ -3664,7 +3664,7 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_GRP_10
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:9.6gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:9.6gbps,MGdrv:fabpll_freq:1700MHz";
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
@@ -3731,7 +3731,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_9P6G
 CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
@@ -3983,7 +3983,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX
 	Patlist = "scn_unc_x_vccgtsa_x_stress_ssn400_edt_pbmemhashall_stuckat_vbump_evs_sort_list";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_GT_SA.hvqk.config.json";
-	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	DtsConfigurationName = "topdie_all_noctv";
 }
 
@@ -6091,7 +6091,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A
 CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_E_SDTEND_X_X_X_X_INITLPDDRGSTRING_SDT
 {
 	BypassPort = 1;
-	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
+	PreInstance = "ExecutePatConfigSetPoint(MGdrv:gttap_freq_gm:0.4GHz:Global,MGdrv:mediatap_freq:0.4GHz:Global,MGdrv:ddr_rate:10.7gbps:Global,MGdrv:fabpll_freq:1700MHz:Global)";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_LPDDR_SCREEN.json";
 	ScreenTestSet = "InitializeGSDSTOKEN_END";
 }
@@ -8962,8 +8962,8 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_HFM_1600
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_SDTEND_X_X_X_TFM_2500
 {
 	BypassPort = 1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
-	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:2.5GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
@@ -9008,8 +9008,8 @@ CSharpTest PrimeGfxEvaluateTestMethod CTRL_PCIE_EVAL_K_END_X_X_X_X_ALLPAR
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_2000
 {
 	BypassPort = -1;
-	SetPointsPreInstance = "MGdrv:gttap_freq:2.0GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
-	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPreInstance = "MGdrv:gttap_freq_gm:2.0GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq_gm:0.4GHz,MGdrv:mediatap_freq:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	EndVoltageLimits = "1.0"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
