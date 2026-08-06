@@ -175,7 +175,7 @@ EXEC : CheckF5          : STRING : GLOBAL        : SCVars.SC_INTRO_METHOD    : =
 EXEC : CheckForceStress : STRING : GLOBAL        : EDCVars.HVQK_Force_Stress : ==  : LITERAL    : "1"                                                                   : - : ClearHVQKString  : 1
 EXEC : CheckF3          : STRING : GLOBAL        : SCVars.SC_INTRO_METHOD    : ==  : LITERAL    : "PROD"                                                                : - : ClearHVQKString  : 1
 EXEC : ClearHVQKString  : STRING : SHAREDSTORAGE : DUT.HVQKValidator         : SET : LITERAL    : ""                                                                    : - : JoinHVQKString   : 2
-EXEC : JoinHVQKString   : STRING : SHAREDSTORAGE : DUT.HVQKValidator         : SET : EXPRESSION : [DUT.ISVADTL]+[DUT.ISVCCSHIFT]+[DUT.ISBIN26]+[DUT.ISSTRESS]			: - : Test1            : 2
+EXEC : JoinHVQKString   : STRING : SHAREDSTORAGE : DUT.HVQKValidator         : SET : EXPRESSION : [G.U.S.ISVADTL]+[G.U.S.ISVCCSHIFT]+[G.U.S.ISBIN26]+[G.U.S.ISSTRESS]			: - : Test1            : 2
 EXEC : Test1            : STRING : SHAREDSTORAGE : DUT.HVQKValidator         : ==  : LITERAL    : "0011"                                                                : - : 1                : Test2
 EXEC : Test2            : STRING : SHAREDSTORAGE : DUT.HVQKValidator         : ==  : LITERAL    : "1011"                                                                : - : 1                : Test3
 EXEC : Test3            : STRING : SHAREDSTORAGE : DUT.HVQKValidator         : ==  : LITERAL    : "0111"                                                                : - : 1                : Test4
