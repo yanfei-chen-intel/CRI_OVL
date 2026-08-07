@@ -2168,7 +2168,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_GFXSB_K_POSTHVQK_SNI_GT
 CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_COM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "scngt_gpu_10pcsdvs_stuckat_rendercom_x_x_sni400p_x_sdvsdoe_list";
+	Patlist = "scngt_gpu_10pc_stuckat_rendercom_x_x_sni400p_x_list";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_render_com_atpg.hvqk.config.json";
 	BypassPort = -1;
@@ -2179,7 +2179,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_RENDER_HVQK_E_STRESS_SNI_X_MAX_LFM_COM
 CSharpTest PrimeHvqkTestMethod STUCKAT_MEDIA_HVQK_E_STRESS_SNI_X_MAX_LFM_COM
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "scngt_gpu_10pcsdvs_stuckat_mediacom_x_x_sni400p_x_sdvsdoe_list";
+	Patlist = "scngt_gpu_10pc_stuckat_mediacom_x_x_sni400p_x_list";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/HVQK/vbump_gfxscan_gt_media_com_atpg.hvqk.config.json";
 	BypassPort = -1;
@@ -4693,28 +4693,28 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_GT_X_X_SET_RENDER_COM_RPT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_STRESS.ptc.PatConfigSetPoints.json";
 	SetPoint = "HVQK_RENDER_COM_TRIGGER_WAITING_TIME_MODIFY";
 }
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_GT_X_X_SET_RENDER_REC_RPT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_STRESS.ptc.PatConfigSetPoints.json";
 	SetPoint = "HVQK_RESET_TRIGGER_WAITING_TIME_MODIFY";
 }
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_GT_X_X_SET_MEDIA_COM_RPT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_STRESS.ptc.PatConfigSetPoints.json";
 	SetPoint = "HVQK_MEDIA_COM_TRIGGER_WAITING_TIME_MODIFY";
 }
 
 CSharpTest PrimePatConfigTestMethod CTRL_X_PATMOD_K_STRESS_X_GT_X_X_SET_MEDIA_REC_RPT
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/CRI_SCN_GT_STRESS.ptc.PatConfigSetPoints.json";
 	SetPoint = "HVQK_RESET_TRIGGER_WAITING_TIME_MODIFY";
 }
