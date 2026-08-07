@@ -1,0 +1,139 @@
+{
+  "Configurations": [
+    {
+      "Name": "SIGDET_THRES",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["LF_THRESHOLD_OVRD_VAL_2_0.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [2],
+          "PatternsRegEx": [ "g.*phy.*_lfps.*" ]
+        }
+      ]
+    },
+    {
+      "Name": "TX_MAIN_CURSOR",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["TX_MAIN_CURSOR_9_4.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [5],
+          "PatternsRegEx": [ "g.*phy.*_eLB_gen1", "g.*phy.*_eLB_gen2", "g.*phy.*_eLB.*gen3", "g.*phy.*_eLB.*gen4", "g.*phy.*_eLB.*gen5", "g.*phy.*_iLB.*gen5" ]
+        }
+      ]
+    },
+    {
+      "Name": "TX_PRE_CURSOR",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["TX_PRE_CURSOR_5_0.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [5],
+          "PatternsRegEx": [ "g.*phy.*_eLB_gen1", "g.*phy.*_eLB_gen2", "g.*phy.*_eLB.*gen3", "g.*phy.*_eLB.*gen4", "g.*phy.*_eLB.*gen5", "g.*phy.*_iLB.*gen5" ]
+        }
+      ]
+    },
+    {
+      "Name": "TX_POST_CURSOR",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["TX_POST_CURSOR_12_7.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [5],
+          "PatternsRegEx": [ "g.*phy.*_eLB_gen1", "g.*phy.*_eLB_gen2", "g.*phy.*_eLB.*gen3", "g.*phy.*_eLB.*gen4", "g.*phy.*_eLB.*gen5", "g.*phy.*_iLB.*gen5" ]
+        }
+      ]
+    },
+    {
+      "Name": "RTRIM",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["RAWLANEX_DIG_PCS_XF_RX_PACKED_CNTX_RX_RO_OVRD_IN_2_2.*"],
+          "StartAddressOffset": [34],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [49],
+          "PatternsRegEx": [ "g.*phy.*_eLB.*gen5.*", "g.*phy.*_iLB.*gen5.*" ]
+        }
+      ]
+    },	
+	{
+      "Name": "TX_RTRIM_OVRD",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["TX_RTERM_CTRL_VAL.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [2],
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*"  ]
+        }
+      ]
+    },
+	{
+      "Name": "RX_RTRIM_OVRD",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["RX_RTERM_CTRL_VAL.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [2],
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*"  ]
+        }
+      ]
+    },
+    {
+      "Name": "TX_RTRIM_MSB",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["TX_RTERM_MSB.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [0],
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*" ]
+        }
+      ]
+    },
+	{
+      "Name": "RX_RTRIM_MSB",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["RX_RTERM_MSB.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [0],
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*"  ]
+        }
+      ]
+    }
+  ]
+}
