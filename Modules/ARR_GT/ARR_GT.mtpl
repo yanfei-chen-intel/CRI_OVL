@@ -4783,7 +4783,7 @@ CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_X_GFXTAG_K_POSTHVQK_X_X
 
 CSharpTest VminTC LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 {
-	EndVoltageLimits = "0.76";
+	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Patlist = "arr_mbist_render_x_tap_x_prepost_lsa_vccgt_list";
 	StartVoltages = "LSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_PREDICT";
@@ -4796,12 +4796,12 @@ CSharpTest VminTC LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 	StartVoltagesForRetry = "0.40";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC SSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 {
-	EndVoltageLimits = "0.76";
+	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Patlist = "arr_mbist_render_x_tap_x_prepost_ssa_vccgt_list";
 	StartVoltages = "SSA_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_PREDICT";
@@ -4814,12 +4814,12 @@ CSharpTest VminTC SSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 	StartVoltagesForRetry = "0.40";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC VRF_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 {
-	EndVoltageLimits = "0.76";
+	EndVoltageLimits = "0.9";
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
 	Patlist = "arr_mbist_render_x_tap_x_prepost_vrf_vccgt_list";
 	StartVoltages = "VRF_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_PREDICT";
@@ -4832,7 +4832,7 @@ CSharpTest VminTC VRF_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM
 	StartVoltagesForRetry = "0.40";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC LSA_MEDIA_VMIN_E_BEGIN_TITO_GT_MIN_LFM
@@ -11826,41 +11826,36 @@ Flow VMIN_PRE_REPAIR
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010034_fail_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_0;
-			##EDC## SetBin b65010034_fail_ARR_GT_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_0;
-			Return 1;
+			GoTo LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010035_fail_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_2;
-			##EDC## SetBin b65010035_fail_ARR_GT_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_2;
-			Return 1;
+			GoTo LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010036_fail_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_3;
-			##EDC## SetBin b65010036_fail_ARR_GT_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_3;
-			Return 1;
+			GoTo LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010037_fail_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_4;
-			##EDC## SetBin b65010037_fail_ARR_GT_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_4;
-			Return 1;
+			GoTo LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters ARR_GT::n65010038_fail_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_5;
-			##EDC## SetBin b65010038_fail_ARR_GT_RAM_MEDIA_VMIN_K_BEGIN_TITO_GT_MIN_LFM_5;
-			Return 1;
+			GoTo LSA_RENDER_VMIN_E_BEGIN_TITO_GT_MIN_LFM;
 		}
 	}
 	
