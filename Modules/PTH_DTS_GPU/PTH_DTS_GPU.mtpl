@@ -402,11 +402,12 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X
 	UpperTolerance = "30";
 	MeasurementType = "TJ";
 	UserVarStoreNames = "PTH_DTS_GPU::PTH_DTS_GPU.POSTDTSGT2_TDIODE0_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTSGT2_TDIODE1_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTSGT2_TDIODE2_C";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_TRIMGTTEMP
 {
+	BypassPort = 1;
 	LowerTolerance = "30";
 	PinNames = "TDIODE0, TDIODE1, TDIODE2";
 	UpperTolerance = "30";
@@ -416,6 +417,7 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X
 
 CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT
 {
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTS_GPU_TRIM_GT_xHot.csv";
 	Patlist = "CRI_DTS_HIP_RAWCODE_GT";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -425,7 +427,7 @@ CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSTRIMGT
 
 CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_UNCALTEMP
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTSHIP_GPU_DTSTRIM_Cold_1S_new.json";
 	ScreenTestSet = "DTSTRIM_1S_TEMP";
 }
@@ -434,7 +436,7 @@ CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFS
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTSHIP_GPU_SLOPEOFFSET_CALC_1S.json";
 	ScreenTestSet = "DTS_GPU_1S_SLOPEOFFSET_CALC";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT
@@ -443,7 +445,7 @@ CSharpTest CtvDecoderSpm DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMGT
 	Patlist = "CRI_DTS_POSTTRIM_GT";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	CtvCapturePins = "TDO";
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 }
 
@@ -451,21 +453,21 @@ CSharpTest PrimePatConfigTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_SLOPEOFFSE
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTS_GPU_PatConfigSetpoints.json";
 	SetPoint = "DTSSLOPEOFFPATMOD";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSPOSTTRIMDFF
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTS_GPU_DTSPOSTTRIM_xHot.json";
 	ScreenTestSet = "POSTTRIM_check_kill";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeScreenTestTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_DTSACCURACY
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_DTS_GPU/InputFiles/CRI_DTS_GPU_ACCURACY_KILL_xHot.json";
 	ScreenTestSet = "DTS_GPU_ACCURACY_KILL";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_POSTDTSGT
@@ -475,7 +477,7 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X
 	UpperTolerance = "30";
 	MeasurementType = "TJ";
 	UserVarStoreNames = "PTH_DTS_GPU::PTH_DTS_GPU.POSTDTSGT_TDIODE0_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTSGT_TDIODE1_C, PTH_DTS_GPU::PTH_DTS_GPU.POSTDTSGT_TDIODE2_C";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_STARTDTS
@@ -507,6 +509,7 @@ CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X
 
 CSharpTest PrimeThermalSingleMeasurementTestMethod DTS_X_PRIME_K_BEGIN_TAP_X_X_X_GPU_PREDTSGT
 {
+	BypassPort = 1;
 	LowerTolerance = "30";
 	PinNames = "TDIODE0, TDIODE1, TDIODE2";
 	UpperTolerance = "30";
