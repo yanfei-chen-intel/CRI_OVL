@@ -15,11 +15,11 @@ Counters
 	n43010007_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_4,
 	n43010008_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_5,
 	n43900000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW_0,
-	n90430005_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_0
+	n90430005_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_0,
+	n90430084_fail_CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL_0
 }
 
 # eventually put in kill
-
 CSharpTest PrimeSortVminPredictTestMethod CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN
 {
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") +"/Modules/TPI_ADTL/InputFiles/SDS_VminPrediction_CRI.json";
@@ -50,6 +50,12 @@ CSharpTest PrimeRunCallbackTestMethod CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW
 {
 	Callback = "WriteSharedStorage"; # TPI_BIN function
 	Parameters = "--token G.U.S.FLOW_COMPLETE_SDS --value 1";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL
+{
+	ScreenTestSet = "FORK_VMIN_RESULT";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_ADTL/InputFiles/SCREEN_ADTL_FORK_EXVF_FAIL.json";
 }
 
 Flow TPI_ADTL_START @START_SubFlow
@@ -84,6 +90,39 @@ Flow TPI_ADTL_START @START_SubFlow
 
 Flow TPI_ADTL_EXVF @EXVF_SubFlow
 {
+	FlowItem CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99430479_fail_TPI_ADTL_CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL_n2;
+			Return -1;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98430274_fail_TPI_ADTL_CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n90430084_fail_CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL_0;
+			SetBin b90430084_fail_TPI_ADTL_CTRL_ALL_SCREEN_K_EXVF_X_GT_X_X_FORK_EXVF_FAIL_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
+	
 	FlowItem CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK
 	{
 		Result -2
