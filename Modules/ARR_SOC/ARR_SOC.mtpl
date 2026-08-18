@@ -1126,8 +1126,8 @@ CSharpTest PrimeHvqkTestMethod LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
-    DtsConfigurationName = "topdie_arr_soc_lsa_rom";
-    #LogLevel = "Enabled";
+	DtsConfigurationName = "topdie_arr_soc_lsa_rom";
+	# LogLevel = "Enabled";
 }
 
 CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
@@ -1139,8 +1139,8 @@ CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
-    DtsConfigurationName = "topdie_arr_soc_ssa";
-    #LogLevel = "Enabled";
+	DtsConfigurationName = "topdie_arr_soc_ssa";
+	# LogLevel = "Enabled";
 }
 
 CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_EVS_UKP12
@@ -1152,7 +1152,7 @@ CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_EVS_UKP12
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
-    DtsConfigurationName = "topdie_arr_soc_ssa_mems_evs";
+	DtsConfigurationName = "topdie_arr_soc_ssa_mems_evs";
 }
 
 CSharpTest MbistRasterRepairTC SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR
@@ -1587,7 +1587,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_END_X_X_NOM_X_DDR8
 {
 	BypassPort = -1;
 	DataType = "String";
-	Expression = "1"; 
+	Expression = "1";
 	ResultPort = "1";
 	ResultToken = "G.U.S.ARR_SOC_LPDDR8_END";
 	Storage = "SharedStorage";
@@ -1657,7 +1657,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_END_X_X_NOM_X_DDR15
 {
 	BypassPort = -1;
 	DataType = "String";
-	Expression = "1"; 
+	Expression = "1";
 	ResultPort = "1";
 	ResultToken = "G.U.S.ARR_SOC_LPDDR15_END";
 	Storage = "SharedStorage";
@@ -1687,7 +1687,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_END_X_X_NOM_X_DDR18
 {
 	BypassPort = -1;
 	DataType = "String";
-	Expression = "1"; 
+	Expression = "1";
 	ResultPort = "1";
 	ResultToken = "G.U.S.ARR_SOC_LPDDR18_END";
 	Storage = "SharedStorage";
@@ -2935,12 +2935,12 @@ CSharpTest VminTC PCIE_X_VMAX_K_END_X_X_X_X_PARALLEL
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems0_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2507";
@@ -2951,12 +2951,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR0
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR1
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems1_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2508";
@@ -2967,12 +2967,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR1
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR2
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems2_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2509";
@@ -2988,7 +2988,7 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems3_all_vccsa_list";
 	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "Functional";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2455";
@@ -2999,12 +2999,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR3
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR4
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems4_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2511";
@@ -3015,12 +3015,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR4
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR5
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems5_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2513";
@@ -3031,12 +3031,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR5
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR6
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems6_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2515";
@@ -3047,12 +3047,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR6
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR7
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems7_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2516";
@@ -3063,12 +3063,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR7
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR8
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems8_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2517";
@@ -3079,12 +3079,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR8
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR9
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems9_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2518";
@@ -3095,12 +3095,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR9
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR10
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems10_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2519";
@@ -3111,12 +3111,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR10
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR11
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems11_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2520";
@@ -3127,12 +3127,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR11
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR12
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems12_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2521";
@@ -3143,12 +3143,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR12
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR13
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems13_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2522";
@@ -3159,12 +3159,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR13
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR14
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems14_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2523";
@@ -3175,12 +3175,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR14
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR15
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems15_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2525";
@@ -3191,12 +3191,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR15
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR16
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems16_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2527";
@@ -3207,12 +3207,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR16
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR17
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems17_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2528";
@@ -3223,12 +3223,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR17
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR18
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems18_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2529";
@@ -3239,12 +3239,12 @@ CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR18
 CSharpTest VminTC ALL_X_VMIN_K_BEGIN_X_X_NOM_X_DDR19
 {
 	# LogLevel = "Enabled";
-	EndVoltageLimits = "0.77";
+	EndVoltageLimits = "0.75";
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems19_all_vccsa_list";
-	StartVoltages = "0.77";
+	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2430";
@@ -3304,7 +3304,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR8
 {
 	BypassPort = -1;
 	DataType = "String";
-	Expression = "1"; 
+	Expression = "1";
 	ResultPort = "1";
 	ResultToken = "G.U.S.ARR_SOC_LPDDR8";
 	Storage = "SharedStorage";
@@ -3373,7 +3373,7 @@ CSharpTest AuxiliaryTC DDR_X_AUX_K_BEGIN_X_X_NOM_X_DDR15
 {
 	BypassPort = -1;
 	DataType = "String";
-	Expression = "1"; 
+	Expression = "1";
 	ResultPort = "1";
 	ResultToken = "G.U.S.ARR_SOC_LPDDR15";
 	Storage = "SharedStorage";
@@ -3502,7 +3502,7 @@ CSharpTest VminTC DDR_ALL_VMIN_E_BEGIN_X_X_X_X_PARALLEL
 	Patlist = "arr_mbist_soc_x_tap_x_ks_mems_all_vccsa_list";
 	StartVoltages = "0.75";
 	StepSize = 0.02;
-	TestMode = "Functional";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2379";
@@ -3787,8 +3787,8 @@ CSharpTest PrimeHvqkTestMethod LSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_DVS_LPDDR
 	SetPointsPlistMode = "Global";
 	BypassPort = -1;
 	AlarmHandleDelay = 25;
-    DtsConfigurationName = "topdie_arr_soc_lsa_mems";
-    #LogLevel = "Enabled";
+	DtsConfigurationName = "topdie_arr_soc_lsa_mems";
+	# LogLevel = "Enabled";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKRESET
@@ -7950,6 +7950,7 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			Return 1;
 		}
 	}
+	
 	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKTDO
 	{
 		Result -2
@@ -8015,6 +8016,7 @@ Flow ARR_SOC_STRESS @STRESS_SubFlow
 			GoTo SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_EVS_UKP12;
 		}
 	}
+	
 	FlowItem CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKRESET CTRL_X_PATMOD_K_STRESS_X_X_X_X_MASKRESET
 	{
 		Result -2
