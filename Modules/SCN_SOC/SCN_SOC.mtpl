@@ -1869,6 +1869,7 @@ Counters
 	n90420003_fail_CTRL_PCIE_SCREEN_K_END_X_X_X_X_PCIEAGG_ALLPAR_0,
 	n90420004_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME_0,
 	n90420005_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME_0,
+	n90420006_fail_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR_0,
 	n90420007_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFI_0,
 	n90420008_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_2,
 	n90420009_fail_CTRL_LPDDR_GFXTAG_K_BEGIN_X_X_X_X_SKU_0,
@@ -1876,7 +1877,12 @@ Counters
 	n90420011_fail_CTRL_PCIE_GFXTAG_K_END_X_X_X_X_SKU_ALLPAR_0,
 	n90420012_fail_CTRL_X_PATMOD_K_INIT_X_X_X_X_RXTX_0,
 	n90420013_fail_CTRL_PCIE_SCREEN_K_BEGIN_X_X_X_X_PCIEAGG_0,
+	n90420014_fail_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR_0,
 	n90420015_fail_CTRL_PCIE_GFXTAG_K_BEGIN_X_X_X_X_SKU_0,
+	n90420016_fail_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR_0,
+	n90420017_fail_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR_0,
+	n90420018_fail_CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR_0,
+	n90420019_fail_CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR_0,
 	n90420022_fail_CTRL_LPDDR_SCREEN_K_END_X_X_X_X_SPOFI_0,
 	n90420026_fail_CTRL_PCIE_SCREEN_E_SDTEND_X_X_X_X_PCIEAGG_SDT_0,
 	n90420027_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_AFM_0,
@@ -1989,7 +1995,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku1_stuckat_80fg_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_mixed400_edt_allparsku1_stuckat_80fg_sort_grp_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20_PREDICT"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	StartVoltagesForRetry = "0.5";
@@ -2006,7 +2012,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20
 	BypassPort = -1;
 	EndVoltageLimits = "0.76"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_preposthvqk_ssn400_edt_allparsku1_stuckat_80fg_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_mixed400_edt_allparsku1_stuckat_80fg_sort_grp_list"; # USER TODO: define value
 	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
@@ -2798,7 +2804,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20_PCIE_X8
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
 	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
@@ -2873,7 +2879,7 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20_PCIE_X8
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
 	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
@@ -3072,10 +3078,10 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
-	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
+	ResultPort = "[R]== 'LPDDRZ'?6:1";
 }
 
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_PCIE_X8
@@ -3777,10 +3783,10 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 {
 	BypassPort = -1;
 	SetPointsPreInstance = "MGdrv:gttap_freq_soc:0.4GHz,MGdrv:ddr_rate:9.6gbps,MGdrv:fabpll_freq:1700MHz";
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_GRP.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
-	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_sni400_edt_lpddrall_stuckat_80fg_sort_grp_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 500000000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_ATPG_SKU_9P6";
@@ -3789,10 +3795,10 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_GRP.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
-	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_end_sni400_edt_lpddrall_chain_full_sort_grp_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 500000000;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_CHAIN_SKU_9P6";
@@ -3844,9 +3850,9 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
 	SetPointsPreInstance = "MGdrv:gttap_freq_soc:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_GRP.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_begin_ssn400_edt_lpddrall_stuckat_80fg_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_preposthvqk_sni400_edt_lpddrall_stuckat_80fg_sort_grp_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 500000000;
@@ -3856,9 +3862,9 @@ CSharpTest ScanHRYOCC STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 CSharpTest ScanHRYOCC CHAIN_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_10P7G
 {
 	BypassPort = -1;
-	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_indv.json"; # USER TODO: define value
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_GRP.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_lpddrall_chain_full_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_end_sni400_edt_lpddrall_chain_full_sort_grp_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 500000000;
@@ -4092,7 +4098,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX
 {
 	BypassPort = -1;
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact";
-	Patlist = "scn_unc_x_vccgtsa_x_stress_ssn400_edt_pbmemhashall_stuckat_vbump_sort_list";
+	Patlist = "scn_unc_x_vccgtsa_x_stress_ssn400_edt_pbmemhashall_stuckat_vbump_sort_grp_list";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt";
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_GT_SA.hvqk.config.json";
 	SetPointsPreInstance = "MGdrv:gttap_freq_soc:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
@@ -4102,7 +4108,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MISC_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_restpar_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_restpar_stuckat_vbump_sort_grp_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_MISC.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -4121,7 +4127,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_PCIE_X16_SPE
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_A_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku1_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_sni400_edt_lpddrall_stuckat_vbump_sort_grp_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -9584,7 +9590,6 @@ CSharpTest PrimeScanHRYSSNTestMethod ATSPEED_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GR
 	SharedStorageHRYExportKey = "ALL_PAR_ATSPEED";
 	TotalFailCaptureCount = 5000;
 	PerPatFailCaptureCount = 1;
-
 }
 
 CSharpTest PrimeScanHRYSSNTestMethod CHAIN_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN
@@ -9686,17 +9691,41 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_SSN
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	TotalFailCaptureCount = 5000; # USER TODO: define value
 }
+
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR
 {
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_FRG.PatConfigSetPoints.json";
-	Tags = "[G.U.S.LPDDR_FRG]";
-	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
+	Tags = "[G.U.S.LPDDR]";
 }
+
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR
 {
-	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_FRG.PatConfigSetPoints.json";
-	Tags = "[G.U.S.LPDDR_FRG]";
-	BypassPort = -1;
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
+	Tags = "'NONE'";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
+	Tags = "[G.U.S.LPDDR]";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
+	Tags = "'NONE'";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
+	Tags = "[G.U.S.LPDDR]";
+}
+
+CSharpTest PatConfigTC CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR
+{
+	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
+	Tags = "'NONE'";
 }
 
 Flow LPDDR_BEGIN_SPOFI
@@ -27345,19 +27374,19 @@ Flow SCN_SOC_PREHVQK @PREHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90420058_fail_CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_VMIN_GSDS_0;
 			SetBin b90420058_fail_SCN_SOC_CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_VMIN_GSDS_0;
-			GoTo STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM;
+			GoTo CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM;
+			GoTo CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90420059_fail_CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_VMIN_GSDS_2;
 			SetBin b90420059_fail_SCN_SOC_CTRL_X_SCREEN_K_PREHVQK_X_X_X_X_INIT_VMIN_GSDS_2;
-			GoTo STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM;
+			GoTo CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 	}
 	
@@ -27385,7 +27414,7 @@ Flow SCN_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR;
 			# SetBin
 			# IncrementCounters
 		}
@@ -27758,7 +27787,7 @@ Flow SCN_SOC_PREHVQK @PREHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR;
 		}
 		Result 2
 		{
@@ -28017,30 +28046,60 @@ Flow SCN_SOC_PREHVQK @PREHVQK_SubFlow
 			GoTo STUCKAT_X_VMIN_E_PREHVQK_SSN_SA_X_LFM;
 		}
 	}
+	
 	FlowItem CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR
 	{
-		Result -2 { Property PassFail = "Fail"; SetBin b99; Return -2; }
-		Result -1 { Property PassFail = "Fail"; SetBin b98; Return -1; }
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420114_fail_SCN_SOC_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420114_fail_SCN_SOC_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR_n1;
+			Return -1;
+		}
 		Result 0
 		{
 			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420006_fail_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR_0;
+			SetBin b90420006_fail_SCN_SOC_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR_0;
+			GoTo STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
+			GoTo STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM;
 		}
 	}
+	
 	FlowItem CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR
 	{
-		Result -2 { Property PassFail = "Fail"; SetBin b99; Return -2; }
-		Result -1 { Property PassFail = "Fail"; SetBin b98; Return -1; }
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420115_fail_SCN_SOC_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420115_fail_SCN_SOC_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR_n1;
+			Return -1;
+		}
 		Result 0
 		{
 			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420014_fail_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR_0;
+			SetBin b90420014_fail_SCN_SOC_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR_0;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
+			Return 1;
 		}
 	}
 }
@@ -28066,19 +28125,19 @@ Flow SCN_SOC_POSTHVQK @POSTHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90420063_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_0;
 			SetBin b90420063_fail_SCN_SOC_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_0;
-			GoTo STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM;
+			GoTo CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM;
+			GoTo CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2;
 			SetBin b90420064_fail_SCN_SOC_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2;
-			GoTo STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM;
+			GoTo CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 	}
 	
@@ -28106,7 +28165,7 @@ Flow SCN_SOC_POSTHVQK @POSTHVQK_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR;
 			# SetBin
 			# IncrementCounters
 		}
@@ -28332,7 +28391,7 @@ Flow SCN_SOC_POSTHVQK @POSTHVQK_SubFlow
 		Result 6
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR;
 		}
 	}
 	
@@ -28622,6 +28681,62 @@ Flow SCN_SOC_POSTHVQK @POSTHVQK_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n26420025_fail_STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A_5;
 			SetBin b26420025_fail_SCN_SOC_STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR12A_5;
+			Return 1;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420116_fail_SCN_SOC_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420116_fail_SCN_SOC_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420016_fail_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR_0;
+			SetBin b90420016_fail_SCN_SOC_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_DOWNBIN_LPDDR_0;
+			GoTo STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420117_fail_SCN_SOC_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420117_fail_SCN_SOC_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420017_fail_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR_0;
+			SetBin b90420017_fail_SCN_SOC_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
 			Return 1;
 		}
 	}
@@ -29300,12 +29415,12 @@ Flow SCN_SOC_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90420028_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_AFM_SET_0;
 			SetBin b90420028_fail_SCN_SOC_CTRL_X_PATMOD_K_STRESS_X_X_X_X_AFM_SET_0;
-			GoTo STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX;
+			GoTo CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX;
+			GoTo CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR;
 		}
 	}
 	
@@ -29396,7 +29511,7 @@ Flow SCN_SOC_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 6
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR;
 		}
 	}
 	
@@ -29655,12 +29770,12 @@ Flow SCN_SOC_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR;
 		}
 		Result 3
 		{
@@ -29852,6 +29967,62 @@ Flow SCN_SOC_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90000000_fail_CTRL_X_HVQK_E_STRESS_X_X_X_X_SAFETYPWRDWN_2;
 			GoTo STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MISC_SPEX;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420118_fail_SCN_SOC_CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420118_fail_SCN_SOC_CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420018_fail_CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR_0;
+			SetBin b90420018_fail_SCN_SOC_CTRL_X_PATMOD_K_HVQK_X_X_X_X_DOWNBIN_LPDDR_0;
+			GoTo STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo STUCKAT_X_HVQK_E_STRESS_SSN_GTSA_X_LFM_SPEX;
+		}
+	}
+	
+	FlowItem CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420119_fail_SCN_SOC_CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420119_fail_SCN_SOC_CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420019_fail_CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR_0;
+			SetBin b90420019_fail_SCN_SOC_CTRL_X_PATMOD_K_HVQK_X_X_X_X_RESETSKU_LPDDR_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
 		}
 	}
 }
