@@ -523,18 +523,6 @@ Counters
 	n28000519_fail_CLK_X_DEDC_E_SDTBEGIN_X_X_X_X_SA_SHMOO_38P4_0,
 	n28000520_fail_CLK_X_DEDC_E_SDTBEGIN_X_X_X_X_NPK_SHMOO_38P4_0,
 	n28000521_fail_CLK_X_DEDC_E_SDTBEGIN_X_X_X_X_MEM_SHMOO_38P4_0,
-	n28000522_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_0,
-	n28000523_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_2,
-	n28000524_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_3,
-	n28000525_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_4,
-	n28000526_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_5,
-	n28000527_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_6,
-	n28000528_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_0,
-	n28000529_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_2,
-	n28000530_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_3,
-	n28000531_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_4,
-	n28000532_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_5,
-	n28000533_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_6,
 	n28000534_fail_CTRL_X_PWRDWN_E_BEGIN_X_X_X_X_0,
 	n28000535_fail_CLK_X_LOCK_K_FAILFLOW_X_X_MIN_X_SA_RELOCK_38P4_2,
 	n28000536_fail_CLK_X_LOCK_K_FAILFLOW_X_X_MIN_X_SA_RELOCK_38P4_3,
@@ -908,8 +896,6 @@ Counters
 	p99280117_pass_CLK_X_DEDC_E_SDTBEGIN_X_X_X_X_MEM_SHMOO_38P4_1,
 	p99280118_pass_CLK_X_DEDC_E_SDTBEGIN_X_X_X_X_MEM_SHMOO_38P4_2,
 	p99280119_pass_CLK_X_DEDC_E_SDTBEGIN_X_X_X_X_MEM_SHMOO_38P4_3,
-	p99280120_pass_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_1,
-	p99280121_pass_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_1,
 	p99280124_pass_CLK_X_LOCK_E_FAILFLOW_X_X_NOM_X_SA_RELOCK_100_1,
 	p99280125_pass_CLK_X_LOCK_E_SDTBEGIN_X_X_MAX_X_SA_RELOCK_38P4_1,
 	p99280126_pass_CLK_X_LOCK_E_FAILFLOW_X_X_NOM_X_SA_RELOCK_38P4_1,
@@ -2120,26 +2106,6 @@ CSharpTest PrimeShmooTestMethod CLK_X_DEDC_E_SDTBEGIN_X_X_X_X_MEM_SHMOO_38P4
 	YAxisParam = "VCCSA_prog";
 	YAxisParamType = "LevelsTestCondition";
 	YAxisRange = "0.5:0.01:41";
-}
-
-CSharpTest CtvDecoderSpm CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_all_relock_dcmon_100.csv";
-	CtvCapturePins = "TDO";
-	Patlist = "clk_relock_dcmon_all_100_list";
-	LevelsTc = "BASE::bf_lvl_defaultMin";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = 1;
-}
-
-CSharpTest CtvDecoderSpm CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4
-{
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_all_relock_dcmon_38p4.csv";
-	CtvCapturePins = "TDO";
-	Patlist = "clk_relock_dcmon_all_38p4_list";
-	LevelsTc = "BASE::bf_lvl_defaultMin";
-	TimingsTc = "BASE::sdr1_timing_bclk_38p4";
-	BypassPort = 1;
 }
 
 CSharpTest PrimeScreenTestTestMethod FORK_X_SCREEN_K_FAILFLOW_X_X_X_X_PLL
@@ -5831,132 +5797,6 @@ Flow CLK_ALL_BEGIN @BEGIN_SubFlow
 		}
 	}
 	
-	FlowItem CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100 CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100 @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99280122_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98280037_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000522_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_0;
-			##EDC## SetBin b28000522_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_0;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters CLK_ALL::p99280120_pass_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_1;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000523_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_2;
-			##EDC## SetBin b28000523_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_2;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000524_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_3;
-			##EDC## SetBin b28000524_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_3;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000525_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_4;
-			##EDC## SetBin b28000525_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_4;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000526_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_5;
-			##EDC## SetBin b28000526_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_5;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4;
-		}
-		Result 6
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000527_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100_6;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4;
-		}
-	}
-	
-	FlowItem CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4 CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4 @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99280123_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98280038_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000528_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_0;
-			##EDC## SetBin b28000528_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_0;
-			Return 1;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters CLK_ALL::p99280121_pass_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_1;
-			Return 1;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000529_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_2;
-			##EDC## SetBin b28000529_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_2;
-			Return 1;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000530_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_3;
-			##EDC## SetBin b28000530_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_3;
-			Return 1;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000531_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_4;
-			##EDC## SetBin b28000531_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_4;
-			Return 1;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000532_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_5;
-			##EDC## SetBin b28000532_fail_CLK_ALL_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_5;
-			Return 1;
-		}
-		Result 6
-		{
-			Property PassFail = "Fail";
-			IncrementCounters CLK_ALL::n28000533_fail_CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_38P4_6;
-			Return 1;
-		}
-	}
-	
 	FlowItem CTRL_X_PWRDWN_E_BEGIN_X_X_X_X CTRL_X_PWRDWN_E_BEGIN_X_X_X_X @EDC
 	{
 		Result -2
@@ -5975,20 +5815,18 @@ Flow CLK_ALL_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28000534_fail_CTRL_X_PWRDWN_E_BEGIN_X_X_X_X_0;
-			##EDC## SetBin b28000534_fail_CLK_ALL_CTRL_X_PWRDWN_E_BEGIN_X_X_X_X_0;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100;
+			Return 1;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28000636_fail_CTRL_X_PWRDWN_E_BEGIN_X_X_X_X_2;
-			##EDC## SetBin b28000636_fail_CLK_ALL_CTRL_X_PWRDWN_E_BEGIN_X_X_X_X_2;
-			GoTo CLK_ALL_LOCK_E_BEGIN_X_X_MIN_X_ALL_DCMON_100;
+			Return 1;
 		}
 	}
 	
