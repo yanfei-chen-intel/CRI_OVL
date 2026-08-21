@@ -3080,7 +3080,7 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME
 
 CSharpTest AuxiliaryTC CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	Expression = "[G.U.S.SOC_LPDDR_BEGIN_SKU]"; # USER TODO: define value
 	DataType = "String";
 	ResultPort = "[R]== 'LPDDR20'?1:([R]== 'LPDDR16A'?2:([R] =='LPDDR16B'?3:([R] == 'LPDDR16C'?4:([R]=='LPDDR12A'?5:([R]== 'LPDDRZ'?6:0)))))";
@@ -4133,7 +4133,7 @@ CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_PCIE_X16_SPE
 CSharpTest PrimeHvqkTestMethod STUCKAT_X_HVQK_E_STRESS_SSN_SA_X_LFM_MDDR_A_SPEX
 {
 	LevelsTc = "BASE::bf_stress_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccsa_x_stress_ssn400_edt_lpddrsku1_stuckat_vbump_sort_list"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_stress_sni400_edt_lpddrall_stuckat_vbump_sort_grp_list"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageStepConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/SCN_SOC_SA_LPDDR.hvqk.config.json"; # USER TODO: define value
 	BypassPort = -1;
@@ -9712,14 +9712,14 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_LPDDR
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
 	Tags = "[G.U.S.LPDDR_SCN_BEGIN_FRG]";
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU_LPDDR
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
 	Tags = "'NONE'";
 }
