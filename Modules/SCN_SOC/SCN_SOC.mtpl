@@ -1907,7 +1907,15 @@ Counters
 	n90420062_fail_CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_0,
 	n90420063_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_0,
 	n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2,
-	n90420066_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_PCIEFORK_0
+	n90420066_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_PCIEFORK_0,
+	n47000055_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_0,
+	n47000056_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_2,
+	n47000057_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_3,
+	n47000058_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_4,
+	n47000059_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_0,
+	n47000060_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_2,
+	n47000061_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_3,
+	n47000062_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_4
 }
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_AFMN00L_SPOFI_E_END_SSN_X_NOM_LFM
@@ -9734,6 +9742,32 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR
 {
 	InputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_aleph.PatConfigSetPoints.json";
 	Tags = "'NONE'";
+}
+
+CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC
+{
+	BypassPort = -1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_GRP.json"; # USER TODO: define value
+	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
+	Patlist = "scn_unc_x_vccsa_x_end_sni400_edt_lpddrall_atspeed_full_sort_grp_list"; # USER TODO: define value
+	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
+	TotalFailCaptureCount = 5000;
+	PerPatFailCaptureCount = 60;
+	#SharedStorageHRYExportKey = "SOC_SCN_LPDDR_TATPG_END_SKU_9P6";
+}
+
+CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC
+{
+	BypassPort = -1;
+	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/LPDDR_GRP.json"; # USER TODO: define value
+	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccsa_x_end_sni400_edt_lpddrall_atspeed_full_sort_grp_list"; # USER TODO: define value
+	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
+	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
+	TotalFailCaptureCount = 5000;
+	PerPatFailCaptureCount = 60;
+	#SharedStorageHRYExportKey = "SOC_SCN_LPDDR_TATPG_END_SKU";
 }
 
 Flow LPDDR_BEGIN_SPOFI
@@ -25520,7 +25554,7 @@ Flow LPDDR_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000023_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_0;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC;
 		}
 		Result 1
 		{
@@ -25531,19 +25565,19 @@ Flow LPDDR_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000024_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_2;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000025_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_3;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000026_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_4;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC;
 		}
 	}
 	
@@ -25914,7 +25948,7 @@ Flow LPDDR_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000035_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_0;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC;
 		}
 		Result 1
 		{
@@ -25925,19 +25959,19 @@ Flow LPDDR_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000036_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_2;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000037_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_3;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000038_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_4;
-			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC;
 		}
 	}
 	
@@ -26287,6 +26321,96 @@ Flow LPDDR_END
 			GoTo CA2TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC;
 			# SetBin
 			# IncrementCounters
+		}
+	}
+	
+	FlowItem ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420120_fail_SCN_SOC_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420120_fail_SCN_SOC_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000055_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_0;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000056_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_2;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000057_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_3;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000058_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_REC_4;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_9P6G_OCC;
+		}
+	}
+	
+	FlowItem ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420121_fail_SCN_SOC_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420121_fail_SCN_SOC_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000059_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_0;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CA1TF_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000060_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_2;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000061_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_3;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n47000062_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_REC_4;
+			GoTo ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_10P7G_OCC;
 		}
 	}
 }
