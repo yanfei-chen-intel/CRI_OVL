@@ -9839,7 +9839,7 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82070001_fail_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE_3;
 			SetBin b82070001_fail_SCN_GT_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE_3;
-			Return 1;
+			GoTo GT_DIAG;
 		}
 		Result 4
 		{
@@ -9903,12 +9903,12 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
+			Return 1;
 		}
 	}
 	
@@ -9927,12 +9927,12 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo GT_DIAG;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo GT_DIAG;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
 		}
 	}
 }
