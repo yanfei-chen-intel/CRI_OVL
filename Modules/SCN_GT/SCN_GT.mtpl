@@ -9701,13 +9701,13 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90810024_fail_CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU_0;
 			SetBin b90810024_fail_SCN_GT_CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU_0;
-			GoTo GT_DIAG;
+			GoTo GFXSCAN_GT_HVM;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99810088_pass_CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU_1;
-			GoTo GT_DIAG;
+			GoTo GFXSCAN_GT_HVM;
 		}
 	}
 	
@@ -9813,12 +9813,12 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo GFXSCAN_GT_HVM;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo GFXSCAN_GT_HVM;
+			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
 		}
 	}
 	
@@ -9837,12 +9837,12 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
+			GoTo GT_DIAG;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
+			GoTo GT_DIAG;
 		}
 	}
 }
