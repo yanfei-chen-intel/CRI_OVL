@@ -1,6 +1,72 @@
 {
   "instances": {
-    "BERT_GEN1_PCIEVPH": {
+    "PCIE_RX_RTERM_GEN5_VPH": {
+      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "BypassPort": "-1",
+        "PreInstance": "SetAltInstanceName(SIO_PCIE_RX_RTERM_GEN5_VPH)",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "LevelsTc": "sio_wterm_lvl_hsioExact",
+        "Patlist": "rxrterm_all_gen5_nofwp_sort_bcc_list",
+        "XAxisParam": "psbper_prog",
+        "XAxisRange": "8.0e-9:0.5e-9:11",
+        "XAxisDatalogPrefix": "Nano",
+        "XAxisParamType": "TimingTestCondition",
+        "YAxisParam": "VCCPCIEVPH_prog",
+        "YAxisRange": "0.8:0.02:25",
+        "YAxisParamType": "LevelsTestCondition"
+      }
+    },
+	"PCIE_TX_RTERM_ALL0_GEN5_VPH": {
+      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "BypassPort": "-1",
+        "PreInstance": "SetAltInstanceName(SIO_PCIE_TX_RTERM_ALL0_GEN5_VPH)",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "LevelsTc": "sio_wterm_lvl_hsioExact",
+        "Patlist": "txrterm_all_all0_gen5_nofwp_sort_bcc_list",
+        "XAxisParam": "psbper_prog",
+        "XAxisRange": "8.0e-9:0.5e-9:11",
+        "XAxisDatalogPrefix": "Nano",
+        "XAxisParamType": "TimingTestCondition",
+        "YAxisParam": "VCCPCIEVPH_prog",
+        "YAxisRange": "0.8:0.02:25",
+        "YAxisParamType": "LevelsTestCondition"
+      }
+    },
+	"PCIE_TX_RTERM_ALL1_GEN5_VPH": {
+      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
+      "skip": false,
+      "restore": true,
+      "restore_patmods": true,
+      "restore_plist": true,
+      "stop_on_fail": false,
+      "parameters": {
+        "BypassPort": "-1",
+        "PreInstance": "SetAltInstanceName(SIO_PCIE_TX_RTERM_ALL1_GEN5_VPH)",
+        "TimingsTc": "sdr1_timing_bclk_100",
+        "LevelsTc": "sio_wterm_lvl_hsioExact",
+        "Patlist": "txrterm_all_all1_gen5_nofwp_sort_bcc_list",
+        "XAxisParam": "psbper_prog",
+        "XAxisRange": "8.0e-9:0.5e-9:11",
+        "XAxisDatalogPrefix": "Nano",
+        "XAxisParamType": "TimingTestCondition",
+        "YAxisParam": "VCCPCIEVPH_prog",
+        "YAxisRange": "0.8:0.02:25",
+        "YAxisParamType": "LevelsTestCondition"
+      }
+    },
+	"BERT_GEN1_PCIEVPH": {
       "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
       "skip": false,
       "restore": true,
@@ -14,11 +80,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen1_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -36,11 +102,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen1_nofwp_bcc_bypassCDRVco_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -58,11 +124,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen2_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -80,11 +146,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen2_nofwp_bcc_bypassCDRVco_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -102,11 +168,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen3_P3L3_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -124,11 +190,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen3_P3L3_nofwp_bcc_bypassCDRVco_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -146,11 +212,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen3_xP3L3_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -168,55 +234,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen3_xP3L3_nofwp_bcc_bypassCDRVco_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
-        "YAxisParamType": "LevelsTestCondition"
-      }
-    },
-    "BERT_GEN4_P3L3_PCIEVPH": {
-      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "BypassPort": "-1",
-        "PreInstance": "SetAltInstanceName(SIO_PCIE_BERT_GEN4_P3L3_PCIEVPH)",
-        "LevelsTc": "sio_wterm_lvl_hsioExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "bert_all_gen4_P3L3_nofwp_b_list",
-        "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
-        "XAxisDatalogPrefix": "Nano",
-        "XAxisParamType": "TimingTestCondition",
-        "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
-        "YAxisParamType": "LevelsTestCondition"
-      }
-    },
-    "BERT_GEN4_P3L3_P0_PCIEVPH": {
-      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "BypassPort": "-1",
-        "PreInstance": "SetAltInstanceName(SIO_PCIE_BERT_GEN4_P3L3_P0_PCIEVPH)",
-        "LevelsTc": "sio_wterm_lvl_hsioExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "bert_all_gen4_P3L3_nofwp_b_bypassCDRVco_list",
-        "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
-        "XAxisDatalogPrefix": "Nano",
-        "XAxisParamType": "TimingTestCondition",
-        "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -234,11 +256,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen4_xP3L3_nofwp_b_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -256,77 +278,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
-        "YAxisParamType": "LevelsTestCondition"
-      }
-    },
-    "BERT_GEN5_XP3L3_PCIEVPH": {
-      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "BypassPort": "-1",
-        "PreInstance": "SetAltInstanceName(SIO_PCIE_BERT_GEN5_XP3L3_PCIEVPH)",
-        "LevelsTc": "sio_wterm_lvl_hsioExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "APhy0123_Gen5_F23_xP3L3_list",
-        "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
-        "XAxisDatalogPrefix": "Nano",
-        "XAxisParamType": "TimingTestCondition",
-        "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
-        "YAxisParamType": "LevelsTestCondition"
-      }
-    },
-    "BERT_GEN5_XP3L3_P0_PCIEVPH": {
-      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "BypassPort": "-1",
-        "PreInstance": "SetAltInstanceName(SIO_PCIE_BERT_GEN5_XP3L3_P0_PCIEVPH)",
-        "LevelsTc": "sio_wterm_lvl_hsioExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list",
-        "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
-        "XAxisDatalogPrefix": "Nano",
-        "XAxisParamType": "TimingTestCondition",
-        "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
-        "YAxisParamType": "LevelsTestCondition"
-      }
-    },
-    "BERT_GEN5_XP3L3_P1_PCIEVPH": {
-      "instance": "SIO_PCIE::PCIE_X_SHMOO_E_END_X_X_NOM_X_SHMOO",
-      "skip": false,
-      "restore": true,
-      "restore_patmods": true,
-      "restore_plist": true,
-      "stop_on_fail": false,
-      "parameters": {
-        "BypassPort": "-1",
-        "PreInstance": "SetAltInstanceName(SIO_PCIE_BERT_GEN5_XP3L3_P1_PCIEVPH)",
-        "LevelsTc": "sio_wterm_lvl_hsioExact",
-        "TimingsTc": "sdr1_timing_bclk_100",
-        "Patlist": "APhy0123_Gen5_F23_xP3L3_with_rtrimNopeak_icc0_list",
-        "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
-        "XAxisDatalogPrefix": "Nano",
-        "XAxisParamType": "TimingTestCondition",
-        "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -344,11 +300,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "intlpbk_all_gen1_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -366,11 +322,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "intlpbk_all_gen2_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -388,11 +344,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "intlpbk_all_gen3_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -410,11 +366,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "intlpbk_all_gen4_nofwp_b_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -432,11 +388,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "intlpbk_all_gen5_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -454,11 +410,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "intlpbk_all_gen5_nofwp_bcc_with_rtrim_icc0_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -476,11 +432,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "intlpbk_all_gen5_nofwp_bcc_with_rtrimNopeak_icc0_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -498,11 +454,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "plllock_all_gen1_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -520,11 +476,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "plllock_all_gen2_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -542,11 +498,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "plllock_all_gen3_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -564,11 +520,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "plllock_all_gen4_nofwp_b_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -586,11 +542,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "plllock_all_gen5_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -608,11 +564,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "rxdetect_all_gen1_xP3L3_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     },
@@ -630,11 +586,11 @@
         "TimingsTc": "sdr1_timing_bclk_100",
         "Patlist": "lfpssigdet_all_gen1_xP3L3_nofwp_bcc_list",
         "XAxisParam": "psbper_prog",
-        "XAxisRange": "8.0e-9:0.5e-9:9",
+       "XAxisRange": "8.0e-9:0.5e-9:11",
         "XAxisDatalogPrefix": "Nano",
         "XAxisParamType": "TimingTestCondition",
         "YAxisParam": "VCCPCIEVPH_prog",
-        "YAxisRange": "0.8:0.02:31",
+        "YAxisRange": "0.8:0.02:25",
         "YAxisParamType": "LevelsTestCondition"
       }
     }
