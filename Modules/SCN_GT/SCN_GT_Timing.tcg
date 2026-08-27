@@ -21,23 +21,23 @@ TestCondition sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns
 
 SpecificationSet sdr2_timing_OVERRIDE_ssn (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
 { 
-  Double bclk_hpc_ratio = 0.50; 
-  Time psbper = 10nS,5nS; 
-  Double refclk_hpc_ratio = 1.0, 2.0; 
-  Time lpddr7_drv_offset = 10nS, 5nS; 
+    Double bclk_hpc_ratio = 0.50; 
+    Time psbper = 10nS,5nS; 
+    Double refclk_hpc_ratio = 1.0,2.0; 
+    Time lpddr7_drv_offset = 10nS,5nS; 
 } 
 TestConditionGroup sdr2_timing_OVERRIDE_ssn_TCG
 { 
-  SpecificationSet = sdr2_timing_OVERRIDE_ssn; 
-  Timing = __main__::sdr2_timing; 
+    SpecificationSet = sdr2_timing_OVERRIDE_ssn; 
+    Timing = __main__::sdr2_timing; 
 } 
 TestCondition sdr2_timing_ssn_100_tap_50
 { 
-  TestConditionGroup = sdr2_timing_OVERRIDE_ssn_TCG; 
-  Selector = ssnclk_200; 
+    TestConditionGroup = sdr2_timing_OVERRIDE_ssn_TCG; 
+    Selector = ssnclk_200; 
 } 
 TestCondition sdr2_timing_ssn_200_tap_50
 { 
-  TestConditionGroup = sdr2_timing_OVERRIDE_ssn_TCG; 
-  Selector = ssnclk_400; 
+    TestConditionGroup = sdr2_timing_OVERRIDE_ssn_TCG; 
+    Selector = ssnclk_400; 
 }
