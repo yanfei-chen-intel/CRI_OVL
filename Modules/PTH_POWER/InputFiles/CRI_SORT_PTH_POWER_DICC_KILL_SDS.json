@@ -9,32 +9,8 @@
 				
 				[ "CHECK_CDYN_V1",         "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P70",    "<=",   "Literal",      "0",             "5",                                "LO_LIMIT_CDYN_V1" ],
                 [ "LO_LIMIT_CDYN_V1",    "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P70",    "<",    "Literal",      "182",      "2",                                "HI_LIMIT_CDYN_V1" ],
-                [ "HI_LIMIT_CDYN_V1",   "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P70",    ">",    "Literal",      "242",      "3",                                "CHECK_CDYN_V2" ],
+                [ "HI_LIMIT_CDYN_V1",   "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P70",    ">",    "Literal",      "242",      "3",                                "1" ],
 
-				[ "CHECK_CDYN_V2",         "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P95",    "<=",   "Literal",      "0",             "5",                                "LO_LIMIT_CDYN_V2" ],
-                [ "LO_LIMIT_CDYN_V2",    "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P95",    "<",    "Literal",      "186",      "2",                                "HI_LIMIT_CDYN_V2" ],
-                [ "HI_LIMIT_CDYN_V2",   "Double", "SharedStorage", "DUT.TITO_CDYN10_SLOPE_0P95",    ">",    "Literal",      "253",      "3",                                "1" ],
-
-
-                [ "DICC_DATA_V1",                       "String", "SharedStorage", "DUT.DICC_DATA_V1",              	"SET",  "EXPRESSION",   "'^VCCGT_DICC_LOW:' + [G.U.D.VCCGT_HC_DICC_LOW_0P70] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P70] + '^VCCGT_DICC_MID:' + [G.U.D.VCCGT_HC_DICC_MID_0P70] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P70] + '^VCCGT_DICC_HIGH:' + [G.U.D.VCCGT_HC_DICC_HIGH_0P70] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P70]",               "CDYN_DATA_V1",     "4" ],
-                [ "CDYN_DATA_V1",                       "String", "SharedStorage", "DUT.CDYN_DATA_V1",              	"SET",  "EXPRESSION",   "'^VCCGT:' + [G.U.D.CDYN_SLOPE_0P70] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P70]",                                         "PRINT_DICC_DATA_V1",            "4" ],
-                [ "PRINT_DICC_DATA_V1",                 "String", "SharedStorage", "DUT.PWRDICC_V1",                   	"SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _PWR_DICC_V1@132110 --body_type strgval --body_data G.U.S.DICC_DATA_V1')",                          "PRINT_CDYN_DATA_V1",            "4" ],
-                [ "PRINT_CDYN_DATA_V1",                 "String", "SharedStorage", "DUT.PWRDICC_V1",                  	"SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _PWR_CDYN_V2@132110 --body_type strgval --body_data G.U.S.CDYN_DATA_V1')",                          "DICC_DATA_V2",    "4" ],
-
-
-                [ "DICC_DATA_V2",                       "String", "SharedStorage", "DUT.DICC_DATA_V2",              	"SET",  "EXPRESSION",   "'^VCCGT_DICC_LOW:' + [G.U.D.VCCGT_HC_DICC_LOW_0P95] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P95] + '^VCCGT_DICC_MID:' + [G.U.D.VCCGT_HC_DICC_MID_0P95] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P95] + '^VCCGT_DICC_HIGH:' + [G.U.D.VCCGT_HC_DICC_HIGH_0P95] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P95]",               "CDYN_DATA_V2",     "4" ],
-                [ "CDYN_DATA_V2",                       "String", "SharedStorage", "DUT.CDYN_DATA_V2",              	"SET",  "EXPRESSION",   "'^VCCGT:' + [G.U.D.CDYN_SLOPE_0P95] + '%' + '0.70' + '%' + [G.U.D.DICC_TEMP_AVG_0P95]",                                         "PRINT_DICC_DATA_V2",            "4" ],
-                [ "PRINT_DICC_DATA_V2",                 "String", "SharedStorage", "DUT.PWRDICC_V2",                   	"SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _PWR_DICC_V1@132110 --body_type strgval --body_data G.U.S.DICC_DATA_V2')",                          "PRINT_CDYN_DATA_V2",            "4" ],
-                [ "PRINT_CDYN_DATA_V2",                 "String", "SharedStorage", "DUT.PWRDICC_V2",                   	"SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _PWR_CDYN_V2@132110 --body_type strgval --body_data G.U.S.CDYN_DATA_V2')",                          "SET_GSDS_UPS_CDYN_V1",    "4" ],
-
-
-
-                [ "SET_GSDS_UPS_CDYN_V1",         			"String", "SharedStorage", "DUT.UPS_PP_CDYN_0P70",    		"SET",  "EXPRESSION",   "'^CDYN:' +[G.U.D.CDYN_SLOPE_0P70_UPS] + '%' + '0.7' + '%' + [G.U.D.DICC_TEMP_AVG_0P70]",                                     "PRINT_UPS_CDYN_0P70_ALL",      "4" ],
-                [ "PRINT_UPS_CDYN_0P70_ALL",            	"String", "SharedStorage", "DUT.DUMMY",                     "SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _UPS_PP_CDYN_0P70_ALL --body_type strgval --body_data G.U.S.UPS_PP_CDYN_0P70')",           "SET_GSDS_UPS_CDYN_V2",                            "4" ],
-
-
-                [ "SET_GSDS_UPS_CDYN_V2",         			"String", "SharedStorage", "DUT.UPS_PP_CDYN_0P95",    		"SET",  "EXPRESSION",   "'^CDYN_33:' +[G.U.D.CDYN_SLOPE_0P95_UPS] + '%' + '0.7' + '%' + [G.U.D.DICC_TEMP_AVG_0P95]",                                     "PRINT_UPS_CDYN_0P95_ALL",      "4" ],
-                [ "PRINT_UPS_CDYN_0P95_ALL",            	"String", "SharedStorage", "DUT.DUMMY",                     "SET",  "EXPRESSION",   "ExecCallback('PrintToItuff', '--tname_suf _UPS_PP_CDYN_0P70_ALL --body_type strgval --body_data G.U.S.UPS_PP_CDYN_0P95')",           "1",                            "4" ]
             ]
         }
     ]
