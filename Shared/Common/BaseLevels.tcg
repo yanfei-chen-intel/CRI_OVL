@@ -788,7 +788,7 @@ SpecificationSet bf_stress_lvl_PARAMS (defaultExact)
 	Voltage VCCSA_spec = 0.75V;
 	Voltage VCCSAPCIE_spec = 0.75V;
 	Voltage VCC1P2XTAL_spec = 1.2V;
-	Voltage VDDPLL_spec = 0.75V;
+	Voltage VDDPLL_spec = 1.02V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
 	Double bclk_vih_coeff = 1.0;
@@ -1895,9 +1895,9 @@ SpecificationSet bscan_vix_lvl_PARAMS (tightExact,tightMax,tightMin)
 	Voltage hvdps_hdmt = 0.0007V;
 	Voltage lcdps_hdmt = 0.00097V;
 	Double v1p2spec_tol = 0.05,0.1,0.0325;
-	Double v1p8spec_tol = 0.05,0.05,0.07;
-	Double v1p05spec_tol = 0.05,0.05,0.03;
-	Double v0p5spec_tol = 0.05,0.05,0.03;
+	Double v1p8spec_tol = 0.05,0.04,0.03;
+	Double v1p05spec_tol = 0.05,0.04,0.04;
+	Double v0p5spec_tol = 0.05,0.08,0.05;
 	Integer vcc_gbtype = 0,1,-1;
 	Double vccsaspec_tol = 0.05;
 	Double vccspec_gb = 0.05;
@@ -2346,9 +2346,9 @@ SpecificationSet bscan_vox_lvl_PARAMS (tightExact,tightMax,tightMin)
 	Voltage hvdps_hdmt = 0.0007V;
 	Voltage lcdps_hdmt = 0.00097V;
 	Double v1p2spec_tol = 0.05,0.1,0.0325;
-	Double v1p8spec_tol = 0.05,0.05,0.07;
-	Double v1p05spec_tol = 0.05,0.05,0.03;
-	Double v0p5spec_tol = 0.05,0.05,0.03;
+	Double v1p8spec_tol = 0.05,0.04,0.03;
+	Double v1p05spec_tol = 0.05,0.04,0.04;
+	Double v0p5spec_tol = 0.05,0.08,0.05;
 	Integer vcc_gbtype = 0,1,-1;
 	Double vccsaspec_tol = 0.05;
 	Double vccspec_gb = 0.05;
@@ -2930,9 +2930,9 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Voltage hvdps_hdmt = 0.0007V;
 	Voltage lcdps_hdmt = 0.00097V;
 	Double v1p2spec_tol = 0.05,0.1,0.0325;
-	Double v1p8spec_tol = 0.05,0.05,0.07;
-	Double v1p05spec_tol = 0.05,0.05,0.03;
-	Double v0p5spec_tol = 0.05,0.05,0.03;
+	Double v1p8spec_tol = 0.05,0.04,0.03;
+	Double v1p05spec_tol = 0.05,0.04,0.04;
+	Double v0p5spec_tol = 0.05,0.08,0.05;
 	Integer vcc_gbtype = 0,1,-1;
 	Double vccsaspec_tol = 0.05;
 	Double vccspec_gb = 0.05;
@@ -3304,7 +3304,7 @@ SpecificationSet sio_wterm_lvl_PARAMS (hsioExact,hsioMax,hsioMin)
 	Voltage therm_vterm = VCC1P8GPIO_prog/2-thermoffset;
 }
 
-SpecificationSet siup_shmoo_stress_lvl_PARAMS (sa1p2_gt1p2,sa1p2_gt1p3,sa1p2_gt1p4,sa1p2_gt1p5,sa1p2_gtnom)
+SpecificationSet siup_shmoo_stress_lvl_PARAMS (sa1p2_gt1p1,sa1p2_gt1p2,sa1p2_gt1p3,sa1p2_gt1p4,sa1p2_gt1p5,sa1p2_gtnom)
 {
 	Voltage hcdps_hdmt = 0.00075V;
 	Voltage hvdps_hdmt = 0.0007V;
@@ -3324,7 +3324,7 @@ SpecificationSet siup_shmoo_stress_lvl_PARAMS (sa1p2_gt1p2,sa1p2_gt1p3,sa1p2_gt1
 	Voltage VCC1P8GPIO_spec = 1.8V;
 	Voltage VCC1P8TOPFUSEHVM_spec = 0V;
 	Voltage VCC1P8TOPFUSEIFP_spec = 0V;
-	Voltage VCCGT_spec = 1.2V,1.3V,1.4V,1.5V,0.9V;
+	Voltage VCCGT_spec = 1.1V,1.2V,1.3V,1.4V,1.5V,0.9V;
 	Voltage VCCPCIEVPH_spec = 1.2V;
 	Voltage VCC1P2GTMISC_PLL_LC_spec = 1.2V;
 	Voltage VCCSA_spec = 1.2V;
@@ -3333,7 +3333,7 @@ SpecificationSet siup_shmoo_stress_lvl_PARAMS (sa1p2_gt1p2,sa1p2_gt1p3,sa1p2_gt1
 	Voltage VDDPLL_spec = 0.75V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
-	Current VCCGT_HC_IClampHi = 240A,240A,240A,320A,240A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,320A,240A;
 	Current VCCSA_HC_IClampHi = 40A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
@@ -4076,7 +4076,7 @@ SpecificationSet vbump_gt_trig_lvl_PARAMS (defaultExact,gt0500Exact,gt0550Exact,
 	Double vccspec_gb = 0.05;
 	Voltage VCCGT_spec = 0.9V,0.5V,0.55V,0.6V,0.7V,0.8V,0.9V,1.0V,1.1V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
 	Voltage VCCSA_spec = 0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,0.75V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V;
-	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,320A,320A,320A,240A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,240A,380A,380A,380A,240A;
 	Current VCCSA_HC_IClampHi = 40A;
 	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
 	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
@@ -4095,8 +4095,10 @@ SpecificationSet vbump_gtsa_trig_lvl_PARAMS (defaultExact,gtsa0700Exact,gtsa0950
 	Double vccspec_gb = 0.05;
 	Voltage VCCGT_spec = 0.9V,0.7V,0.95V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
 	Voltage VCCSA_spec = 0.75V,0.7V,0.95V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
-	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,240A,320A,320A,320A,240A;
-	Current VCCSA_HC_IClampHi = 40A,40A,40A,40A,40A,48A,48A,48A,48A,40A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,240A,360A,360A,360A,240A;
+	Current VCCSA_HC_IClampHi = 40A,40A,40A,40A,40A,48A,48A,48A,48A,60A;
+	Current VCCPCIEVPDIG0_HV_IClampHi = 0.34A,0.34A,0.34A,1.0A,1.0A,1.0A,1.0A,1.0A,1.0A,1A;
+	Current VCCPCIEVPTX_HV_IClampHi = 0.5A,0.5A,0.5A,0.5A,0.6A,0.7A,0.7A,0.7A,0.7A,0.7A;
 	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
 	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
 	Voltage VCCGT_tester_gb = hcdps_gb;
@@ -4114,8 +4116,10 @@ SpecificationSet vbump_sa_trig_lvl_PARAMS (defaultExact,hvqk1p2,hvqk1p3,hvqk1p4,
 	Double vccspec_gb = 0.05;
 	Voltage VCCGT_spec = 0.9V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V,1.2V;
 	Voltage VCCSA_spec = 0.75V,1.2V,1.3V,1.4V,1.5V,1.55V,1.6V,Shmoo.ForceValue;
-	Current VCCGT_HC_IClampHi = 240A;
-	Current VCCSA_HC_IClampHi = 40A,40A,40A,48A,48A,48A,48A,40A;
+	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,360A,360A,360A,240A;
+	Current VCCSA_HC_IClampHi = 40A,40A,40A,48A,60A,60A,60A,60A;
+	Current VCCPCIEVPDIG0_HV_IClampHi = 0.34A,1.0A,1.0A,1.0A,1.0A,1.0A,1.0A,1A;
+	Current VCCPCIEVPTX_HV_IClampHi = 0.5A,0.5A,0.6A,0.7A,0.7A,0.7A,0.7A,0.7A;
 	Voltage VCCGT_test = VCCGT_spec*(1+vcc_gbtype*vccspec_gb);
 	Voltage hcdps_gb = hcdps_hdmt*UFG_CL_QA_flag*vcc_gbtype;
 	Voltage VCCGT_tester_gb = hcdps_gb;
@@ -4148,8 +4152,9 @@ SpecificationSet vbump_siup_trig_lvl_PARAMS (defaultExact,force_nom_exact,hvqk1p
 	Voltage VCC1P2XTAL_spec = 1.2V;
 	Voltage VDDQ_spec = 0.5V;
 	Voltage VDDQX_spec = 1.05V;
-	Current VCCGT_HC_IClampHi = 240A,240A,240A,240A,240A,320A,320A,320A,240A,240A,320A,320A,320A,240A,320A,320A;
+	Current VCCGT_HC_IClampHi = 240A,240A,140A,140A,140A,240A,320A,340A,240A,240A,320A,320A,320A,140A,240A,320A;
 	Current VCCSA_HC_IClampHi = 40A,40A,40A,40A,48A,48A,48A,48A,40A,40A,40A,40A,40A,48A,48A,48A;
+	Current VCCPCIEVPDIG0_HV_IClampHi = 0.34A,0.34A,0.34A,0.34A,0.34A,0.34A,0.34A,0.5A,0.34A,0.34A,0.34A,0.34A,0.34A,0.5A,0.5A,0.5A;
 	Double bclk_vih_coeff = 1.0;
 	Double bclk_vil_coeff = 0.0;
 	Double bclk_vox_coeff = 0.5;
@@ -5496,6 +5501,12 @@ TestCondition sio_wterm_lvl_hsioMin
 {
 	TestConditionGroup = sio_wterm_lvl_TCG;
 	Selector = hsioMin;
+}
+
+TestCondition siup_shmoo_stress_lvl_sa1p2_gt1p1
+{
+	TestConditionGroup = siup_shmoo_stress_lvl_TCG;
+	Selector = sa1p2_gt1p1;
 }
 
 TestCondition siup_shmoo_stress_lvl_sa1p2_gt1p2

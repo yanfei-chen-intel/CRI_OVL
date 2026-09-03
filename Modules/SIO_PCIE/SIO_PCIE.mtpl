@@ -1078,17 +1078,18 @@ Counters
 	n54050016_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_2,
 	n54050017_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_3,
 	n54050018_fail_PCIE_X_CTVCAPTURE_K_END_X_X_NOM_X_VCM_GEN1_4,
+	n54060000_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0,
 	n54060002_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN1_P0P1_2,
 	n54060003_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN5_P0P1_INTLPBK_2,
 	n54060005_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN2_P0P1_2,
+	n54060006_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3,
 	n54060008_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN3_P0P1_2,
 	n54060009_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN5_P2P3_INTLPBK_2,
 	n54060011_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN4_P0P1_2,
 	n54060012_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4,
+	n54060013_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5,
+	n54060014_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6,
 	n54060020_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN1_P2P3_2,
-	n54060022_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0,
-	n54060023_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5,
-	n54060024_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6,
 	n54060027_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN2_P2P3_2,
 	n54060030_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN3_P2P3_2,
 	n54060033_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN4_P2P3_2,
@@ -1897,7 +1898,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_TXEQ_P0_G1
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MIN_X_TX_RTERM_ALL0
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultMin"; # USER TODO: define value
@@ -1913,7 +1914,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MIN_X_TX_RTERM_ALL0
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MIN_X_TX_RTERM_ALL1
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultMin"; # USER TODO: define value
@@ -1929,7 +1930,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MIN_X_TX_RTERM_ALL1
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MIN_X_RX_RTERM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultMin"; # USER TODO: define value
@@ -1945,7 +1946,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MIN_X_RX_RTERM
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_E_END_X_X_MIN_X_TXRXRTERM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/pcie_rterm_sort.json"; # USER TODO: define value
 	ScreenTestSet = "TXRXRTERM_ISVM_SORT"; # USER TODO: define value
 }
@@ -2327,7 +2328,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MAX_X_TXEQ_P0_G1
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MAX_X_TX_RTERM_ALL0
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultMax"; # USER TODO: define value
@@ -2343,7 +2344,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MAX_X_TX_RTERM_ALL0
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MAX_X_TX_RTERM_ALL1
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultMax"; # USER TODO: define value
@@ -2359,7 +2360,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MAX_X_TX_RTERM_ALL1
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MAX_X_RX_RTERM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultMax"; # USER TODO: define value
@@ -2375,7 +2376,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_MAX_X_RX_RTERM
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_E_END_X_X_MAX_X_TXRXRTERM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/pcie_rterm_sort.json"; # USER TODO: define value
 	ScreenTestSet = "TXRXRTERM_ISVM_SORT"; # USER TODO: define value
 }
@@ -2751,7 +2752,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P4_G1
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -2767,7 +2768,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -2783,7 +2784,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -2799,7 +2800,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/pcie_rterm_sort.json"; # USER TODO: define value
 	ScreenTestSet = "TXRXRTERM_ISVM_SORT"; # USER TODO: define value
 }
@@ -2843,7 +2844,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_BERT_GEN2
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen1_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -2853,7 +2854,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN1
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen2_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -2863,7 +2864,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN2
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen3_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -2873,7 +2874,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "intlpbk_all_gen4_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -2883,7 +2884,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_REGRW
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "wrrd_nofwp_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -2989,7 +2990,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_BERT_GEN3_XP3L3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN3_P3L3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen3_P3L3_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3042,7 +3043,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_BERT_GEN4_XP3L3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_P3L3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_P3L3_nofwp_b_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3118,7 +3119,7 @@ CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN3_P0P1
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN4_P0P1
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	# LogLevel = "Enabled";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/SIO_PCIE_SCREEN.json";
 	ScreenTestSet = "PCIE_GEN4_P0P1";
@@ -3158,7 +3159,7 @@ CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN3_P2P3
 
 CSharpTest PrimeScreenTestTestMethod PCIE_X_SCREEN_K_END_X_X_NOM_X_GEN4_P2P3
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	# LogLevel = "Enabled";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/SIO_PCIE_SCREEN.json";
 	ScreenTestSet = "PCIE_GEN4_P2P3";
@@ -3321,7 +3322,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_PLL_CHECK_GEN3_
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_PLL_CHECK_GEN3_PHY3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "plllock_p3_gen3_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3333,7 +3334,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G3_P3L3_TXEQ_P
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN3_P3L3_P0
@@ -3343,7 +3344,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN3_P3L3_
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	FailuresToCaptureTotal = 5;
 	MaxFailuresToItuff = 1;
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G3_P3L3_TXEQ_P1
@@ -3418,7 +3419,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN3_XP3L3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_PLL_CHECK_GEN4_PHY3
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "plllock_p3_gen4_nofwp_b_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3430,12 +3431,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_P3L3_TXEQ_P
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_P3L3_P0
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_P3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3563,9 +3564,10 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_TXEQ_P4_G4
 
 CSharpTest PrimeVminSearchTestMethod PCIE_X_VMIN_E_END_X_X_NOM_X_INTLPBK_GEN5_PCIEVPH
 {
+	BypassPort = 1;
 	EndVoltageLimits = "1.3";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
-	Patlist = "intlpbk_all_gen5_nofwp_bcc_list";
+	Patlist = "intlpbk_all_gen5_nofwp_bcc_with_rtrim_icc0_list";
 	StartVoltages = "0.8";
 	StepSize = 0.01;
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3648,7 +3650,7 @@ CSharpTest PrimeVminSearchTestMethod PCIE_X_VMIN_E_END_X_X_MIN_X_INTLPBK_GEN5_PC
 {
 	EndVoltageLimits = "1.3";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
-	Patlist = "intlpbk_all_gen5_nofwp_bcc_list";
+	Patlist = "intlpbk_all_gen5_nofwp_bcc_with_rtrim_icc0_list";
 	StartVoltages = "0.8";
 	StepSize = 0.01;
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3719,7 +3721,7 @@ CSharpTest PrimeVminSearchTestMethod PCIE_X_VMIN_E_END_X_X_MAX_X_INTLPBK_GEN5_PC
 {
 	EndVoltageLimits = "1.3";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
-	Patlist = "intlpbk_all_gen5_nofwp_bcc_list";
+	Patlist = "intlpbk_all_gen5_nofwp_bcc_with_rtrim_icc0_list";
 	StartVoltages = "0.8";
 	StepSize = 0.01;
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3937,7 +3939,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_BERT_GEN5_XP3L3
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_PLL_CHECK_GEN5_ELB
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "plllock_all_gen5_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -3948,13 +3950,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_PLL_CHECK_GEN5_
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_XP3L3_TXEQ_P0
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p8"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P0
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4061,6 +4063,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN5_P3L3
 
 CSharpTest PrimeVminSearchTestMethod PCIE_X_VMIN_E_END_X_X_NOM_X_BERT_GEN5_PCIEVPH
 {
+	BypassPort = 1;
 	EndVoltageLimits = "1.3";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_list";
@@ -4073,7 +4076,7 @@ CSharpTest PrimeVminSearchTestMethod PCIE_X_VMIN_E_END_X_X_NOM_X_BERT_GEN5_PCIEV
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_PLL_CHECK_GEN5_P0P1_ELB
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "plllock_p0p1_gen5_nofwp_bcc_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4084,8 +4087,8 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_K_END_X_X_NOM_X_PLL_CHECK_GEN5_
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_TXEQ_P4_G5
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
-	SetPoint = "hs_p4";
-	BypassPort = -1;
+	SetPoint = "fs_p4";
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_XP3L3_TXEQ_P1
@@ -4098,13 +4101,13 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_XP3L3_TXEQ_P2
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p5"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p5"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P1
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrimNopeak_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4115,21 +4118,21 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MAX_X_TXEQ_P4_G5
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
-	SetPoint = "hs_p4";
+	SetPoint = "fs_p4";
 	BypassPort = -1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_TXEQ_P4_G5
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
-	SetPoint = "hs_p4";
+	SetPoint = "fs_p4";
 	BypassPort = -1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MAX_X_G5_XP3L3_TXEQ_P0
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p8"; # USER TODO: define value
+	SetPoint = "fs_p8"; # USER TODO: define value
 	BypassPort = -1;
 }
 
@@ -4153,7 +4156,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MAX_X_G5_XP3L3_TXEQ_
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MAX_X_G5_XP3L3_TXEQ_P2
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p5"; # USER TODO: define value
+	SetPoint = "fs_p5"; # USER TODO: define value
 	BypassPort = -1;
 }
 
@@ -4170,7 +4173,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MAX_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_G5_XP3L3_TXEQ_P0
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p8"; # USER TODO: define value
+	SetPoint = "fs_p8"; # USER TODO: define value
 	BypassPort = -1;
 }
 
@@ -4194,7 +4197,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_G5_XP3L3_TXEQ_
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_MIN_X_G5_XP3L3_TXEQ_P2
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p5"; # USER TODO: define value
+	SetPoint = "fs_p5"; # USER TODO: define value
 	BypassPort = -1;
 }
 
@@ -4211,13 +4214,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_MIN_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_P0P1_TXEQ_P0
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p8"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_P0P1_P0
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_p0p1_gen5_nofwp_bcc_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4235,13 +4238,13 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_P0P1_TXEQ_P
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_K_END_X_X_NOM_X_G5_P0P1_TXEQ_P2
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
-	SetPoint = "hs_p5"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p5"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_P0P1_P1
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_p0p1_gen5_nofwp_bcc_with_rtrimNopeak_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4253,11 +4256,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p0"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P0_DEBUG
 {
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4269,12 +4273,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p1"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P1_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4286,12 +4290,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p2"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P2_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4303,12 +4307,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p3"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P3_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4320,12 +4324,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p4"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P4_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4337,12 +4341,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p5"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P5_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4354,12 +4358,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p6"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P6_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4371,12 +4375,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p7"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P7_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4388,12 +4392,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P8_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4405,12 +4409,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p9"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P9_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4422,12 +4426,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G4_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p10"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN4_XP3L3_P10_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "bert_all_gen4_xP3L3_nofwp_b_bypassCDRVco_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4446,11 +4450,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p0"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P0_DEBUG
 {
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4462,12 +4467,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p1"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P1_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4479,12 +4484,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p2"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P2_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4496,12 +4501,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p3"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P3_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4513,12 +4518,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p4"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P4_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4530,12 +4535,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p5"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P5_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4547,12 +4552,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p6"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P6_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4564,12 +4569,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p7"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P7_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4581,12 +4586,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P8_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4598,12 +4603,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p9"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P9_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4615,12 +4620,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json"; # USER TODO: define value
 	SetPoint = "fs_p10"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P10_DEBUG
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -4630,6 +4635,7 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P0
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4647,11 +4653,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm0";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P1
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4669,18 +4676,19 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm1";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_P2
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm2";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P2
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4696,6 +4704,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P2
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P3
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4713,25 +4722,26 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm3";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_P0
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm0";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P0
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm0";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P0
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4749,11 +4759,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm1";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P1
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4771,11 +4782,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm2";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P2
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4793,11 +4805,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm3";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P3
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4815,11 +4828,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm4";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P4
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4835,6 +4849,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P4
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P5
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4852,18 +4867,19 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm5";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_P6
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm6";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P6
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4879,6 +4895,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P6
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P7
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4896,18 +4913,19 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm7";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_P8
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm8";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P8
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4923,6 +4941,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P8
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P9
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4940,11 +4959,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm9";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P0
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4962,11 +4982,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P1
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm1";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P1
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -4984,11 +5005,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P2
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm2";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P2
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5006,11 +5028,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P3
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm3";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P3
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5028,11 +5051,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm4";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P4
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5050,11 +5074,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm5";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P5
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5072,11 +5097,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm6";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P6
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5094,11 +5120,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm7";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P7
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5116,11 +5143,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm8";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P8
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5138,11 +5166,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm9";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P9
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5160,11 +5189,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P4
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm4";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P4
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5182,11 +5212,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P5
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm5";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P5
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5204,11 +5235,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P6
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm6";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P6
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5226,11 +5258,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P7
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm7";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P7
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5248,11 +5281,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P8
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm8";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P8
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5270,11 +5304,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P9
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm9";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P9
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5292,11 +5327,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm10";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P10
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5312,6 +5348,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P10
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P11
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5329,18 +5366,19 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm11";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_P12
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm12";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P12
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5356,6 +5394,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P12
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P13
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5373,18 +5412,19 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm13";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_P14
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm14";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P14
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5400,6 +5440,7 @@ CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P14
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL0_P15
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall0_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5417,18 +5458,19 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL0_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_P10
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm10";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P10
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5446,11 +5488,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm11";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P11
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5468,11 +5511,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm12";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P12
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5490,11 +5534,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm13";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P13
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5512,11 +5557,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm14";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P14
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5534,11 +5580,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TX_RTERM_ALL1_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_TX_RTERM_ALL1_P15
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcieall1_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5556,11 +5603,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P10
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm10";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P10
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5578,11 +5626,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P11
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm11";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P11
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5600,11 +5649,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P12
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm12";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P12
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5622,11 +5672,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P13
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm13";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P13
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5644,11 +5695,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P14
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm14";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P14
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5666,11 +5718,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_RX_RTERM_P15
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
 	SetPoint = "rterm15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PGMFuncDcTC PCIE_X_FUNCDC_E_END_X_X_NOM_X_RX_RTERM_P15
 {
+	BypassPort = 1;
 	DcLevels = "SIO_PCIE::vmeasurepcierx_setdc_lvl_pcie_dc"; # USER TODO: define value
 	HighLimits = ""; # USER TODO: define value
 	LevelsTc = "BASE::bscan_lvl_defaultExact"; # USER TODO: define value
@@ -5688,11 +5741,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p0"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P0_3QTR_SWING
 {
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5704,12 +5758,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p1"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P1_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5721,12 +5775,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p2"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P2_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5738,12 +5792,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p3"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P3_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5755,12 +5809,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p4"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P4_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5772,12 +5826,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p5"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P5_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5789,12 +5843,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p6"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P6_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5806,12 +5860,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p7"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P7_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5823,12 +5877,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P8_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5840,12 +5894,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p9"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P9_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5857,12 +5911,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_3qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p10"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P10_3QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5873,12 +5927,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P0_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p0"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p0"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P0_HALF_SWING
 {
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5889,13 +5944,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P1_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p1"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p1"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P1_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5906,13 +5961,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P2_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p2"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p2"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P2_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5923,13 +5978,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P3_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p3"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p3"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P3_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5940,13 +5995,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P4_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p4"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p4"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P4_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5957,13 +6012,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P5_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p5"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p5"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P5_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5974,13 +6029,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P6_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p6"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p6"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P6_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -5991,13 +6046,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P7_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p7"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p7"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P7_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6008,13 +6063,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P8_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p8"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P8_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6025,13 +6080,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P9_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p9"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p9"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P9_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6042,13 +6097,13 @@ CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_P10_HALF_SWING
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_halfswing.json"; # USER TODO: define value
-	SetPoint = "hs_p10"; # USER TODO: define value
-	BypassPort = -1;
+	SetPoint = "fs_p10"; # USER TODO: define value
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P10_HALF_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6060,11 +6115,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p0"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P0_QTR_SWING
 {
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6076,12 +6132,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p1"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P1_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6093,12 +6149,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p2"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P2_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6110,12 +6166,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p3"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P3_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6127,12 +6183,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p4"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P4_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6144,12 +6200,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p5"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P5_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6161,12 +6217,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p6"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P6_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6178,12 +6234,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p7"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P7_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6195,12 +6251,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p8"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P8_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6212,12 +6268,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p9"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P9_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6229,12 +6285,12 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_G5_XP3L3_TXEQ_
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints_qtrswing.json"; # USER TODO: define value
 	SetPoint = "fs_p10"; # USER TODO: define value
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest PrimeFunctionalTestMethod PCIE_X_FUNC_E_END_X_X_NOM_X_BERT_GEN5_XP3L3_P10_QTR_SWING
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "APhy0123_Gen5_F23_xP3L3_with_rtrim_icc0_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -6252,7 +6308,7 @@ CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G4_SHM
 CSharpTest PrimePatConfigTestMethod PCIE_X_PATMOD_E_END_X_X_NOM_X_TXEQ_P4_G5_SHMOO
 {
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SIO_PCIE/InputFiles/PCIE_PatConfigSetpoints.json";
-	SetPoint = "hs_p4";
+	SetPoint = "fs_p4";
 	BypassPort = -1;
 }
 
@@ -21019,7 +21075,7 @@ Flow MAX
 
 Flow AFE_NOM
 {
-	FlowItem PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0 PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0 @EDC
+	FlowItem PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0 PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0
 	{
 		Result -2
 		{
@@ -21037,7 +21093,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54010481_fail_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0_0;
-			##EDC## SetBin b54010481_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0_0;
+			SetBin b54010481_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0_0;
 			GoTo PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1;
 		}
 		Result 1
@@ -21050,7 +21106,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54010482_fail_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0_2;
-			##EDC## SetBin b54010482_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0_2;
+			SetBin b54010482_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL0_2;
 			GoTo PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1;
 		}
 	}
@@ -21084,7 +21140,7 @@ Flow AFE_NOM
 		}
 	}
 	
-	FlowItem PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1 PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1 @EDC
+	FlowItem PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1 PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1
 	{
 		Result -2
 		{
@@ -21102,7 +21158,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54010483_fail_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1_0;
-			##EDC## SetBin b54010483_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1_0;
+			SetBin b54010483_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1_0;
 			GoTo PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM;
 		}
 		Result 1
@@ -21115,12 +21171,12 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54010484_fail_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1_2;
-			##EDC## SetBin b54010484_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1_2;
+			SetBin b54010484_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_TX_RTERM_ALL1_2;
 			GoTo PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM;
 		}
 	}
 	
-	FlowItem PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM @EDC
+	FlowItem PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM
 	{
 		Result -2
 		{
@@ -21138,7 +21194,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54010485_fail_PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM_0;
-			##EDC## SetBin b54010485_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM_0;
+			SetBin b54010485_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM_0;
 			GoTo PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM;
 		}
 		Result 1
@@ -21151,12 +21207,12 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54012092_fail_PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM_2;
-			##EDC## SetBin b54012092_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM_2;
+			SetBin b54012092_fail_SIO_PCIE_PCIE_X_FUNCDC_K_END_X_X_NOM_X_RX_RTERM_2;
 			GoTo PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM;
 		}
 	}
 	
-	FlowItem PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM @EDC
+	FlowItem PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM
 	{
 		Result -2
 		{
@@ -21174,7 +21230,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n90540036_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM_0;
-			##EDC## SetBin b90540036_fail_SIO_PCIE_PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM_0;
+			SetBin b90540036_fail_SIO_PCIE_PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM_0;
 			GoTo PCIE_X_PATMOD_K_END_X_X_NOM_X_SIGDET_THRES;
 		}
 		Result 1
@@ -21187,7 +21243,7 @@ Flow AFE_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54012093_fail_PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM_2;
-			##EDC## SetBin b54012093_fail_SIO_PCIE_PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM_2;
+			SetBin b54012093_fail_SIO_PCIE_PCIE_X_SCREEN_K_END_X_X_NOM_X_TXRXRTERM_2;
 			GoTo PCIE_X_PATMOD_K_END_X_X_NOM_X_SIGDET_THRES;
 		}
 	}
@@ -25818,7 +25874,7 @@ Flow LOOPBACK_NOM
 		}
 	}
 	
-	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4 @EDC
+	FlowItem PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4 PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4
 	{
 		Result -2
 		{
@@ -25836,7 +25892,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000349_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_0;
-			##EDC## SetBin b54000349_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_0;
+			SetBin b54000349_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_0;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3;
 			# SetBin
 			# IncrementCounters
@@ -25853,7 +25909,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000350_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_2;
-			##EDC## SetBin b54000350_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_2;
+			SetBin b54000350_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_2;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3;
 			# SetBin
 			# IncrementCounters
@@ -25862,7 +25918,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000351_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_3;
-			##EDC## SetBin b54000351_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_3;
+			SetBin b54000351_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_3;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3;
 			# SetBin
 			# IncrementCounters
@@ -25871,7 +25927,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000352_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_4;
-			##EDC## SetBin b54000352_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_4;
+			SetBin b54000352_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_4;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3;
 			# SetBin
 			# IncrementCounters
@@ -25880,7 +25936,7 @@ Flow LOOPBACK_NOM
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54000353_fail_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_5;
-			##EDC## SetBin b54000353_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_5;
+			SetBin b54000353_fail_SIO_PCIE_PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN4_5;
 			GoTo PCIE_X_FUNC_K_END_X_X_NOM_X_INTLPBK_GEN3;
 			# SetBin
 			# IncrementCounters
@@ -27273,12 +27329,12 @@ Flow SIO_PCIE_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo PCIE_X_SCREEN_K_END_X_X_NOM_X_COMBINEPCIE;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo PCIE_X_SCREEN_K_END_X_X_NOM_X_COMBINEPCIE;
+			Return 1;
 		}
 	}
 	
@@ -27297,12 +27353,12 @@ Flow SIO_PCIE_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo MIN;
+			GoTo PCIE_X_SCREEN_K_END_X_X_NOM_X_COMBINEPCIE;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo MIN;
+			GoTo PCIE_X_SCREEN_K_END_X_X_NOM_X_COMBINEPCIE;
 		}
 	}
 	
@@ -27370,7 +27426,7 @@ Flow SIO_PCIE_END @END_SubFlow @SDTEND_SubFlow
 		}
 	}
 	
-	FlowItem PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE @EDC
+	FlowItem PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE
 	{
 		Result -2
 		{
@@ -27387,7 +27443,8 @@ Flow SIO_PCIE_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SIO_PCIE::n54060022_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0;
+			IncrementCounters SIO_PCIE::n54060000_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0;
+			SetBin b54060000_fail_SIO_PCIE_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0;
 			Return 1;
 		}
 		Result 1
@@ -27402,25 +27459,30 @@ Flow SIO_PCIE_END @END_SubFlow @SDTEND_SubFlow
 		}
 		Result 3
 		{
-			Property PassFail = "Pass";
+			Property PassFail = "Fail";
+			IncrementCounters SIO_PCIE::n54060006_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3;
+			SetBin b54060006_fail_SIO_PCIE_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SIO_PCIE::n54060012_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4;
+			SetBin b54060012_fail_SIO_PCIE_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SIO_PCIE::n54060023_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5;
+			IncrementCounters SIO_PCIE::n54060013_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5;
+			SetBin b54060013_fail_SIO_PCIE_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SIO_PCIE::n54060024_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6;
+			IncrementCounters SIO_PCIE::n54060014_fail_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6;
+			SetBin b54060014_fail_SIO_PCIE_PCIE_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6;
 			Return 1;
 		}
 	}

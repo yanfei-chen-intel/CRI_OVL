@@ -5,44 +5,9 @@ SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70 (defaultExact,defa
 	Voltage VCCGT_spec = 0.7V;
 }
 
-SpecificationSet bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
-{
-	Voltage VCCGT_spec = 0.95V;
-}
-
-SpecificationSet pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
-{
-	Voltage VCCGT_spec = 0.7V;
-    Voltage ddr_vterm = 0V;
-}
-
-SpecificationSet pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
-{
-	Voltage VCCGT_spec = 0.95V;
-    Voltage ddr_vterm = 0V;
-}
-
 TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG
 {
 	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70;
-	Level = __main__::bf_lvl;
-}
-
-TestConditionGroup bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG
-{
-	SpecificationSet = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95;
-	Level = __main__::bf_lvl;
-}
-
-TestConditionGroup pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG
-{
-	SpecificationSet = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70;
-	Level = __main__::bf_lvl;
-}
-
-TestConditionGroup pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG
-{
-	SpecificationSet = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95;
 	Level = __main__::bf_lvl;
 }
 
@@ -53,54 +18,20 @@ TestCondition bf_lvl_defaultExact_SHARED_VCCGT_0P70
 	Selector = defaultExact;
 }
 
-TestCondition bf_lvl_defaultExact_SHARED_VCCGT_0P95
+SpecificationSet pth_bscan_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70 (defaultExact,defaultMax,defaultMin) Inherits __main__::bscan_lvl_PARAMS
 {
-	TestConditionGroup  = bf_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG;
+	Voltage VCCGT_spec = 0.7V;
+}
+
+TestConditionGroup pth_bscan_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG
+{
+	SpecificationSet = pth_bscan_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70;
+	Level = __main__::bscan_lvl;
+}
+
+
+TestCondition pth_bscan_lvl_defaultExact_SHARED_VCCGT_0P70
+{
+	TestConditionGroup  = pth_bscan_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG;
 	Selector = defaultExact;
-}
-
-TestCondition pth_lvl_defaultExact_SHARED_VCCGT_0P70
-{
-	TestConditionGroup  = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P70_TCG;
-	Selector = defaultExact;
-}
-
-TestCondition pth_lvl_defaultExact_SHARED_VCCGT_0P95
-{
-	TestConditionGroup  = pth_lvl_PARAMS_defaultExact_SHARED_VCCGT_0P95_TCG;
-	Selector = defaultExact;
-}
-
-SpecificationSet pth_dicc_ssnclk300_sdr2_timing_PARAMS (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
-{
-	Time psbper = 3.3333ns; 
-}
-
-SpecificationSet pth_dicc_ssnclk200_sdr2_timing_PARAMS (ssnclk_200,ssnclk_400) Inherits __main__::sdr2_timing_PARAMS
-{
-	Time psbper = 5ns; 
-}
-
-TestConditionGroup pth_dicc_ssnclk300_sdr2_timing_PARAMS_TCG
-{
-	SpecificationSet = pth_dicc_ssnclk300_sdr2_timing_PARAMS;
-	Timing = __main__::sdr2_timing;
-}
-
-TestConditionGroup pth_dicc_ssnclk200_sdr2_timing_PARAMS_TCG
-{
-	SpecificationSet = pth_dicc_ssnclk200_sdr2_timing_PARAMS;
-	Timing = __main__::sdr2_timing;
-}
-
-TestCondition pth_dicc_ssnclk300_sdr2_timing
-{
-	TestConditionGroup  = pth_dicc_ssnclk300_sdr2_timing_PARAMS_TCG;
-	Selector = ssnclk_400;
-}
-
-TestCondition pth_dicc_ssnclk200_sdr2_timing
-{
-	TestConditionGroup  = pth_dicc_ssnclk200_sdr2_timing_PARAMS_TCG;
-	Selector = ssnclk_400;
 }

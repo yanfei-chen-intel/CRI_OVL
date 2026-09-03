@@ -3,11 +3,11 @@
     {
       "TestName": "DTS_GPU_1S_SLOPEOFFSET_CALC",
       "TestConfig": [
-        ["PRETEMP0",	"Double",	"SharedStorage",	"DUT.PREDTS_TDIODE0_C",	"SET",	"UserVar",	"PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_TDIODE0_C",	"PRETEMP1",	"2"],
-        ["PRETEMP1",	"Double",	"SharedStorage",	"DUT.PREDTS_TDIODE1_C",	"SET",	"UserVar",	"PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_TDIODE1_C",	"PRETEMP2",	"2"],
-        ["PRETEMP2",	"Double",	"SharedStorage",	"DUT.PREDTS_TDIODE2_C",	"SET",	"UserVar",	"PTH_DTS_GPU::PTH_DTS_GPU.PREDTS_TDIODE2_C",	"PRETEMP_PIPELINE",	"2"],
-        ["PRETEMP_PIPELINE",	"String",	"SharedStorage",	"DUT.PREDTS_TDAU_PRETEMP",	"SET",	"EXPRESSION",	"ToString([G.U.D.PREDTS_TDIODE0_C]) + '|' + ToString([G.U.D.PREDTS_TDIODE1_C]) + '|' + ToString([G.U.D.PREDTS_TDIODE2_C])",	"PRINT_PRETEMP",	"2"],
-        ["PRINT_PRETEMP",	"String",	"SharedStorage",	"DUT.DUMMY",	"SET",	"EXPRESSION",	"ExecCallback('PrintToItuff', '--tname_suf _GPU_TDAU_PRETEMP --body_type strgval --body_data G.U.S.PREDTS_TDAU_PRETEMP')",	"SLOPEFUSE1",	"2"],
+        ["PRETEMP0",	"Double",	"SharedStorage",	"DUT.PREDTSGT_TDIODE0_C",	"SET",	"UserVar",	"PTH_DTS_GPU::PTH_DTS_GPU.PREDTSGT_TDIODE0_C",	"PRETEMP1",	"2"],
+        ["PRETEMP1",	"Double",	"SharedStorage",	"DUT.PREDTSGT_TDIODE1_C",	"SET",	"UserVar",	"PTH_DTS_GPU::PTH_DTS_GPU.PREDTSGT_TDIODE1_C",	"PRETEMP2",	"2"],
+        ["PRETEMP2",	"Double",	"SharedStorage",	"DUT.PREDTSGT_TDIODE2_C",	"SET",	"UserVar",	"PTH_DTS_GPU::PTH_DTS_GPU.PREDTSGT_TDIODE2_C",	"PRETEMP_PIPELINE",	"2"],
+        ["PRETEMP_PIPELINE",	"String",	"SharedStorage",	"DUT.PREDTSGT_TDAU_PRETEMP",	"SET",	"EXPRESSION",	"ToString([G.U.D.PREDTSGT_TDIODE0_C]) + '|' + ToString([G.U.D.PREDTSGT_TDIODE1_C]) + '|' + ToString([G.U.D.PREDTSGT_TDIODE2_C])",	"PRINT_PRETEMP",	"2"],
+        ["PRINT_PRETEMP",	"String",	"SharedStorage",	"DUT.DUMMY",	"SET",	"EXPRESSION",	"ExecCallback('PrintToItuff', '--tname_suf _GPU_TDAU_VCCGTON_PRETEMP --body_type strgval --body_data G.U.S.PREDTSGT_TDAU_PRETEMP')",	"SLOPEFUSE1",	"2"],
         ["SLOPEFUSE1",	"Double",	"SharedStorage",	"DUT.DTSME2SLOPEFUSE",	"SET",	"EXPRESSION",	"(743.38*64)",	"SLOPEFUSE2",	"3"],
         ["SLOPEFUSE2",	"Double",	"SharedStorage",	"DUT.DTSME3SLOPEFUSE",	"SET",	"EXPRESSION",	"(743.38*64)",	"SLOPEFUSE3",	"3"],
         ["SLOPEFUSE3",	"Double",	"SharedStorage",	"DUT.DTSME4SLOPEFUSE",	"SET",	"EXPRESSION",	"(743.38*64)",	"SLOPEFUSE4",	"3"],

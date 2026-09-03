@@ -75,33 +75,18 @@
         }
       ]
     },	
-    {
+	{
       "Name": "TX_RTRIM_OVRD",
       "ConfigurationElement": [
         {
           "Type": "PINDATA",
           "IsChannelLink": false,
           "Pin": ["TDI"],
-          "StartAddress": ["RTERM_CTRL_VAL.*"],
+          "StartAddress": ["TX_RTERM_CTRL_VAL.*"],
           "StartAddressOffset": [0],
           "EndAddress": ["^"],
           "EndAddressOffset": [2],
-          "PatternsRegEx": [ "g.*phy.*_eLB.*gen5.*", "g.*phy.*_iLB.*gen5.*" ]
-        }
-      ]
-    },
-    {
-      "Name": "TX_RTRIM_MSB",
-      "ConfigurationElement": [
-        {
-          "Type": "PINDATA",
-          "IsChannelLink": false,
-          "Pin": ["TDI"],
-          "StartAddress": ["RTERM_MSB.*"],
-          "StartAddressOffset": [0],
-          "EndAddress": ["^"],
-          "EndAddressOffset": [0],
-          "PatternsRegEx": [ "g.*phy.*_eLB.*gen5.*", "g.*phy.*_iLB.*gen5.*" ]
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*"  ]
         }
       ]
     },
@@ -112,26 +97,41 @@
           "Type": "PINDATA",
           "IsChannelLink": false,
           "Pin": ["TDI"],
-          "StartAddress": ["RTERM_CTRL_VAL.*"],
+          "StartAddress": ["RX_RTERM_CTRL_VAL.*"],
           "StartAddressOffset": [0],
           "EndAddress": ["^"],
           "EndAddressOffset": [2],
-          "PatternsRegEx": [ "g.*phy.*_eLB.*gen5.*", "g.*phy.*_iLB.*gen5.*" ]
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*"  ]
         }
       ]
     },
     {
+      "Name": "TX_RTRIM_MSB",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": false,
+          "Pin": ["TDI"],
+          "StartAddress": ["TX_RTERM_MSB.*"],
+          "StartAddressOffset": [0],
+          "EndAddress": ["^"],
+          "EndAddressOffset": [0],
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*" ]
+        }
+      ]
+    },
+	{
       "Name": "RX_RTRIM_MSB",
       "ConfigurationElement": [
         {
           "Type": "PINDATA",
           "IsChannelLink": false,
           "Pin": ["TDI"],
-          "StartAddress": ["RTERM_MSB.*"],
+          "StartAddress": ["RX_RTERM_MSB.*"],
           "StartAddressOffset": [0],
           "EndAddress": ["^"],
           "EndAddressOffset": [0],
-          "PatternsRegEx": [ "g.*phy.*_eLB.*gen5.*", "g.*phy.*_iLB.*gen5.*" ]
+          "PatternsRegEx": [ "g.*phy.*_rterm.*_gen5.*"  ]
         }
       ]
     }

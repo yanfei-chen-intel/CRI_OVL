@@ -241,7 +241,7 @@ Flow TPI_UPM_START @START_SubFlow
 		}
 		
 	}
-	FlowItem UPM_X_AUX_K_START_X_X_X_X_SETDFF UPM_X_AUX_K_START_X_X_X_X_SETDFF
+	FlowItem UPM_X_AUX_K_START_X_X_X_X_SETDFF UPM_X_AUX_K_START_X_X_X_X_SETDFF @EDC
 	{
 		Result -2 
 		{ 
@@ -258,9 +258,9 @@ Flow TPI_UPM_START @START_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			SetBin b38000006_fail_TPI_UPM_UPM_X_AUX_K_START_X_X_X_X_SETDFF_0;
+			##EDC## SetBin b38000006_fail_TPI_UPM_UPM_X_AUX_K_START_X_X_X_X_SETDFF_0;
 			IncrementCounters TPI_UPM::n38000006_fail_UPM_X_AUX_K_START_X_X_X_X_SETDFF_0;
-			Return 0;
+			Return 1;
 		}
 		Result 1
 		{

@@ -1,60 +1,200 @@
 {
   "Configurations": [
     {
-      
-        "Name": "SOC_SCN_Config_fuse_MASK",
-        "ConfigurationElement": [
-          {
-            "Type": "PINDATA",
-            "IsChannelLink": true,
-            "Pin": [
-              "LPDDR7_PAD_A1_CA_2"
-            ],
-            "Domain": [
-              "SSN"
-            ],
-            "StartAddress": [
-              "pattern_6"
-            ],
-            "StartAddressOffset": [
-              41
-            ],
-            "EndAddress": [
-              "pattern_6"
-            ],
-            "EndAddressOffset": [
-              41
-            ],
-            "PatternsRegEx": [
-              "g0069027C0467113A_Nr_A0S1504_CA0P0a0eC130G_Aas_A00000x_Laimn080000_a011048a096ax_unc_fuse_edt_atpg_ssn400_ph1"
-            ]
-          },
-          {
-            "Type": "PINDATA",
-            "IsChannelLink": true,
-            "Pin": [
-              "LPDDR7_PAD_A1_CA_2"
-            ],
-            "Domain": [
-              "SSN"
-            ],
-            "StartAddress": [
-              "pattern_9"
-            ],
-            "StartAddressOffset": [
-              13
-            ],
-            "EndAddress": [
-              "pattern_9"
-            ],
-            "EndAddressOffset": [
-              13
-            ],
-            "PatternsRegEx": [
-              "g0069027C0467113A_Nr_A0S1504_CA0P0a0eC130G_Aas_A00000x_Laimn080000_a011048a096ax_unc_fuse_edt_atpg_ssn400_ph1"
-            ]
-          }
-       ]
+
+      "Name": "SOC_SCN_Config_fuse_MASK",
+      "ConfigurationElement": [
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": true,
+          "Pin": [
+            "LPDDR7_PAD_A1_CA_2"
+          ],
+          "Domain": [
+            "SSN"
+          ],
+          "StartAddress": [
+            "pattern_6"
+          ],
+          "StartAddressOffset": [
+            41
+          ],
+          "EndAddress": [
+            "pattern_6"
+          ],
+          "EndAddressOffset": [
+            41
+          ],
+          "PatternsRegEx": [
+            "g0069027C0467113A_Nr_A0S1504_CA0P0a0eC130G_Aas_A00000x_Laimn080000_a011048a096ax_unc_fuse_edt_atpg_ssn400_ph1"
+          ]
+        },
+        {
+          "Type": "PINDATA",
+          "IsChannelLink": true,
+          "Pin": [
+            "LPDDR7_PAD_A1_CA_2"
+          ],
+          "Domain": [
+            "SSN"
+          ],
+          "StartAddress": [
+            "pattern_9"
+          ],
+          "StartAddressOffset": [
+            13
+          ],
+          "EndAddress": [
+            "pattern_9"
+          ],
+          "EndAddressOffset": [
+            13
+          ],
+          "PatternsRegEx": [
+            "g0069027C0467113A_Nr_A0S1504_CA0P0a0eC130G_Aas_A00000x_Laimn080000_a011048a096ax_unc_fuse_edt_atpg_ssn400_ph1"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER1_TAP_WAITING_TIME_MODIFY",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "TAP" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 2 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 2 ],
+          "PatternsRegEx": [ "g0009560C0465537A_L7_A0S1500_CA0P0a0eC140G_Aas_A00000x_Laimn080000_a011048a096ax_unc_vbump_ssn400_trigger1" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER2_SSN_WAITING_TIME_MODIFY",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "SSN" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_SDVS__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 0 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_SDVS__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 0 ],
+          "PatternsRegEx": [ "g0095739C0493744A_Tr_A0S1500_CA0P0a0eC150G_Aas_A00000x_Laimn080000_a011048a096ax_unc_vbump_ssn400_trigger2" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER2_TAP_WAITING_TIME_MODIFY",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "TAP" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_SDVS__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 2 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_SDVS__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 2 ],
+          "PatternsRegEx": [ "g0095739C0493744A_Tr_A0S1500_CA0P0a0eC150G_Aas_A00000x_Laimn080000_a011048a096ax_unc_vbump_ssn400_trigger2" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER1_SSN_WAITING_TIME_MODIFY_SNI",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "SSN" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 0 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 0 ],
+          "PatternsRegEx": [ "g0009563C0465539A_L7_A0S1500_CA0P0a0eC170G_Aas_A00000x_Laimn080000_a011048b096ax_unc_vbump_sni400_trigger1" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER1_TAP_WAITING_TIME_MODIFY_SNI",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "TAP" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 2 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 2 ],
+          "PatternsRegEx": [ "g0009563C0465539A_L7_A0S1500_CA0P0a0eC170G_Aas_A00000x_Laimn080000_a011048b096ax_unc_vbump_sni400_trigger1" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER0_SSN_WAITING_TIME_MODIFY_SNI",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "SSN" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 0 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 0 ],
+          "PatternsRegEx": [ "g0009561C0465538A_L7_A0S1500_CA0P0a0eC170G_Aas_A00000x_Laimn080000_a011048b096ax_unc_vbump_sni400_trigger0" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER0_TAP_WAITING_TIME_MODIFY_SNI",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "TAP" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 2 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 2 ],
+          "PatternsRegEx": [ "g0009561C0465538A_L7_A0S1500_CA0P0a0eC170G_Aas_A00000x_Laimn080000_a011048b096ax_unc_vbump_sni400_trigger0" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER1_SSN_WAITING_TIME_MODIFY",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "SSN" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 0 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BUMP_UP__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 0 ],
+          "PatternsRegEx": [ "g0009560C0465537A_L7_A0S1500_CA0P0a0eC140G_Aas_A00000x_Laimn080000_a011048a096ax_unc_vbump_ssn400_trigger1" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER0_TAP_WAITING_TIME_MODIFY",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "TAP" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 2 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 2 ],
+          "PatternsRegEx": [ "g0009559C0465536A_L7_A0S1500_CA0P0a0eC140G_Aas_A00000x_Laimn080000_a011048a096ax_unc_vbump_ssn400_trigger0" ]
+        }
+      ]
+    },
+    {
+      "Name": "HVQK_TRIGGER0_SSN_WAITING_TIME_MODIFY",
+      "ConfigurationElement": [
+        {
+          "Type": "INSTRUCTION",
+          "Domain": [ "SSN" ],
+          "StartAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "StartAddressOffset": [ 0 ],
+          "EndAddress": [ "START_TRIGGER_VOLTAGE_BACK_TO_NORMAL__WAIT_AFTER_START_TRIGGER" ],
+          "EndAddressOffset": [ 0 ],
+          "PatternsRegEx": [ "g0009559C0465536A_L7_A0S1500_CA0P0a0eC140G_Aas_A00000x_Laimn080000_a011048a096ax_unc_vbump_ssn400_trigger0" ]
+        }
+      ]
     }
   ]
 }
