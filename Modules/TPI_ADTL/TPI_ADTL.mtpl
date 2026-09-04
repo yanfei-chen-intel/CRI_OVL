@@ -14,12 +14,15 @@ Counters
 	n43010006_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_2,
 	n43010007_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_4,
 	n43010008_fail_CTRL_X_UF_K_EXVF_X_X_X_X_ADTL_VMIN_KILL_5,
+	n43050001_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_2,
+	n43050002_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_3,
+	n43050003_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_4,
+	n43050004_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_5,
 	n43900000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_COMPLETEFLOW_0,
 	n90430005_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_CHECK_0
 }
 
 # eventually put in kill
-
 CSharpTest PrimeSortVminPredictTestMethod CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN
 {
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") +"/Modules/TPI_ADTL/InputFiles/SDS_VminPrediction_CRI.json";
@@ -77,6 +80,34 @@ Flow TPI_ADTL_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43050001_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_2;
+			#SetBin b43050001_fail_TPI_ADTL_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43050002_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_3;
+			#SetBin b43050002_fail_TPI_ADTL_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43050003_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_4;
+			#SetBin b43050003_fail_TPI_ADTL_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_ADTL::n43050004_fail_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_5;
+			#SetBin b43050004_fail_TPI_ADTL_CTRL_X_UF_E_START_X_X_X_X_PREDICT_VMIN_5;
 			Return 1;
 		}
 	}
