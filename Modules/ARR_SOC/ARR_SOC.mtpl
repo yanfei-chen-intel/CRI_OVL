@@ -1049,7 +1049,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_BIRA
 	PrintToItuff = "";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY
@@ -1067,7 +1067,7 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_NOM_LFM_HRY
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 	PostInstance = "PrintToItuff(--body_type strgval --body_data G.U.S.HRY_RAWSTR_MBIST)";
 }
 
@@ -1257,7 +1257,7 @@ CSharpTest PrimePatConfigTestMethod ALL_X_PATMOD_E_DEDC_X_X_X_X_RX
 
 CSharpTest PrimeGetDffTestMethod ALL_X_REPAIR_K_BEGIN_X_X_X_X_GETDFF
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	TokenName = "MBISR";
 	Storage = "MBISR";
 }
@@ -1397,7 +1397,7 @@ CSharpTest PrimeHvqkTestMethod SSA_ALL_HVQK_E_STRESS_TAP_SA_MIN_LFM_EVS_UKP12
 
 CSharpTest MbistRasterRepairTC SOC_ALL_VMIN_E_BEGIN_TAP_SA_MIN_LFM_RASTER_REPAIR
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_soc_ubp578_lsa_lsa_vccsa_rasterautoinc_list";
 	RasterInputFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/RASTER/MBIST/MBIST_RASTER_list.json";
@@ -1420,12 +1420,12 @@ CSharpTest PrimeMbistTestMethod ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_WRITEDFF
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCORE
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -2209,7 +2209,7 @@ CSharpTest VminTC ALL_X_VMIN_K_END_X_X_NOM_X_PCIEPHY3
 
 CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_NOM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	FdsSharedStorageKey = "FUSE_EMB_VFDM_FDS_BINARY";
 	FuseDataGap = "CPU0.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
 	FuseDescriptorGap = "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
@@ -2220,7 +2220,7 @@ CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_
 
 CSharpTest PrimePatConfigTestMethod SOC_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAIR_NOM
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
 	RegEx = "cri_pre_.*9999991.*(Marr|Mgt|Mfun|Mscn).*"; # check scn preamble precat regex
 	SetPoint = "CPU_APPLY_VFDM";
@@ -2240,7 +2240,7 @@ CSharpTest PrimeMbistTestMethod ALL_X_VMIN_E_BEGIN_X_SA_NOM_LFM_POSTHRY
 	PrintToItuff = "hry";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest VminTC SSA_ALL_VMAX_K_END_TAP_SA_MAX_LFM_PARALLEL
@@ -3740,7 +3740,7 @@ CSharpTest VminTC DDR_ALL_VMIN_E_BEGIN_X_X_X_X_PARALLEL
 	VoltageTargets = "VCCSA_HC";
 	BaseNumbers = "2379";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU
