@@ -1003,7 +1003,9 @@ Counters
 	n90219938_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR18_0,
 	n90219939_fail_DDR_X_AUX_K_END_X_X_MAX_X_DDR19_0,
 	p90200002_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_1,
-	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2
+	p90200004_pass_CTRL_X_SAMPLE_E_DEDC_X_X_X_X_2,
+	n90210038_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_0,
+	n90210118_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET_0
 	# TODO add counters here
 }
 
@@ -4045,12 +4047,12 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_MIN_LFM_BIRA
 	PrintToItuff = "";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = 1;
+	BypassPort = -1;
 }
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCOREMIN
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4060,7 +4062,7 @@ CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCOREMIN
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETBIN198
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4070,7 +4072,7 @@ CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETBIN198
 
 CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_MIN
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	FdsSharedStorageKey = "FUSE_EMB_VFDM_FDS_BINARY";
 	FuseDataGap = "CPU0.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
 	FuseDescriptorGap = "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
@@ -4081,10 +4083,24 @@ CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_
 
 CSharpTest PrimePatConfigTestMethod SOC_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAIR_MIN
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
 	RegEx = "cri_pre_.*9999991.*(Marr|Mgt|Mfun|Mscn).*"; # check scn preamble precat regex
 	SetPoint = "CPU_APPLY_VFDM";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
+	SetPoint = "SADUL_RWA1";
+}
+
+CSharpTest PrimePatConfigTestMethod CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_SOC/InputFiles/CRI_ARR_SOC_RWA_PatConfigSetpoints.json";
+	SetPoint = "SOC_DEFAULT";
 }
 
 # TODO add content here
@@ -6438,6 +6454,34 @@ Flow NOM_REPAIR
 
 Flow VMIN_REPAIR
 {
+	
+	FlowItem CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210100_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210100_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210038_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_0;
+			SetBin b90210002_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_0;
+			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_MIN_LFM_BIRA;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo SOC_ALL_VMIN_E_BEGIN_X_SA_MIN_LFM_BIRA;
+		}
+	}
 	FlowItem SOC_ALL_VMIN_E_BEGIN_X_SA_MIN_LFM_BIRA SOC_ALL_VMIN_E_BEGIN_X_SA_MIN_LFM_BIRA @EDC
 	{
 		Result -2
@@ -6580,7 +6624,7 @@ Flow VMIN_REPAIR
 		Result 1
 		{
 			Property PassFail = "Pass";
-			Return 1;
+			GoTo CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET;
 		}
 	}
 	
@@ -6649,6 +6693,34 @@ Flow VMIN_REPAIR
 		{
 			Property PassFail = "Pass";
 			GoTo SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCOREMIN;
+		}
+	}
+	
+	FlowItem CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99210103_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98210103_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_SOC::n90210118_fail_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET_0;
+			SetBin b90210009_fail_ARR_SOC_CTRL_ALL_PATMOD_K_BEGIN_X_X_X_X_PATMODIFY_RWA_RESET_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
 		}
 	}
 }
