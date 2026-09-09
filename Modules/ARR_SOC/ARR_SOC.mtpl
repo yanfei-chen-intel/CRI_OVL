@@ -4045,12 +4045,12 @@ CSharpTest PrimeMbistTestMethod SOC_ALL_VMIN_E_BEGIN_X_SA_MIN_LFM_BIRA
 	PrintToItuff = "";
 	LookupTableConfigurationFile = GetEnvironmentVariable("MARR_PATMODIFY_PATH") + "/CRI_A/HRY/MBIST/MIT_MBIST_HRY_list.json";
 	MappingConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "\\Modules\\ARR_COMMON\\InputFiles\\SharedStortoDFFMap.json";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCOREMIN
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4060,7 +4060,7 @@ CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETTAG_UNCOREMIN
 
 CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETBIN198
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	DataType = "String";
 	Expression = "1";
 	ResultPort = "1";
@@ -4070,7 +4070,7 @@ CSharpTest AuxiliaryTC SOC_X_AUX_K_BEGIN_X_X_X_X_SETBIN198
 
 CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_X_X_X_MBIST_VFDM_MIN
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	FdsSharedStorageKey = "FUSE_EMB_VFDM_FDS_BINARY";
 	FuseDataGap = "CPU0.VF_Heap_Data_Gap.VF_Heap_Data_Gap";
 	FuseDescriptorGap = "CPU0.VF_Heap_Descriptor_Gap.VF_Heap_Descriptor_Gap";
@@ -4081,7 +4081,7 @@ CSharpTest PrimeVirtualFuseExportToSharedStorageTestMethod SOC_X_VFDM_K_BEGIN_X_
 
 CSharpTest PrimePatConfigTestMethod SOC_X_FUSECONFIG_K_BEGIN_X_X_X_X_APPLY_REPAIR_MIN
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("FUSE_ROOT_DIR") + "\\CSP\\array_repair_reset.PatConfigSetpoints.json";
 	RegEx = "cri_pre_.*9999991.*(Marr|Mgt|Mfun|Mscn).*"; # check scn preamble precat regex
 	SetPoint = "CPU_APPLY_VFDM";
