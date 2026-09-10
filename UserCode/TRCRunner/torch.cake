@@ -1,4 +1,4 @@
-<Cake OriginalMD5="061e90d7f7d119196345314c305c2fe4" CurrentMD5="d97a6a3359930f17490d32cfe264c894" SaveUser="qinsilin" LastSaveTime="6/25/2026 6:01:18 AM">
+<Cake OriginalMD5="84bd07a2da90c692ccae0920e0c2f87f" CurrentMD5="19a459cad9caf753f4214e8c795d68ce" SaveUser="qinsilin" LastSaveTime="9/2/2026 7:17:45 AM">
 <Settings>
 <ScriptOwner>Unknown</ScriptOwner>
 </Settings>
@@ -922,6 +922,7 @@ namespace Scripting
  * Change Log
  * v1.0 - Initial Release
  * v1.1 - Changing default ignored EDM port to port2. The alarm port is p2 when MIT owns the EDM template
+ * v1.2 - TRCPortChecks_MissingPortsLoglevel change to Caution
  */
 
 using System;
@@ -952,12 +953,12 @@ namespace Scripting
                 //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
                 //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
                 //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
-                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.966" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
+                GlobalConfig = new GlobalConfigs() { { @"MinVersion", @"1.3.4.966" }, { @"TPCONFIG", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"SOCKETSWITCH", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"EXPORT", @"0" }, { @"Product", @"defa" }, { @"Socket", @"trcrunner" }, { @"por_tps", @"default" } }
             }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
         }
 
         //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
-        public override string Description { get { return "-:TorchTP:-Standard:1.1 TRCPortChecks  is used to flag any hanging or missing ports"; } }
+        public override string Description { get { return "-:TorchTP:-Standard:1.2 TRCPortChecks  is used to flag any hanging or missing ports"; } }
 
         //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
         static string currentFolder = Environment.CurrentDirectory;
@@ -971,7 +972,9 @@ namespace Scripting
                 TRCPortChecksConfig config = new TRCPortChecksConfig();
                 config.TRCPortChecks_SkipPorts = new List&lt;int&gt;() { -1, -2 };
                 config.TRCPortChecks_IgnoreTests = new List&lt;string&gt;() { "" };
+                //checks tests to make sure all required ports are setup (to avoid quality events in prod)
                 config.TRCPortChecks_CheckPreheaders = true;
+                //config.TRCPortChecks_MissingPortsLoglevel = LogLevel.Caution; //missing ports log level
 
                 //This sections allows the test instance to set a b98/99 on a non-negative port #
                 //Add cases to skip bin 98/99 checks, format of list of skip ports, Regex of test instance name, Regex of module name
