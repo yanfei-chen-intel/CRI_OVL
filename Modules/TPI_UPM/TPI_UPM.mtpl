@@ -20,7 +20,15 @@ Counters
 	n99380004_fail_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_0,
 	p38000004_pass_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_1,
 	n38000006_fail_UPM_X_AUX_K_START_X_X_X_X_SETDFF_0,
-	p38000005_pass_UPM_X_AUX_K_START_X_X_X_X_SETDFF_1
+	p38000005_pass_UPM_X_AUX_K_START_X_X_X_X_SETDFF_1,
+	n99380005_fail_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_2,
+	n99380006_fail_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_3,
+	n99380007_fail_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_2,
+	n99380008_fail_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_3,
+	n99380009_fail_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_2,
+	n99380010_fail_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_3,
+	n99380011_fail_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_2,
+	n99380012_fail_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_3
 	#TODO add counters here
 }
 CSharpTest PrimeSharedStorageInserterTestMethod UPM_X_CALC_K_START_X_X_X_X_PREDICTORS_INIT
@@ -155,6 +163,18 @@ Flow TPI_UPM_START @START_SubFlow
 			IncrementCounters TPI_UPM::p38000001_pass_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_1;
 			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0750MV;
 		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380005_fail_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_2;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0750MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380006_fail_UPM_FULL_IDV_E_START_X_X_X_X_0650MV_3;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0750MV;
+		}
 		
 	}
 	FlowItem UPM_FULL_IDV_E_START_X_X_X_X_0750MV UPM_FULL_IDV_E_START_X_X_X_X_0750MV @EDC
@@ -181,6 +201,18 @@ Flow TPI_UPM_START @START_SubFlow
 		{
 			Property PassFail = "Pass";
 			IncrementCounters TPI_UPM::p38000002_pass_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_1;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0850MV;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380007_fail_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_2;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0850MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380008_fail_UPM_FULL_IDV_E_START_X_X_X_X_0750MV_3;
 			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0850MV;
 		}
 		
@@ -211,6 +243,18 @@ Flow TPI_UPM_START @START_SubFlow
 			IncrementCounters TPI_UPM::p38000003_pass_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_1;
 			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0950MV;
 		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380009_fail_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_2;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0950MV;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380010_fail_UPM_FULL_IDV_E_START_X_X_X_X_0850MV_3;
+			GoTo UPM_FULL_IDV_E_START_X_X_X_X_0950MV;
+		}
 		
 	}
 	FlowItem UPM_FULL_IDV_E_START_X_X_X_X_0950MV UPM_FULL_IDV_E_START_X_X_X_X_0950MV @EDC
@@ -237,6 +281,18 @@ Flow TPI_UPM_START @START_SubFlow
 		{
 			Property PassFail = "Pass";
 			IncrementCounters TPI_UPM::p38000004_pass_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_1;
+			GoTo UPM_X_AUX_K_START_X_X_X_X_SETDFF;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380011_fail_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_2;
+			GoTo UPM_X_AUX_K_START_X_X_X_X_SETDFF;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_UPM::n99380012_fail_UPM_FULL_IDV_E_START_X_X_X_X_0950MV_3;
 			GoTo UPM_X_AUX_K_START_X_X_X_X_SETDFF;
 		}
 		
