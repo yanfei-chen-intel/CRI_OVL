@@ -1791,9 +1791,11 @@ Counters
 	n65190032_fail_SSA_MEDIA_SCBD_K_END_X_X_NOM_X_KS_7,
 	n65190033_fail_ALL_RENDER_SCBD_K_END_X_X_MAX_X_KS_7,
 	n65190035_fail_ALL_MEDIA_SCBD_K_END_X_X_MAX_X_KS_7,
-	n90650003_fail_VRF_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
+	n90650003_fail_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_2,
 	n90650004_fail_SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_0,
 	n90650005_fail_SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
+	n90650008_fail_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_0,
+	n90650009_fail_VRF_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
 	n90650017_fail_SSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_0,
 	n90650019_fail_LSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_0,
 	n90650020_fail_LSA_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3,
@@ -2124,7 +2126,7 @@ CSharpTest VminTC RAM_MEDIA_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest VminTC RAM_MEDIA_VMIN_K_EXVF_TITO_GT_MIN_HFM_1100
@@ -2209,7 +2211,7 @@ CSharpTest VminTC RAM_RENDER_VMIN_E_EXVF_TITO_GT_MIN_LFM_0400
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz,Marr:ratio_modify_GTCLK:400MHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	BypassPort = -1;
+	BypassPort = 1;
 }
 
 CSharpTest RunCallback CTRL_X_UF_E_DEDC_X_X_X_X_JSONRUN_RWA_MEDIA_SSA
@@ -7629,8 +7631,50 @@ CSharpTest AuxiliaryTC VRF_RENDER_AUX_E_BEGIN_X_X_X_X_SETVMINREPBIN_BP566_0P8V
 	Storage = "SharedStorage";
 }
 
+CSharpTest PrimeScreenTestTestMethod ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS
+{
+	ScreenTestSet = "Reset_VminGSDS";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/ARR_GT/InputFiles/SCREEN_TEST_ARR_GT.json";
+	BypassPort = -1;
+}
+
 Flow SETUP
 {
+	FlowItem ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99600002_fail_ARR_GT_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98600002_fail_ARR_GT_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650008_fail_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_0;
+			SetBin b90650008_fail_ARR_GT_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters ARR_GT::n90650003_fail_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_2;
+			SetBin b90650003_fail_ARR_GT_ALL_X_SCREEN_K_BEGIN_X_X_X_X_RESET_DEFAULT_GSDS_2;
+			Return 0;
+		}
+	}
+	
 	FlowItem CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU CTRL_X_PATMOD_K_BEGIN_X_X_X_X_RESET_GT_SKU
 	{
 		Result -2
@@ -34665,7 +34709,7 @@ Flow ARR_GT_STRESS @STRESS_SubFlow @SDTSTRESS_SubFlow
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters ARR_GT::n90650003_fail_VRF_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3;
+			IncrementCounters ARR_GT::n90650009_fail_VRF_RENDER_HVQK_K_STRESS_TITO_GT_MAX_LFM_3;
 			GoTo SSA_MEDIA_HVQK_K_STRESS_TITO_GT_MAX_LFM;
 			# SetBin
 			# IncrementCounters
