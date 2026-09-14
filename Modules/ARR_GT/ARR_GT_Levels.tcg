@@ -34,6 +34,23 @@ TestCondition bf_lvl_OVERRIDE_defaultExact_GT0P70
 	Selector = defaultExact;
 }
 
+SpecificationSet bf_lvl_OVERRIDE_defaultExact_GT0P80 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
+{
+	Voltage VCCGT_prog = 0.8V;
+}
+
+TestConditionGroup bf_lvl_OVERRIDE_defaultExact_GT0P80_TCG
+{
+	SpecificationSet = bf_lvl_OVERRIDE_defaultExact_GT0P80;
+	Level = __main__::bf_lvl;
+}
+
+TestCondition bf_lvl_OVERRIDE_defaultExact_GT0P80
+{
+	TestConditionGroup  = bf_lvl_OVERRIDE_defaultExact_GT0P80_TCG;
+	Selector = defaultExact;
+}
+
 SpecificationSet bf_lvl_OVERRIDE_defaultExact_GT0P62 (defaultExact,defaultMax,defaultMin,g100Exact,g100Max,g100Min) Inherits __main__::bf_lvl_PARAMS
 {
 	Voltage VCCGT_prog = 0.62V;
