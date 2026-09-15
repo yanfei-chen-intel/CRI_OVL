@@ -1827,7 +1827,10 @@ Counters
 	n90420061_fail_CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_PCIEFORK_0,
 	n90420062_fail_CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_0,
 	n90420063_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_0,
-	n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2
+	n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2,
+	n90830000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0,
+	p81810000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_1,
+	p99990000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2
 }
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_AFMN00L_SPOFI_E_END_SSN_X_NOM_LFM
@@ -2044,21 +2047,21 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_HFM_1600
 
 CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	SetPointsPreInstance = "MGdrv:gttap_freq_soc:2.5GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
 	SetPointsPostInstance = "MGdrv:gttap_freq_soc:0.4GHz,MGdrv:ddr_rate:10.7gbps,MGdrv:fabpll_freq:1700MHz";
-	EndVoltageLimits = "1.0"; # USER TODO: define value
+	EndVoltageLimits = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_REC"; # USER TODO: define value
 	LevelsTc = "BASE::bf_vmin_lvl_defaultExact"; # USER TODO: define value
-	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_list"; # USER TODO: define value
-	StartVoltages = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500_PREDICT"; # USER TODO: define value
+	Patlist = "scn_unc_x_vccgt_x_exvf_ssn400_edt_pbmemhashall_atspeed_ph1_vmin_sort_grp_list"; # USER TODO: define value
+	StartVoltages = "ATSPEED_RENDER_VMIN_K_EXVF_SNI_GT_X_X_F5_2500_80FG_REC"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
 	TestMode = "SingleVmin"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
-	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	StartVoltagesForRetry = "0.4";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500 --tname_suf _VMIN)";
+	#VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
+	#PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	#StartVoltagesForRetry = "0.4";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500 --tname_suf _VMIN)";
 }
 
 CSharpTest PrimeScanHRYTestMethod ATSPEED_AFMN00L_HRY_K_END_SSN_X_NOM_LFM
@@ -9252,6 +9255,11 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC
 	TotalFailCaptureCount = 5000;
 	PerPatFailCaptureCount = 60;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_TATPG_END_SKU";
+}
+CSharpTest PrimeSortCheckBinTestMethod CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF
+{
+	BypassPort = -1;
+	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_BIN/InputFiles/SortBinCalculatorConfigSDS.json";
 }
 
 Flow LPDDR_BEGIN_SPOFI
@@ -26943,6 +26951,45 @@ Flow SCN_SOC_POSTHVQK @POSTHVQK_SubFlow
 
 Flow SCN_SOC_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 {
+	FlowItem CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99930000_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b99990000_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			SetBin b90830000_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0;
+			IncrementCounters SCN_SOC::n90830000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_SOC::p81810000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_1;
+			GoTo ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_SOC::p99990000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+	}
 	FlowItem ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400 ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400 @EDC
 	{
 		Result -2
