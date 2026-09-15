@@ -1828,9 +1828,11 @@ Counters
 	n90420062_fail_CTRL_X_AUX_K_PREHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_0,
 	n90420063_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_0,
 	n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2,
-	n90830000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0,
-	p81810000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_1,
-	p99990000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2
+	n90470000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0,
+	n90470001_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_4,
+	n90470002_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_5,
+	p81810013_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_1,
+	p99990005_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2
 }
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_AFMN00L_SPOFI_E_END_SSN_X_NOM_LFM
@@ -2058,10 +2060,10 @@ CSharpTest VminTC ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500
 	TestMode = "SingleVmin"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	#VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
-	#PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	#StartVoltagesForRetry = "0.4";
-	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500 --tname_suf _VMIN)";
+	# VminResult = "ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500";
+	# PatternNameCounterIndexes = "9,10,11,12,13,14,15";
+	# StartVoltagesForRetry = "0.4";
+	# PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500 --tname_suf _VMIN)";
 }
 
 CSharpTest PrimeScanHRYTestMethod ATSPEED_AFMN00L_HRY_K_END_SSN_X_NOM_LFM
@@ -9256,6 +9258,7 @@ CSharpTest ScanHRYOCC ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC
 	PerPatFailCaptureCount = 60;
 	SharedStorageHRYExportKey = "SOC_SCN_LPDDR_TATPG_END_SKU";
 }
+
 CSharpTest PrimeSortCheckBinTestMethod CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF
 {
 	BypassPort = -1;
@@ -26953,25 +26956,35 @@ Flow SCN_SOC_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 {
 	FlowItem CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF
 	{
-		Result -2 { Property PassFail = "Fail"; SetBin b99930000_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_n2; Return -2; }
-		Result -1 { Property PassFail = "Fail"; SetBin b99990000_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_n1; Return -1; }
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420020_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420020_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_n1;
+			Return -1;
+		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			SetBin b90830000_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0;
-			IncrementCounters SCN_SOC::n90830000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0;
+			IncrementCounters SCN_SOC::n90470000_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0;
+			SetBin b90470000_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0;
 			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			IncrementCounters SCN_SOC::p81810000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_1;
+			IncrementCounters SCN_SOC::p81810013_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_1;
 			GoTo ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_TFM_2500;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
-			IncrementCounters SCN_SOC::p99990000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2;
+			IncrementCounters SCN_SOC::p99990005_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2;
 			Return 1;
 		}
 		Result 3
@@ -26982,14 +26995,19 @@ Flow SCN_SOC_EXVF @EXVF_SubFlow @SDTEXVF_SubFlow
 		Result 4
 		{
 			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90470001_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_4;
+			SetBin b90470001_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90470002_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_5;
+			SetBin b90470002_fail_SCN_SOC_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_5;
 			Return 1;
 		}
 	}
+	
 	FlowItem ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400 ATSPEED_PBMEMHASH_VMIN_E_EXVF_X_X_X_LFM_400 @EDC
 	{
 		Result -2
