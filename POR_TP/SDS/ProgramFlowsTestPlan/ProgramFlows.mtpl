@@ -1620,7 +1620,6 @@ FlowItem PTH_POWER_END PTH_POWER::PTH_POWER_END
 	}
 }  # End of Flow END_SubFlow
 
-
 Flow EXVF_SubFlow
 {
 	FlowItem ARR_GT_EXVF ARR_GT::ARR_GT_EXVF
@@ -2412,7 +2411,7 @@ Flow MAIN
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo DEDC_SubFlow;
+			GoTo EXVF_SubFlow;
 		}		
 	}
 
@@ -2468,34 +2467,6 @@ Flow MAIN
 			GoTo BIN_SubFlow;
 		}		
 	}	
-	FlowItem DEDC_SubFlow DEDC_SubFlow
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			GoTo ALARM_SubFlow;
-		}		
-		Result -1
-		{
-			Property PassFail = "Fail";
-			GoTo ALARM_SubFlow;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			GoTo FAILFLOW_SubFlow;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo EXVF_SubFlow;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			GoTo EXVF_SubFlow;
-		}		
-	}
 	FlowItem ALARM_SubFlow ALARM_SubFlow
 	{
 		Result -2
