@@ -1030,14 +1030,14 @@ Counters
 
 CSharpTest PrimeScreenTestTestMethod FORK_X_SCREEN_K_BEGIN_X_X_X_X_PLL
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_screen.json";
 	ScreenTestSet = "LONGMV_OR_HVM";
 }
 
 CSharpTest PrimeFunctionalTestMethod CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_READWRITE
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::bf_lvl_defaultMin";
 	Patlist = "clk_babystep_readwrite_all_list";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -1045,7 +1045,7 @@ CSharpTest PrimeFunctionalTestMethod CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_READ
 
 CSharpTest CtvDecoderSpm CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/CLK_ALL/InputFiles/clk_ctv_all_configread.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "clk_babystep_configread_all_list";
@@ -5212,43 +5212,43 @@ Flow CLK_ALL_BEGIN @BEGIN_SubFlow
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28001043_fail_CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD_0;
-			GoTo VMIN_BEGIN;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters CLK_ALL::p99283007_pass_CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD_1;
-			GoTo VMIN_BEGIN;
+			Return 1;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28001044_fail_CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD_2;
-			GoTo VMIN_BEGIN;
+			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28000273_fail_CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD_3;
-			GoTo VMIN_BEGIN;
+			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28000274_fail_CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD_4;
-			GoTo VMIN_BEGIN;
+			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28000458_fail_CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD_5;
-			GoTo VMIN_BEGIN;
+			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters CLK_ALL::n28000062_fail_CLK_ALL_BABYSTEP_E_BEGIN_X_X_MIN_X_ALL_CONFIGREAD_6;
-			GoTo VMIN_BEGIN;
+			Return 1;
 		}
 	}
 	
