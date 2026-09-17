@@ -5312,7 +5312,8 @@ Flow VMAX_HVM
 
 Flow HVM
 {
-	FlowItem VMIN_HVM VMIN_HVM
+	
+	FlowItem VMAX_HVM VMAX_HVM
 	{
 		Result -2
 		{
@@ -5327,16 +5328,15 @@ Flow HVM
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo VMAX_HVM;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo VMAX_HVM;
+			Return 1;
 		}
 	}
-	
-	FlowItem VMAX_HVM VMAX_HVM
+	FlowItem VMIN_HVM VMIN_HVM
 	{
 		Result -2
 		{
@@ -5407,7 +5407,7 @@ Flow SIO_LEAKAGE_END @END_SubFlow @SDTEND_SubFlow
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SIO_LEAKAGE::p9000300_pass_BSCAN_X_SCREEN_K_END_X_X_X_X_LKG_3;
-			GoTo DATA_COLLECTION;
+			GoTo HVM;
 			# SetBin
 			# IncrementCounters
 		}
@@ -5482,12 +5482,12 @@ Flow SIO_LEAKAGE_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo DATA_COLLECTION;
+			GoTo HVM;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo DATA_COLLECTION;
+			GoTo HVM;
 		}
 	}
 	
@@ -5506,12 +5506,12 @@ Flow SIO_LEAKAGE_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo HVM;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo HVM;
+			Return 1;
 		}
 	}
 	

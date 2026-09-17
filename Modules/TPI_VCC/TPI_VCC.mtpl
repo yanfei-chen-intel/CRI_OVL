@@ -262,7 +262,7 @@ Counters
 	n89870013_fail_CONT_X_ADTL_K_FINAL_X_X_X_X_X_4,
 	n89870014_fail_CONT_X_ADTL_K_FINAL_X_X_X_X_X_5,
 	n89890000_fail_CONT_X_SHIFT_E_SDTFINAL_X_X_X_X_X_X_SETVCCSHIFT_0,
-	n89890038_fail_CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT_0,
+	n89890002_fail_CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT_0,
 	n90080000_fail_CONT_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_0,
 	n90080001_fail_CONT_X_PWRDWN_K_SDTSTART_X_X_X_X_PRIME_2,
 	n90080007_fail_CONT_X_PWRDWN_K_START_X_X_X_X_PRIME_0,
@@ -276,7 +276,7 @@ Counters
 	n90800011_fail_CONT_X_PWRDWN_K_FINAL_X_X_X_X_FRONT_0,
 	n90800012_fail_CONT_X_PWRDWN_K_FINAL_X_X_X_X_FRONT_2,
 	p89890001_pass_CONT_X_SHIFT_E_SDTFINAL_X_X_X_X_X_X_SETVCCSHIFT_1,
-	p89890039_pass_CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT_1
+	p89890039_pass_CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT_1
 }
 
 # ###SPEXVcc StartFlow ######
@@ -711,16 +711,16 @@ CSharpTest PrimeSortVccContinuityTestMethod CONT_X_DC_E_START_X_X_X_X_CHAR_LC
 
 CSharpTest PrimeSortAdtlTestMethod CONT_X_ADTL_K_FINAL_X_X_X_X_X
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	ConfigFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/TPI_VCC/InputFiles/VCC_FINAL_ADTL.json";
 	YMinMax = "-10,200";
 	XMinMax = "-10,200";
 	Resolution = 7;
 }
 
-CSharpTest PrimeAuxiliaryTestMethod CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT
+CSharpTest PrimeAuxiliaryTestMethod CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT
 {
-	BypassPort = 1;
+	BypassPort = -1;
 	DataType = "String";
 	Expression = "'1'";
 	ResultToken = "G.U.S.ISVCCSHIFT";
@@ -2226,7 +2226,6 @@ Flow VCC_Charactization
 	}
 }
 
-
 Flow TPI_VCC_START @START_SubFlow
 {
 	FlowItem CONT_ALL_DC_K_START_X_X_X_X CONT_ALL_DC_K_START_X_X_X_X
@@ -2529,13 +2528,29 @@ Flow TPI_VCC_START @START_SubFlow
 			Return 0;
 		}
 	}
-
+	
 	FlowItem CHARACTERIZATION CHARACTERIZATION
 	{
-		Result -2 { Property PassFail = "Fail"; Return -2; }
-		Result -1 { Property PassFail = "Fail"; Return -1; }
-		Result 0 { Property PassFail = "Fail"; GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME; }
-		Result 1 { Property PassFail = "Pass"; GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;}
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CONT_X_PWRDWN_K_START_X_X_X_X_PRIME;
+		}
 	}
 	
 	FlowItem VCC_Charactization VCC_Charactization
@@ -2600,7 +2615,7 @@ Flow TPI_VCC_START @START_SubFlow
 			SetBin b90080008_fail_TPI_VCC_CONT_X_PWRDWN_K_START_X_X_X_X_PRIME_2;
 			Return 0;
 		}
-	}	
+	}
 }
 
 Flow SDS_VCCSHIFT
@@ -2636,21 +2651,21 @@ Flow SDS_VCCSHIFT
 			Property PassFail = "Fail";
 			IncrementCounters TPI_VCC::n89870011_fail_CONT_X_ADTL_K_FINAL_X_X_X_X_X_2;
 			SetBin b89870011_fail_TPI_VCC_CONT_X_ADTL_K_FINAL_X_X_X_X_X_2;
-			GoTo CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT;
+			GoTo CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_VCC::n89870012_fail_CONT_X_ADTL_K_FINAL_X_X_X_X_X_3;
 			SetBin b89870012_fail_TPI_VCC_CONT_X_ADTL_K_FINAL_X_X_X_X_X_3;
-			GoTo CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT;
+			GoTo CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters TPI_VCC::n89870013_fail_CONT_X_ADTL_K_FINAL_X_X_X_X_X_4;
 			SetBin b89870013_fail_TPI_VCC_CONT_X_ADTL_K_FINAL_X_X_X_X_X_4;
-			GoTo CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT;
+			GoTo CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT;
 		}
 		Result 5
 		{
@@ -2661,30 +2676,31 @@ Flow SDS_VCCSHIFT
 		}
 	}
 	
-	FlowItem CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT @EDC
+	FlowItem CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
-			SetBin b99890009_fail_TPI_VCC_CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT_n2;
+			SetBin b99890009_fail_TPI_VCC_CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
-			SetBin b98890008_fail_TPI_VCC_CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT_n1;
+			SetBin b98890008_fail_TPI_VCC_CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters TPI_VCC::n89890038_fail_CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT_0;
+			IncrementCounters TPI_VCC::n89890002_fail_CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT_0;
+			SetBin b89890002_fail_TPI_VCC_CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT_0;
 			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			IncrementCounters TPI_VCC::p89890039_pass_CONT_X_SHIFT_E_FINAL_X_X_X_X_X_X_SETVCCSHIFT_1;
+			IncrementCounters TPI_VCC::p89890039_pass_CONT_X_SHIFT_K_FINAL_X_X_X_X_X_X_SETVCCSHIFT_1;
 			Return 1;
 		}
 	}

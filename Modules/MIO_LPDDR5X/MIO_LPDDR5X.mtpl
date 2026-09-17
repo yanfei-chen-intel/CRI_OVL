@@ -616,10 +616,10 @@ Counters
 	n16060032_fail_LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREADWRITE_3,
 	n16060033_fail_LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREADWRITE_4,
 	n16060034_fail_LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREADWRITE_5,
+	n16060035_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0,
 	n16060903_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_3,
 	n16060904_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_4,
 	n16060906_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_0,
-	n16061806_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0,
 	n16061807_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5,
 	n16061812_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_2,
 	n16061820_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_5,
@@ -636,6 +636,7 @@ Counters
 	n16063573_fail_LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPD_2,
 	n16063574_fail_LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPU_0,
 	n16063575_fail_LPDDR5X_X_FUNCDC_E_END_X_X_NOM_X_RTERMTXDSPU_2,
+	n16080605_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3,
 	n90160000_fail_LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_EXTLPBK_ALLPHY_9P6G_0,
 	n90160001_fail_LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_INTLPBK_ALLPHY_10P7G_0,
 	n90160002_fail_LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_INTLPBK_ALLPHY_9P6G_0,
@@ -689,7 +690,6 @@ Counters
 	p16080602_pass_LPDDR5X_X_GFXADDBYUSERDEF_K_END_X_X_NOM_X_ADDTAG_1,
 	p16080603_pass_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_1,
 	p16080604_pass_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_2,
-	p16080605_pass_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3,
 	p90160804_pass_LPDDR5X_X_PATCONFIG_K_INIT_X_X_X_X_PRBS_1,
 	p99160000_pass_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_PLLCHECK_9P6G_1,
 	p99160002_pass_LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_9P6G_1,
@@ -841,7 +841,7 @@ CSharpTest PrimePatConfigTestMethod LPDDR5X_X_PATCONFIG_K_INIT_X_X_X_X_PRBS
 
 CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	Patlist = "phy_reg_write_read";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -1162,7 +1162,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_EXTLPBK_AL
 
 CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_MIN_X_REGISTERREADWRITE
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	Patlist = "phy_reg_write_read";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -1331,7 +1331,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MIN_X_SETBINNINGTXDSPU
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
@@ -1341,7 +1341,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_10P7G
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_PLLCHECK_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_PLL_BIST.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_10p7";
@@ -1351,7 +1351,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_PLLCHECK_10P7G
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_DDL_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DDL_BIST.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_10p7";
@@ -1361,7 +1361,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_DDL_10P7G
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_INT_BIST.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_10p7";
@@ -1387,7 +1387,7 @@ CSharpTest PrimeScreenTestTestMethod LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_EXTLPBK_AL
 
 CSharpTest PrimeFunctionalTestMethod LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREADWRITE
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	Patlist = "phy_reg_write_read";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
@@ -1556,7 +1556,7 @@ CSharpTest PGMBmgMioTrimTC LPDDR5X_X_MIOTRIM_E_END_X_X_MAX_X_SETBINNINGTXDSPU
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_CALCODE.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_calcode_capture_10p7";
@@ -1566,7 +1566,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_10P7G
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_PLLCHECK_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_PLL_BIST.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_pll_bist_ctv_10p7";
@@ -1576,7 +1576,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_PLLCHECK_10P7G
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_DDL_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_DDL_BIST.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_ddl_bist_ctv_10p7";
@@ -1586,7 +1586,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_DDL_10P7G
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_INT_BIST.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_10p7";
@@ -1615,7 +1615,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_RED_2PHY_9P6G_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_RED_EXT_BIST_B.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6";
+	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1625,7 +1625,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_PURPLE_A_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_A";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1635,7 +1635,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_GREEN_A_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_A";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1645,7 +1645,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_RED_2PHY_10P7G
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_RED_EXT_BIST_B.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7";
+	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1655,7 +1655,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_PURPLE_A_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_A";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1665,7 +1665,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_GREEN_A_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_A";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1685,7 +1685,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_PURPLE_B_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_B";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1705,7 +1705,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_GREEN_B_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_B";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1725,7 +1725,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_PURPLE_B_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_B";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1745,7 +1745,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_GREEN_B_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_B";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1765,7 +1765,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_PURPLE_C_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_C";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1785,7 +1785,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_GREEN_C_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_C";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1815,7 +1815,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_9P6G_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_RED_EXT_BIST_B.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6";
+	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1825,7 +1825,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_A_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_A";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1845,7 +1845,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_B_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_B";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1865,7 +1865,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_GREEN_B_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_B";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1895,7 +1895,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_C_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_C";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1905,7 +1905,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_GREEN_C_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_C";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1925,7 +1925,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_GREEN_A_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_A";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1955,7 +1955,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_9P6G_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_RED_EXT_BIST_B.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6";
+	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_9p6_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1965,7 +1965,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_A_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_A";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -1985,7 +1985,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_B_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_B";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2005,7 +2005,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_GREEN_B_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_B";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2035,7 +2035,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_C_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_C";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_9p6_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2045,7 +2045,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_GREEN_C_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_C";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2065,7 +2065,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_GREEN_A_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_A";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_9p6_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2085,7 +2085,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_PURPLE_C_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_C";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2105,7 +2105,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_EXTLPBK_GREEN_C_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_C";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioExact";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2145,7 +2145,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_RED_EXT_BIST_B.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7";
+	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2155,7 +2155,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_A_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_A";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2165,7 +2165,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_GREEN_A_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_A";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2185,7 +2185,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_B_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_B";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2205,7 +2205,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_GREEN_B_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_B";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2225,7 +2225,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_C_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_C";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2245,7 +2245,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_GREEN_C_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_C";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMax";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2285,7 +2285,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_RED_EXT_BIST_B.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7";
+	Patlist = "sort_phy_red_ext_loopback_all_slices_ctv_10p7_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2295,7 +2295,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_A_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_A";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2305,7 +2305,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_GREEN_A_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_A_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_A";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_A_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2325,7 +2325,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_B_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_B";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2345,7 +2345,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_GREEN_B_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_B_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_B";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_B_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2365,7 +2365,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_C_19PHY
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_PURPLE_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_C";
+	Patlist = "sort_phy_purple_ext_loopback_all_slices_float_ctv_10p7_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -2385,7 +2385,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_GREEN_C_19PHY_
 	BypassPort = -1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_SORT_GREEN_C_EXT_BIST_REC.csv";
 	CtvCapturePins = "TDO";
-	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_C";
+	Patlist = "sort_phy_green_ext_loopback_all_slices_float_ctv_10p7_C_rec";
 	LevelsTc = "BASE::sio_wterm_lvl_hsioMin";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 }
@@ -5128,6 +5128,63 @@ Flow MIO_LPDDR5X_INIT @INIT
 
 Flow MIO_LPDDR5X_END_10P7G_VMIN
 {
+	
+	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99160102_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98160042_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010130_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_0;
+			##EDC## SetBin b16010130_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_0;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters MIO_LPDDR5X::p99160103_pass_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_1;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_A_19PHY_10P7G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010131_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_2;
+			##EDC## SetBin b16010131_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_2;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010132_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_3;
+			##EDC## SetBin b16010132_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_3;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010133_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_4;
+			##EDC## SetBin b16010133_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_4;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010134_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_5;
+			##EDC## SetBin b16010134_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_5;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+	}
 	FlowItem LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_10P7G LPDDR5X_X_CTVSPM_E_END_X_X_MIN_X_CALCODEREADOUT_10P7G @EDC
 	{
 		Result -2
@@ -5374,25 +5431,25 @@ Flow MIO_LPDDR5X_END_10P7G_VMIN
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n90160004_fail_LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G_0;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters MIO_LPDDR5X::p16080008_pass_LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G_1;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16050005_fail_LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G_2;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
 			IncrementCounters MIO_LPDDR5X::p16080009_pass_LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_INTLPBK_ALLPHY_10P7G_3;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 	}
 	
@@ -5435,63 +5492,6 @@ Flow MIO_LPDDR5X_END_10P7G_VMIN
 			Property PassFail = "Pass";
 			IncrementCounters MIO_LPDDR5X::p16080011_pass_LPDDR5X_X_SCREEN_E_END_X_X_MIN_X_EXTLPBK_ALLPHY_10P7G_3;
 			Return 1;
-		}
-	}
-	
-	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99160102_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98160042_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010130_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_0;
-			##EDC## SetBin b16010130_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_0;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters MIO_LPDDR5X::p99160103_pass_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_1;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_PURPLE_A_19PHY_10P7G;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010131_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_2;
-			##EDC## SetBin b16010131_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_2;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010132_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_3;
-			##EDC## SetBin b16010132_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_3;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010133_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_4;
-			##EDC## SetBin b16010133_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_4;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010134_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_5;
-			##EDC## SetBin b16010134_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_5;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MIN_X_EXTLPBK_RED_2PHY_10P7G_REC;
 		}
 	}
 	
@@ -7698,6 +7698,30 @@ Flow MIO_LPDDR5X_END_9P6G_VMIN
 
 Flow VMIN_END
 {
+	
+	FlowItem MIO_LPDDR5X_END_10P7G_VMIN MIO_LPDDR5X_END_10P7G_VMIN
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
 	FlowItem LPDDR5X_X_FUNC_E_END_X_X_MIN_X_REGISTERREADWRITE LPDDR5X_X_FUNC_E_END_X_X_MIN_X_REGISTERREADWRITE @EDC
 	{
 		Result -2
@@ -7765,12 +7789,12 @@ Flow VMIN_END
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo MIO_LPDDR5X_END_10P7G_VMIN;
+			GoTo MIO_LPDDR5X_END_VMIN_DC;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo MIO_LPDDR5X_END_10P7G_VMIN;
+			GoTo MIO_LPDDR5X_END_VMIN_DC;
 		}
 	}
 	
@@ -7797,34 +7821,67 @@ Flow VMIN_END
 			Return 1;
 		}
 	}
+}
+
+Flow MIO_LPDDR5X_END_10P7G_VMAX
+{
 	
-	FlowItem MIO_LPDDR5X_END_10P7G_VMIN MIO_LPDDR5X_END_10P7G_VMIN
+	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G @EDC
 	{
 		Result -2
 		{
 			Property PassFail = "Fail";
+			SetBin b99160210_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_n2;
 			Return -2;
 		}
 		Result -1
 		{
 			Property PassFail = "Fail";
+			SetBin b98160111_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_n1;
 			Return -1;
 		}
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo MIO_LPDDR5X_END_VMIN_DC;
+			IncrementCounters MIO_LPDDR5X::n16010400_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_0;
+			##EDC## SetBin b16010400_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_0;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo MIO_LPDDR5X_END_VMIN_DC;
+			IncrementCounters MIO_LPDDR5X::p99160211_pass_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_1;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_A_19PHY_10P7G;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010401_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_2;
+			##EDC## SetBin b16010401_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_2;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010402_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_3;
+			##EDC## SetBin b16010402_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_3;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010403_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_4;
+			##EDC## SetBin b16010403_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_4;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16010404_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_5;
+			##EDC## SetBin b16010404_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_5;
+			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
 		}
 	}
-}
-
-Flow MIO_LPDDR5X_END_10P7G_VMAX
-{
 	FlowItem LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_10P7G LPDDR5X_X_CTVSPM_E_END_X_X_MAX_X_CALCODEREADOUT_10P7G @EDC
 	{
 		Result -2
@@ -8071,25 +8128,25 @@ Flow MIO_LPDDR5X_END_10P7G_VMAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n90160011_fail_LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G_0;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters MIO_LPDDR5X::p16080016_pass_LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G_1;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16050015_fail_LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G_2;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 		Result 3
 		{
 			Property PassFail = "Pass";
 			IncrementCounters MIO_LPDDR5X::p16080017_pass_LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_INTLPBK_ALLPHY_10P7G_3;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G;
+			Return 1;
 		}
 	}
 	
@@ -8132,63 +8189,6 @@ Flow MIO_LPDDR5X_END_10P7G_VMAX
 			Property PassFail = "Pass";
 			IncrementCounters MIO_LPDDR5X::p16080019_pass_LPDDR5X_X_SCREEN_E_END_X_X_MAX_X_EXTLPBK_ALLPHY_10P7G_3;
 			Return 1;
-		}
-	}
-	
-	FlowItem LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99160210_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98160111_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010400_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_0;
-			##EDC## SetBin b16010400_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_0;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters MIO_LPDDR5X::p99160211_pass_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_1;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_PURPLE_A_19PHY_10P7G;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010401_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_2;
-			##EDC## SetBin b16010401_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_2;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 3
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010402_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_3;
-			##EDC## SetBin b16010402_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_3;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 4
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010403_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_4;
-			##EDC## SetBin b16010403_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_4;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
-		}
-		Result 5
-		{
-			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16010404_fail_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_5;
-			##EDC## SetBin b16010404_fail_MIO_LPDDR5X_LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_5;
-			GoTo LPDDR5X_X_CTVSPM_K_END_X_X_MAX_X_EXTLPBK_RED_2PHY_10P7G_REC;
 		}
 	}
 	
@@ -10395,6 +10395,30 @@ Flow MIO_LPDDR5X_END_9P6G_VMAX
 
 Flow VMAX_END
 {
+	
+	FlowItem MIO_LPDDR5X_END_10P7G_VMAX MIO_LPDDR5X_END_10P7G_VMAX
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			Return 1;
+		}
+	}
 	FlowItem LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREADWRITE LPDDR5X_X_FUNC_E_END_X_X_MAX_X_REGISTERREADWRITE @EDC
 	{
 		Result -2
@@ -10462,12 +10486,12 @@ Flow VMAX_END
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo MIO_LPDDR5X_END_10P7G_VMAX;
+			GoTo MIO_LPDDR5X_END_VMAX_DC;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo MIO_LPDDR5X_END_10P7G_VMAX;
+			GoTo MIO_LPDDR5X_END_VMAX_DC;
 		}
 	}
 	
@@ -10492,30 +10516,6 @@ Flow VMAX_END
 		{
 			Property PassFail = "Pass";
 			Return 1;
-		}
-	}
-	
-	FlowItem MIO_LPDDR5X_END_10P7G_VMAX MIO_LPDDR5X_END_10P7G_VMAX
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			GoTo MIO_LPDDR5X_END_VMAX_DC;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo MIO_LPDDR5X_END_VMAX_DC;
 		}
 	}
 }
@@ -10647,7 +10647,7 @@ Flow MIO_LPDDR5X_END @END_SubFlow @SDTEND_SubFlow
 		}
 	}
 	
-	FlowItem LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE @EDC
+	FlowItem LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE
 	{
 		Result -2
 		{
@@ -10664,7 +10664,8 @@ Flow MIO_LPDDR5X_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			IncrementCounters MIO_LPDDR5X::n16061806_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0;
+			IncrementCounters MIO_LPDDR5X::n16060035_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0;
+			SetBin b16060035_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_0;
 			Return 1;
 		}
 		Result 1
@@ -10681,29 +10682,30 @@ Flow MIO_LPDDR5X_END @END_SubFlow @SDTEND_SubFlow
 		}
 		Result 3
 		{
-			Property PassFail = "Pass";
-			IncrementCounters MIO_LPDDR5X::p16080605_pass_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3;
+			Property PassFail = "Fail";
+			IncrementCounters MIO_LPDDR5X::n16080605_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3;
+			SetBin b16080605_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_3;
 			Return 1;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16060004_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4;
-			##EDC## SetBin b16060004_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4;
+			SetBin b16060004_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_4;
 			Return 1;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16061807_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5;
-			##EDC## SetBin b16061807_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5;
+			SetBin b16061807_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_5;
 			Return 1;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16061821_fail_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6;
-			##EDC## SetBin b16061821_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6;
+			SetBin b16061821_fail_MIO_LPDDR5X_LPDDR5X_X_GFXEVALUATE_K_END_X_X_NOM_X_EVALUATE_6;
 			Return 1;
 		}
 	}

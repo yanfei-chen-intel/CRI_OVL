@@ -1,31 +1,39 @@
 {
-    "JsonScreenConfig": [
-        {
-            "TestName": "Check_BEGIN_CHAIN_FLOW_GSDS",
-            "TestConfig": [
-                ["Check_Render_INJFAIL", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_INJFAIL", "==", "Literal", "GT0", "2", "Check_Render_ATPG"],
-                ["Check_Render_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_TATPG", "2"],
-                ["Check_Render_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_TATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_INJFAIL", "2"],
-                ["Check_Media_INJFAIL", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_INJFAIL", "==", "Literal", "GT0", "2", "Check_Media_ATPG"],
-                ["Check_Media_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_TATPG", "2"],
-                ["Check_Media_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_TATPG_FAIL", "==", "Literal", "DSS32", "1", "2"]
-            ]
-        },
-        {
-            "TestName": "Check_BEGIN_RENDER_FLOW_GSDS",
-            "TestConfig": [
-                ["Check_Render_INJFAIL", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_INJFAIL", "==", "Literal", "GT0", "2", "Check_Render_ATPG"],
-                ["Check_Render_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_TATPG", "2"],
-                ["Check_Render_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_TATPG_FAIL", "==", "Literal", "DSS32", "1", "2"]
-            ]
-        },
-        {
-            "TestName": "Check_BEGIN_MEDIA_FLOW_GSDS",
-            "TestConfig": [
-                ["Check_Media_INJFAIL", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_INJFAIL", "==", "Literal", "GT0", "2", "Check_Media_ATPG"],
-                ["Check_Media_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_TATPG", "2"],
-                ["Check_Media_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_TATPG_FAIL", "==", "Literal", "DSS32", "1", "2"]
-            ]
-        }
-    ]
+  "JsonScreenConfig": [
+    {
+      "TestName": "Check_BEGIN_CHAIN_FLOW_GSDS",
+      "TestConfig": [
+        [ "Check_Render_OCC", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_OCC", "==", "Literal", "GT0", "2", "Check_Render_REC_ATPG" ],
+        [ "Check_Render_REC_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_REC_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_COM_ATPG", "2" ],
+        [ "Check_Render_COM_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_COM_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_REC_TATPG", "2" ],
+        [ "Check_Render_REC_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_REC_TATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_COM_TATPG", "2" ],
+        [ "Check_Render_COM_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_COM_TATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_OCC", "2" ],
+        [ "Check_Media_OCC", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_OCC", "==", "Literal", "GT0", "2", "Check_Media_REC_ATPG" ],
+        [ "Check_Media_REC_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_REC_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_COM_ATPG", "2" ],
+        [ "Check_Media_COM_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_COM_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_REC_TATPG", "2" ],
+        [ "Check_Media_REC_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_REC_TATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_COM_TATPG", "2" ],
+        [ "Check_Media_COM_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_COM_TATPG_FAIL", "==", "Literal", "DSS32", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "Check_BEGIN_RENDER_FLOW_GSDS",
+      "TestConfig": [
+        [ "Check_Render_OCC", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_OCC", "==", "Literal", "GT0", "2", "Check_Render_REC_ATPG" ],
+        [ "Check_Render_REC_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_REC_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_COM_ATPG", "2" ],
+        [ "Check_Render_COM_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_COM_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_REC_TATPG", "2" ],
+        [ "Check_Render_REC_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_REC_TATPG_FAIL", "==", "Literal", "DSS32", "Check_Render_COM_TATPG", "2" ],
+        [ "Check_Render_COM_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_RENDER_COM_TATPG_FAIL", "==", "Literal", "DSS32", "1", "2" ]
+      ]
+    },
+    {
+      "TestName": "Check_BEGIN_MEDIA_FLOW_GSDS",
+      "TestConfig": [
+        [ "Check_Media_OCC", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_OCC", "==", "Literal", "GT0", "2", "Check_Media_REC_ATPG" ],
+        [ "Check_Media_REC_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_REC_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_COM_ATPG", "2" ],
+        [ "Check_Media_COM_ATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_COM_ATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_REC_TATPG", "2" ],
+        [ "Check_Media_REC_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_REC_TATPG_FAIL", "==", "Literal", "DSS32", "Check_Media_COM_TATPG", "2" ],
+        [ "Check_Media_COM_TATPG", "String", "SharedStorage", "DUT.GT_SCN_BEGIN_MEDIA_COM_TATPG_FAIL", "==", "Literal", "DSS32", "1", "2" ]
+      ]
+    }
+  ]
 }
