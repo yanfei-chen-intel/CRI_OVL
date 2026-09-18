@@ -1,4 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- CakeBaseFileStandard 1.0 -->
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <ProjectTypeGuids>{B37224B3-71CF-4949-84BE-8D0AA0EF5C98}</ProjectTypeGuids>
@@ -59,4 +60,17 @@
     <ProjectReference Include="..\..\Modules\TPI_FUSE_BIN26\TPI_FUSE_BIN26.mtproj" />
     <ProjectReference Include="..\..\Shared\Common\Common.ctproj" />
   </ItemGroup>
+  <!-- Cake changes for VS Code support -->
+  <!-- Build TRCRunner alongside Torch Build and Rebuild -->
+  <Target Name="BuildTRCRunner" AfterTargets="Build;Rebuild" Condition="'$(BuildingInsideVisualStudio)' != 'true'">
+    <Exec Command="dotnet build -c Release &quot;$(MSBuildThisFileDirectory)..\..\UserCode\TRCRunner\TRCRunner.csproj&quot;" />
+  </Target>
+  <!-- Clean TRCRunner alongside Torch Clean -->
+  <Target Name="CleanTRCRunner" AfterTargets="Clean" Condition="'$(BuildingInsideVisualStudio)' != 'true'">
+    <Exec Command="dotnet clean -c Release &quot;$(MSBuildThisFileDirectory)..\..\UserCode\TRCRunner\TRCRunner.csproj&quot;" />
+  </Target>
+  <!-- Restore TRCRunner alongside Torch Restore -->
+  <Target Name="RestoreTRCRunner" AfterTargets="Restore" Condition="'$(BuildingInsideVisualStudio)' != 'true'">
+    <Exec Command="dotnet restore -c Release &quot;$(MSBuildThisFileDirectory)..\..\UserCode\TRCRunner\TRCRunner.csproj&quot;" />
+  </Target>
 </Project>

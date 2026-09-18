@@ -1,4 +1,4 @@
-// CakeBaseFileStandard 1.0
+// CakeBaseFileStandard 1.1
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -14,16 +14,16 @@ namespace TRCRunner
             string currentFolder = Regex.Split(Environment.CurrentDirectory, @"UserCode", RegexOptions.IgnoreCase)[0];
             string localCake = Path.Combine(currentFolder, "UserCode", "Cake", "Cake");
             List<string> SearchFolders = new List<string>() { localCake, @"C:\PROGRA~1\cake\", @"C:\PROGRA~2\cake\" };
-            List<string> CakeConsoleExe = FileUtilities.GetFilesMatching(SearchFolders, @"Cake.Console.exe", "", SearchOption.TopDirectoryOnly);
+            List<string> CakeConsoleExe = Utilities.GetFilesMatching(SearchFolders, @"Cake.Console.exe", "", SearchOption.TopDirectoryOnly);
 
 #if DEBUG
-            ConsoleUtilities.LogError("Warning - building DLLs with Debug mode", new System.Diagnostics.StackTrace(true).GetFrame(0).GetFileName(), new System.Diagnostics.StackTrace(true).GetFrame(0).GetFileLineNumber());
+            Utilities.LogError("Warning - building DLLs with Debug mode", new StackTrace(true).GetFrame(0).GetFileName(), new StackTrace(true).GetFrame(0).GetFileLineNumber());
 #endif
 
             if (CakeConsoleExe.Count <= 0)
             {
                 //Log an Error message in Build for the user to fix
-                ConsoleUtilities.LogError("Unable to find Cake.Console.exe", new System.Diagnostics.StackTrace(true).GetFrame(0).GetFileName(), new System.Diagnostics.StackTrace(true).GetFrame(0).GetFileLineNumber());
+                Utilities.LogError("Unable to find Cake.Console.exe", new StackTrace(true).GetFrame(0).GetFileName(), new StackTrace(true).GetFrame(0).GetFileLineNumber());
                 System.Environment.ExitCode = 1;
                 return;
             }
@@ -31,10 +31,13 @@ namespace TRCRunner
             Console.WriteLine("Cake Console: " + CakeConsole);
             Environment.CurrentDirectory = currentFolder;
 
-            string cakeDuplicateExclude = Path.Combine(currentFolder, "LOGS", "CakeDuplicateExclude.log");
-            if (File.Exists(cakeDuplicateExclude))
+            foreach (string filesToDelete in new List<string>() { "CakeDuplicateExclude.log", "LastCakeSummary.log" })
             {
-                File.Delete(cakeDuplicateExclude);
+                string cakeFile = Path.Combine(currentFolder, "LOGS", filesToDelete);
+                if (File.Exists(cakeFile))
+                {
+                    File.Delete(cakeFile);
+                }
             }
 
             //Add POR_TP folders to this List to ignore
@@ -47,11 +50,11 @@ namespace TRCRunner
                 //Check if the folder is in the exclude list
                 if (excludeFolders.Contains(Path.GetFileName(subFolder)))
                 {
-                    Console.WriteLine("Skipping excluded POR_TP folder: " + subFolder);
+                    Console.WriteLine($"Skipping excluded POR_TP folder: {subFolder}");
                     continue;
                 }
 
-                foreach (var tpConfig in FileUtilities.GetFilesMatching(new List<string> { subFolder }, @"[.]tpconfig$", "", SearchOption.TopDirectoryOnly))
+                foreach (var tpConfig in Utilities.GetFilesMatching(new List<string> { subFolder }, @"[.]tpconfig$", "", SearchOption.TopDirectoryOnly))
                 {
                     Console.WriteLine(tpConfig);
                     myTPs.Add(new PorTP(tpConfig));
@@ -67,7 +70,7 @@ namespace TRCRunner
                 ProcessStartInfo startInfo = new ProcessStartInfo
                 {
                     FileName = CakeConsole,
-                    Arguments = string.Format(" -b -script \"{0}\" -g TPCONFIG {1} -g EXPORT '0'", CakeScript, PORTP.TPCONFIG),
+                    Arguments = $" -b -script \"{CakeScript}\" -g TPCONFIG {PORTP.TPCONFIG} -g EXPORT '0'",
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true
@@ -79,6 +82,13 @@ namespace TRCRunner
                     Console.WriteLine(line);
                 }
                 x.WaitForExit();
+            }
+
+            string logFile = Path.Combine(currentFolder, "LOGS", "LastCakeSummary.log");
+            if (!File.Exists(logFile))
+            {
+                Utilities.LogError("LastCakeSummary.log file not found. Please check the Cake build output for errors.", "LastCakeSummary.log", 1);
+                return;
             }
 
             //Exit for Visual Studio
