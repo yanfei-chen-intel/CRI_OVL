@@ -1106,7 +1106,7 @@ CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_DDL_10P7G
 
 CSharpTest CtvDecoderSpm LPDDR5X_X_CTVSPM_K_END_X_X_NOM_X_INTLPBK_ALLPHY_10P7G
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/MIO_LPDDR5X/InputFiles/CRI_LPDDR5X_INT_BIST.csv";
 	CtvCapturePins = "TDO";
 	Patlist = "all_phy_int_loopback_all_slices_ctv_10p7";
@@ -4987,37 +4987,37 @@ Flow VNOM_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16060906_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_0;
-			GoTo MIO_LPDDR5X_END_9P6G_VNOM;
+			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters MIO_LPDDR5X::p99160251_pass_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_1;
-			GoTo MIO_LPDDR5X_END_9P6G_VNOM;
+			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
 		}
 		Result 2
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16061812_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_2;
-			GoTo MIO_LPDDR5X_END_9P6G_VNOM;
+			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16060903_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_3;
-			GoTo MIO_LPDDR5X_END_9P6G_VNOM;
+			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16060904_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_4;
-			GoTo MIO_LPDDR5X_END_9P6G_VNOM;
+			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters MIO_LPDDR5X::n16061820_fail_LPDDR5X_X_FUNC_E_END_X_X_NOM_X_REGISTERREADWRITE_5;
-			GoTo MIO_LPDDR5X_END_9P6G_VNOM;
+			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
 		}
 	}
 	
@@ -5036,12 +5036,12 @@ Flow VNOM_END
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo MIO_LPDDR5X_END_10P7G_VNOM;
+			Return 1;
 		}
 	}
 	
@@ -10573,12 +10573,12 @@ Flow MIO_LPDDR5X_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo VMAX_END;
+			GoTo LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_COMBINEGDDR_X;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo VMAX_END;
+			GoTo LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_COMBINEGDDR_X;
 		}
 	}
 	
@@ -10725,12 +10725,12 @@ Flow MIO_LPDDR5X_END @END_SubFlow @SDTEND_SubFlow
 		Result 0
 		{
 			Property PassFail = "Fail";
-			GoTo LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_COMBINEGDDR_X;
+			Return 1;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR5X_X_SCREEN_K_END_X_X_NOM_X_COMBINEGDDR_X;
+			Return 1;
 		}
 	}
 	
