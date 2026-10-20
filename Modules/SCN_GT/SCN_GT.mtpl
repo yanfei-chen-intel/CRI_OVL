@@ -1355,7 +1355,16 @@ Counters
 	p99829201_pass_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_1,
 	p99829202_pass_ATSPEED_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_MEDIA_2,
 	p99829211_pass_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_TRADITIONAL_1,
-	p99829212_pass_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_TRADITIONAL_2
+	p99829212_pass_CTRL_X_GFXAGG_K_END_X_X_X_X_GT_EVALUATE_TRADITIONAL_2,
+	n90810045_fail_CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE_0,
+	p99810035_pass_CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE_1,
+	n90810046_fail_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_0,
+	p81810013_pass_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_1,
+	p99810057_pass_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_2,
+	n90810048_fail_CTRL_X_AUX_K_BEGIN_X_X_X_X_SET_SPOFI_BYPASSPORT_0,
+	n90810049_fail_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_0,
+	p99810058_pass_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_1,
+	n90810050_fail_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_2
 }
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_SEC_GFXSB_K_END_SNI_GT_NOM_LFM_RENDER
@@ -2345,6 +2354,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CHAIN_MEDIA_GFXSB_K_BEGIN_SNI_GT_NOM_
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
+	BypassPort = EDCVars.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_chain_mediagroup_x_x_sne400p_x_list"; # USER TODO: define value
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
@@ -2355,6 +2365,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
+	BypassPort = EDCVars.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_dport_mediagroup_x_x_sne400p_dport_list"; # USER TODO: define value
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
@@ -2381,6 +2392,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CHAIN_RENDER_GFXSB_K_BEGIN_SNI_GT_NOM
 
 CSharpTest PrimeScanSPOFITestMethod CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
+	BypassPort = EDCVars.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_chain_rendergroup_x_x_sne400p_x_list"; # USER TODO: define value
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
@@ -2391,6 +2403,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 
 CSharpTest PrimeScanSPOFITestMethod DPORT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
+	BypassPort = EDCVars.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_dport_rendergroup_x_x_sne400p_dport_list"; # USER TODO: define value
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
@@ -4673,6 +4686,7 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_EXVF_X_GT_X_X_MEDIA
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
+	BypassPort = EDCVars.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_stuckat_mediagroup_x_x_sne400p_x_list"; # USER TODO: define value
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
@@ -4683,6 +4697,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_RENDER_SPOFI_E_BEGIN_SNE_GT_NOM_LFM
 {
+	BypassPort = EDCVars.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scngt_gpu_multi_stuckat_rendergroup_x_x_sne400p_x_list"; # USER TODO: define value
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns"; # USER TODO: define value
@@ -4865,6 +4880,23 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod CA2TF_RENDER_GFXSB_K_END_SNI_GT_MIN_L
 	ResultSkuKey = "GT_SCN_END_RENDER_CSE_CA2_PARS01_MIN_FAIL";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
 	BaseNumbers = "7104";
+}
+CSharpTest PrimeSampleRateTestMethod CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE
+{
+	SamplingRateValue = EDCVars.SCN_SPOFI_SAMPLERATE;
+	SampleOption = "WAFER_SAMPLING";
+	PrintItuffExitPort = "True";
+}
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI
+{
+	Expression = EDCVars.SPOFI_Force_Enable;
+	ResultPort = "[R]=='1'?1:0";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT
+{
+	ScreenTestSet = "SET_SPOFI_BYPASSPORT";
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_GT/InputFiles/SCREEN/GFXSCAN_GT_SET_SPOFI_BYPASSPORT.json";
 }
 
 Flow GT_BEGIN_MEDIA
@@ -9905,13 +9937,13 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90810024_fail_CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU_0;
 			SetBin b90810024_fail_SCN_GT_CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU_0;
-			GoTo GFXSCAN_GT_HVM;
+			GoTo CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99810088_pass_CTRL_X_PATMOD_K_BEGIN_X_GT_X_X_SET_TOPSKU_1;
-			GoTo GFXSCAN_GT_HVM;
+			GoTo CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI;
 		}
 	}
 	
@@ -10047,6 +10079,88 @@ Flow SCN_GT_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE;
+		}
+	}
+	FlowItem CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE
+	{
+		Result -2 { Property PassFail = "Fail"; Return -2; }
+		Result -1 { Property PassFail = "Fail"; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			SetBin b90810072_fail_SCN_GT_CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE_0;
+			IncrementCounters SCN_GT::n90810045_fail_CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE_0;
+			GoTo SPOFI_PROCESSING_STAGE_1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99810035_pass_CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE_1;
+			GoTo CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo GFXSCAN_GT_HVM;
+		}
+	}
+	FlowItem CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI
+	{
+		Result -2 { Property PassFail = "Fail"; SetBin b99820002_fail_SCN_GT_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_n2; Return -2; }
+		Result -1 { Property PassFail = "Fail"; SetBin b98820281_fail_SCN_GT_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_n1; Return -1; }
+		Result 0
+		{
+			Property PassFail = "Fail";
+			SetBin b90810093_fail_SCN_GT_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_0;
+			IncrementCounters SCN_GT::n90810046_fail_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p81810013_pass_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_1;
+			GoTo CTRL_X_SAMPLE_K_BEGIN_X_GT_X_X_SPOFI_SAMPLE;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99810057_pass_CTRL_X_AUX_K_BEGIN_X_X_X_X_FORCE_SPOFI_2;
+			GoTo GFXSCAN_GT_HVM;
+		}
+	}
+	FlowItem CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99820031_fail_SCN_GT_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98820284_fail_SCN_GT_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90810049_fail_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_0;
+			SetBin b90810098_fail_SCN_GT_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_0;
+			GoTo GFXSCAN_GT_HVM;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99810058_pass_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_1;
+			GoTo GFXSCAN_GT_HVM;
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90810050_fail_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_2;
+			SetBin b90810099_fail_SCN_GT_CTRL_ALL_SCREEN_K_BEGIN_X_GT_X_X_SET_SPOFI_BYPASSPORT_2;
+			GoTo GFXSCAN_GT_HVM;
 		}
 	}
 }
