@@ -2562,4 +2562,89 @@ namespace Scripting
 }
 </Script>
 </ScriptObject>
+<ScriptObject>
+  <Order>20</Order>
+  <ScriptDisabled>0</ScriptDisabled>
+  <ScriptLanguage>csharp</ScriptLanguage>
+  <Script>//css_dir C:\Program Files ((x86))\Cake;  /* Added automatically (please do not modify) */
+//css_dir C:\Program Files\Cake;  /* Added automatically (please do not modify) */
+
+/*
+ * Change log
+ * v1.0 - Initial Version
+ */
+
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Cake.Scripting;
+using Cake.Scripting.OTPL;
+using System.Diagnostics;
+using System.Collections.Generic;
+
+namespace Scripting
+{
+    public class TRCRecovery : ScriptMethodBase
+    {
+
+        [STAThread]
+        static public void Main(string[] args)
+        {
+            //When Doing Debug Set to a location containing what you are debugging
+            currentFolder = @"";
+
+            //Main is called during debug in visual studio as the entry point to the script, it is not required in the final Script
+            ScriptReply reply = new TRCRecovery //Update this to Match Script Name above for debug in VS
+            {
+                //Define any GlobalConfigurations using collection initializer here when running the script from Visual Studio
+                //These Globals can be accessed in Verify or execute by calling GlobalConfig.GetValuebyKey("KEY","DefaultValue");
+                //WARNING: Do Not Edit the following line or add additional lines before the closing line (They will be removed), change the Global Variables and Edit the script again to update
+                GlobalConfig = new GlobalConfigs() { { @"por_tps", @"default" }, { @"TPCONFIG", @"default" }, { @"TPLFILE", @"default" }, { @"STPLFILE", @"default" }, { @"ENVFILE", @"default" }, { @"PLISTFILE", @"default" }, { @"SOCKETFILE", @"default" }, { @"TRCNAMINGXML", @"default" }, { @"TRCFLOWORDER", @"default" }, { @"MinVersion", @"1.3.4.974" }, { @"Product", @"default" }, { @"Socket", @"trcrunner" }, { @"SOCKETSWITCH", @"default" }, { @"EXPORT", @"0" } }
+            }.Run(true); //Call Script Verify and then Execute via the .Run Extension Method
+        }
+
+        //When the Hosting script pulls the description this is what it is pulling. This is required by the Scripting Interface ScriptMethodBase
+        public override string Description { get { return "-:TorchTP:-Standard:1.0 TRCRecovery checks recovery setup (core/GFX recovery, EDC, POSTHVQK)"; } }
+
+        //Get the Executing Folder from the Environment. This should be the Test Program Path and used in ExecuteScript and ExecuteVerify
+        static string currentFolder = Environment.CurrentDirectory;
+
+        public override ScriptReply ExecuteVerify(ScriptReply reply)
+        {
+            try
+            {
+                TRCRecoveryConfig recoveryConfig = new TRCRecoveryConfig();
+                //recoveryConfig.CoreRecoveryEDC = LogLevel.Warn; //Optional, override default log levels if needed
+                TRCSuite.TRCRecovery(recoveryConfig);
+            }
+            catch (Exception verifyEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(verifyEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + verifyEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+
+        public override ScriptReply ExecuteScript(ScriptReply reply)
+        {
+            try
+            {
+            }
+            catch (Exception executeEX)
+            {
+                //Log any exceptions and Stop returning that log to the calling function Do not remove
+                reply.LogException(executeEX, new StackFrame(1).GetMethod().ReflectedType.Name);
+                Console.WriteLine(string.Format("TORCH.Cake(0,0): error: Exception Caught - " + executeEX));
+            }
+            //Return Data to calling Script Engine Do not Remove
+            return reply;
+        }
+    }
+}
+</Script>
+</ScriptObject>
 </Cake>

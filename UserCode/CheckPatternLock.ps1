@@ -1,5 +1,5 @@
 # File to reside in Usercode Folder
-# CakeBaseFileStandard 1.0
+# CakeBaseFileStandard 1.1
 
 #Run the Release Script
 # $PSScriptRoot is root folder - .\UserCode\CheckMconfigPatternsAreLocked.cake -> $PSScriptRoot\CheckMconfigPatternsAreLocked.cake
