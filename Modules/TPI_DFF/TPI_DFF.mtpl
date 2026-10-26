@@ -10,7 +10,7 @@ Counters
 {
 	n53530001_fail_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_2,
 	n53530002_fail_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_0,
-	n53530006_fail_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_0,
+	n53530013_fail_DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS_0,
 	n53900000_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_0,
 	n53900001_fail_DFFX_X_CALC_K_FINAL_X_X_X_X_VALIDATE_0,
 	n53900002_fail_DFFX_X_UBE_K_START_X_X_X_X_ULT_ENCODE_2,
@@ -36,12 +36,6 @@ CSharpTest PrimeDffEndOfFlowValidationTestMethod DFFX_X_CALC_K_FINAL_X_X_X_X_VAL
 	LogLevel = "Disabled";
 	EnableFailingPortForDefaultValue = "DISABLED";
 	# ## Masked to migrate to Prime v12.x ###	MemoryAndTimeProfiling = "DISABLED";
-}
-
-CSharpTest PrimeScreenTestTestMethod DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV
-{
-	ScreenTestSet = "SDS_SDT_SetDFF";
-	ScreenTestsFile = "./InputFiles/ScreenSet_DFF.txt";
 }
 
 CSharpTest PrimeUltDecoderTestMethod DFFX_X_UBE_K_START_X_X_X_X_ULT_DECODE
@@ -79,6 +73,12 @@ CSharpTest AuxiliaryTC CTRL_X_AUX_K_FINAL_X_X_X_X_FORK_4_GT0
 	Expression = "[G.U.S.GT_SKU]"; # USER TODO: define value
 	DataType = "String";
 	ResultPort = "[R]=='GT0'?2:1";
+}
+
+CSharpTest PrimeSetDffTestMethod DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS
+{
+	TokenName = "TPREV,SORTK,FRV";
+	TokenValue = "SCVars.TP_PROGRAM_NAME,0,FUSEVars.UFG_FREV_SPEC";
 }
 
 Flow TPI_DFF_FINAL @FINAL_SubFlow
@@ -249,7 +249,7 @@ Flow TPI_DFF_START @START_SubFlow
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV;
+			GoTo DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS;
 		}
 		Result 2
 		{
@@ -257,34 +257,6 @@ Flow TPI_DFF_START @START_SubFlow
 			IncrementCounters TPI_DFF::n53530001_fail_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_2;
 			SetBin b53530001_fail_TPI_DFF_DFFX_X_CALC_K_START_X_X_X_X_GETUBE_SORT_2;
 			Return 0;
-		}
-	}
-	
-	FlowItem DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99530004_fail_TPI_DFF_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98530004_fail_TPI_DFF_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			IncrementCounters TPI_DFF::n53530006_fail_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_0;
-			SetBin b53530006_fail_TPI_DFF_DFFX_X_SETDFF_K_START_X_X_X_X_TPREV_FRV_0;
-			Return 0;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			GoTo DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME;
 		}
 	}
 	
@@ -313,6 +285,34 @@ Flow TPI_DFF_START @START_SubFlow
 		{
 			Property PassFail = "Pass";
 			Return 1;
+		}
+	}
+	
+	FlowItem DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99530009_fail_TPI_DFF_DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98530009_fail_TPI_DFF_DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters TPI_DFF::n53530013_fail_DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS_0;
+			SetBin b53530013_fail_TPI_DFF_DFFX_X_SETUP_K_START_X_X_X_X_SETDFFTOKENS_0;
+			Return 0;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo DFFX_X_AUX_K_START_X_X_X_X_INITGOODDFFULT_PRIME;
 		}
 	}
 }
