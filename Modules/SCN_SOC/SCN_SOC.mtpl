@@ -357,6 +357,7 @@ Counters
 	n42000001_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_2,
 	n42000002_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_3,
 	n42000003_fail_STUCKAT_LPDDR_HRY_K_BEGIN_SSN_X_NOM_LFM_GRP_4,
+	n42000004_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_3,
 	n42000007_fail_STUCKAT_X_VMIN_E_PREHVQK_SSN_GT_X_LFM_0,
 	n42000008_fail_STUCKAT_X_VMIN_E_PREHVQK_SSN_GT_X_LFM_2,
 	n42000010_fail_STUCKAT_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_10P7G_OCC_0,
@@ -5536,7 +5537,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_LPDDR1
 
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_X_VMIN_E_PREHVQK_SSN_GT_X_LFM
 {
-	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;	
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "scn_unc_x_vccgtsa_x_multi_ssn400_edt_pbmemhashall_stuckat_spofi_full_sort_grp_list";
 	PerPatternFailCaptureCount = 250;
@@ -23836,7 +23837,7 @@ Flow PCIE_END
 		}
 	}
 	
-	FlowItem CTRL_PCIE_EVAL_K_END_X_X_X_X CTRL_PCIE_EVAL_K_END_X_X_X_X @EDC
+	FlowItem CTRL_PCIE_EVAL_K_END_X_X_X_X CTRL_PCIE_EVAL_K_END_X_X_X_X
 	{
 		Result -2
 		{
@@ -23854,7 +23855,7 @@ Flow PCIE_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90410041_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_0;
-			##EDC## SetBin b90410041_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_0;
+			SetBin b90410041_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_0;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -23875,7 +23876,9 @@ Flow PCIE_END
 		}
 		Result 3
 		{
-			Property PassFail = "Pass";
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n42000004_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_3;
+			SetBin b42000004_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_3;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -23884,7 +23887,7 @@ Flow PCIE_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90410042_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_4;
-			##EDC## SetBin b90410042_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_4;
+			SetBin b90410042_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_4;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -23893,7 +23896,7 @@ Flow PCIE_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90410043_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_5;
-			##EDC## SetBin b90410043_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_5;
+			SetBin b90410043_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_5;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -23902,7 +23905,7 @@ Flow PCIE_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90410044_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_6;
-			##EDC## SetBin b90410044_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_6;
+			SetBin b90410044_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_6;
 			Return 1;
 			# SetBin
 			# IncrementCounters
@@ -23911,7 +23914,7 @@ Flow PCIE_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90410045_fail_CTRL_PCIE_EVAL_K_END_X_X_X_X_7;
-			##EDC## SetBin b90410045_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_7;
+			SetBin b90410045_fail_SCN_SOC_CTRL_PCIE_EVAL_K_END_X_X_X_X_7;
 			Return 1;
 			# SetBin
 			# IncrementCounters
