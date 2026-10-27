@@ -1,4 +1,4 @@
-// CakeBaseFileStandard 1.1
+// CakeBaseFileStandard 1.2
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
