@@ -1131,6 +1131,9 @@ Counters
 	n42900010_fail_CTRL_LPDDR_SCREEN_E_SDTEND_X_X_X_X_INITLPDDRGSTRING_RESULT_SDT_2,
 	n42900011_fail_CTRL_LPDDR_SCREEN_E_SDTEND_X_X_X_X_INITLPDDRGSTRING_RESULT_SDT_3,
 	n47000000_fail_ATSPEED_PBMEMHASH_VMIN_K_EXVF_X_X_X_TFM_2700_7,
+	n47000001_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_2,
+	n47000002_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_3,
+	n47000003_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_4,
 	n47000004_fail_ATSPEED_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_0,
 	n47000005_fail_ATSPEED_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_2,
 	n47000006_fail_ATSPEED_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_3,
@@ -1159,9 +1162,6 @@ Counters
 	n47000047_fail_ATSPEED_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN_0,
 	n47000048_fail_ATSPEED_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN_2,
 	n47000049_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_0,
-	n47000050_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_2,
-	n47000051_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_3,
-	n47000052_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_4,
 	n47000053_fail_CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN_0,
 	n47000054_fail_CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN_2,
 	n47000055_fail_ATSPEED_LPDDR_HRY_K_END_SSN_X_NOM_LFM_GRP_9P6G_OCC_0,
@@ -2733,7 +2733,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanHRYTestMethod CA1TF_PCIE4R_HRY_E_END_SSN_X_NOM_LFM
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_ca1tf_full_sort_grp_list"; # USER TODO: define value
@@ -2743,7 +2743,7 @@ CSharpTest PrimeScanHRYTestMethod CA1TF_PCIE4R_HRY_E_END_SSN_X_NOM_LFM
 
 CSharpTest PrimeScanHRYTestMethod CA2TF_PCIE4R_HRY_E_END_SSN_X_NOM_LFM
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/PCIE.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_ca2tf_full_sort_grp_list"; # USER TODO: define value
@@ -9170,7 +9170,7 @@ CSharpTest PrimeScanSPOFITestMethod ATSPEED_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_G
 
 CSharpTest PrimeScanHRYSSNTestMethod CA1TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN
 {
-	BypassPort = -1;
+	BypassPort = 1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_ssn400_CA1TF.scanhryssn.json"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_ca1tf_full_sort_grp_list"; # USER TODO: define value
@@ -9185,7 +9185,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_
 {
 	BypassPort = -1;
 	HRYInputFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_SCN_SOC_ssn400_CA2TF.scanhryssn.json"; # USER TODO: define value
-	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
+	LevelsTc = "BASE::bf_lvl_defaultMin"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_ca2tf_full_sort_grp_list"; # USER TODO: define value
 	PatternsRegexesForKill = "cri_pre, precat, init, ssnend, te, cri_pst";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
@@ -13938,7 +13938,7 @@ Flow MISC_END
 		}
 	}
 	
-	FlowItem CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN @EDC
+	FlowItem CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN
 	{
 		Result -2
 		{
@@ -13956,6 +13956,7 @@ Flow MISC_END
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n47000049_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_0;
+			SetBin b47000049_fail_SCN_SOC_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_0;
 			GoTo CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN;
 		}
 		Result 1
@@ -13966,19 +13967,22 @@ Flow MISC_END
 		Result 2
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n47000050_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_2;
+			IncrementCounters SCN_SOC::n47000001_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_2;
+			SetBin b47000001_fail_SCN_SOC_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_2;
 			GoTo CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n47000051_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_3;
+			IncrementCounters SCN_SOC::n47000002_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_3;
+			SetBin b47000002_fail_SCN_SOC_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_3;
 			GoTo CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
-			IncrementCounters SCN_SOC::n47000052_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_4;
+			IncrementCounters SCN_SOC::n47000003_fail_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_4;
+			SetBin b47000003_fail_SCN_SOC_CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_SSN_4;
 			GoTo CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN;
 		}
 	}
