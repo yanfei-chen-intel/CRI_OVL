@@ -269,6 +269,8 @@ Counters
 	n82030051_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_COM_7,
 	n82030052_fail_ATSPEED_MEDIA_SCBD_K_END_SNI_GT_MAX_LFM_COM_3,
 	n82030053_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC_3,
+	n82030054_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_3,
+	n82030055_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_7,
 	n82030056_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_3,
 	n82030057_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_7,
 	n82030058_fail_STUCKAT_MEDIA_GFXSB_K_BEGIN_SNI_GT_NOM_LFM_COM_3,
@@ -931,6 +933,10 @@ Counters
 	n90820271_fail_CA2TF_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC_4,
 	n90820272_fail_CA2TF_RENDER_SCBD_K_END_SNI_GT_MAX_LFM_REC_5,
 	n90820273_fail_CTRL_X_UF_E_DEDC_X_X_X_X_SHMOO_RENDER_ATPG_REC_0,
+	n90820274_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_0,
+	n90820275_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_4,
+	n90820276_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_5,
+	n90820277_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_6,
 	n90820278_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_0,
 	n90820279_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_4,
 	n90820280_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_5,
@@ -1382,6 +1388,8 @@ Counters
 	p99820499_pass_STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM_COM_1,
 	p99820503_pass_STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM_COM_1,
 	p99820505_pass_STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_GT_X_X_LFM_COM_1,
+	p99820510_pass_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_1,
+	p99820511_pass_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_2,
 	p99821341_pass_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE_1,
 	p99821342_pass_CTRL_X_GFXAGG_K_BEGIN_X_X_X_X_GT_EVALUATE_2,
 	p99822331_pass_STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM_1,
@@ -2738,7 +2746,7 @@ CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_RENDER_GFXSB_K_PREHVQK_SNI_GT
 	CtvCapturePin = "TDO";
 	ResultSkuKey = "GT_SCN_PREHVQK_RENDER_SCBD_FAIL";
 	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
-	BaseNumbers = "7045";
+	BaseNumbers = "7109";
 }
 
 CSharpTest PrimeGfxSsnScoreBoardTestMethod STUCKAT_MEDIA_GFXSB_K_PREHVQK_SNI_GT_NOM_LFM
@@ -5053,6 +5061,24 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_MEDIA_SPOFI_E_BEGIN_SNE_GT_NOM_LFM_C
 	TotalFailCaptureCount = 2500; # max_packet = 25000;
 	PerPatternFailCaptureCount = 500;
 	EnableReadingLabels = "DISABLED";
+}
+
+CSharpTest PrimeGfxSsnScoreBoardTestMethod ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8
+{
+	BypassPort = -1;
+	TimingsTc = "SCN_GT::sdr2_timing_SCNGT_OVERRIDE_lpddr7_drv_3ns";
+	Patlist = "scngt_gpu_multi_atspeed_renderttrsortemaxrec_x_x_sni400p_x_list";
+	LevelsTc = "SCN_GT::bf_lvl_SCNGT_OVERRIDE_CSE";
+	Area = "GT";
+	Tag = "GT_SCN_END_RENDER_EMAX_TATPG_PARS01_2P8";
+	InputFile = GetEnvironmentVariable("MGT_PATMODIFY_PATH") + "/GfxSsnScoreboard.gfxssnscrbd.json";
+	Content = "SCAN";
+	HryRawStringDatalog = "DISABLED";
+	CtvCapturePin = "TDO";
+	SetPointsPreInstance = "MGdrv:gttap_freq:2.8GHz";
+	SetPointsPostInstance = "MGdrv:gttap_freq:0.4GHz";
+	PatternNameCounterIndexes = "1,2,3,4,5,6,7";
+	BaseNumbers = "7110";
 }
 
 Flow GT_BEGIN_MEDIA
@@ -12740,48 +12766,112 @@ Flow GT_END_EMAX
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820278_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_0;
-			Return 1;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99820417_pass_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_1;
-			Return 1;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
 		}
 		Result 2
 		{
 			Property PassFail = "Pass";
 			IncrementCounters SCN_GT::p99820418_pass_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2;
-			Return 1;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
 		}
 		Result 3
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82030056_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_3;
-			Return 1;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
 		}
 		Result 4
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820279_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_4;
-			Return 1;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
 		}
 		Result 5
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820280_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_5;
-			Return 1;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
 		}
 		Result 6
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n90820281_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_6;
-			Return 1;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
 		}
 		Result 7
 		{
 			Property PassFail = "Fail";
 			IncrementCounters SCN_GT::n82030057_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_7;
+			GoTo ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8;
+		}
+	}
+	
+	FlowItem ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8 ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8 @EDC
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99820509_fail_SCN_GT_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98820296_fail_SCN_GT_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90820274_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99820510_pass_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_1;
+			Return 1;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_GT::p99820511_pass_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_2;
+			Return 1;
+		}
+		Result 3
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n82030054_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_3;
+			Return 1;
+		}
+		Result 4
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90820275_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_4;
+			Return 1;
+		}
+		Result 5
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90820276_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_5;
+			Return 1;
+		}
+		Result 6
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n90820277_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_6;
+			Return 1;
+		}
+		Result 7
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_GT::n82030055_fail_ATSPEED_RENDER_SCBD_K_END_SNI_GT_MAX_TFM_PARS01_2P8_7;
 			Return 1;
 		}
 	}
