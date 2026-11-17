@@ -12,10 +12,6 @@ Import "PTH_ACM.tcg";
 
 Counters
 {
-	n24080000_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_0,
-	n24080002_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_2,
-	n24090000_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_0,
-	n24090002_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_2,
 	n24100000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_0,
 	n24100002_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_2,
 	n24110000_fail_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_0,
@@ -61,8 +57,6 @@ Counters
 	n24980002_fail_CAL_X_SCREEN_K_BEGIN_TAP_X_X_X_INITVAL_2,
 	n24990000_fail_CAL_X_SCREEN_E_BEGIN_TAP_X_X_X_GSDS2DFF_0,
 	n24990002_fail_CAL_X_SCREEN_E_BEGIN_TAP_X_X_X_GSDS2DFF_2,
-	p24080001_pass_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_1,
-	p24090001_pass_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_1,
 	p24100001_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55_1,
 	p24110001_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P65_1,
 	p24120001_pass_DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P75_1,
@@ -210,26 +204,6 @@ CSharpTest PrimeScreenTestTestMethod CLAMPEDOSC_X_SCREEN_K_BEGIN_TAP_X_X_X_POST
 	BypassPort = -1;
 	ScreenTestSet = "OSC_POST";
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/OSC_SCREEN.json";
-}
-
-CSharpTest CtvDecoderSpm DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45
-{
-	Patlist = "cri_acm_ddet2cal_8_10";
-	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P45";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = -1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
-	CtvCapturePins = "TDO";
-}
-
-CSharpTest CtvDecoderSpm DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50
-{
-	Patlist = "cri_acm_ddet2cal_8_10";
-	LevelsTc = "PTH_ACM::bf_lvl_defaultExact_SHARED_VCCGT_0P50";
-	TimingsTc = "BASE::sdr1_timing_bclk_100";
-	BypassPort = -1;
-	ConfigurationFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/PTH_ACM/InputFiles/DDET2_CALIBRATION.csv";
-	CtvCapturePins = "TDO";
 }
 
 CSharpTest CtvDecoderSpm DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55
@@ -828,77 +802,6 @@ Flow CLAMPED_OSC_PREVPG
 
 Flow DDET2_CAL
 {
-	FlowItem DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45 DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45 @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99240012_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98240012_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			##EDC## SetBin b24080000_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_0;
-			IncrementCounters PTH_ACM::n24080000_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_0;
-			GoTo DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters PTH_ACM::p24080001_pass_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_1;
-			GoTo DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			##EDC## SetBin b24080002_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_2;
-			IncrementCounters PTH_ACM::n24080002_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P45_2;
-			GoTo DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50;
-		}
-	}
-	
-	FlowItem DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50 DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50 @EDC
-	{
-		Result -2
-		{
-			Property PassFail = "Fail";
-			SetBin b99240013_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_n2;
-			Return -2;
-		}
-		Result -1
-		{
-			Property PassFail = "Fail";
-			SetBin b98240013_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_n1;
-			Return -1;
-		}
-		Result 0
-		{
-			Property PassFail = "Fail";
-			##EDC## SetBin b24090000_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_0;
-			IncrementCounters PTH_ACM::n24090000_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_0;
-			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55;
-		}
-		Result 1
-		{
-			Property PassFail = "Pass";
-			IncrementCounters PTH_ACM::p24090001_pass_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_1;
-			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55;
-		}
-		Result 2
-		{
-			Property PassFail = "Fail";
-			##EDC## SetBin b24090002_fail_PTH_ACM_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_2;
-			IncrementCounters PTH_ACM::n24090002_fail_DDD_X_CTV_E_BEGIN_TAP_X_X_X_DDDA2DCAL_0P50_2;
-			GoTo DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55;
-		}
-	}
 	
 	FlowItem DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55 DDD_X_CTV_K_BEGIN_TAP_X_X_X_DDDA2DCAL_0P55
 	{
