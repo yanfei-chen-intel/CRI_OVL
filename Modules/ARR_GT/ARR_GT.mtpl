@@ -1963,16 +1963,17 @@ CSharpTest PrimeMbistTestMethod SSA_RENDER_HRY_E_BEGIN_X_X_NOM_X_POSTHRY
 CSharpTest VminTC ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_render_x_tap_x_prepost_all_vccgt_list";
-	StartVoltages = "ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_PREDICT";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
+	BaseNumbers = "7950";
+	StartVoltages = "0.9";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	VminResult = "ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
-	StartVoltagesForRetry = "0.40";
+	#VminResult = "ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
+	#StartVoltagesForRetry = "0.9";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -1981,16 +1982,17 @@ CSharpTest VminTC ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 CSharpTest VminTC ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_media_x_tap_x_prepost_all_vccgt_list";
-	StartVoltages = "ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM_PREDICT";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
+	BaseNumbers = "7951";
+	StartVoltages = "0.9";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	VminResult = "ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
-	StartVoltagesForRetry = "0.46";
+	#VminResult = "ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
+	#StartVoltagesForRetry = "0.9";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -2026,15 +2028,16 @@ CSharpTest PatConfigTC CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_SET_SKU
 CSharpTest VminTC ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_render_x_tap_x_prepost_all_vccgt_list";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
-	StartVoltages = "ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
+	BaseNumbers = "7952";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
+	StartVoltages = "0.9";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	VminResult = "ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
+	#VminResult = "ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
@@ -2043,15 +2046,16 @@ CSharpTest VminTC ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 CSharpTest VminTC ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM
 {
 	EndVoltageLimits = "0.9";
-	LevelsTc = "BASE::bf_vmin_lvl_defaultExact";
+	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "arr_mbist_media_x_tap_x_prepost_all_vccgt_list";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
-	StartVoltages = "ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM";
+	BaseNumbers = "7953";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM --tname_suf _VMIN)";
+	StartVoltages = "0.9";
 	StepSize = 0.02;
-	TestMode = "SingleVmin";
+	TestMode = "Scoreboard";
 	TimingsTc = "BASE::sdr1_timing_bclk_100";
 	VoltageTargets = "VCCGT_HC";
-	VminResult = "ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
+	#VminResult = "ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM";
 	SetPointsPreInstance = "MGdrv:gttap_freq:0.4GHz,MGdrv:media_freq:0.4GHz";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
 	BypassPort = -1;
