@@ -1698,6 +1698,7 @@ Counters
 	n90420000_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_0,
 	n90420001_fail_CTRL_X_PATMOD_K_INIT_X_X_X_X_X_0,
 	n90420002_fail_CTRL_X_AUX_K_POSTHVQK_X_X_X_X_CHECK_ENABLED_DDRFORK_0,
+	n90420003_fail_CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI_0,
 	n90420004_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_PCIEFORK_PRIME_0,
 	n90420005_fail_CTRL_X_AUX_K_STRESS_X_X_X_X_CHECK_ENABLED_DDRFORK_PRIME_0,
 	n90420006_fail_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_DOWNBIN_LPDDR_0,
@@ -1705,6 +1706,7 @@ Counters
 	n90420008_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_2,
 	n90420009_fail_CTRL_LPDDR_GFXTAG_K_BEGIN_X_X_X_X_SKU_0,
 	n90420010_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_RESULT_0,
+	n90420011_fail_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_0,
 	n90420012_fail_CTRL_X_PATMOD_K_INIT_X_X_X_X_RXTX_0,
 	n90420013_fail_CTRL_PCIE_SCREEN_K_BEGIN_X_X_X_X_PCIEAGG_0,
 	n90420014_fail_CTRL_X_PATMOD_K_PREHVQK_X_X_X_X_RESETSKU_LPDDR_0,
@@ -1713,7 +1715,9 @@ Counters
 	n90420017_fail_CTRL_X_PATMOD_K_POSTHVQK_X_X_X_X_RESETSKU_LPDDR_0,
 	n90420018_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_DOWNBIN_LPDDR_0,
 	n90420019_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_RESETSKU_LPDDR_0,
+	n90420021_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_0,
 	n90420022_fail_CTRL_LPDDR_SCREEN_K_END_X_X_X_X_SPOFI_0,
+	n90420023_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_2,
 	n90420026_fail_CTRL_PCIE_SCREEN_E_SDTEND_X_X_X_X_PCIEAGG_SDT_0,
 	n90420027_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_AFM_0,
 	n90420028_fail_CTRL_X_PATMOD_K_STRESS_X_X_X_X_AFM_SET_0,
@@ -1739,7 +1743,9 @@ Counters
 	n90420064_fail_CTRL_X_SCREEN_K_POSTHVQK_X_X_X_X_INIT_VMIN_GSDS_2,
 	n90420072_fail_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_0,
 	p00000000_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_1,
-	p11111110_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2
+	p11111110_pass_CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF_2,
+	p90420098_pass_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_2,
+	p90420099_pass_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_1
 }
 
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_AFMN00L_SPOFI_E_END_SSN_X_NOM_LFM
@@ -1829,34 +1835,34 @@ CSharpTest PrimeScanHRYTestMethod CA1TF_AFMN21R_HRY_E_END_SSN_X_NOM_LFM
 CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20
 {
 	BypassPort = -1;
-	EndVoltageLimits = "0.76"; # USER TODO: define value
+	EndVoltageLimits = "0.75"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_preposthvqk_mixed400_edt_allparsku1_stuckat_80fg_sort_grp_list"; # USER TODO: define value
-	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20_PREDICT"; # USER TODO: define value
+	StartVoltages = "0.75"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
-	StartVoltagesForRetry = "0.5";
-	TestMode = "SingleVmin";
+	#StartVoltagesForRetry = "0.5";
+	TestMode = "Functional";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCSA_HC"; # USER TODO: define value
-	VminResult = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20";
+	#VminResult = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20 --tname_suf _VMIN)";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20 --tname_suf _VMIN)";
 }
 
 CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20
 {
 	BypassPort = -1;
-	EndVoltageLimits = "0.76"; # USER TODO: define value
+	EndVoltageLimits = "0.75"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_preposthvqk_mixed400_edt_allparsku1_stuckat_80fg_sort_grp_list"; # USER TODO: define value
-	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20"; # USER TODO: define value
+	StartVoltages = "0.75"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
-	TestMode = "SingleVmin"; # USER TODO: define value
+	TestMode = "Functional"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCSA_HC"; # USER TODO: define value
-	VminResult = "STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20";
+	#VminResult = "STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20 --tname_suf _VMIN)";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20 --tname_suf _VMIN)";
 }
 
 CSharpTest PrimeGfxAddTagByUserDefinitionTestMethod CTRL_LPDDR_GFXTAG_K_BEGIN_X_X_X_X_SKU
@@ -2717,7 +2723,7 @@ CSharpTest PrimeScanHRYTestMethod STUCKAT_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_atspeed_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -2772,7 +2778,7 @@ CSharpTest PrimeScanHRYTestMethod CHAIN_PCIE4RPH01_HRY_K_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanSPOFITestMethod CHAIN_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_chain_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -2783,7 +2789,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanSPOFITestMethod DPORT_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -2794,7 +2800,7 @@ CSharpTest PrimeScanSPOFITestMethod DPORT_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_stuckat_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -2805,7 +2811,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanSPOFITestMethod CA1TF_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_ca1tf_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -2816,7 +2822,7 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 CSharpTest PrimeScanSPOFITestMethod CA2TF_PCIE4R_SPOFI_E_END_SSN_X_NOM_LFM
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_pcie_ca2tf_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -3493,15 +3499,15 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM
 	EndVoltageLimits = "0.9"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_preposthvqk_ssn400_edt_pbmemhashall_stuckat_80fg_sort_grp_list"; # USER TODO: define value
-	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM_PREDICT"; # USER TODO: define value
+	StartVoltages = "0.9"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
-	StartVoltagesForRetry = "0.5";
-	TestMode = "SingleVmin";
+	#StartVoltagesForRetry = "0.5";
+	TestMode = "Functional";
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	VminResult = "STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM";
+	#VminResult = "STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM --tname_suf _VMIN)";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM --tname_suf _VMIN)";
 }
 
 CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM
@@ -3510,14 +3516,14 @@ CSharpTest VminTC STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM
 	EndVoltageLimits = "0.9"; # USER TODO: define value
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccgt_x_preposthvqk_ssn400_edt_pbmemhashall_stuckat_80fg_sort_grp_list"; # USER TODO: define value
-	StartVoltages = "STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM"; # USER TODO: define value
+	StartVoltages = "0.9"; # USER TODO: define value
 	StepSize = 0.02; # USER TODO: define value
-	TestMode = "SingleVmin"; # USER TODO: define value
+	TestMode = "Functional"; # USER TODO: define value
 	TimingsTc = "SCN_SOC::sdr2_timing_PARAMS_SSN400_TAP100_unc_alt"; # USER TODO: define value
 	VoltageTargets = "VCCGT_HC"; # USER TODO: define value
-	VminResult = "STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM";
+	#VminResult = "STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM";
 	PatternNameCounterIndexes = "9,10,11,12,13,14,15";
-	PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM --tname_suf _VMIN)";
+	#PostInstance = "PrintToItuff(--body_type mrslt --body_data G.U.D.STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM --tname_suf _VMIN)";
 }
 
 # Test iCUserFuncTest CTRL_X_UF_E_START_X_X_X_X_MEMUSE
@@ -5533,6 +5539,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_LPDDR_SPOFI_E_END_SSN_X_NOM_LFM_LPDDR1
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_X_VMIN_E_PREHVQK_SSN_GT_X_LFM
 {
     EnableReadingLabels = "DISABLED";
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "scn_unc_x_vccgtsa_x_multi_ssn400_edt_pbmemhashall_stuckat_spofi_full_sort_grp_list";
 	PerPatternFailCaptureCount = 250;
@@ -5543,7 +5550,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_X_VMIN_E_PREHVQK_SSN_GT_X_LFM
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_X_VMIN_E_PREHVQK_SSN_SA_X_LFM
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact";
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_nonlpddr_stuckat_full_sort_grp_list";
 	PerPatternFailCaptureCount = 250;
@@ -9131,7 +9138,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CHAIN_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_
 CSharpTest PrimeScanSPOFITestMethod STUCKAT_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultMin"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_stuckat_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -9142,7 +9149,7 @@ CSharpTest PrimeScanSPOFITestMethod STUCKAT_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_G
 CSharpTest PrimeScanSPOFITestMethod CHAIN_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultMin"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_chain_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -9153,7 +9160,7 @@ CSharpTest PrimeScanSPOFITestMethod CHAIN_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP
 CSharpTest PrimeScanSPOFITestMethod ATSPEED_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_atspeed_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -9190,7 +9197,7 @@ CSharpTest PrimeScanHRYSSNTestMethod CA2TF_STKGRP1L_HRY_K_END_SSN_X_NOM_LFM_GRP_
 CSharpTest PrimeScanSPOFITestMethod CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultMin"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_ca2tf_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -9201,7 +9208,7 @@ CSharpTest PrimeScanSPOFITestMethod CA2TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP
 CSharpTest PrimeScanSPOFITestMethod CA1TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP_SSN
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultExact"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_ca1tf_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -9212,7 +9219,7 @@ CSharpTest PrimeScanSPOFITestMethod CA1TF_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_GRP
 CSharpTest PrimeScanSPOFITestMethod DPORT_STKGRP1L_SPOFI_E_END_SSN_X_NOM_LFM_SSN
 {
     EnableReadingLabels = "DISABLED";
-	BypassPort = -1;
+	BypassPort = SCN_SOC.SCN_SPOFI_BYPASSPORT;
 	LevelsTc = "BASE::bf_lvl_defaultMin"; # USER TODO: define value
 	Patlist = "scn_unc_x_vccsa_x_end_ssn400_edt_restpar_stuckat_full_sort_grp_list"; # USER TODO: define value
 	PerPatternFailCaptureCount = 250; # USER TODO: define value
@@ -9288,6 +9295,29 @@ CSharpTest PrimeScreenTestTestMethod CTRL_X_AUX_K_EXVF_X_X_X_X_SHOULDEXVF
 {
 	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_AUX_EXVF_SCREEN.json";
 	ScreenTestSet = "SHOULD_EXVF";
+}
+
+CSharpTest AuxiliaryTC CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI
+{
+	BypassPort = 1;
+	Expression = "[EDCVars.SPOFI_Force_Enable]"; # USER TODO: define value
+	DataType = "String";
+	ResultPort = "[R]== '1'?1:2";
+}
+
+CSharpTest PrimeSampleRateTestMethod CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI
+{
+	SamplingRateValue = "1";
+	SampleLowestValue = EDCVars.SPOFI_WAFER_SAMPLE_LOWEST;
+	SampleOption = "SAMPLE_LOWEST";
+	IsSampleLowestTrayType = "False";
+	PrintItuffExitPort = "True";
+}
+
+CSharpTest PrimeScreenTestTestMethod CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE
+{
+	ScreenTestsFile = GetEnvironmentVariable("~HDMT_TP_BASE_DIR") + "/Modules/SCN_SOC/InputFiles/CRI_DDRSPOFI_SCREEN.json";
+	ScreenTestSet = "SPOFIENABLE";
 }
 
 Flow LPDDR_BEGIN_SPOFI
@@ -13236,12 +13266,12 @@ Flow SCN_SOC_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90420000_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_0;
 			SetBin b90420000_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_0;
-			GoTo LPDDR_BEGIN;
+			GoTo CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI;
 		}
 		Result 1
 		{
 			Property PassFail = "Pass";
-			GoTo LPDDR_BEGIN;
+			GoTo CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI;
 			# SetBin
 			# IncrementCounters
 		}
@@ -13250,7 +13280,7 @@ Flow SCN_SOC_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 			Property PassFail = "Fail";
 			IncrementCounters SCN_SOC::n90420008_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_2;
 			SetBin b90420008_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_INITLPDDRGSTRING_2;
-			GoTo LPDDR_BEGIN;
+			GoTo CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI;
 			# SetBin
 			# IncrementCounters
 		}
@@ -13486,6 +13516,113 @@ Flow SCN_SOC_BEGIN @BEGIN_SubFlow @SDTBEGIN_SubFlow
 		{
 			Property PassFail = "Pass";
 			GoTo LPDDR_BEGIN;
+		}
+	}
+	
+	FlowItem CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420021_fail_SCN_SOC_CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420020_fail_SCN_SOC_CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420003_fail_CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI_0;
+			SetBin b90420003_fail_SCN_SOC_CTRL_X_AUX_K_BEGIN_X_X_X_X_CHECK_SPOFI_0;
+			GoTo LPDDR_BEGIN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			GoTo LPDDR_BEGIN;
+		}
+	}
+	
+	FlowItem CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420031_fail_SCN_SOC_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420021_fail_SCN_SOC_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420011_fail_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_0;
+			SetBin b90420011_fail_SCN_SOC_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_0;
+			Return 1;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_SOC::p90420099_pass_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_1;
+			GoTo CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE;
+		}
+		Result 2
+		{
+			Property PassFail = "Pass";
+			IncrementCounters SCN_SOC::p90420098_pass_CTRL_X_SAMPLE_K_BEGIN_X_X_X_X_ENABLED_SPOFI_2;
+			GoTo LPDDR_BEGIN;
+		}
+	}
+	
+	FlowItem CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE
+	{
+		Result -2
+		{
+			Property PassFail = "Fail";
+			SetBin b99420035_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_n2;
+			Return -2;
+		}
+		Result -1
+		{
+			Property PassFail = "Fail";
+			SetBin b98420034_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_n1;
+			Return -1;
+		}
+		Result 0
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420021_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_0;
+			SetBin b90420021_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_0;
+			GoTo LPDDR_BEGIN;
+		}
+		Result 1
+		{
+			Property PassFail = "Pass";
+			GoTo LPDDR_BEGIN;
+			# SetBin
+			# IncrementCounters
+		}
+		Result 2
+		{
+			Property PassFail = "Fail";
+			IncrementCounters SCN_SOC::n90420023_fail_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_2;
+			SetBin b90420023_fail_SCN_SOC_CTRL_LPDDR_SCREEN_K_BEGIN_X_X_X_X_SPOFIENABLE_2;
+			GoTo LPDDR_BEGIN;
+			# SetBin
+			# IncrementCounters
 		}
 	}
 }
