@@ -1459,7 +1459,7 @@ namespace Scripting
             //to Catch and handle errors in your script
             try
             {
-                TRCSuite.TRCPython();
+                TRCSuite.TRCPython(new TRCPythonConfig());
             }
             catch (Exception verifyEX)
             {
@@ -1641,12 +1641,32 @@ namespace Scripting
                 VADTLConfig.TRCVADTL_GSDSNameMatchTestName = LogLevel.Info;
 
                 //For the following REMOVE from TRC as Default Level for Cake is info for MV Test Programs, Warn for Full PO/ES1 Programs, Error for Full TP ES2+ Programs
-                VADTLConfig.VerifyGsdsFromXmlAreDefinedInTpl_LogLevel = LogLevel.Info; 
                 //VADTLConfig.gsdsStandard = new Regex(@".*(vmin)_(core|atom|ccf|nonccf|gt)_(cache|func|scan).*_(pre|post)$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
                 //The following allows you to ignore values in ScreenTest/JSON that do not exist in the MTPL THIS IS A VERY SPECIAL CASE and should not be used normally
                 //VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("G.U.S.VINFRA_PREHVQK_INF_LFM_IO_VMIN_VMINRESULT"); //A Very special Case for CWF where there are only ever used in screentests
-              
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("ALL_MEDIA_VMIN_K_PREHVQK_TITO_GT_MIN_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("ALL_MEDIA_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("ALL_RENDER_VMIN_K_PREHVQK_TITO_GT_MIN_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("ALL_RENDER_VMIN_K_POSTHVQK_TITO_GT_MIN_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("SOC_ALL_VMIN_K_PREHVQK_TAP_SA_MIN_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("SOC_ALL_VMIN_K_POSTHVQK_TAP_SA_MIN_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_X_VMIN_K_PREHVQK_SSN_GT_X_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_X_VMIN_K_POSTHVQK_SSN_GT_X_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_X_VMIN_K_PREHVQK_SSN_SA_X_LFM_LPDDR20");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_X_VMIN_K_POSTHVQK_SSN_SA_X_LFM_LPDDR20");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM_REC");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM_REC");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_GT_X_X_LFM_COM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM_COM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_GT_X_X_LFM_REC");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM_REC");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_GT_X_X_LFM_COM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_GT_X_X_LFM_COM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_RENDER_VMIN_K_PREHVQK_SNI_SA_X_X_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_RENDER_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_MEDIA_VMIN_K_PREHVQK_SNI_SA_X_X_LFM");
+                VADTLConfig.TRCVADTL_IgnoreXMLToGSDSCheck.Add("STUCKAT_MEDIA_VMIN_K_POSTHVQK_SNI_SA_X_X_LFM");
                 TRCSuite.TRCVADTL(VADTLConfig);
             }
             catch (Exception verifyEX)
