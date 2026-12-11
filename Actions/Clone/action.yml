@@ -32,12 +32,13 @@ runs:
           'client.nvl.sort.nvl-cdie816-n2p',
           'client.nvl.sort.nvl-cdie48-n2p',
           'graphics.cri.sort.cri',
-          'client.nvl.sort.nvl-cdie816-bllc-n2p'
+          'client.nvl.sort.nvl-cdie816-bllc-n2p',
+          'CRI_OVL'
         )
 
         if ($manufacturingProducts -contains '${{ inputs.product }}') {
-          $REPO = "intel-manufacturing/applications.manufacturing.ate-test.torch.${{ inputs.product }}"
-          $GITHUB_SERVER_URL = "https://mfg-github.mfg.intel.com"
+          $REPO = "https://github.com/yanfei-chen-intel/.${{ inputs.product }}"
+          $GITHUB_SERVER_URL = "https://github.com"
         }
         else {
           $REPO = "intel-restricted/applications.manufacturing.ate-test.torch.${{ inputs.product }}"
