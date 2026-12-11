@@ -1,0 +1,38 @@
+name: 'Cake rename'
+description: 'Cake rename'
+
+inputs:
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  releasetoken:
+    description: "TP identifier (4 characters for ENG, 1 characters for PROD) (optional - for ENG)"
+    required: true
+  milestone:
+    description: "Only required for Production builds - 0-PO, 1-ES1 , 2-ES2, 3-QS, 4-PRQ"
+    required: true
+  rename_dir:
+    description: "dir name for rename"
+    required: true
+  cake_type:
+    description: "Specify which type(beta or production) of cake to install"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Rename TP
+      continue-on-error: true
+      run: |
+            $output = cake.console.exe -script 'C:\Program Files (x86)\Cake\PreBuiltScripts\FOLDER\SDxProgramRenameTool.cake' -rightclickfile ${{ inputs.rename_dir }}\${{inputs.runid}} -g CLIENABLE true -g CLITYPE ENG -g CLIENGCONTENT B | Out-String
+            $exitCode = $LASTEXITCODE
+            echo $output 
+            echo $exitCode
+            if ($exitCode -eq 0 -and $output.IndexOf("Errors:") -eq -1)
+            {
+                echo "res_rename=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline
+            } 
+            else
+            {
+                echo "res_rename=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline 
+            }
+      shell: powershell

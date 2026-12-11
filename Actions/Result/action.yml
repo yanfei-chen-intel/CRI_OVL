@@ -1,0 +1,21 @@
+name: 'Update result'
+description: 'Update result to csv'
+inputs:
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  product:
+    description: "last element of product repo"
+    required: true
+  cake_type:
+    description: "Specify which type(beta or production) of cake to install"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Store Results
+      run: |
+        $res = "${{inputs.runid}}" + "," + "${{inputs.product}}" + "," + "${{inputs.cake_type}}" + "," + "${{ env.res_br }}" + "," + "${{ env.res_nr }}" + "," + "${{ env.res_tf }}" + "," + "${{ env.res_tb }}" + "," + "${{ env.res_trc }}" + "," + "${{ env.res_export }}" + "," + "${{ env.res_rename }}"
+        echo "$res"
+        Add-Content -Path "C:\workarea\${{inputs.runid}}\tp_build_result.csv" -Value $res
+      shell: powershell

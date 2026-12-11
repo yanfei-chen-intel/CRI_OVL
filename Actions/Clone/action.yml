@@ -1,0 +1,114 @@
+name: 'Clone'
+description: 'Basic Clone and Robo copy to short local path C:\workarea'
+
+inputs:
+  product:
+    description: "last element of product repo"
+    required: true  
+  token:
+    description: "secret_token"
+    required: true  
+  branch:
+    description: "specific branch to clone"
+    required: false
+  main_branch:
+    description: "specific main branch, if checkout branch is not main branch, automatically merge it with main"
+    required: false
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  checkout_dir:
+    description: "Checkout dir name"
+    required: true
+    
+runs:
+  using: "composite"
+  steps:    
+    - name: Get Branch Name
+      run: |
+        # Define all products that live on the manufacturing GitLab instance.
+        $manufacturingProducts = @(
+          'graphics.bmg.sort.bmg-g31',
+          'client.nvl.sort.nvl-cdie816-n2p',
+          'client.nvl.sort.nvl-cdie48-n2p',
+          'graphics.cri.sort.cri',
+          'client.nvl.sort.nvl-cdie816-bllc-n2p'
+        )
+
+        if ($manufacturingProducts -contains '${{ inputs.product }}') {
+          $REPO = "intel-manufacturing/applications.manufacturing.ate-test.torch.${{ inputs.product }}"
+          $GITHUB_SERVER_URL = "https://mfg-github.mfg.intel.com"
+        }
+        else {
+          $REPO = "intel-restricted/applications.manufacturing.ate-test.torch.${{ inputs.product }}"
+          $GITHUB_SERVER_URL = "https://github.com"
+        }
+
+        Add-Content -Path ${env:GITHUB_ENV} -Value "repo=$REPO"
+        Add-Content -Path ${env:GITHUB_ENV} -Value "github_server_url=$GITHUB_SERVER_URL"
+        
+        echo "Repo: $REPO"
+        echo "GitHub Server URL: $GITHUB_SERVER_URL"
+
+        If ('${{ inputs.branch }}' -eq ''){    
+            $DEFAULT_BRANCH = (git ls-remote --symref $GITHUB_SERVER_URL/$REPO HEAD | Select-String -Pattern "ref: refs/heads/" | ForEach-Object { $_.ToString().Split("/")[2].Trim() })
+            Add-Content -Path ${env:GITHUB_ENV} -Value "default_branch=$DEFAULT_BRANCH"
+        }else{
+            $DEFAULT_BRANCH = "${{ inputs.branch }}"
+            Add-Content -Path ${env:GITHUB_ENV} -Value "default_branch=$DEFAULT_BRANCH"            
+        }  
+        echo "Default branch is: $DEFAULT_BRANCH"
+      shell: powershell
+
+    - name: Configure Git for Authentication
+      run: |
+        git config --global http.sslVerify false
+        git config --global credential.helper store
+        git config --global http.sslBackend schannel
+      shell: pwsh
+
+    - name: Clone Repo
+      run: |
+        $token = '${{ inputs.token }}'
+        $repoUrl = "${{ env.github_server_url }}/${{ env.repo }}"
+        $cloneUrl = $repoUrl -replace 'https://', "https://$token@"
+        echo "Cloning from $cloneUrl"
+        git clone --branch ${{ env.default_branch }} $cloneUrl ./cron/${{ inputs.checkout_dir }}
+      shell: pwsh
+
+    # - name: Clone Repo
+    #   uses: actions/checkout@v4
+    #   with:
+    #     repository: ${{ env.repo }}
+    #     path: ./cron/${{ inputs.checkout_dir }}
+    #     token: ${{ inputs.token }}      
+    #     ref: ${{ env.default_branch }}
+
+    - name: Merge with main
+      run: |
+            if ("${{ inputs.branch }}" -eq "${{ inputs.main_branch }}")
+                {
+                    echo "Already on main branch, no need to merge"
+                } 
+                else
+                {
+                     cd ./cron/${{ inputs.checkout_dir }};
+                     pwd
+                     $output = git merge ${{ inputs.main_branch }} | Out-String
+                     echo $output
+                     if ($output.IndexOf("Already up to date") -eq -1)
+                         {
+                             git push
+                         }
+                }
+      shell: powershell
+        
+    - name: Move2C
+      run: |
+        Start-Process Robocopy.exe -ArgumentList  "./cron/${{ inputs.checkout_dir }} C:\workarea\${{inputs.runid}}\${{ inputs.checkout_dir }} /MIR /XD .progress" -NoNewWindow -Wait
+      shell: powershell
+      
+    - name: Get Branch Name
+      run: |
+        echo "res_br=${{env.default_branch}}" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline
+      shell: powershell

@@ -1,0 +1,47 @@
+name: 'Torch Build'
+description: 'Basic TORCH build step'
+
+inputs:
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  checkout_dir:
+    description: "Checkout dir name"
+    required: true
+  sln:
+    description: 'The path for the solution to build'
+    required: true
+  tpproj:
+    description: "The path for .tpproj"
+    required: true
+  addcsproj:
+    description: "add csproj to the build"
+    required: false
+  
+runs:
+  using: "composite"
+  steps:    
+    # - name: Override Torch exe 
+    #   run: |   
+    #         Copy-Item -Path "I:/tpapps/TORCH/Prod22/CLI/Torch.exe" -Destination $env:TorchAPIExecPath -Force
+    #   shell: powershell
+    - name: Add csproj into build 
+      run: |   
+            If ('${{ inputs.addcsproj }}' -eq 'true'){
+                pwsh .\runner\addcsproj.ps1 -commonCtprojPath "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}"
+            }            
+      shell: powershell
+    - name: Torch Build
+      continue-on-error: true
+      run: |   
+        (Get-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
+        I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}} -p C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} -l C:\temp\Torch\.     
+        if ($? -eq 0) {
+            echo "::error::Failed during Torch Build"
+            echo "res_tb=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   
+        }
+        else{
+            echo "res_tb=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline           
+        } 
+        exit 0
+      shell: powershell

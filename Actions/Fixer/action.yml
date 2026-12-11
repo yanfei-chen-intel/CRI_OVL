@@ -1,0 +1,66 @@
+name: 'Torch Fixer'
+description: 'Basic TORCH build step'
+
+inputs:
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  checkout_dir:
+    description: "Checkout dir name"
+    required: true
+  sln:
+    description: 'The path for the solution to build'
+    required: true
+  tpproj:
+    description: "The path for .tpproj"
+    required: true
+  site:
+    description: "The production site to know what i: drive to map"
+    required: false 
+  
+runs:
+  using: "composite"
+  steps:    
+    - name: Map I Drive Based on Site
+      continue-on-error: true
+      run: |
+        If ('${{ inputs.site }}' -ne ''){ 
+            if ('${{ inputs.site }}' -eq 'CD') {
+                pwsh .\runner\map_drive_cd.ps1
+            }
+            elseif ('${{ inputs.site }}' -eq 'KM') {
+                pwsh .\runner\map_drive_km.ps1
+            }
+            elseif ('${{ inputs.site }}' -eq 'ODS') {
+                pwsh .\runner\map_drive_ods.ps1
+            }
+            elseif ('${{ inputs.site }}' -eq 'STTD') {
+                pwsh .\runner\map_drive_sttds.ps1
+            }
+            elseif ('${{ inputs.site }}' -eq 'RA4_STTD_HOP') {
+                pwsh .\runner\map_drive_ra4_sttd_hop.ps1
+            }
+            else {
+                pwsh .\runner\map_drive.ps1
+            }
+        }
+      shell: powershell
+    - name: Read latest torch version
+      run: |
+          echo "latesttorch=$(((gci I:\tpapps\TORCH\Prod22\CLI | ? { $_.PSIsContainer } | sort CreationTime)[-1]).Name)" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+          echo "${{env.latesttorch}}"
+      shell: powershell
+      
+    - name: Torch Fixer
+      continue-on-error: true
+      run: |
+           I:\tpapps\TORCH\Prod22\CLI\${{env.latesttorch}}\Torch.exe fix-tp -s C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}} -p C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}
+           if ($? -eq 0) {
+               echo "::error::Failed during Torch Fixer"
+               echo "res_tf=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   
+            }
+            else{
+               echo "res_tf=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline           
+            } 
+           exit 0
+      shell: powershell

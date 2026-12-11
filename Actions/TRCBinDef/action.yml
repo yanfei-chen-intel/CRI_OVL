@@ -1,0 +1,34 @@
+name: 'TRC Bin def generation'
+description: 'TRC Bin def generation, required prior to Torch build'
+
+inputs:
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  checkout_dir:
+    description: "Checkout dir name"
+    required: true
+  sln:
+    description: 'The path for the solution to build'
+    required: true
+  tpproj:
+    description: "The path for .tpproj"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    # - name: Override Torch exe
+    #   run: |   
+    #         Copy-Item -Path "I:/tpapps/TORCH/Prod22/CLI/Torch.exe" -Destination $env:TorchAPIExecPath -Force
+    #   shell: powershell
+    - name: Torch Build
+      continue-on-error: true
+      run: |   
+        (Get-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
+        I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}} -p C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} -l C:\temp\Torch\     
+        if ($? -eq 0) {
+           & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"   
+        }
+        exit 0
+      shell: powershell

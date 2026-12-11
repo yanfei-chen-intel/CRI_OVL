@@ -1,0 +1,41 @@
+name: 'TRCRunner'
+description: 'Basic TORCH build step'
+
+inputs:
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  checkout_dir:
+    description: "Checkout dir name"
+    required: true
+  cake_type:
+    description: "Specify which type(beta or production) of cake to install"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install cake beta/production version
+      run: |
+            if ('${{ inputs.cake_type }}' -eq 'production'){
+                .\runner\ToolsUpgrade.bat
+                echo "cake_production=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+            }
+            else{
+                .\runner\ToolsUpgrade_beta.bat
+                echo "cake_beta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+            }
+      shell: powershell
+    - name: TRCRunner
+      continue-on-error: true
+      run: |   
+            & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"   
+            if ($? -eq 0) {
+                echo "::error::Failed during TRCRunner"
+                echo "res_trc=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   
+            }
+            else{
+                echo "res_trc=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline           
+            } 
+            exit 0            
+      shell: powershell

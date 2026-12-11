@@ -1,0 +1,45 @@
+name: 'Blankie export'
+description: 'Blankie export'
+
+inputs:
+  runid:
+    description: "GITHUB_RUN_ID"
+    required: true
+  checkout_dir:
+    description: "Checkout dir name"
+    required: true
+  sds_or_sdt:
+    description: "SDS or SDT"
+    required: true
+  export_dir:
+    description: "dir name for export"
+    required: true
+  cake_type:
+    description: "Specify which type(beta or production) of cake to install"
+    required: true
+runs:
+  using: "composite"
+  steps:
+#    - name: Temp replace content for G21 to bypass TRC runner error, then blankie will not be affected
+#      run: pwsh .\runner\replace_content.ps1 -path C:\workarea\${{inputs.runid}}\${{inputs.product}}\Modules\TPI_BIN\TPI_BIN.mtpl
+#      if: inputs.product == 'graphics.bmg.sort.bmg-g21'
+#      shell: powershell
+    - name: Empty the export folder
+      run: pwsh .\runner\delete_folder.ps1 -path ${{ inputs.export_dir }}
+      shell: powershell
+    - name: Export TP
+      run: |
+            cd C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}
+            $output = blankie export -proj ${{ inputs.sds_or_sdt }} -path ${{ inputs.export_dir }}\${{inputs.runid}} | Out-String
+            $exitCode = $LASTEXITCODE
+            echo $output 
+            echo $exitCode
+            if ($exitCode -eq 0 -and $output.Contains("SUCCESS - Hurrah"))
+                {
+                    echo "res_export=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline
+                } 
+                else
+                {
+                    echo "res_export=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline 
+                }
+      shell: powershell
