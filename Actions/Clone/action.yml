@@ -70,10 +70,29 @@ runs:
     - name: Clone Repo
       run: |
         $token = '${{ inputs.token }}'
-        $repoUrl = "${{ env.github_server_url }}/${{ env.repo }}"
+        if ([string]::IsNullOrWhiteSpace($token)) {
+          throw "The token input is empty. Check that the PAT_MFG secret is available to this workflow run."
+        }
+
+        $repoUrl = "$env:github_server_url/$env:repo"
         $cloneUrl = $repoUrl -replace 'https://', "https://$token@"
-        echo "Cloning from $cloneUrl"
-        git clone --branch ${{ env.default_branch }} $cloneUrl ./cron/${{ inputs.checkout_dir }}
+        $branch = $env:default_branch
+        if ([string]::IsNullOrWhiteSpace($branch)) {
+          throw "The branch input did not resolve to a branch name."
+        }
+
+        $cloneRoot = Join-Path $env:GITHUB_WORKSPACE 'cron'
+        $clonePath = Join-Path $cloneRoot '${{ inputs.checkout_dir }}'
+        New-Item -ItemType Directory -Path $cloneRoot -Force | Out-Null
+        if (Test-Path -LiteralPath $clonePath) {
+          Remove-Item -LiteralPath $clonePath -Recurse -Force
+        }
+
+        Write-Output "Cloning $repoUrl branch $branch into $clonePath"
+        git clone --branch "$branch" "$cloneUrl" "$clonePath"
+        if ($LASTEXITCODE -ne 0) {
+          throw "git clone failed with exit code $LASTEXITCODE."
+        }
       shell: pwsh
 
     # - name: Clone Repo
