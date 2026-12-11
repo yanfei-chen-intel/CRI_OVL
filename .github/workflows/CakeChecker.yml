@@ -1,0 +1,1293 @@
+name: cake_validation
+
+# Controls when the workflow will run
+on:
+#  push:
+#    branches:    
+#        - '*'         # matches every branch that doesn't contain a '/'
+#        - '*/*'       # matches every branch containing a single '/'
+#        - '**'        # matches every branch
+#    paths-ignore:
+#        - 'README.md'
+  workflow_dispatch:
+    inputs:
+      send_email:
+        type: choice
+        description: 'Send Email or not'
+        default: 'send'
+        options:
+         - send
+         - not_send
+        required: true
+  schedule:
+    - cron: '0 21 * * *'
+env:
+     #OutPath: \\LIUT3-ILOR3\SharedTPBuild\tp_build_result.csv
+     OutPath: C:\temp\SharedTPBuild\tp_build_result.csv
+     prod1: client.arl.sort.arl-cdie816
+     arl_branch1: TP/MAIN/ARC
+     arl_branch2: ARC/cake_new_rule
+     arl_checkout_dir1: client.arl.sort.arl-cdie816-main
+     arl_checkout_dir2: client.arl.sort.arl-cdie816-cakebeta
+     proj1: POR_TP/ARL_CPU816_SDS/ARL_CPU816_SDS.tpproj
+     sds_or_sdt1: SDS
+     sln1: ARL_C816.sln
+     site1: RA4_STTD_HOP
+     releasetoken1: 0
+     milestone1: 4
+     export_dir1: I:\program\1001\eng\hdmtprogs\arc_sds\TPLongTermDOE
+     rename_dir1: I:\program\1001\eng\hdmtprogs\arc_sds\TPLongTermDOE
+
+     prod3: client.arl.sort.arl-cdie68-n3b
+     arl68_branch1: TP/MAIN/ARL68_N3B
+     arl68_branch2: cake_validation
+     arl68_checkout_dir1: client.arl.sort.arl-cdie68-n3b-main
+     arl68_checkout_dir2: client.arl.sort.arl-cdie68-n3b-cakebeta
+     proj3: POR_TP/ARL_CPU68_SDS/ARL_CPU68_SDS.tpproj
+     sds_or_sdt3: SDS
+     sln3: ARL_C68_N3B.sln
+     site3: RA4_STTD_HOP
+     releasetoken3: 0
+     milestone3: 4
+     #export_dir2: C:\workarea\program\1001\eng\hdmtprogs\bmg_sds\testprogram\kevin-zou-intel\$ENV:GITHUB_RUN_ID
+     export_dir3: I:\program\1001\eng\hdmtprogs\arc_sds\TPLongTermDOE
+     rename_dir3: I:\program\1001\eng\hdmtprogs\arc_sds\TPLongTermDOE
+
+     prod4: graphics.bmg.sort.bmg-g31
+     bmg_g31_branch1: TP/MAIN/BMG_G31
+     bmg_g31_branch2: BMG_G31/TPI/CAKE_BETA
+     bmg_g31_checkout_dir1: graphics.bmg.sort.bmg-g31-main
+     bmg_g31_checkout_dir2: graphics.bmg.sort.bmg-g31-cakebeta
+     proj4: POR_TP\SDS\SDS.tpproj
+     sds_or_sdt4: SDS
+     sln4: BMG_G31.sln
+     site4: CD
+     releasetoken4: 0
+     milestone4: 4
+     #export_dir2: C:\workarea\program\1001\eng\hdmtprogs\bmg_sds\testprogram\kevin-zou-intel\$ENV:GITHUB_RUN_ID
+     export_dir4: I:\program\1001\eng\hdmtprogs\bmg_sds\TPLongTermDOE
+     rename_dir4: I:\program\1001\eng\hdmtprogs\bmg_sds\TPLongTermDOE
+
+     prod5: client.nvl.sort.nvl-cdie816-n2p
+     nvl_c816_n2p_branch1: TP/MAIN/NVL_C816_N2P
+     nvl_c816_n2p_checkout_dir1: client.nvl.sort.nvl-cdie816-n2p-main
+     nvl_c816_n2p_checkout_dir2: client.nvl.sort.nvl-cdie816-n2p-cakebeta
+     proj5: POR_TP/NVL_C816_N2P_SDJ/NVL_C816_N2P_SDJ.tpproj
+     sds_or_sdt5: SDS
+     sln5: NVL_C816_N2P.sln
+     site5: RA4_STTD_HOP
+     releasetoken5: 0
+     milestone5: 4
+     #export_dir2: C:\workarea\program\1001\eng\hdmtprogs\bmg_sds\testprogram\kevin-zou-intel\$ENV:GITHUB_RUN_ID
+     export_dir5: I:\program\1001\eng\hdmtprogs\nvl_ncx_sds\TPLongTermDOE
+     rename_dir5: I:\program\1001\eng\hdmtprogs\nvl_ncx_sds\TPLongTermDOE
+
+     prod6: client.nvl.sort.nvl-cdie48-n2p
+     nvl_c48_n2p_branch1: TP/MAIN/NVL_C48_N2P
+     nvl_c48_n2p_checkout_dir1: client.nvl.sort.nvl-cdie48-n2p-main
+     nvl_c48_n2p_checkout_dir2: client.nvl.sort.nvl-cdie48-n2p-cakebeta
+     proj6: POR_TP/NVL_C48_N2P_SDJ/NVL_C48_N2P_SDJ.tpproj
+     sds_or_sdt6: SDS
+     sln6: NVL_C48_N2P.sln
+     site6: RA4_STTD_HOP
+     releasetoken6: 0
+     milestone6: 4
+     export_dir6: I:\program\1001\eng\hdmtprogs\nvl_ncp_sds\TPLongTermDOE
+     rename_dir6: I:\program\1001\eng\hdmtprogs\nvl_ncp_sds\TPLongTermDOE
+
+     prod7: graphics.cri.sort.cri
+     cri_branch1: TP/MAIN/CRI
+     cri_checkout_dir1: graphics.cri.sort.cri-main
+     cri_checkout_dir2: graphics.cri.sort.cri-cakebeta
+     proj7: POR_TP\SDS\SDS.tpproj
+     sds_or_sdt7: SDS
+     sln7: CRI.sln
+     site7: KM
+     releasetoken7: 0
+     milestone7: 4
+     #export_dir2: C:\workarea\program\1001\eng\hdmtprogs\bmg_sds\testprogram\kevin-zou-intel\$ENV:GITHUB_RUN_ID
+     export_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
+     rename_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
+
+     prod8: client.nvl.sort.nvl-cdie816-bllc-n2p
+     nvl_bllc_n2p_branch1: TP/MAIN/NVL-NCX-N2P
+     nvl_bllc_n2p_checkout_dir1: client.nvl.sort.nvl-cdie816-bllc-n2p-main
+     nvl_bllc_n2p_checkout_dir2: client.nvl.sort.nvl-cdie816-bllc-n2p-cakebeta
+     proj8: POR_TP/NVL_BLLC_N2P_SDJ/NVL_BLLC_N2P_SDJ.tpproj
+     sds_or_sdt8: SDS
+     sln8: NVL_BLLC_N2P.sln
+     site8: RA4_STTD_HOP
+     releasetoken8: 0
+     milestone8: 4
+     export_dir8: I:\program\1001\eng\hdmtprogs\nvl_ncx_sds\TPLongTermDOE
+     rename_dir8: I:\program\1001\eng\hdmtprogs\nvl_ncx_sds\TPLongTermDOE
+
+concurrency:
+     group: ${{ github.head_ref || github.ref_name }}
+     cancel-in-progress: true
+
+
+jobs:
+  Setup:
+    outputs:
+      merge_status: "true"
+      latest_torch: ${{ steps.set-output.outputs.latest_torch }}
+      latest_blankie: ${{ steps.set-output.outputs.latest_torch }}
+
+    name: setup
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Map US I drive which is fast
+        run: |
+              net use * /delete /y
+              pwsh .\runner\map_drive_km.ps1
+              net use
+        shell: cmd
+    #  - name: Install torch cli
+    #    run: I:\tpapps\TORCH\Prod22\CLI\Torch.exe install -l C:\temp\Torch
+    #    shell: cmd
+      - name: List files for debugging
+        run: dir
+        shell: cmd
+      - name: List files in runner directory for debugging
+        run: dir runner
+        shell: cmd
+      - name: Del temp folder and workarea folders except the 3 most recently
+        continue-on-error: true
+        run: |
+              Get-ChildItem -Path "C:\workarea" -Directory | Sort-Object CreationTime -Descending | Select-Object -Skip 3 | Remove-Item -Recurse -Force      
+              Get-ChildItem -Path "C:\temp" -Directory | Where-Object { $_.Name -match '^\d{10}$' } | Sort-Object CreationTime -Descending | Select-Object -Skip 3 | Remove-Item -Recurse -Force
+
+
+  arl816_main:
+      name:  client.arl.sort.arl-cdie816-cake-production
+      needs: [Setup]
+      runs-on: self-hosted
+      steps:
+        - name: Clone
+          uses: ./Actions/Clone
+          with:
+            product: ${{env.prod1}}
+            token: ${{ secrets.PAT }}
+            runid: $ENV:GITHUB_RUN_ID
+            branch: ${{env.arl_branch1}}
+            main_branch: ${{env.arl_branch1}}
+            checkout_dir: ${{env.arl_checkout_dir1}}
+        - name: NuGet Restore
+          uses: ./Actions/NuGetRestore
+          with:
+            checkout_dir: ${{env.arl_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            site: ${{env.site1}}
+        - name: Torch Fixer
+          uses: ./Actions/Fixer
+          with:
+            checkout_dir: ${{env.arl_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln1}}
+            tpproj: ${{env.proj1}}
+        - name: TRC Bin def generation
+          timeout-minutes: 10
+          uses: ./Actions/TRCBinDef
+          with:
+            checkout_dir: ${{env.arl_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln1}}
+            tpproj: ${{env.proj1}}
+        - name: Torch Build
+          timeout-minutes: 10
+          uses: ./Actions/Build
+          with:
+            checkout_dir: ${{env.arl_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln1}}
+            tpproj: ${{env.proj1}}
+        - name: Cake TRCRunner
+          timeout-minutes: 10
+          uses: ./Actions/Cake/TRCRunner
+          with:
+            checkout_dir: ${{env.arl_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            cake_type: production
+        - name: Blankie export
+          timeout-minutes: 30
+          uses: ./Actions/Blankie/Export
+          with:
+            checkout_dir: ${{env.arl_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sds_or_sdt: ${{env.sds_or_sdt1}}
+            export_dir: ${{env.export_dir1}}
+            cake_type: production
+        - name: Cake rename
+          timeout-minutes: 10
+          uses: ./Actions/Cake/Rename
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            releasetoken: ${{env.releasetoken1}}
+            milestone: ${{env.milestone1}}
+            rename_dir: ${{env.rename_dir1}}
+            cake_type: production
+        - name: Update result to csv
+          timeout-minutes: 10
+          uses: ./Actions/Result
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            product: ${{env.prod1}}
+            cake_type: production
+
+  arl816_cake_beta_branch:
+      name:  client.arl.sort.arl-cdie816-cake-beta
+      needs: [arl816_main]
+      runs-on: self-hosted
+      steps:
+        - name: Clone
+          uses: ./Actions/Clone
+          with:
+            product: ${{env.prod1}}
+            token: ${{ secrets.PAT }}
+            runid: $ENV:GITHUB_RUN_ID
+            branch: ${{env.arl_branch2}}
+            main_branch: ${{env.arl_branch1}}
+            checkout_dir: ${{env.arl_checkout_dir2}}
+        - name: NuGet Restore
+          uses: ./Actions/NuGetRestore
+          with:
+            checkout_dir: ${{env.arl_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            site: ${{env.site1}}
+        - name: Torch Fixer
+          uses: ./Actions/Fixer
+          with:
+            checkout_dir: ${{env.arl_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln1}}
+            tpproj: ${{env.proj1}}
+        - name: TRC Bin def generation
+          timeout-minutes: 10
+          uses: ./Actions/TRCBinDef
+          with:
+            checkout_dir: ${{env.arl_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln1}}
+            tpproj: ${{env.proj1}}
+        - name: Torch Build
+          timeout-minutes: 10
+          uses: ./Actions/Build
+          with:
+            checkout_dir: ${{env.arl_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln1}}
+            tpproj: ${{env.proj1}}
+        - name: Cake TRCRunner
+          timeout-minutes: 10
+          uses: ./Actions/Cake/TRCRunner
+          with:
+            checkout_dir: ${{env.arl_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            cake_type: beta
+        - name: Blankie export
+          timeout-minutes: 30
+          uses: ./Actions/Blankie/Export
+          with:
+            checkout_dir: ${{env.arl_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sds_or_sdt: ${{env.sds_or_sdt1}}
+            export_dir: ${{env.export_dir1}}
+            cake_type: beta
+        - name: Cake rename
+          timeout-minutes: 10
+          uses: ./Actions/Cake/Rename
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            releasetoken: ${{env.releasetoken1}}
+            milestone: ${{env.milestone1}}
+            rename_dir: ${{env.rename_dir1}}
+            cake_type: beta
+        - name: Update result to csv
+          timeout-minutes: 10
+          uses: ./Actions/Result
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            product: ${{env.prod1}}
+            cake_type: beta
+  
+  arl68_main:
+      name:  client.arl.sort.arl-cdie68-n3b-cake-production
+      needs: [arl816_cake_beta_branch]
+      runs-on: self-hosted
+      steps:
+        - name: Clone
+          uses: ./Actions/Clone
+          with:
+            product: ${{env.prod3}}
+            token: ${{ secrets.PAT }}
+            runid: $ENV:GITHUB_RUN_ID
+            branch: ${{env.arl68_branch1}}
+            main_branch: ${{env.arl68_branch1}}
+            checkout_dir: ${{env.arl68_checkout_dir1}}
+        - name: NuGet Restore
+          uses: ./Actions/NuGetRestore
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            site: ${{env.site1}}
+        - name: Torch Fixer
+          uses: ./Actions/Fixer
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln3}}
+            tpproj: ${{env.proj3}}
+        - name: TRC Bin def generation
+          timeout-minutes: 10
+          uses: ./Actions/TRCBinDef
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln3}}
+            tpproj: ${{env.proj3}}
+        - name: Torch Build
+          timeout-minutes: 10
+          uses: ./Actions/Build
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln3}}
+            tpproj: ${{env.proj3}}
+        - name: Cake TRCRunner
+          timeout-minutes: 10
+          uses: ./Actions/Cake/TRCRunner
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            cake_type: production
+        - name: Blankie export
+          timeout-minutes: 30
+          uses: ./Actions/Blankie/Export
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sds_or_sdt: ${{env.sds_or_sdt3}}
+            export_dir: ${{env.export_dir3}}
+            cake_type: production
+        - name: Cake rename
+          timeout-minutes: 10
+          uses: ./Actions/Cake/Rename
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            releasetoken: ${{env.releasetoken3}}
+            milestone: ${{env.milestone3}}
+            rename_dir: ${{env.rename_dir3}}
+            cake_type: production
+        - name: Update result to csv
+          timeout-minutes: 10
+          uses: ./Actions/Result
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            product: ${{env.prod3}}
+            cake_type: production
+
+  arl68_cake_beta_branch:
+      name:  client.arl.sort.arl-cdie68-n3b-cake-beta
+      needs: [arl68_main]
+      runs-on: self-hosted
+      steps:
+        - name: Clone
+          uses: ./Actions/Clone
+          with:
+            product: ${{env.prod3}}
+            token: ${{ secrets.PAT }}
+            runid: $ENV:GITHUB_RUN_ID
+            branch: ${{env.arl68_branch2}}
+            main_branch: ${{env.arl68_branch1}}
+            checkout_dir: ${{env.arl68_checkout_dir2}}
+        - name: NuGet Restore
+          uses: ./Actions/NuGetRestore
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            site: ${{env.site1}}
+        - name: Torch Fixer
+          uses: ./Actions/Fixer
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln3}}
+            tpproj: ${{env.proj3}}
+        - name: TRC Bin def generation
+          timeout-minutes: 10
+          uses: ./Actions/TRCBinDef
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln3}}
+            tpproj: ${{env.proj3}}
+        - name: Torch Build
+          timeout-minutes: 10
+          uses: ./Actions/Build
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln3}}
+            tpproj: ${{env.proj3}}
+        - name: Cake TRCRunner
+          timeout-minutes: 10
+          uses: ./Actions/Cake/TRCRunner
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            cake_type: beta
+        - name: Blankie export
+          timeout-minutes: 30
+          uses: ./Actions/Blankie/Export
+          with:
+            checkout_dir: ${{env.arl68_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sds_or_sdt: ${{env.sds_or_sdt3}}
+            export_dir: ${{env.export_dir3}}
+            cake_type: beta
+        - name: Cake rename
+          timeout-minutes: 10
+          uses: ./Actions/Cake/Rename
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            releasetoken: ${{env.releasetoken3}}
+            milestone: ${{env.milestone3}}
+            rename_dir: ${{env.rename_dir3}}
+            cake_type: beta
+        - name: Update result to csv
+          timeout-minutes: 10
+          uses: ./Actions/Result
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            product: ${{env.prod3}}
+            cake_type: beta
+
+  bmg_g31_cake_production_branch:
+      name:  graphics.bmg.sort.bmg-g31-cake-production
+      needs: [arl68_cake_beta_branch]
+      runs-on: self-hosted
+      steps:
+        - name: Clone
+          uses: ./Actions/Clone
+          with:
+            product: ${{env.prod4}}
+            token: ${{ secrets.PAT_MFG }}
+            runid: $ENV:GITHUB_RUN_ID
+            branch: ${{env.bmg_g31_branch1}}
+            main_branch: ${{env.bmg_g31_branch1}}
+            checkout_dir: ${{env.bmg_g31_checkout_dir1}}
+        - name: Checkout out to a new branch to skip blankie export report main branch error
+          run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.bmg_g31_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+          shell: powershell
+        - name: NuGet Restore
+          uses: ./Actions/NuGetRestore
+          with:
+            checkout_dir: ${{env.bmg_g31_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            site: ${{env.site2}}
+        - name: Torch Fixer
+          uses: ./Actions/Fixer
+          with:
+            checkout_dir: ${{env.bmg_g31_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln4}}
+            tpproj: ${{env.proj4}}
+        - name: TRC Bin def generation
+          timeout-minutes: 10
+          uses: ./Actions/TRCBinDef
+          with:
+            checkout_dir: ${{env.bmg_g31_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln4}}
+            tpproj: ${{env.proj4}}
+        - name: Torch Build
+          timeout-minutes: 10
+          uses: ./Actions/Build
+          with:
+            checkout_dir: ${{env.bmg_g31_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln4}}
+            tpproj: ${{env.proj4}}
+        - name: Cake TRCRunner
+          timeout-minutes: 10
+          uses: ./Actions/Cake/TRCRunner
+          with:
+            checkout_dir: ${{env.bmg_g31_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            cake_type: production
+        - name: Blankie export
+          timeout-minutes: 120
+          uses: ./Actions/Blankie/Export
+          with:
+            checkout_dir: ${{env.bmg_g31_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sds_or_sdt: ${{env.sds_or_sdt2}}
+            export_dir: ${{env.export_dir4}}
+            cake_type: production
+        - name: Cake rename
+          timeout-minutes: 10
+          uses: ./Actions/Cake/Rename
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            releasetoken: ${{env.releasetoken2}}
+            milestone: ${{env.milestone2}}
+            rename_dir: ${{env.rename_dir4}}
+            cake_type: production
+        - name: Update result to csv
+          timeout-minutes: 10
+          uses: ./Actions/Result
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            product: ${{env.prod4}}
+            cake_type: production
+
+  bmg_g31_cake_beta_branch:
+    name: graphics.bmg.sort.bmg-g31-cake-beta
+    needs: [ bmg_g31_cake_production_branch ]
+    runs-on: self-hosted
+    steps:
+      - name: Clone
+        uses: ./Actions/Clone
+        with:
+          product: ${{env.prod4}}
+          token: ${{ secrets.PAT_MFG }}
+          runid: $ENV:GITHUB_RUN_ID
+          branch: ${{env.bmg_g31_branch2}}
+          main_branch: ${{env.bmg_g31_branch2}}
+          checkout_dir: ${{env.bmg_g31_checkout_dir2}}
+      - name: NuGet Restore
+        uses: ./Actions/NuGetRestore
+        with:
+          checkout_dir: ${{env.bmg_g31_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          site: ${{env.site2}}
+      - name: Torch Fixer
+        uses: ./Actions/Fixer
+        with:
+          checkout_dir: ${{env.bmg_g31_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln4}}
+          tpproj: ${{env.proj4}}
+      - name: TRC Bin def generation
+        timeout-minutes: 10
+        uses: ./Actions/TRCBinDef
+        with:
+          checkout_dir: ${{env.bmg_g31_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln4}}
+          tpproj: ${{env.proj4}}
+      - name: Torch Build
+        timeout-minutes: 10
+        uses: ./Actions/Build
+        with:
+          checkout_dir: ${{env.bmg_g31_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln4}}
+          tpproj: ${{env.proj4}}
+      - name: Cake TRCRunner
+        timeout-minutes: 10
+        uses: ./Actions/Cake/TRCRunner
+        with:
+          checkout_dir: ${{env.bmg_g31_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          cake_type: beta
+      - name: Blankie export
+        timeout-minutes: 120
+        uses: ./Actions/Blankie/Export
+        with:
+          checkout_dir: ${{env.bmg_g31_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sds_or_sdt: ${{env.sds_or_sdt2}}
+          export_dir: ${{env.export_dir4}}
+          cake_type: beta
+      - name: Cake rename
+        timeout-minutes: 10
+        uses: ./Actions/Cake/Rename
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          releasetoken: ${{env.releasetoken2}}
+          milestone: ${{env.milestone2}}
+          rename_dir: ${{env.rename_dir4}}
+          cake_type: beta
+      - name: Update result to csv
+        timeout-minutes: 10
+        uses: ./Actions/Result
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          product: ${{env.prod4}}
+          cake_type: beta
+
+# NVL STARTS HERE
+  nvl_c816_n2p_cake_production_branch:
+      name:  client.nvl.sort.nvl-cdie816-cake-production
+      needs: [bmg_g31_cake_beta_branch]
+      runs-on: self-hosted
+      steps:
+        - name: Clone
+          uses: ./Actions/Clone
+          with:
+            product: ${{env.prod5}}
+            token: ${{ secrets.PAT_MFG }}
+            runid: $ENV:GITHUB_RUN_ID
+            branch: ${{env.nvl_c816_n2p_branch1}}
+            main_branch: ${{env.nvl_c816_n2p_branch1}}
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir1}}
+        - name: Checkout out to a new branch to skip blankie export report main branch error
+          run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.nvl_c816_n2p_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+          shell: powershell
+        - name: NuGet Restore
+          uses: ./Actions/NuGetRestore
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            site: ${{env.site5}}
+        - name: Torch Fixer
+          uses: ./Actions/Fixer
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln5}}
+            tpproj: ${{env.proj5}}
+        - name: TRC Bin def generation
+          timeout-minutes: 10
+          uses: ./Actions/TRCBinDef
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln5}}
+            tpproj: ${{env.proj5}}
+        - name: Torch Build
+          timeout-minutes: 10
+          uses: ./Actions/Build
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln5}}
+            tpproj: ${{env.proj5}}
+        - name: Cake TRCRunner
+          timeout-minutes: 10
+          uses: ./Actions/Cake/TRCRunner
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            cake_type: production
+        - name: Blankie export
+          timeout-minutes: 120
+          uses: ./Actions/Blankie/Export
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir1}}
+            runid: $ENV:GITHUB_RUN_ID
+            sds_or_sdt: ${{env.sds_or_sdt5}}
+            export_dir: ${{env.export_dir5}}
+            cake_type: production
+        - name: Cake rename
+          timeout-minutes: 10
+          uses: ./Actions/Cake/Rename
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            releasetoken: ${{env.releasetoken5}}
+            milestone: ${{env.milestone5}}
+            rename_dir: ${{env.rename_dir5}}
+            cake_type: production
+        - name: Update result to csv
+          timeout-minutes: 10
+          uses: ./Actions/Result
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            product: ${{env.prod5}}
+            cake_type: production
+
+  nvl_c816_n2p_cake_beta_branch:
+      name:  client.nvl.sort.nvl-cdie816-cake-beta
+      needs: [nvl_c816_n2p_cake_production_branch]
+      runs-on: self-hosted
+      steps:
+        - name: Clone
+          uses: ./Actions/Clone
+          with:
+            product: ${{env.prod5}}
+            token: ${{ secrets.PAT_MFG }}
+            runid: $ENV:GITHUB_RUN_ID
+            branch: ${{env.nvl_c816_n2p_branch1}}
+            main_branch: ${{env.nvl_c816_n2p_branch1}}
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir2}}
+        - name: Checkout out to a new branch to skip blankie export report main branch error
+          run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.nvl_c816_n2p_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+          shell: powershell
+        - name: NuGet Restore
+          uses: ./Actions/NuGetRestore
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            site: ${{env.site5}}
+        - name: Torch Fixer
+          uses: ./Actions/Fixer
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln5}}
+            tpproj: ${{env.proj5}}
+        - name: TRC Bin def generation
+          timeout-minutes: 10
+          uses: ./Actions/TRCBinDef
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln5}}
+            tpproj: ${{env.proj5}}
+        - name: Torch Build
+          timeout-minutes: 10
+          uses: ./Actions/Build
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sln: ${{env.sln5}}
+            tpproj: ${{env.proj5}}
+        - name: Cake TRCRunner
+          timeout-minutes: 10
+          uses: ./Actions/Cake/TRCRunner
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            cake_type: beta
+        - name: Blankie export
+          timeout-minutes: 120
+          uses: ./Actions/Blankie/Export
+          with:
+            checkout_dir: ${{env.nvl_c816_n2p_checkout_dir2}}
+            runid: $ENV:GITHUB_RUN_ID
+            sds_or_sdt: ${{env.sds_or_sdt5}}
+            export_dir: ${{env.export_dir5}}
+            cake_type: beta
+        - name: Cake rename
+          timeout-minutes: 10
+          uses: ./Actions/Cake/Rename
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            releasetoken: ${{env.releasetoken5}}
+            milestone: ${{env.milestone5}}
+            rename_dir: ${{env.rename_dir5}}
+            cake_type: beta
+        - name: Update result to csv
+          timeout-minutes: 10
+          uses: ./Actions/Result
+          with:
+            runid: $ENV:GITHUB_RUN_ID
+            product: ${{env.prod5}}
+            cake_type: beta
+
+  # nvl-c48
+  nvl_c48_n2p_cake_production_branch:
+    name: client.nvl.sort.nvl-cdie48-cake-production
+    needs: [ nvl_c816_n2p_cake_beta_branch ]
+    runs-on: self-hosted
+    steps:
+      - name: Clone
+        uses: ./Actions/Clone
+        with:
+          product: ${{env.prod6}}
+          token: ${{ secrets.PAT_MFG }}
+          runid: $ENV:GITHUB_RUN_ID
+          branch: ${{env.nvl_c48_n2p_branch1}}
+          main_branch: ${{env.nvl_c48_n2p_branch1}}
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir1}}
+      - name: Checkout out to a new branch to skip blankie export report main branch error
+        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.nvl_c48_n2p_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+        shell: powershell
+      - name: NuGet Restore
+        uses: ./Actions/NuGetRestore
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          site: ${{env.site6}}
+      - name: Torch Fixer
+        uses: ./Actions/Fixer
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln6}}
+          tpproj: ${{env.proj6}}
+      - name: TRC Bin def generation
+        timeout-minutes: 10
+        uses: ./Actions/TRCBinDef
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln6}}
+          tpproj: ${{env.proj6}}
+      - name: Torch Build
+        timeout-minutes: 10
+        uses: ./Actions/Build
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln6}}
+          tpproj: ${{env.proj6}}
+      - name: Cake TRCRunner
+        timeout-minutes: 10
+        uses: ./Actions/Cake/TRCRunner
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          cake_type: production
+      - name: Blankie export
+        timeout-minutes: 120
+        uses: ./Actions/Blankie/Export
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sds_or_sdt: ${{env.sds_or_sdt6}}
+          export_dir: ${{env.export_dir6}}
+          cake_type: production
+      - name: Cake rename
+        timeout-minutes: 10
+        uses: ./Actions/Cake/Rename
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          releasetoken: ${{env.releasetoken6}}
+          milestone: ${{env.milestone6}}
+          rename_dir: ${{env.rename_dir6}}
+          cake_type: production
+      - name: Update result to csv
+        timeout-minutes: 10
+        uses: ./Actions/Result
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          product: ${{env.prod6}}
+          cake_type: production
+
+  nvl_c48_n2p_cake_beta_branch:
+    name: client.nvl.sort.nvl-cdie48-cake-beta
+    needs: [ nvl_c48_n2p_cake_production_branch ]
+    runs-on: self-hosted
+    steps:
+      - name: Clone
+        uses: ./Actions/Clone
+        with:
+          product: ${{env.prod6}}
+          token: ${{ secrets.PAT_MFG }}
+          runid: $ENV:GITHUB_RUN_ID
+          branch: ${{env.nvl_c48_n2p_branch1}}
+          main_branch: ${{env.nvl_c48_n2p_branch1}}
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir2}}
+      - name: Checkout out to a new branch to skip blankie export report main branch error
+        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.nvl_c48_n2p_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+        shell: powershell
+      - name: NuGet Restore
+        uses: ./Actions/NuGetRestore
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          site: ${{env.site6}}
+      - name: Torch Fixer
+        uses: ./Actions/Fixer
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln6}}
+          tpproj: ${{env.proj6}}
+      - name: TRC Bin def generation
+        timeout-minutes: 10
+        uses: ./Actions/TRCBinDef
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln6}}
+          tpproj: ${{env.proj6}}
+      - name: Torch Build
+        timeout-minutes: 10
+        uses: ./Actions/Build
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln6}}
+          tpproj: ${{env.proj6}}
+      - name: Cake TRCRunner
+        timeout-minutes: 10
+        uses: ./Actions/Cake/TRCRunner
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          cake_type: beta
+      - name: Blankie export
+        timeout-minutes: 120
+        uses: ./Actions/Blankie/Export
+        with:
+          checkout_dir: ${{env.nvl_c48_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sds_or_sdt: ${{env.sds_or_sdt6}}
+          export_dir: ${{env.export_dir6}}
+          cake_type: beta
+      - name: Cake rename
+        timeout-minutes: 10
+        uses: ./Actions/Cake/Rename
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          releasetoken: ${{env.releasetoken6}}
+          milestone: ${{env.milestone6}}
+          rename_dir: ${{env.rename_dir6}}
+          cake_type: beta
+      - name: Update result to csv
+        timeout-minutes: 10
+        uses: ./Actions/Result
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          product: ${{env.prod6}}
+          cake_type: beta
+
+# cri
+  cri_cake_production_branch:
+    name: graphics.cri.sort.cri
+    needs: [ nvl_c48_n2p_cake_beta_branch ]
+    runs-on: self-hosted
+    steps:
+      - name: Clone
+        uses: ./Actions/Clone
+        with:
+          product: ${{env.prod7}}
+          token: ${{ secrets.PAT_MFG }}
+          runid: $ENV:GITHUB_RUN_ID
+          branch: ${{env.cri_branch1}}
+          main_branch: ${{env.cri_branch1}}
+          checkout_dir: ${{env.cri_checkout_dir1}}
+      - name: Checkout out to a new branch to skip blankie export report main branch error
+        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+        shell: powershell
+      - name: NuGet Restore
+        uses: ./Actions/NuGetRestore
+        with:
+          checkout_dir: ${{env.cri_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          site: ${{env.site7}}
+      - name: Torch Fixer
+        uses: ./Actions/Fixer
+        with:
+          checkout_dir: ${{env.cri_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln7}}
+          tpproj: ${{env.proj7}}
+      - name: TRC Bin def generation
+        timeout-minutes: 10
+        uses: ./Actions/TRCBinDef
+        with:
+          checkout_dir: ${{env.cri_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln7}}
+          tpproj: ${{env.proj7}}
+      - name: Torch Build
+        timeout-minutes: 10
+        uses: ./Actions/Build
+        with:
+          checkout_dir: ${{env.cri_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln7}}
+          tpproj: ${{env.proj7}}
+      - name: Cake TRCRunner
+        timeout-minutes: 10
+        uses: ./Actions/Cake/TRCRunner
+        with:
+          checkout_dir: ${{env.cri_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          cake_type: production
+      - name: Blankie export
+        timeout-minutes: 120
+        uses: ./Actions/Blankie/Export
+        with:
+          checkout_dir: ${{env.cri_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sds_or_sdt: ${{env.sds_or_sdt7}}
+          export_dir: ${{env.export_dir7}}
+          cake_type: production
+      - name: Cake rename
+        timeout-minutes: 10
+        uses: ./Actions/Cake/Rename
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          releasetoken: ${{env.releasetoken7}}
+          milestone: ${{env.milestone7}}
+          rename_dir: ${{env.rename_dir7}}
+          cake_type: production
+      - name: Update result to csv
+        timeout-minutes: 10
+        uses: ./Actions/Result
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          product: ${{env.prod7}}
+          cake_type: production
+
+  cri_cake_beta_branch:
+    name: graphics.cri.sort.cri-cakebeta
+    needs: [ cri_cake_production_branch ]
+    runs-on: self-hosted
+    steps:
+      - name: Clone
+        uses: ./Actions/Clone
+        with:
+          product: ${{env.prod7}}
+          token: ${{ secrets.PAT_MFG }}
+          runid: $ENV:GITHUB_RUN_ID
+          branch: ${{env.cri_branch1}}
+          main_branch: ${{env.cri_branch1}}
+          checkout_dir: ${{env.cri_checkout_dir2}}
+      - name: Checkout out to a new branch to skip blankie export report main branch error
+        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir2}};git checkout -b TPI/CAKE_VALIDATION;git status
+        shell: powershell
+      - name: NuGet Restore
+        uses: ./Actions/NuGetRestore
+        with:
+          checkout_dir: ${{env.cri_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          site: ${{env.site7}}
+      - name: Torch Fixer
+        uses: ./Actions/Fixer
+        with:
+          checkout_dir: ${{env.cri_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln7}}
+          tpproj: ${{env.proj7}}
+      - name: TRC Bin def generation
+        timeout-minutes: 10
+        uses: ./Actions/TRCBinDef
+        with:
+          checkout_dir: ${{env.cri_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln7}}
+          tpproj: ${{env.proj7}}
+      - name: Torch Build
+        timeout-minutes: 10
+        uses: ./Actions/Build
+        with:
+          checkout_dir: ${{env.cri_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln7}}
+          tpproj: ${{env.proj7}}
+      - name: Cake TRCRunner
+        timeout-minutes: 10
+        uses: ./Actions/Cake/TRCRunner
+        with:
+          checkout_dir: ${{env.cri_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          cake_type: beta
+      - name: Blankie export
+        timeout-minutes: 120
+        uses: ./Actions/Blankie/Export
+        with:
+          checkout_dir: ${{env.cri_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sds_or_sdt: ${{env.sds_or_sdt7}}
+          export_dir: ${{env.export_dir7}}
+          cake_type: beta
+      - name: Cake rename
+        timeout-minutes: 10
+        uses: ./Actions/Cake/Rename
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          releasetoken: ${{env.releasetoken7}}
+          milestone: ${{env.milestone7}}
+          rename_dir: ${{env.rename_dir7}}
+          cake_type: beta
+      - name: Update result to csv
+        timeout-minutes: 10
+        uses: ./Actions/Result
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          product: ${{env.prod7}}
+          cake_type: beta
+
+# nvl-bllc
+  nvl_bllc_n2p_cake_production_branch:
+    name: client.nvl.sort.nvl-cdie816-bllc-cake-production
+    needs: [ cri_cake_beta_branch ]
+    runs-on: self-hosted
+    steps:
+      - name: Clone
+        uses: ./Actions/Clone
+        with:
+          product: ${{env.prod8}}
+          token: ${{ secrets.PAT_MFG }}
+          runid: $ENV:GITHUB_RUN_ID
+          branch: ${{env.nvl_bllc_n2p_branch1}}
+          main_branch: ${{env.nvl_bllc_n2p_branch1}}
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir1}}
+      - name: Checkout out to a new branch to skip blankie export report main branch error
+        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.nvl_bllc_n2p_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+        shell: powershell
+      - name: NuGet Restore
+        uses: ./Actions/NuGetRestore
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          site: ${{env.site8}}
+      - name: Torch Fixer
+        uses: ./Actions/Fixer
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln8}}
+          tpproj: ${{env.proj8}}
+      - name: TRC Bin def generation
+        timeout-minutes: 10
+        uses: ./Actions/TRCBinDef
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln8}}
+          tpproj: ${{env.proj8}}
+      - name: Torch Build
+        timeout-minutes: 10
+        uses: ./Actions/Build
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln8}}
+          tpproj: ${{env.proj8}}
+      - name: Cake TRCRunner
+        timeout-minutes: 10
+        uses: ./Actions/Cake/TRCRunner
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          cake_type: production
+      - name: Blankie export
+        timeout-minutes: 120
+        uses: ./Actions/Blankie/Export
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir1}}
+          runid: $ENV:GITHUB_RUN_ID
+          sds_or_sdt: ${{env.sds_or_sdt8}}
+          export_dir: ${{env.export_dir8}}
+          cake_type: production
+      - name: Cake rename
+        timeout-minutes: 10
+        uses: ./Actions/Cake/Rename
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          releasetoken: ${{env.releasetoken8}}
+          milestone: ${{env.milestone8}}
+          rename_dir: ${{env.rename_dir8}}
+          cake_type: production
+      - name: Update result to csv
+        timeout-minutes: 10
+        uses: ./Actions/Result
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          product: ${{env.prod8}}
+          cake_type: production
+
+  nvl_bllc_n2p_cake_beta_branch:
+    name: client.nvl.sort.nvl-cdie816-bllc-cake-beta
+    needs: [ nvl_bllc_n2p_cake_production_branch ]
+    runs-on: self-hosted
+    steps:
+      - name: Clone
+        uses: ./Actions/Clone
+        with:
+          product: ${{env.prod8}}
+          token: ${{ secrets.PAT_MFG }}
+          runid: $ENV:GITHUB_RUN_ID
+          branch: ${{env.nvl_bllc_n2p_branch1}}
+          main_branch: ${{env.nvl_bllc_n2p_branch1}}
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir2}}
+      - name: Checkout out to a new branch to skip blankie export report main branch error
+        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.nvl_c48_n2p_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+        shell: powershell
+      - name: NuGet Restore
+        uses: ./Actions/NuGetRestore
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          site: ${{env.site8}}
+      - name: Torch Fixer
+        uses: ./Actions/Fixer
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln8}}
+          tpproj: ${{env.proj8}}
+      - name: TRC Bin def generation
+        timeout-minutes: 10
+        uses: ./Actions/TRCBinDef
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln8}}
+          tpproj: ${{env.proj8}}
+      - name: Torch Build
+        timeout-minutes: 10
+        uses: ./Actions/Build
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sln: ${{env.sln8}}
+          tpproj: ${{env.proj8}}
+      - name: Cake TRCRunner
+        timeout-minutes: 10
+        uses: ./Actions/Cake/TRCRunner
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          cake_type: beta
+      - name: Blankie export
+        timeout-minutes: 120
+        uses: ./Actions/Blankie/Export
+        with:
+          checkout_dir: ${{env.nvl_bllc_n2p_checkout_dir2}}
+          runid: $ENV:GITHUB_RUN_ID
+          sds_or_sdt: ${{env.sds_or_sdt8}}
+          export_dir: ${{env.export_dir8}}
+          cake_type: beta
+      - name: Cake rename
+        timeout-minutes: 10
+        uses: ./Actions/Cake/Rename
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          releasetoken: ${{env.releasetoken8}}
+          milestone: ${{env.milestone8}}
+          rename_dir: ${{env.rename_dir8}}
+          cake_type: beta
+      - name: Update result to csv
+        timeout-minutes: 10
+        uses: ./Actions/Result
+        with:
+          runid: $ENV:GITHUB_RUN_ID
+          product: ${{env.prod8}}
+          cake_type: beta
+
+  CreateHTML:
+      name:  CreateHTML
+      needs: [nvl_bllc_n2p_cake_beta_branch]
+      runs-on: self-hosted
+      steps:
+        # - name: Map faster I drive back
+        #   run: pwsh .\runner\map_drive_spex.ps1
+        - name: Create folder if it does not exist
+          run: |
+            if (-Not (Test-Path -Path 'C:\temp\SharedTPBuild')) {
+              New-Item -ItemType Directory -Path 'C:\temp\SharedTPBuild'
+            } else {
+              Write-Output "Folder 'C:\temp\SharedTPBuild' already exists."
+            }
+          shell: pwsh
+
+        - name: Copy result file to shared folder
+          run: |
+                Copy-Item -Path C:\workarea\$ENV:GITHUB_RUN_ID\tp_build_result.csv -Destination ${{env.OutPath}}
+        
+        - name: Get torch,blankie,cake version
+          run: |
+                echo "latesttorch=$(((gci I:\tpapps\TORCH\Prod22\CLI | ? { $_.PSIsContainer } | sort CreationTime)[-1]).Name)" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+                echo "latestblankie=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Blankie*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+                .\runner\ToolsUpgrade.bat
+                echo "cakeproduction=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+                .\runner\ToolsUpgrade_beta.bat
+                echo "cakebeta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+        - name: Update README and send email
+          if: github.event.inputs.send_email != 'not_send'
+          run: |
+                py .\runner\ReadmeGenerator.py ${{ env.latesttorch }} ${{ env.latestblankie }} ${{ env.cakeproduction }} ${{ env.cakebeta }} ${{env.OutPath}}
+                git add README.md
+                git commit -m "Update build results"
+                git push
+#                net use I: /delete /y
