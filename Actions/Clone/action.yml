@@ -105,7 +105,7 @@ runs:
         
     - name: Move2C
       run: |
-        Start-Process Robocopy.exe -ArgumentList  "./cron/${{ inputs.checkout_dir }} C:\workarea\${{inputs.runid}}\${{ inputs.checkout_dir }} /MIR /XD .progress" -NoNewWindow -Wait
+        Start-Process Robocopy.exe -ArgumentList  "./cron/${{ inputs.checkout_dir }} $env:WORKAREA\${{inputs.runid}}\${{ inputs.checkout_dir }} /MIR /XD .progress" -NoNewWindow -Wait
       shell: powershell
       
     - name: Get Branch Name

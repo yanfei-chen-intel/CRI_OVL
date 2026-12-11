@@ -29,7 +29,7 @@ runs:
       shell: powershell
     - name: Export TP
       run: |
-            cd C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}
+            cd "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}"
             $output = blankie export -proj ${{ inputs.sds_or_sdt }} -path ${{ inputs.export_dir }}\${{inputs.runid}} | Out-String
             $exitCode = $LASTEXITCODE
             echo $output 

@@ -22,22 +22,23 @@ on:
   schedule:
     - cron: '0 21 * * *'
 env:
-     #OutPath: \\LIUT3-ILOR3\SharedTPBuild\tp_build_result.csv
-     OutPath: C:\temp\SharedTPBuild\tp_build_result.csv
+  WORKAREA: C:\Users\chenyanf\Downloads\workarea
+  #OutPath: \\LIUT3-ILOR3\SharedTPBuild\tp_build_result.csv
+  OutPath: C:\temp\SharedTPBuild\tp_build_result.csv
     
-     prod7: graphics.cri.sort.cri
-     cri_branch1: TP/MAIN/CRI
-     cri_checkout_dir1: graphics.cri.sort.cri-main
-     cri_checkout_dir2: graphics.cri.sort.cri-cakebeta
-     proj7: POR_TP\SDS\SDS.tpproj
-     sds_or_sdt7: SDS
-     sln7: CRI.sln
-     site7: KM
-     releasetoken7: 0
-     milestone7: 4
-     #export_dir2: C:\workarea\program\1001\eng\hdmtprogs\bmg_sds\testprogram\kevin-zou-intel\$ENV:GITHUB_RUN_ID
-     export_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
-     rename_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
+  prod7: graphics.cri.sort.cri
+  cri_branch1: TP/MAIN/CRI
+  cri_checkout_dir1: graphics.cri.sort.cri-main
+  cri_checkout_dir2: graphics.cri.sort.cri-cakebeta
+  proj7: POR_TP\SDS\SDS.tpproj
+  sds_or_sdt7: SDS
+  sln7: CRI.sln
+  site7: KM
+  releasetoken7: 0
+  milestone7: 4
+  #export_dir2: C:\workarea\program\1001\eng\hdmtprogs\bmg_sds\testprogram\kevin-zou-intel\$ENV:GITHUB_RUN_ID
+  export_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
+  rename_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
 
 concurrency:
      group: ${{ github.head_ref || github.ref_name }}
@@ -73,7 +74,7 @@ jobs:
       - name: Del temp folder and workarea folders except the 3 most recently
         continue-on-error: true
         run: |
-              Get-ChildItem -Path "C:\Users\chenyanf\Downloads\workarea" -Directory | Sort-Object CreationTime -Descending | Select-Object -Skip 3 | Remove-Item -Recurse -Force      
+              Get-ChildItem -Path "$env:WORKAREA" -Directory | Sort-Object CreationTime -Descending | Select-Object -Skip 3 | Remove-Item -Recurse -Force
               Get-ChildItem -Path "C:\temp" -Directory | Where-Object { $_.Name -match '^\d{10}$' } | Sort-Object CreationTime -Descending | Select-Object -Skip 3 | Remove-Item -Recurse -Force
 
 
@@ -93,7 +94,7 @@ jobs:
           main_branch: ${{env.cri_branch1}}
           checkout_dir: ${{env.cri_checkout_dir1}}
       - name: Checkout out to a new branch to skip blankie export report main branch error
-        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir1}};git checkout -b TPI/CAKE_VALIDATION;git status
+        run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir1}}";git checkout -b TPI/CAKE_VALIDATION;git status
         shell: powershell
       - name: NuGet Restore
         uses: ./Actions/NuGetRestore
@@ -172,7 +173,7 @@ jobs:
           main_branch: ${{env.cri_branch1}}
           checkout_dir: ${{env.cri_checkout_dir2}}
       - name: Checkout out to a new branch to skip blankie export report main branch error
-        run: cd C:\workarea\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir2}};git checkout -b TPI/CAKE_VALIDATION;git status
+        run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir2}}";git checkout -b TPI/CAKE_VALIDATION;git status
         shell: powershell
       - name: NuGet Restore
         uses: ./Actions/NuGetRestore
@@ -254,7 +255,7 @@ jobs:
 
         - name: Copy result file to shared folder
           run: |
-                Copy-Item -Path C:\workarea\$ENV:GITHUB_RUN_ID\tp_build_result.csv -Destination ${{env.OutPath}}
+                Copy-Item -Path "$env:WORKAREA\$ENV:GITHUB_RUN_ID\tp_build_result.csv" -Destination ${{env.OutPath}}
         
         - name: Get torch,blankie,cake version
           run: |

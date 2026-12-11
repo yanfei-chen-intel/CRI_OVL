@@ -25,10 +25,10 @@ runs:
     - name: Torch Build
       continue-on-error: true
       run: |   
-        (Get-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
-        I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}} -p C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} -l C:\temp\Torch\     
+        (Get-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
+        I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}}" -p "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}" -l C:\temp\Torch\
         if ($? -eq 0) {
-           & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"   
+           & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"
         }
         exit 0
       shell: powershell

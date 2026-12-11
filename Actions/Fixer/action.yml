@@ -54,7 +54,7 @@ runs:
     - name: Torch Fixer
       continue-on-error: true
       run: |
-           I:\tpapps\TORCH\Prod22\CLI\${{env.latesttorch}}\Torch.exe fix-tp -s C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}} -p C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}
+           I:\tpapps\TORCH\Prod22\CLI\${{env.latesttorch}}\Torch.exe fix-tp -s "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}}" -p "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}"
            if ($? -eq 0) {
                echo "::error::Failed during Torch Fixer"
                echo "res_tf=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   

@@ -29,7 +29,7 @@ runs:
     - name: TRCRunner
       continue-on-error: true
       run: |   
-            & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"   
+            & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"
             if ($? -eq 0) {
                 echo "::error::Failed during TRCRunner"
                 echo "res_trc=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   

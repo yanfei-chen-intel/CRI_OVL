@@ -17,7 +17,7 @@ runs:
     - name: NuGet Restore
       continue-on-error: true
       run: |   
-            cd C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}
+            cd "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}"
             msbuild -t:restore
             if ($? -eq 0) {
                 echo "::error::Failed during NuGet Restore"

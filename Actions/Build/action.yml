@@ -28,14 +28,14 @@ runs:
     - name: Add csproj into build 
       run: |   
             If ('${{ inputs.addcsproj }}' -eq 'true'){
-                pwsh .\runner\addcsproj.ps1 -commonCtprojPath "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}"
+                pwsh .\runner\addcsproj.ps1 -commonCtprojPath "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}"
             }            
       shell: powershell
     - name: Torch Build
       continue-on-error: true
       run: |   
-        (Get-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
-        I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}} -p C:\workarea\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} -l C:\temp\Torch\.     
+        (Get-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
+        I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}}" -p "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}" -l C:\temp\Torch\.
         if ($? -eq 0) {
             echo "::error::Failed during Torch Build"
             echo "res_tb=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   

@@ -17,5 +17,5 @@ runs:
       run: |
         $res = "${{inputs.runid}}" + "," + "${{inputs.product}}" + "," + "${{inputs.cake_type}}" + "," + "${{ env.res_br }}" + "," + "${{ env.res_nr }}" + "," + "${{ env.res_tf }}" + "," + "${{ env.res_tb }}" + "," + "${{ env.res_trc }}" + "," + "${{ env.res_export }}" + "," + "${{ env.res_rename }}"
         echo "$res"
-        Add-Content -Path "C:\workarea\${{inputs.runid}}\tp_build_result.csv" -Value $res
+        Add-Content -Path "$env:WORKAREA\${{inputs.runid}}\tp_build_result.csv" -Value $res
       shell: powershell
