@@ -75,8 +75,8 @@ runs:
           throw "The token input is empty. Check that the PAT_MFG secret is available to this workflow run."
         }
 
-        $repoUrl = "$env:github_server_url/$env:repo"
-        $cloneUrl = $repoUrl -replace 'https://', "https://$token@"
+        $repoUrl = "$env:github_server_url/$env:repo.git"
+        $cloneUrl = $repoUrl -replace '^https://', "https://x-access-token:$token@"
         $branch = $env:default_branch
         if ([string]::IsNullOrWhiteSpace($branch)) {
           throw "The branch input did not resolve to a branch name."
@@ -92,7 +92,7 @@ runs:
         Write-Output "Cloning $repoUrl branch $branch into $clonePath"
         git clone --branch "$branch" "$cloneUrl" "$clonePath"
         if ($LASTEXITCODE -ne 0) {
-          throw "git clone failed with exit code $LASTEXITCODE."
+          throw "git clone failed with exit code $LASTEXITCODE. Verify the PAT has Contents: Read access to $repoUrl."
         }
       shell: pwsh
 
