@@ -22,13 +22,45 @@ runs:
     #   run: |   
     #         Copy-Item -Path "I:/tpapps/TORCH/Prod22/CLI/Torch.exe" -Destination $env:TorchAPIExecPath -Force
     #   shell: powershell
+    - name: Backup tpproj
+      run: |
+        $tpprojPath = Join-Path $env:WORKAREA "${{ inputs.runid }}\${{ inputs.checkout_dir }}\${{ inputs.tpproj }}"
+        Copy-Item -LiteralPath $tpprojPath -Destination "$tpprojPath.bak" -Force
+      shell: powershell
     - name: Torch Build
       continue-on-error: true
       run: |   
-        (Get-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
+        $tpprojPath = Join-Path $env:WORKAREA "${{ inputs.runid }}\${{ inputs.checkout_dir }}\${{ inputs.tpproj }}"
+        $reader = [System.IO.StreamReader]::new($tpprojPath, $true)
+        try {
+            $content = $reader.ReadToEnd()
+            $encoding = $reader.CurrentEncoding
+        }
+        finally {
+            $reader.Dispose()
+        }
+        $blockPattern = '(?s)<!-- (?:Build TRCRunner alongside Torch Build and Rebuild|Clean TRCRunner alongside Torch Clean|Restore TRCRunner alongside Torch Restore) -->\s*<Target\b(?=[^>]*\bName="(?:BuildTRCRunner|CleanTRCRunner|RestoreTRCRunner)")[^>]*>.*?</Target>\s*'
+        $matches = [regex]::Matches($content, $blockPattern)
+        if ($matches.Count -ne 3) {
+            throw "Expected 3 TRCRunner target blocks in $tpprojPath, found $($matches.Count)"
+        }
+        $content = [regex]::Replace($content, $blockPattern, '')
+        [System.IO.File]::WriteAllText($tpprojPath, $content, $encoding)
+        
         I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}}" -p "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}" -l C:\temp\Torch\.
         if ($? -eq 0) {
            & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"
         }
         exit 0
+      shell: powershell
+    - name: Restore tpproj
+      if: always()
+      run: |
+        $tpprojPath = Join-Path $env:WORKAREA "${{ inputs.runid }}\${{ inputs.checkout_dir }}\${{ inputs.tpproj }}"
+        $backupPath = "$tpprojPath.bak"
+        if (-not (Test-Path -LiteralPath $backupPath)) {
+            throw "Backup file not found: $backupPath"
+        }
+        Copy-Item -LiteralPath $backupPath -Destination $tpprojPath -Force
+        Remove-Item -LiteralPath $backupPath -Force
       shell: powershell
