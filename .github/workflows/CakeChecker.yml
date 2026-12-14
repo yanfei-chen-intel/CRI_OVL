@@ -163,88 +163,89 @@ jobs:
           product: ${{env.prod7}}
           cake_type: production
 
-  cri_cake_beta_branch:
-    name: graphics.cri.sort.cri-cakebeta
-    needs: [ cri_cake_production_branch ]
-    runs-on: self-hosted
-    steps:
-      - name: Clone
-        uses: ./Actions/Clone
-        with:
-          product: ${{env.prod7}}
-          token: ${{ secrets.PAT_MFG }}
-          runid: $ENV:GITHUB_RUN_ID
-          branch: ${{env.cri_branch1}}
-          main_branch: ${{env.cri_branch1}}
-          checkout_dir: ${{env.cri_checkout_dir2}}
-      - name: Checkout out to a new branch to skip blankie export report main branch error
-        run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir2}}";git checkout -b TPI/CAKE_VALIDATION;git status
-        shell: powershell
-      - name: NuGet Restore
-        uses: ./Actions/NuGetRestore
-        with:
-          checkout_dir: ${{env.cri_checkout_dir2}}
-          runid: $ENV:GITHUB_RUN_ID
-          site: ${{env.site7}}
-      - name: Torch Fixer
-        uses: ./Actions/Fixer
-        with:
-          checkout_dir: ${{env.cri_checkout_dir2}}
-          runid: $ENV:GITHUB_RUN_ID
-          sln: ${{env.sln7}}
-          tpproj: ${{env.proj7}}
-      - name: TRC Bin def generation
-        timeout-minutes: 10
-        uses: ./Actions/TRCBinDef
-        with:
-          checkout_dir: ${{env.cri_checkout_dir2}}
-          runid: $ENV:GITHUB_RUN_ID
-          sln: ${{env.sln7}}
-          tpproj: ${{env.proj7}}
-      - name: Torch Build
-        timeout-minutes: 10
-        uses: ./Actions/Build
-        with:
-          checkout_dir: ${{env.cri_checkout_dir2}}
-          runid: $ENV:GITHUB_RUN_ID
-          sln: ${{env.sln7}}
-          tpproj: ${{env.proj7}}
-      - name: Cake TRCRunner
-        timeout-minutes: 10
-        uses: ./Actions/Cake/TRCRunner
-        with:
-          checkout_dir: ${{env.cri_checkout_dir2}}
-          runid: $ENV:GITHUB_RUN_ID
-          cake_type: beta
-      - name: Blankie export
-        timeout-minutes: 120
-        uses: ./Actions/Blankie/Export
-        with:
-          checkout_dir: ${{env.cri_checkout_dir2}}
-          runid: $ENV:GITHUB_RUN_ID
-          sds_or_sdt: ${{env.sds_or_sdt7}}
-          export_dir: ${{env.export_dir7}}
-          cake_type: beta
-      - name: Cake rename
-        timeout-minutes: 10
-        uses: ./Actions/Cake/Rename
-        with:
-          runid: $ENV:GITHUB_RUN_ID
-          releasetoken: ${{env.releasetoken7}}
-          milestone: ${{env.milestone7}}
-          rename_dir: ${{env.rename_dir7}}
-          cake_type: beta
-      - name: Update result to csv
-        timeout-minutes: 10
-        uses: ./Actions/Result
-        with:
-          runid: $ENV:GITHUB_RUN_ID
-          product: ${{env.prod7}}
-          cake_type: beta
+  # cri_cake_beta_branch:
+  #   name: graphics.cri.sort.cri-cakebeta
+  #   needs: [ cri_cake_production_branch ]
+  #   runs-on: self-hosted
+  #   steps:
+  #     - name: Clone
+  #       uses: ./Actions/Clone
+  #       with:
+  #         product: ${{env.prod7}}
+  #         token: ${{ secrets.PAT_MFG }}
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         branch: ${{env.cri_branch1}}
+  #         main_branch: ${{env.cri_branch1}}
+  #         checkout_dir: ${{env.cri_checkout_dir2}}
+  #     - name: Checkout out to a new branch to skip blankie export report main branch error
+  #       run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir2}}";git checkout -b TPI/CAKE_VALIDATION;git status
+  #       shell: powershell
+  #     - name: NuGet Restore
+  #       uses: ./Actions/NuGetRestore
+  #       with:
+  #         checkout_dir: ${{env.cri_checkout_dir2}}
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         site: ${{env.site7}}
+  #     - name: Torch Fixer
+  #       uses: ./Actions/Fixer
+  #       with:
+  #         checkout_dir: ${{env.cri_checkout_dir2}}
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         sln: ${{env.sln7}}
+  #         tpproj: ${{env.proj7}}
+  #     - name: TRC Bin def generation
+  #       timeout-minutes: 10
+  #       uses: ./Actions/TRCBinDef
+  #       with:
+  #         checkout_dir: ${{env.cri_checkout_dir2}}
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         sln: ${{env.sln7}}
+  #         tpproj: ${{env.proj7}}
+  #     - name: Torch Build
+  #       timeout-minutes: 10
+  #       uses: ./Actions/Build
+  #       with:
+  #         checkout_dir: ${{env.cri_checkout_dir2}}
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         sln: ${{env.sln7}}
+  #         tpproj: ${{env.proj7}}
+  #     - name: Cake TRCRunner
+  #       timeout-minutes: 10
+  #       uses: ./Actions/Cake/TRCRunner
+  #       with:
+  #         checkout_dir: ${{env.cri_checkout_dir2}}
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         cake_type: beta
+  #     - name: Blankie export
+  #       timeout-minutes: 120
+  #       uses: ./Actions/Blankie/Export
+  #       with:
+  #         checkout_dir: ${{env.cri_checkout_dir2}}
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         sds_or_sdt: ${{env.sds_or_sdt7}}
+  #         export_dir: ${{env.export_dir7}}
+  #         cake_type: beta
+  #     - name: Cake rename
+  #       timeout-minutes: 10
+  #       uses: ./Actions/Cake/Rename
+  #       with:
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         releasetoken: ${{env.releasetoken7}}
+  #         milestone: ${{env.milestone7}}
+  #         rename_dir: ${{env.rename_dir7}}
+  #         cake_type: beta
+  #     - name: Update result to csv
+  #       timeout-minutes: 10
+  #       uses: ./Actions/Result
+  #       with:
+  #         runid: $ENV:GITHUB_RUN_ID
+  #         product: ${{env.prod7}}
+  #         cake_type: beta
 
   CreateHTML:
       name:  CreateHTML
-      needs: [cri_cake_beta_branch]
+      #needs: [cri_cake_beta_branch]
+      needs: [cri_cake_pro_branch]
       runs-on: self-hosted
       steps:
         # - name: Map faster I drive back
@@ -269,7 +270,7 @@ jobs:
                 .\runner\ToolsUpgrade.bat
                 echo "cakeproduction=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
                 .\runner\ToolsUpgrade_beta.bat
-                echo "cakebeta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+          # echo "cakebeta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
         - name: Update README and send email
           if: github.event.inputs.send_email != 'not_send'
           run: |
