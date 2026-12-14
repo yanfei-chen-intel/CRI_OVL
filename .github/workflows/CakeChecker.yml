@@ -269,7 +269,7 @@ jobs:
                 echo "latestblankie=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Blankie*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
                 .\runner\ToolsUpgrade.bat
                 echo "cakeproduction=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
-                .\runner\ToolsUpgrade_beta.bat
+          #.\runner\ToolsUpgrade_beta.bat
           # echo "cakebeta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
         - name: Update README and send email
           if: github.event.inputs.send_email != 'not_send'
