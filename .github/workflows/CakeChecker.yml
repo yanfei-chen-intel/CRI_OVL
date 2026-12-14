@@ -62,9 +62,10 @@ jobs:
               pwsh .\runner\map_drive_km.ps1
               net use
         shell: cmd
-    #  - name: Install torch cli
-    #    run: I:\tpapps\TORCH\Prod22\CLI\Torch.exe install -l C:\temp\Torch
-    #    shell: cmd
+      - name: Install torch cli
+        run: |
+              I:\tpapps\TORCH\Prod22\CLI\Torch.exe install -l C:\temp\Torch
+        shell: cmd
       - name: List files for debugging
         run: dir
         shell: cmd
