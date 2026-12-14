@@ -39,6 +39,7 @@ env:
   #export_dir2: C:\workarea\program\1001\eng\hdmtprogs\bmg_sds\testprogram\kevin-zou-intel\$ENV:GITHUB_RUN_ID
   export_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
   rename_dir7: I:\program\1001\eng\hdmtprogs\cri_cri_sds\TPLongTermDOE
+  msbuild_cmd: C:\Program Files\Microsoft Visual Studio\18\Professional\MSBuild\Current\Bin\amd64\MSBuild.exe
 
 concurrency:
      group: ${{ github.head_ref || github.ref_name }}
@@ -85,18 +86,18 @@ jobs:
     needs: [ setup ]
     runs-on: self-hosted
     steps:
-      - name: Clone
-        uses: ./Actions/Clone
-        with:
-          product: ${{env.prod7}}
-          token: ${{ secrets.PAT_MFG }}
-          runid: $ENV:GITHUB_RUN_ID
-          branch: ${{env.cri_branch1}}
-          main_branch: ${{env.cri_branch1}}
-          checkout_dir: ${{env.cri_checkout_dir1}}
-      - name: Checkout out to a new branch to skip blankie export report main branch error
-        run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir1}}";git checkout -b TPI/CAKE_VALIDATION;git status
-        shell: powershell
+      # - name: Clone
+      #   uses: ./Actions/Clone
+      #   with:
+      #     product: ${{env.prod7}}
+      #     token: ${{ secrets.PAT_MFG }}
+      #     runid: $ENV:GITHUB_RUN_ID
+      #     branch: ${{env.cri_branch1}}
+      #     main_branch: ${{env.cri_branch1}}
+      #     checkout_dir: ${{env.cri_checkout_dir1}}
+      # - name: Checkout out to a new branch to skip blankie export report main branch error
+      #   run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir1}}";git checkout -b TPI/CAKE_VALIDATION;git status
+      #   shell: powershell
       - name: NuGet Restore
         uses: ./Actions/NuGetRestore
         with:
