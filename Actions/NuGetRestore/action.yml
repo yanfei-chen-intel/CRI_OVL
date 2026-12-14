@@ -19,10 +19,13 @@ runs:
   steps:    
     - name: NuGet Restore
       continue-on-error: true
+      env:
+        MSBUILD_CMD: ${{ inputs.msbuild_cmd }}
       run: |   
             cd "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}"
-            & ${{ inputs.msbuild_cmd}} -t:restore
-            if ($? -eq 0) {
+            & "$env:MSBUILD_CMD" -t:restore
+            $restoreExitCode = $LASTEXITCODE
+            if ($restoreExitCode -ne 0) {
                 echo "::error::Failed during NuGet Restore"
                 echo "res_nr=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   
             }
