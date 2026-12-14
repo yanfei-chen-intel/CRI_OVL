@@ -11,6 +11,9 @@ inputs:
   cake_type:
     description: "Specify which type(beta or production) of cake to install"
     required: true
+  msbuild_cmd:
+    description: "Path to MSBuild.exe"
+    required: true
 
 runs:
   using: "composite"
@@ -29,7 +32,7 @@ runs:
     - name: TRCRunner
       continue-on-error: true
       run: |   
-            & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj"
+            & ${{ inputs.msbuild_cmd}} "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj /p:Configuration=Release" 
             if ($? -eq 0) {
                 echo "::error::Failed during TRCRunner"
                 echo "res_trc=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   

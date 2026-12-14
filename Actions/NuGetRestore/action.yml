@@ -10,7 +10,10 @@ inputs:
     required: true  
   site:
     description: "The production site to know what i: drive to map"
-    required: true 
+    required: true
+  msbuild_cmd:
+    description: "Path to MSBuild.exe"
+    required: true
 runs:
   using: "composite"
   steps:    
@@ -18,7 +21,7 @@ runs:
       continue-on-error: true
       run: |   
             cd "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}"
-            & $env:msbuild_cmd -t:restore
+            & ${{ inputs.msbuild_cmd}} -t:restore
             if ($? -eq 0) {
                 echo "::error::Failed during NuGet Restore"
                 echo "res_nr=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   

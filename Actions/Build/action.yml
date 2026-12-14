@@ -25,6 +25,11 @@ runs:
     #   run: |   
     #         Copy-Item -Path "I:/tpapps/TORCH/Prod22/CLI/Torch.exe" -Destination $env:TorchAPIExecPath -Force
     #   shell: powershell
+    - name: Backup tpproj
+      run: |
+        $tpprojPath = Join-Path $env:WORKAREA "${{ inputs.runid }}\${{ inputs.checkout_dir }}\${{ inputs.tpproj }}"
+        Copy-Item -LiteralPath $tpprojPath -Destination "$tpprojPath.bak" -Force
+      shell: powershell
     - name: Add csproj into build 
       run: |   
             If ('${{ inputs.addcsproj }}' -eq 'true'){
@@ -34,7 +39,28 @@ runs:
     - name: Torch Build
       continue-on-error: true
       run: |   
-        (Get-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}") | Where-Object { $_ -notmatch "TRCRunner" } | Set-Content "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}} "
+        $tpprojPath = Join-Path $env:WORKAREA "${{ inputs.runid }}\${{ inputs.checkout_dir }}\${{ inputs.tpproj }}"
+        $reader = [System.IO.StreamReader]::new($tpprojPath, $true)
+        try {
+            $content = $reader.ReadToEnd()
+            $encoding = $reader.CurrentEncoding
+        }
+        finally {
+            $reader.Dispose()
+        }
+        $blocks = @(
+            '(?s)<!-- Build TRCRunner alongside Torch Build and Rebuild -->\s*<Target\b(?=[^>]*\bName="BuildTRCRunner")[^>]*>.*?</Target>\s*',
+            '(?s)<!-- Clean TRCRunner alongside Torch Clean -->\s*<Target\b(?=[^>]*\bName="CleanTRCRunner")[^>]*>.*?</Target>\s*',
+            '(?s)<!-- Restore TRCRunner alongside Torch Restore -->\s*<Target\b(?=[^>]*\bName="RestoreTRCRunner")[^>]*>.*?</Target>\s*'
+        )
+        foreach ($block in $blocks) {
+            $updatedContent = [regex]::Replace($content, $block, '')
+            if ($updatedContent -eq $content) {
+                throw "Could not find expected TRCRunner block in $tpprojPath"
+            }
+            $content = $updatedContent
+        }
+        [System.IO.File]::WriteAllText($tpprojPath, $content, $encoding)
         I:/tpapps/TORCH/Prod22/CLI/Torch.exe build -s "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.sln}}" -p "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\${{inputs.tpproj}}" -l C:\temp\Torch\.
         if ($? -eq 0) {
             echo "::error::Failed during Torch Build"
@@ -44,4 +70,15 @@ runs:
             echo "res_tb=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline           
         } 
         exit 0
+      shell: powershell
+    - name: Restore tpproj
+      if: always()
+      run: |
+        $tpprojPath = Join-Path $env:WORKAREA "${{ inputs.runid }}\${{ inputs.checkout_dir }}\${{ inputs.tpproj }}"
+        $backupPath = "$tpprojPath.bak"
+        if (-not (Test-Path -LiteralPath $backupPath)) {
+            throw "Backup file not found: $backupPath"
+        }
+        Copy-Item -LiteralPath $backupPath -Destination $tpprojPath -Force
+        Remove-Item -LiteralPath $backupPath -Force
       shell: powershell

@@ -104,6 +104,7 @@ jobs:
           checkout_dir: ${{env.cri_checkout_dir1}}
           runid: $ENV:GITHUB_RUN_ID
           site: ${{env.site7}}
+          msbuild_cmd: ${{env.msbuild_cmd}}
       - name: Torch Fixer
         uses: ./Actions/Fixer
         with:
@@ -134,6 +135,7 @@ jobs:
           checkout_dir: ${{env.cri_checkout_dir1}}
           runid: $ENV:GITHUB_RUN_ID
           cake_type: production
+          msbuild_cmd: ${{env.msbuild_cmd}}
       - name: Blankie export
         timeout-minutes: 120
         uses: ./Actions/Blankie/Export
@@ -148,6 +150,7 @@ jobs:
         uses: ./Actions/Cake/Rename
         with:
           runid: $ENV:GITHUB_RUN_ID
+          msbuild_cmd: ${{env.msbuild_cmd}}
           releasetoken: ${{env.releasetoken7}}
           milestone: ${{env.milestone7}}
           rename_dir: ${{env.rename_dir7}}
