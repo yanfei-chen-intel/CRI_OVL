@@ -108,12 +108,25 @@ function Get-TpRelativeFile {
 		[Parameter(Mandatory)][string]$Base
 	)
 
-	$relativePath = [System.IO.Path]::GetRelativePath($Base, $FullPath)
-	if (-not $relativePath.StartsWith('..' + [System.IO.Path]::DirectorySeparatorChar) -and $relativePath -ne '..') {
-		return $relativePath.Replace([System.IO.Path]::DirectorySeparatorChar, '\')
+	$fullPath = [System.IO.Path]::GetFullPath($FullPath)
+	$basePath = [System.IO.Path]::GetFullPath($Base).TrimEnd([char[]]@('\', '/')) + [System.IO.Path]::DirectorySeparatorChar
+	if ($fullPath.StartsWith($basePath, [System.StringComparison]::OrdinalIgnoreCase)) {
+		return $fullPath.Substring($basePath.Length).Replace([System.IO.Path]::DirectorySeparatorChar, '\')
 	}
 
-	return [System.IO.Path]::GetFileName($FullPath)
+	return [System.IO.Path]::GetFileName($fullPath)
+}
+
+function ConvertTo-NativeArgument {
+	param([AllowEmptyString()][string]$Argument)
+
+	if ($Argument.Length -gt 0 -and $Argument -notmatch '[\s"]') {
+		return $Argument
+	}
+
+	$escapedArgument = [regex]::Replace($Argument, '(\\*)"', '$1$1\"')
+	$escapedArgument = [regex]::Replace($escapedArgument, '(\\+)$', '$1$1')
+	return '"' + $escapedArgument + '"'
 }
 
 function Invoke-Native {
@@ -130,9 +143,7 @@ function Invoke-Native {
 	$psi.RedirectStandardOutput = $true
 	$psi.RedirectStandardError = $true
 	$psi.CreateNoWindow = $true
-	foreach ($arg in $ArgumentList) {
-		$psi.ArgumentList.Add($arg)
-	}
+	$psi.Arguments = (($ArgumentList | ForEach-Object { ConvertTo-NativeArgument -Argument $_ }) -join ' ')
 
 	$process = [System.Diagnostics.Process]::new()
 	$process.StartInfo = $psi
@@ -141,7 +152,7 @@ function Invoke-Native {
 	$stderrTask = $process.StandardError.ReadToEndAsync()
 
 	if (-not $process.WaitForExit($TimeoutMilliseconds)) {
-		$process.Kill($true)
+		$process.Kill()
 		throw "Command timed out after $TimeoutMilliseconds ms: $Exe $($ArgumentList -join ' ')"
 	}
 
