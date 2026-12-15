@@ -37,7 +37,7 @@ runs:
             throw "TOS did not start: $status"
           }
         }
-        $log = Join-Path $env:tpBase 'consolelog\console.log'
+        $log = Join-Path $tpBase 'consolelog\console.log'
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $log) | Out-Null
         Write-Host "Starting consolidated logging: $log"
         & $exe startConsolidatedLogging $log true true
