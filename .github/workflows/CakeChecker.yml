@@ -82,6 +82,8 @@ jobs:
 
 # cri
   cri_cake_production_branch:
+    outputs:
+      tp_renamed_path: ${{ steps.rename_production.outputs.tp_renamed_path }}
     name: graphics.cri.sort.cri
     needs: [ setup ]
     runs-on: self-hosted
@@ -146,6 +148,7 @@ jobs:
           export_dir: ${{env.export_dir7}}
           cake_type: production
       - name: Cake rename
+        id: rename_production
         timeout-minutes: 10
         uses: ./Actions/Cake/Rename
         with:
@@ -162,6 +165,31 @@ jobs:
           runid: $ENV:GITHUB_RUN_ID
           product: ${{env.prod7}}
           cake_type: production
+          renamed_tp: ${{ steps.rename_production.outputs.renamed_tp }}
+
+  TPLoad:
+    name: TPLoad
+    needs: [cri_cake_production_branch]
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup tester and load renamed TP
+        env:
+          TP_RENAMED_PATH: ${{ needs.cri_cake_production_branch.outputs.tp_renamed_path }}
+        run: |
+          $tpBase = $env:TP_RENAMED_PATH
+          if ([string]::IsNullOrWhiteSpace($tpBase)) {
+              throw 'The Cake Rename step did not provide tp_renamed_path.'
+          }
+          $tpName = Split-Path -Path $tpBase -Leaf
+          & .\runner\SetupTesterAndLoadTp.ps1 `
+              -TPBase $tpBase `
+              -TplFile "$tpName.tpl" `
+              -StplFile "$tpName.stpl" `
+              -SocFile 'SDX_CRI_X1.soc' `
+              -EnvFile 'EnvironmentFile_!ENG!.env' `
+              -PlistFile 'PLIST_ALL.plist.xml'
+        shell: powershell
 
   # cri_cake_beta_branch:
   #   name: graphics.cri.sort.cri-cakebeta

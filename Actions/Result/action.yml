@@ -10,12 +10,15 @@ inputs:
   cake_type:
     description: "Specify which type(beta or production) of cake to install"
     required: true
+  renamed_tp:
+    description: "Identifier of the renamed test program"
+    required: false
 runs:
   using: "composite"
   steps:
     - name: Store Results
       run: |
-        $res = "${{inputs.runid}}" + "," + "${{inputs.product}}" + "," + "${{inputs.cake_type}}" + "," + "${{ env.res_br }}" + "," + "${{ env.res_nr }}" + "," + "${{ env.res_tf }}" + "," + "${{ env.res_tb }}" + "," + "${{ env.res_trc }}" + "," + "${{ env.res_export }}" + "," + "${{ env.res_rename }}"
+        $res = "${{inputs.runid}}" + "," + "${{inputs.product}}" + "," + "${{inputs.cake_type}}" + "," + "${{ env.res_br }}" + "," + "${{ env.res_nr }}" + "," + "${{ env.res_tf }}" + "," + "${{ env.res_tb }}" + "," + "${{ env.res_trc }}" + "," + "${{ env.res_export }}" + "," + "${{ env.res_rename }}" + "," + "${{ inputs.renamed_tp }}"
         echo "$res"
         Add-Content -Path "$env:WORKAREA\${{inputs.runid}}\tp_build_result.csv" -Value $res
       shell: powershell

@@ -17,17 +17,30 @@ inputs:
   cake_type:
     description: "Specify which type(beta or production) of cake to install"
     required: true
+outputs:
+  renamed_tp:
+    description: "Renamed test program identifier"
+    value: ${{ steps.rename_tp.outputs.renamed_tp }}
+  tp_renamed_path:
+    description: "Path to the renamed test program"
+    value: ${{ steps.rename_tp.outputs.tp_renamed_path }}
 runs:
   using: "composite"
   steps:
     - name: Rename TP
+      id: rename_tp
       continue-on-error: true
       run: |
             $output = cake.console.exe -script 'C:\Program Files (x86)\Cake\PreBuiltScripts\FOLDER\SDxProgramRenameTool.cake' -rightclickfile ${{ inputs.rename_dir }}\${{inputs.runid}} -g CLIENABLE true -g CLITYPE ENG -g CLIENGCONTENT B | Out-String
             $exitCode = $LASTEXITCODE
             echo $output 
             echo $exitCode
-            if ($exitCode -eq 0 -and $output.IndexOf("Errors:") -eq -1)
+            $renamedTpMatch = [regex]::Match($output, '(?im)Log Saved to\s*-\s*(?<path>[A-Za-z]:[\\/].*?TPLongTermDOE[\\/][^\\/\r\n]+)[\\/]LOGS[\\/]Cake_[^\\/\r\n]*\.log')
+            $renamedTpPath = if ($renamedTpMatch.Success) { $renamedTpMatch.Groups['path'].Value } else { '' }
+            $renamedTp = if ($renamedTpPath) { Split-Path -Path $renamedTpPath -Leaf } else { '' }
+            [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "renamed_tp=$renamedTp`n", [System.Text.UTF8Encoding]::new($false))
+            [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "tp_renamed_path=$renamedTpPath`n", [System.Text.UTF8Encoding]::new($false))
+            if ($exitCode -eq 0 -and $output.IndexOf("Errors:") -eq -1 -and $renamedTpMatch.Success)
             {
                 echo "res_rename=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline
             } 

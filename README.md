@@ -1,74 +1,81 @@
+<html>
+     <head>
+     </head>
+     <body>
+     <p>&nbsp;</p>
+     <h2 align="center" style="text-decoration: underline;">Automated Cake Validation Summary</h2>
+     <h3 align="center">Cake Version: 1.3.4.1110(production)<br>Blankie Version: 1.0.1.350<br>Torch Version: 5.9.0</h3>
+     <table align="center" width="1000" border="1">
+     <tbody>
+     <tr>
+     <th width="213" style="background-color:deepskyblue" scope="col">Product</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Branch</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">NuGet Restore</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Torch Fixer</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Torch Build</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">TRC Runner</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Blankie Export</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Cake Rename</th>
+    </tr>
+     <tr>
+     <td><strong><a href="https://github.com/intel-sandbox/MPE_CD_TP_TOOLS/actions/runs/49429554836" >CRI_OVL</a></strong></td>
+     <td><a href="https://github.com/intel-restricted/applications.manufacturing.ate-test.torch.CRI_OVL/tree/TP/MAIN/CRI">TP/MAIN/CRI</a></td>
+        <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
+        <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
+        <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
+        <td style="background-color:lawngreen">:heavy_check_mark: nan</td>
+        <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
+        <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
+    </tr>
+    </tbody>
+    </table>
+    <h3 align="center">Cake Version: NONE(beta)<br>Blankie Version: 1.0.1.350<br>Torch Version: 5.9.0</h3>
+    <table align="center" width="1000" border="1">
+     <tbody>
+     <tr>
+     <th width="213" style="background-color:deepskyblue" scope="col">Product</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Branch</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">NuGet Restore</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Torch Fixer</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Torch Build</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">TRC Runner</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Blankie Export</th>
+     <th width="96" style="background-color:deepskyblue" scope="col">Cake Rename</th>
+    </tr>
+     <tr>
+    </tr>
+     </tbody>
+    </table>
+     <p align="center">To view the build result, click on the Product URL.<br>To access the Test Program repository, click on the Branch URL.</p>
+     <p align="center"><font color="blue"><strong>*** This table indicates the live cake validation result as of 2026-12-14 17-25-41 ***</strong></font></p>
+     </body>
+</html>
 
-# Crescent Island Sort Test Program (CRI)
-***Torch Sort Test program for CRI for both Hot and Cold temperatures With TOS 4.0.2.4.***
-
-# Test Program Change
-## Workflow
-CRI team is using blankie workflow with release tags.
-
-All Pull Request to main branch must pass Branch Protection criteria which include:
-1. Github action checks which include Torch build, TRCRunner, Blankie export, Load, Init
-2. Minimum number of required CODEOWNERS approval
-
-### Notes
-- Some blankie functionality may or may not work but blankie export is required for producing an HVM test program.
-- Test program will accept Pull Request from anyone with access as long as the Pull request passes branch protection criteria. 
-## Process
-In order to make a Test Program change proposal please complete the following steps:
-
-1. `git clone`
-2. `blankie sync`
-3. `blankie team.branch`
-4. Make your edits and commit them to `your-branch-name` and validate them
-5. `blankie release`
-6. Create a pull request and fill out details of why you want this change, the target branch should be `TP/MAIN/CRI`
-7. Select `Merge when ready` on the pull request web form
-8. Wait for pull request checks and approvals to complete and then your merge will complete.  If any changes are requested you will need to address first.
-
-# Test Program Paths and Environment Setup
-
-## I Drive mapping
-
- - `\\s33file1.kssm.intel.com\sdx`  (Kulim Die Sort)
-
-## Prog and Patterns paths
-
- - `I:\program\1001\eng\hdmtpats\cri_cri\`
- - `I:\program\1001\eng\hdmtprogs\cri_cri_sds\`
-
-## Permissions Information
-
-[SDS/HDMT/SDX AGS Permissions](https://wiki.ith.intel.com/pages/viewpage.action?pageId=1150585765)
-
-## Torch Setup
-
-### Install Torch with Visual Studio
-
-[Torch Install](https://dev.azure.com/mit-is/Torchwiki/_wiki/wikis/TorchWiki.wiki/687/Setup-and-Installation)
-
-### Torch Wiki
- - https://goto.intel.com/torch
- 
-
-# High Level SDS Subflow Overview
-
-```mermaid
-graph LR
-A([TPI_BASE]) --> B[START]
-B --> C[BEGIN]
-C --> D[PREHVQK]
-D --> X{Stress?}
-X --> |Stress| E[STRESS]
-X --> |Bypass Stress| G[END]
-E --> F[POSTHVQK]
-F --> G[END]
-G --> H[EXVF]
-H --> I[FINAL]
-I --> J[BIN]
-J --> X1{IB26?}
-X1 --> |No| Y([STOP])
-X1 --> |Yes - intradie retest| B[START] 
-```
-
-
-## applications.manufacturing.ate-test.torch.graphics.cri.sort.cri
+### Subscribe daily email report
+<span>Click the button to subscribe daily cake validation email report</span>
+</br>
+<span>
+<a href="mailto:sympa@eclists.intel.com?subject=subscribe%20cake_validation_receiver_daily&amp;body=Send%20this%20email%20to%20subscribe%20to%20cake_validation_receiver_daily%20">
+   <img src="runner/subscribe.svg" alt="Subscribe to cake_validation_receiver_daily">
+</a> </span>
+### Unsubscribe daily email report
+<span>Click the button to unsubscribe daily cake validation email report</span>
+</br>
+<span>
+<a href="mailto:sympa@eclists.intel.com?subject=unsubscribe%20cake_validation_receiver_daily&amp;body=Send%20this%20email%20to%20unsubscribe%20to%20cake_validation_receiver_daily%20">
+   <img src="runner/unsubscribe.svg" alt="Unsubscribe to cake_validation_receiver_daily">
+</a> </span>
+### Subscribe weekly email report
+<span>Click the button to subscribe weekly cake validation email report</span>
+</br>
+<span>
+<a href="mailto:sympa@eclists.intel.com?subject=subscribe%20cake_validation_receiver_weekly1&amp;body=Send%20this%20email%20to%20subscribe%20to%20cake_validation_receiver_weekly1%20">
+   <img src="runner/subscribe.svg" alt="Subscribe to cake_validation_receiver_weekly">
+</a> </span>
+### Unsubscribe weekly email report
+<span>Click the button to unsubscribe weekly cake validation email report</span>
+</br>
+<span>
+<a href="mailto:sympa@eclists.intel.com?subject=unsubscribe%20cake_validation_receiver_weekly1&amp;body=Send%20this%20email%20to%20unsubscribe%20to%20cake_validation_receiver_weekly1%20">
+   <img src="runner/unsubscribe.svg" alt="Unsubscribe to cake_validation_receiver_weekly">
+</a></span>
