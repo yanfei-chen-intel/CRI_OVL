@@ -1,0 +1,62 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{B37224B3-71CF-4949-84BE-8D0AA0EF5C98}</ProjectTypeGuids>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <CustomProjectExtensionsPath Condition="'$(CustomProjectExtensionsPath)' == ''">$(TorchCustomProjectPath)\</CustomProjectExtensionsPath>
+    <ProjectGuid>929831e8-31d1-4282-ab0c-6eea1c56e40d</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.TestProgram.props" />
+  <ItemGroup>
+    <PlistAllFile Remove="PLIST_ALLdummy.plist.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ProgramFlowsTestPlan\" />
+  </ItemGroup>
+  <Import Project="$(CustomProjectExtensionsPath)Torch.ProjectSystem.TestProgram.targets" />
+  <ItemGroup>
+    <None Include="PLIST_ALLdummy.plist.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\CLK_ALL\CLK_ALL.mtproj" />
+    <ProjectReference Include="..\..\Modules\DRT_RESET\DRT_RESET.mtproj" />
+    <ProjectReference Include="..\..\Modules\PTH_ACM\PTH_ACM.mtproj" />
+    <ProjectReference Include="..\..\Modules\PTH_DIODE\PTH_DIODE.mtproj" />
+    <ProjectReference Include="..\..\Modules\PTH_DIODE_POSTEP0\PTH_DIODE_POSTEP0.mtproj" />
+    <ProjectReference Include="..\..\Modules\PTH_DIODE_POSTEP2\PTH_DIODE_POSTEP2.mtproj" />
+    <ProjectReference Include="..\..\Modules\PTH_DIODE_POST\PTH_DIODE_POST.mtproj" />
+    <ProjectReference Include="..\..\Modules\PTH_DTS_GPU\PTH_DTS_GPU.mtproj" />
+    <ProjectReference Include="..\..\Modules\PTH_POWER\PTH_POWER.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_ADTL\TPI_ADTL.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_AGG\TPI_AGG.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_BASE\TPI_BASE.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_FUSE_CANARY\TPI_FUSE_CANARY.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_FUSE_SIFP\TPI_FUSE_SIFP.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_HVQK\TPI_HVQK.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_HVQK_ISSTRESS\TPI_HVQK_ISSTRESS.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_SIUP\TPI_SIUP.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_UPM\TPI_UPM.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_VCC\TPI_VCC.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_FUSE_CONFIG\TPI_FUSE_CONFIG.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_BIN\TPI_BIN.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_DFF\TPI_DFF.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_EDM\TPI_EDM.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_VIPR\TPI_VIPR.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_FUSE\TPI_FUSE.mtproj" />
+    <ProjectReference Include="..\..\Modules\TPI_FUSE_BIN26\TPI_FUSE_BIN26.mtproj" />
+    <ProjectReference Include="..\..\Shared\Common\Common.ctproj" />
+  </ItemGroup>
+  <!-- Cake changes for VS Code support -->
+  <!-- Build TRCRunner alongside Torch Build and Rebuild -->
+  <Target Name="BuildTRCRunner" AfterTargets="Build;Rebuild" Condition="'$(BuildingInsideVisualStudio)' != 'true'">
+    <Exec Command="dotnet build -c Release &quot;$(MSBuildThisFileDirectory)..\..\UserCode\TRCRunner\TRCRunner.csproj&quot;" />
+  </Target>
+  <!-- Clean TRCRunner alongside Torch Clean -->
+  <Target Name="CleanTRCRunner" AfterTargets="Clean" Condition="'$(BuildingInsideVisualStudio)' != 'true'">
+    <Exec Command="dotnet clean -c Release &quot;$(MSBuildThisFileDirectory)..\..\UserCode\TRCRunner\TRCRunner.csproj&quot;" />
+  </Target>
+  <!-- Restore TRCRunner alongside Torch Restore -->
+  <Target Name="RestoreTRCRunner" AfterTargets="Restore" Condition="'$(BuildingInsideVisualStudio)' != 'true'">
+    <Exec Command="dotnet restore -c Release &quot;$(MSBuildThisFileDirectory)..\..\UserCode\TRCRunner\TRCRunner.csproj&quot;" />
+  </Target>
+</Project>
