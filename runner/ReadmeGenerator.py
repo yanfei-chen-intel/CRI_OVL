@@ -8,7 +8,7 @@ from jinja2 import Template, Environment
 
 SMTP_SERVER = "smtp.intel.com"
 SENDER = "no_reply@intel.com"
-#RECEIVER_WEEKLY = ["cake_validation_receiver_weekly1@eclists.intel.com"]
+RECEIVER_WEEKLY = ["cake_validation_receiver_weekly1@eclists.intel.com"]
 #RECEIVER_DAILY_PRODUCTION = ["cake_validation_receiver_daily@eclists.intel.com"]
 # RECEIVER_DAILY_BETA = ["kevin.zou@intel.com", "tao2.liu@intel.com", "gerras.lv@intel.com", "jason.chen@intel.com"]
 # RECEIVER_WEEKLY = ["zhiyong.sun@intel.com", "cary.kaijun.li@intel.com", "nian.lin@intel.com", "xiudong.yang@intel.com", "marvin.chen@intel.com", "wenting.li@intel.com", "kevin.zou@intel.com", "tao2.liu@intel.com"]
@@ -20,8 +20,7 @@ RECEIVER_WEEKLY = ["yanfei.chen@intel.com"]
 torch_version = sys.argv[1]
 blankie_version = sys.argv[2]
 cake_production_version = sys.argv[3]
-# cake_beta_version = sys.argv[4]
-cake_beta_version = "NONE"
+cake_beta_version = sys.argv[4]
 csv_file = sys.argv[5]
 
 template_str = '''<html>

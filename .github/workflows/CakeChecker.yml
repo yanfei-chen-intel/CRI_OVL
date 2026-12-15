@@ -31,8 +31,8 @@ env:
   cri_branch1: TP/MAIN/CRI
   cri_checkout_dir1: CRI_OVL-main
   cri_checkout_dir2: CRI_OVL-cakebeta
-  proj7: POR_TP\SDS\SDS.tpproj
-  sds_or_sdt7: SDS
+  proj7: ENG_TP\SDS_DEBUG\SDS_DEBUG.tpproj
+  sds_or_sdt7: SDS_DEBUG
   sln7: CRI.sln
   site7: KM
   releasetoken7: 0
@@ -156,7 +156,6 @@ jobs:
         uses: ./Actions/Cake/Rename
         with:
           runid: $ENV:GITHUB_RUN_ID
-          msbuild_cmd: ${{env.msbuild_cmd}}
           releasetoken: ${{env.releasetoken7}}
           milestone: ${{env.milestone7}}
           rename_dir: ${{env.rename_dir7}}
@@ -291,8 +290,9 @@ jobs:
           # echo "cakebeta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
         - name: Update README and send email
           if: github.event.inputs.send_email != 'not_send'
+          # py .\runner\ReadmeGenerator.py ${{ env.latesttorch }} ${{ env.latestblankie }} ${{ env.cakeproduction }} ${{ env.cakebeta }} ${{env.OutPath}}
           run: |
-                py .\runner\ReadmeGenerator.py ${{ env.latesttorch }} ${{ env.latestblankie }} ${{ env.cakeproduction }} ${{ env.cakebeta }} ${{env.OutPath}}
+                py .\runner\ReadmeGenerator.py ${{ env.latesttorch }} ${{ env.latestblankie }} ${{ env.cakeproduction }} 'None' ${{env.OutPath}}
                 git add README.md
                 git commit -m "Update build results"
                 git push

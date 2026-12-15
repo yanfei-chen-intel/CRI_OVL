@@ -39,7 +39,11 @@ runs:
         }
         $log = Join-Path $tpBase 'consolelog\console.log'
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $log) | Out-Null
+        
+        Write-Host "*************************************"
         Write-Host "Starting consolidated logging: $log"
+        Write-Host "*************************************"
+
         & $exe startConsolidatedLogging $log true true
         if ($LASTEXITCODE -ne 0) {
           throw "Failed to start consolidated logging: exit code $LASTEXITCODE"
@@ -52,6 +56,8 @@ runs:
             -SocFile 'SDX_CRI_X1.soc' `
             -EnvFile 'EnvironmentFile_!ENG!.env' `
             -PlistFile 'PLIST_ALL.plist.xml'
+
+          & $exe testUnit
         }
         finally {
           & $exe stopConsolidatedLogging
