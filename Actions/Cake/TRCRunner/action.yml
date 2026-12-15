@@ -31,14 +31,22 @@ runs:
       shell: powershell
     - name: TRCRunner
       continue-on-error: true
+      env:
+        MSBUILD_CMD: ${{ inputs.msbuild_cmd }}
       run: |   
-            & ${{ inputs.msbuild_cmd}} "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj /p:Configuration=Release" 
-            if ($? -eq 0) {
+        $trcResult = 'FAIL'
+        try {
+          & "$env:MSBUILD_CMD" "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}\UserCode\TRCRunner\TRCRunner.csproj" /p:Configuration=Release
+          if ($LASTEXITCODE -eq 0) {
+            $trcResult = 'PASS'
+          }
+        }
+        catch {
+          Write-Host $_
+        }
+        if ($trcResult -eq 'FAIL') {
                 echo "::error::Failed during TRCRunner"
-                echo "res_trc=FAIL" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline   
             }
-            else{
-                echo "res_trc=PASS" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline           
-            } 
+        echo "res_trc=$trcResult" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -NoNewline
             exit 0            
       shell: powershell
