@@ -1,0 +1,62 @@
+name: 'TP Load'
+description: 'Set up the tester and load the renamed test program'
+
+inputs:
+  tp_renamed_path:
+    description: 'Path to the renamed test program'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup tester and load renamed TP
+      env:
+        TP_RENAMED_PATH: ${{ inputs.tp_renamed_path }}
+      run: |
+        $tpBase = $env:TP_RENAMED_PATH
+        if ([string]::IsNullOrWhiteSpace($tpBase)) {
+            throw 'The Cake Rename step did not provide tp_renamed_path.'
+        }
+        $tpName = Split-Path -Path $tpBase -Leaf
+        $tosRoot = Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\Intel\HdmtTOS' -Name 'TosRootDir' -ErrorAction Stop
+        $exe = Join-Path $tosRoot 'Runtime\Release\SingleScriptCmd.exe'
+        $tosControl = Join-Path $tosRoot 'Runtime\Release\HdmtSupervisorService\hdmttosctrl.exe'
+        $status = & $exe getTosStatus | Out-String
+        Write-Host $status
+        if ($LASTEXITCODE -ne 0 -or $status -notmatch 'Current TOS path:') {
+          & $tosControl startTos
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to start TOS: exit code $LASTEXITCODE"
+          }
+          $timer = [System.Diagnostics.Stopwatch]::StartNew()
+          do {
+            Start-Sleep -Milliseconds 500
+            $status = & $exe getTosStatus | Out-String
+          } while (($LASTEXITCODE -ne 0 -or $status -notmatch 'Current TOS path:') -and $timer.Elapsed.TotalSeconds -lt 30)
+          if ($LASTEXITCODE -ne 0 -or $status -notmatch 'Current TOS path:') {
+            throw "TOS did not start: $status"
+          }
+        }
+        $log = Join-Path $env:tpBase 'consolelog\console.log'
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $log) | Out-Null
+        Write-Host "Starting consolidated logging: $log"
+        & $exe startConsolidatedLogging $log true true
+        if ($LASTEXITCODE -ne 0) {
+          throw "Failed to start consolidated logging: exit code $LASTEXITCODE"
+        }
+        try {
+          & .\runner\SetupTesterAndLoadTp.ps1 `
+            -TPBase $tpBase `
+            -TplFile "$tpName.tpl" `
+            -StplFile "$tpName.stpl" `
+            -SocFile 'SDX_CRI_X1.soc' `
+            -EnvFile 'EnvironmentFile_!ENG!.env' `
+            -PlistFile 'PLIST_ALL.plist.xml'
+        }
+        finally {
+          & $exe stopConsolidatedLogging
+          if ($LASTEXITCODE -ne 0) {
+            Write-Warning "Failed to stop consolidated logging: exit code $LASTEXITCODE"
+          }
+        }
+      shell: powershell

@@ -25,6 +25,7 @@ env:
   WORKAREA: C:\Users\chenyanf\Downloads\workarea
   #OutPath: \\LIUT3-ILOR3\SharedTPBuild\tp_build_result.csv
   OutPath: C:\temp\SharedTPBuild\tp_build_result.csv
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     
   prod7: CRI_OVL
   cri_branch1: TP/MAIN/CRI
@@ -87,6 +88,8 @@ jobs:
     name: graphics.cri.sort.cri
     needs: [ setup ]
     runs-on: self-hosted
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: Clone
         uses: ./Actions/Clone
@@ -174,22 +177,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Setup tester and load renamed TP
-        env:
-          TP_RENAMED_PATH: ${{ needs.cri_cake_production_branch.outputs.tp_renamed_path }}
-        run: |
-          $tpBase = $env:TP_RENAMED_PATH
-          if ([string]::IsNullOrWhiteSpace($tpBase)) {
-              throw 'The Cake Rename step did not provide tp_renamed_path.'
-          }
-          $tpName = Split-Path -Path $tpBase -Leaf
-          & .\runner\SetupTesterAndLoadTp.ps1 `
-              -TPBase $tpBase `
-              -TplFile "$tpName.tpl" `
-              -StplFile "$tpName.stpl" `
-              -SocFile 'SDX_CRI_X1.soc' `
-              -EnvFile 'EnvironmentFile_!ENG!.env' `
-              -PlistFile 'PLIST_ALL.plist.xml'
-        shell: powershell
+        uses: ./Actions/TPLoad
+        with:
+          tp_renamed_path: ${{ needs.cri_cake_production_branch.outputs.tp_renamed_path }}
 
   # cri_cake_beta_branch:
   #   name: graphics.cri.sort.cri-cakebeta
