@@ -3,10 +3,12 @@ name: cake_validation
 # Controls when the workflow will run
 on:
   push:
-    branches:    
-       - '*'         # matches every branch that doesn't contain a '/'
-       - '*/*'       # matches every branch containing a single '/'
-       - '**'        #matches every branch
+    # branches:    
+    #    - '*'         matches every branch that doesn't contain a '/'
+    #    - '*/*'       matches every branch containing a single '/'
+    #    - '**'        matches every branch
+    branches-ignore:
+       - 'TP/MAIN/CRI'
     paths-ignore:
        - 'README.md'
   workflow_dispatch:
