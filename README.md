@@ -18,8 +18,8 @@
      <th width="96" style="background-color:deepskyblue" scope="col">Cake Rename</th>
     </tr>
      <tr>
-     <td><strong><a href="https://github.com/intel-sandbox/MPE_CD_TP_TOOLS/actions/runs/49705308698" >CRI_OVL</a></strong></td>
-     <td><a href="https://github.com/intel-restricted/applications.manufacturing.ate-test.torch.CRI_OVL/tree/TP/MAIN/CRI">TP/MAIN/CRI</a></td>
+     <td><strong><a href="https://github.com/intel-sandbox/MPE_CD_TP_TOOLS/actions/runs/49742395250" >CRI_OVL</a></strong></td>
+     <td><a href="https://github.com/intel-restricted/applications.manufacturing.ate-test.torch.CRI_OVL/tree/CRI/TPI/ovl_branch_12152026">CRI/TPI/ovl_branch_12152026</a></td>
         <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
         <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
         <td style="background-color:lawngreen">:heavy_check_mark: PASS</td>
@@ -47,7 +47,7 @@
      </tbody>
     </table>
      <p align="center">To view the build result, click on the Product URL.<br>To access the Test Program repository, click on the Branch URL.</p>
-     <p align="center"><font color="blue"><strong>*** This table indicates the live cake validation result as of 2026-12-15 19-09-58 ***</strong></font></p>
+     <p align="center"><font color="blue"><strong>*** This table indicates the live cake validation result as of 2026-12-15 23-39-35 ***</strong></font></p>
      </body>
 </html>
 
