@@ -2,13 +2,13 @@ name: cake_validation
 
 # Controls when the workflow will run
 on:
-  # push:
-  #   branches:    
-  #      - '*'         matches every branch that doesn't contain a '/'
-  #      - '*/*'       matches every branch containing a single '/'
-  #      - '**'        matches every branch
-    # paths-ignore:
-    #    - 'README.md'
+  push:
+    branches:    
+       - '*'         # matches every branch that doesn't contain a '/'
+       - '*/*'       # matches every branch containing a single '/'
+       - '**'        #matches every branch
+    paths-ignore:
+       - 'README.md'
   workflow_dispatch:
     inputs:
       send_email:
@@ -28,7 +28,8 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     
   prod7: CRI_OVL
-  cri_branch1: CRI/TPI/ovl_branch_12152026
+  cri_branch: CRI/TPI/ovl_branch_12152026
+  cri_main_branch: TP/MAIN/CRI
   cri_checkout_dir1: CRI_OVL-main
   cri_checkout_dir2: CRI_OVL-cakebeta
   proj7: ENG_TP\SDS_DEBUG\SDS_DEBUG.tpproj
@@ -97,8 +98,8 @@ jobs:
           product: ${{env.prod7}}
           token: ${{ secrets.PAT_MFG }}
           runid: $ENV:GITHUB_RUN_ID
-          branch: ${{env.cri_branch1}}
-          main_branch: ${{env.cri_branch1}}
+          branch: ${{env.cri_branch}}
+          main_branch: ${{env.cri_main_branch}}
           checkout_dir: ${{env.cri_checkout_dir1}}
       - name: Checkout out to a new branch to skip blankie export report main branch error
         run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir1}}";git checkout -b TPI/CAKE_VALIDATION;git status
@@ -192,8 +193,8 @@ jobs:
   #         product: ${{env.prod7}}
   #         token: ${{ secrets.PAT_MFG }}
   #         runid: $ENV:GITHUB_RUN_ID
-  #         branch: ${{env.cri_branch1}}
-  #         main_branch: ${{env.cri_branch1}}
+  #         branch: ${{env.cri_branch}}
+  #         main_branch: ${{env.cri_branch}}
   #         checkout_dir: ${{env.cri_checkout_dir2}}
   #     - name: Checkout out to a new branch to skip blankie export report main branch error
   #       run: cd "$env:WORKAREA\$ENV:GITHUB_RUN_ID\${{env.cri_checkout_dir2}}";git checkout -b TPI/CAKE_VALIDATION;git status
