@@ -2,13 +2,13 @@ name: cake_validation
 
 # Controls when the workflow will run
 on:
-#  push:
-#    branches:    
-#        - '*'         # matches every branch that doesn't contain a '/'
-#        - '*/*'       # matches every branch containing a single '/'
-#        - '**'        # matches every branch
-#    paths-ignore:
-#        - 'README.md'
+  push:
+    branches:    
+       - '*'         # matches every branch that doesn't contain a '/'
+       - '*/*'       # matches every branch containing a single '/'
+       - '**'        # matches every branch
+    paths-ignore:
+       - 'README.md'
   workflow_dispatch:
     inputs:
       send_email:
@@ -28,7 +28,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     
   prod7: CRI_OVL
-  cri_branch1: TP/MAIN/CRI
+  cri_branch1: CRI/TPI/ovl_branch_12152026
   cri_checkout_dir1: CRI_OVL-main
   cri_checkout_dir2: CRI_OVL-cakebeta
   proj7: ENG_TP\SDS_DEBUG\SDS_DEBUG.tpproj
