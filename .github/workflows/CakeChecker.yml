@@ -110,6 +110,7 @@ jobs:
           runid: $ENV:GITHUB_RUN_ID
           site: ${{env.site7}}
           msbuild_cmd: ${{env.msbuild_cmd}}
+          sln: ${{env.sln7}}
       - name: Torch Fixer
         uses: ./Actions/Fixer
         with:
@@ -169,14 +170,14 @@ jobs:
           cake_type: production
           renamed_tp: ${{ steps.rename_production.outputs.renamed_tp }}
 
-  TPLoad:
-    name: TPLoad
+  TPRUN:
+    name: TPRUN
     needs: [cri_cake_production_branch]
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
       - name: Setup tester and load renamed TP
-        uses: ./Actions/TPLoad
+        uses: ./Actions/TPRUN
         with:
           tp_renamed_path: ${{ needs.cri_cake_production_branch.outputs.tp_renamed_path }}
 
