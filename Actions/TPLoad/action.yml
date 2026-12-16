@@ -9,6 +9,35 @@ inputs:
 runs:
   using: 'composite'
   steps:
+    - name: vipr wildcart XIU name
+      env:
+        TP_RENAMED_PATH: ${{ inputs.tp_renamed_path }}
+        vipr_XIU_file: '["CRI_CRES_kill_VIPR.json","vipr.json"]'
+      run: |
+        if ([string]::IsNullOrWhiteSpace($env:TP_RENAMED_PATH)) {
+          throw 'The Cake Rename step did not provide tp_renamed_path.'
+        }
+        $inputDirectory = Join-Path $env:TP_RENAMED_PATH 'Modules\TPI_VIPR\InputFiles'
+        $fileNames = ConvertFrom-Json -InputObject $env:vipr_XIU_file
+        $documents = foreach ($fileName in $fileNames) {
+          $filePath = Join-Path $inputDirectory $fileName
+          if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) {
+            throw "VIPR file not found: $filePath"
+          }
+          $document = Get-Content -LiteralPath $filePath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+          if ($null -eq $document.XIUs -or @($document.XIUs).Count -eq 0 -or
+              $null -eq $document.XIUs[-1].PSObject.Properties['Name']) {
+            throw "VIPR file has no final XIUs item with a Name: $filePath"
+          }
+          [PSCustomObject]@{ Path = $filePath; Data = $document }
+        }
+        foreach ($document in $documents) {
+          $document.Data.XIUs[-1].Name = '.*'
+          $json = ConvertTo-Json -InputObject $document.Data -Depth 100
+          [System.IO.File]::WriteAllText($document.Path, $json, [System.Text.UTF8Encoding]::new($false))
+          Write-Host "Updated final XIU name in $($document.Path)"
+        }
+      shell: powershell
     - name: Setup tester and load renamed TP
       env:
         TP_RENAMED_PATH: ${{ inputs.tp_renamed_path }}
