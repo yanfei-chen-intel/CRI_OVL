@@ -1,0 +1,1066 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Prime.Services.SimulatorService</name>
+    </assembly>
+    <members>
+        <member name="T:Prime.SimulatorService.MeasurementTypeConverter">
+            <summary>
+            Converts JSON string values to <see cref="T:Prime.SimulatorService.MeasurementTypeConverter"/> enum values.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.MeasurementTypeConverter.ReadJson(Newtonsoft.Json.JsonReader,System.Type,System.Object,Newtonsoft.Json.JsonSerializer)">
+            <summary>
+            Reads the JSON representation of the object and converts it to a <see cref="T:Prime.SimulatorService.MeasurementTypeConverter"/> enum value.
+            </summary>
+            <param name="reader">The <see cref="T:Newtonsoft.Json.JsonReader"/> to read from.</param>
+            <param name="objectType">The type of the object to convert.</param>
+            <param name="existingValue">The existing value of the object being read.</param>
+            <param name="serializer">The calling serializer.</param>
+            <returns>The <see cref="T:Prime.SimulatorService.MeasurementTypeConverter"/> enum value.</returns>
+            <exception cref="T:Newtonsoft.Json.JsonSerializationException">Thrown when the JSON value cannot be converted to a <see cref="T:Prime.SimulatorService.MeasurementTypeConverter"/>.</exception>
+        </member>
+        <member name="T:Prime.SimulatorService.PinMeasurementResultMock">
+            <summary>
+            Represents a mock implementation of pin measurement results.
+            This class implements the <see cref="T:Prime.PlatformService.Internal.IPinMeasurementResult"/> interface,
+            providing properties for pin group name, pin name, measurement type, and measurements.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PinMeasurementResultMock.PinGroupName">
+            <inheritdoc/>
+        </member>
+        <member name="P:Prime.SimulatorService.PinMeasurementResultMock.PinName">
+            <inheritdoc/>
+        </member>
+        <member name="P:Prime.SimulatorService.PinMeasurementResultMock.MeasurementType">
+            <inheritdoc/>
+        </member>
+        <member name="P:Prime.SimulatorService.PinMeasurementResultMock.Measurements">
+            <inheritdoc/>
+        </member>
+        <member name="T:Prime.SimulatorService.CtvDataMock">
+            <summary>
+            Represents CTV (Capture This Vector) data for a pin.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CtvDataMock.PinName">
+            <summary>
+            Gets or sets the pin name.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CtvDataMock.Value">
+            <summary>
+            Gets or sets the captured value.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CtvDataMock.CaptureDirection">
+            <summary>
+            Gets or sets the capture direction (LeftToRight or RightToLeft). Default is LeftToRight.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CtvDataMock.Burst">
+            <summary>
+            Gets or sets the burst index. Null or empty means no burst attribute is emitted.
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.CycleFailureMock">
+            <summary>
+            Represents a cycle failure with pin data.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.CycleFailureMock.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.CycleFailureMock"/> class.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CycleFailureMock.DomainName">
+            <summary>
+            Gets or sets the domain name (optional). Default domain if not specified.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CycleFailureMock.Address">
+            <summary>
+            Gets or sets the address (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CycleFailureMock.Cycle">
+            <summary>
+            Gets or sets the cycle number.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CycleFailureMock.IsPinState">
+            <summary>
+            Gets or sets a value indicating whether this cycle uses pin-state capture mode.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.CycleFailureMock.PinFailures">
+            <summary>
+            Gets the list of pin failures for this cycle.
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.OccurrenceMock">
+            <summary>
+            Represents a mock for plist occurrence data with status and associated failures/CTV data.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.OccurrenceMock.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.OccurrenceMock"/> class.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.OccurrenceMock.Start">
+            <summary>
+            Gets or sets the starting occurrence number. Null means default occurrence.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.OccurrenceMock.Stop">
+            <summary>
+            Gets or sets the stopping occurrence number. Null means single occurrence.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.OccurrenceMock.Status">
+            <summary>
+            Gets or sets the pass/fail status of the occurrence.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.OccurrenceMock.IsDefault">
+            <summary>
+            Gets or sets a value indicating whether this is the default occurrence.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.OccurrenceMock.CtvDataList">
+            <summary>
+            Gets the list of CTV data for this occurrence.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.OccurrenceMock.PatternFailures">
+            <summary>
+            Gets the list of pattern failures for this occurrence.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.OccurrenceMock.PatternLevelsTcTriggers">
+            <summary>
+            Gets LevelsTC trigger sequences per pattern/domain for QuickSim injection.
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.PatternFailureMock">
+            <summary>
+            Represents a pattern failure with optional cycle and pin data.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.PatternFailureMock.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.PatternFailureMock"/> class.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternFailureMock.PatternName">
+            <summary>
+            Gets or sets the pattern name.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternFailureMock.ParentPlist">
+            <summary>
+            Gets or sets the parent pattern list name (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternFailureMock.PatternNum">
+            <summary>
+            Gets or sets the pattern number (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternFailureMock.BurstName">
+            <summary>
+            Gets or sets the burst name (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternFailureMock.CycleFailures">
+            <summary>
+            Gets the list of cycle failures with pin data.
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.PatternLevelsTcTriggerMock">
+            <summary>
+            Ordered LevelsTC trigger names for QuickSim plistResult (pattern/domain scope).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternLevelsTcTriggerMock.PatternName">
+            <summary>
+            Gets or sets the pattern name.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternLevelsTcTriggerMock.DomainName">
+            <summary>
+            Gets or sets the domain name.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PatternLevelsTcTriggerMock.LevelsTcTriggerNames">
+            <summary>
+            Gets or sets the ordered LevelsTC trigger names (e.g. Trigger0, Trigger2) for QuickSim triggerData.
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.PinFailureMock">
+            <summary>
+            Represents pin failure data for a specific cycle.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PinFailureMock.PinName">
+            <summary>
+            Gets or sets the pin name.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.PinFailureMock.Value">
+            <summary>
+            Gets or sets the pass/fail value (0=fail, 1=pass per QuickSim).
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.ShmooMock">
+            <summary>
+            Represents a complete shmoo configuration.
+            Stores response map and optional Fail occurrence pattern metadata for QuickSim injection.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.ShmooMock.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.ShmooMock"/> class.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.PlistName">
+            <summary>
+            Gets or sets the plist name (optional, if shmoo is scoped to a plist).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.TestInstance">
+            <summary>
+            Gets or sets the test instance pattern (optional, if shmoo is scoped to test instance).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.ResponseMapLines">
+            <summary>
+            Gets the response map lines (for response map approach).
+            Each string represents one row of the response map.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.FailPatternName">
+            <summary>
+            Gets or sets the pattern name for Fail occurrences with patternData (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.FailDomainName">
+            <summary>
+            Gets or sets the domain name for Fail occurrences with patternData (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.FailPinName">
+            <summary>
+            Gets or sets the pin name for Fail occurrences with patternData (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.FailAddress">
+            <summary>
+            Gets or sets the address for Fail occurrences cycleData (optional).
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooMock.FailCycle">
+            <summary>
+            Gets or sets the cycle for Fail occurrences cycleData (optional).
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.UserVariableDataMock">
+            <summary>
+            Uservar data object.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.UserVariableDataMock.UserVariableType">
+            <inheritdoc/>
+        </member>
+        <member name="P:Prime.SimulatorService.UserVariableDataMock.UserVariableValue">
+            <inheritdoc/>
+        </member>
+        <member name="P:Prime.SimulatorService.UserVariableDataMock.IsTouched">
+            <inheritdoc/>
+        </member>
+        <member name="T:Prime.SimulatorService.DcResultsData">
+            <summary>
+            This class is used to store the DC results data for the simulator service.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.DcResultsData.#ctor(Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.DcResultsData"/> class.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.DcResultsData.PinMeasurementResultMocks">
+            <summary>
+            Gets the list of pin measurement results.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.DcResultsData.AddPin(System.String,System.Double,Prime.PlatformService.MeasurementType,System.Int32)">
+            <summary>
+            Adds a pin measurement result to the list.
+            </summary>
+            <param name="pinName">pinName.</param>
+            <param name="value">value.</param>
+            <param name="measurementType">measurementType.</param>
+            <param name="samplingCount">samplingCount.</param>
+            <returns>Returns the DcResultData object for further operations.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.DcResultsData.AddPassingPins(System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.Double},System.Collections.Generic.IEnumerable{System.Double},System.Collections.Generic.IEnumerable{Prime.PlatformService.MeasurementType},System.Collections.Generic.IEnumerable{System.Int32})">
+            <summary>
+            Adds passing pin measurement results for the specified pins.
+            For each pin or pin group in <paramref name="pinNames"/>, this method calculates a passing value
+            (the average of the corresponding low and high limits) and adds a pin measurement result with the specified
+            measurement type and sampling count. If a pin group is specified, the operation is performed for each pin in the group.
+            </summary>
+            <param name="pinNames">The collection of pin or pin group names to add results for.</param>
+            <param name="lowLimits">The collection of low limit values for each pin or group.</param>
+            <param name="highLimits">The collection of high limit values for each pin or group.</param>
+            <param name="measurementTypes">The collection of measurement types for each pin or group.</param>
+            <param name="samplingCounts">The collection of sampling counts for each pin or group.</param>
+        </member>
+        <member name="T:Prime.SimulatorService.FuncResultsData">
+            <summary>
+            Holds data for functional (plist) result injection.
+            This class is used to store pattern execution results for the simulator service.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.FuncResultsData"/> class.
+            </summary>
+            <param name="plistName">The name of the plist.</param>
+        </member>
+        <member name="P:Prime.SimulatorService.FuncResultsData.PlistName">
+            <summary>
+            Gets the plist name.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.FuncResultsData.Occurrences">
+            <summary>
+            Gets the list of occurrence data.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddCtvPin(System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds a CTV pin and value pair to the current or default occurrence.
+            </summary>
+            <param name="pinName">The pin name.</param>
+            <param name="value">The CTV value.</param>
+            <param name="captureDirection">Optional capture direction (LeftToRight or RightToLeft). Default is LeftToRight.</param>
+            <param name="burst">Optional burst index. When set, emits a burst attribute on the ctvData element.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.SetStatus(System.String)">
+            <summary>
+            Sets the pass/fail status for the current occurrence.
+            </summary>
+            <param name="status">Pass or Fail.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddPatternLevelsTcTriggers(Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Scans <see cref="P:Prime.SimulatorService.FuncResultsData.PlistName"/> for EXTTrigger LevelsTC vectors (via plist/pattern services), then appends each block to the current occurrence.
+            </summary>
+            <param name="sessionContext">Session context for pattern instruction reads (.NET Framework caching path).</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddLevelsTcTriggersFromTriggerMap(System.String,System.Collections.Generic.IEnumerable{System.String},Prime.SessionService.ISessionContextProviderContainer,System.Int32)">
+            <summary>
+            Appends <paramref name="triggerCount"/> occurrences of the measurement LevelsTC trigger resolved from <paramref name="triggerMapName"/>
+            to the current occurrence. Patterns fire the same measurement trigger once per DC result block, while other map entries are
+            typically non-measuring (e.g. restore-to-base) levels - so a single trigger is repeated rather than cycling through the map.
+            QuickSim yields one DC result block per LevelsTC triggerData regardless of which pattern/domain hosts it, so the triggers
+            are anchored to the first non-amble pattern/domain of <see cref="P:Prime.SimulatorService.FuncResultsData.PlistName"/> - no pattern-vector scanning is performed.
+            </summary>
+            <param name="triggerMapName">The trigger map name (e.g. a test method's TriggerMapName parameter). No-op if null/empty.</param>
+            <param name="pinsOfInterest">Pins/pin groups the caller measures (e.g. DcPins). The first trigger in trigger-map level order whose
+            LevelsTC reports StartMeasurement=True for any of these pins is used; if none match, the first trigger in level order is used.</param>
+            <param name="sessionContext">Session context for debug logging.</param>
+            <param name="triggerCount">Number of triggerData entries to emit (e.g. number of DC result blocks the caller reads). Defaults to 1.
+            No-op if not positive.</param>
+            <returns>This instance for fluent API.</returns>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="pinsOfInterest"/> is null.</exception>
+            <exception cref="T:System.ArgumentException">Thrown when <paramref name="pinsOfInterest"/> contains no non-blank pin names.</exception>
+            <example>
+            Inject two measurement triggers for a test instance whose decoder reads DC result blocks 0 and 1:
+            <code>
+            var injectorHandler = ServiceStore&lt;ISimulatorService&gt;.Service.GetInjectorHandler(this.InstanceName, this.SessionContext);
+            injectorHandler.GetFuncInjector(this.Patlist)
+                .SetStatus("Pass")
+                .AddLevelsTcTriggersFromTriggerMap(this.TriggerMapName, this.DcPins.ToList(), this.SessionContext, triggerCount: 2);
+            injectorHandler.Apply();
+            </code>
+            </example>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.StartOccurrence(System.Int32,System.Nullable{System.Int32},System.String)">
+            <summary>
+            Starts a new occurrence with specific range.
+            </summary>
+            <param name="start">Start occurrence number.</param>
+            <param name="stop">Optional stop occurrence number. If null, only the start occurrence is used.</param>
+            <param name="status">Optional pass/fail status.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddPatternFailure(System.String,System.String)">
+            <summary>
+            Adds a simple pattern failure (pattern name only).
+            </summary>
+            <param name="patternName">The pattern name.</param>
+            <param name="parentPlist">Optional parent plist name.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddPatternFailureByNumber(System.Int32,System.String)">
+            <summary>
+            Adds a pattern failure with specific pattern number.
+            </summary>
+            <param name="patternNum">The pattern number.</param>
+            <param name="patternName">Optional pattern name.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddPatternFailureByBurst(System.String,System.String)">
+            <summary>
+            Adds a pattern failure with burst name.
+            </summary>
+            <param name="burstName">The burst name.</param>
+            <param name="patternName">Optional pattern name.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddPatternFailureWithCycle(System.String,System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Adds a pattern failure with cycle data and pin failures.
+            </summary>
+            <param name="patternName">The pattern name.</param>
+            <param name="cycle">The cycle number.</param>
+            <param name="address">Optional address.</param>
+            <param name="domainName">Optional domain name.</param>
+            <param name="isPinState">True for pin-state capture mode.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.AddPinFailure(System.String,System.String)">
+            <summary>
+            Adds pin failure data to the most recently added cycle failure.
+            </summary>
+            <param name="pinName">The pin name.</param>
+            <param name="value">Pass/fail value (0=fail, 1=pass per QuickSim).</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.FuncResultsData.TryExtractLevelsTcTriggerName(System.String,System.String)">
+            <summary>
+            If the vector is an EXTTrigger with LevelsTC::TriggerN in the args, returns the trigger name (e.g. Trigger2); otherwise null.
+            </summary>
+            <param name="instructionOpcode">Instruction opcode from pattern (ReadInstruction Item1).</param>
+            <param name="instructionArgs">Instruction arguments from pattern (ReadInstruction Item2).</param>
+            <returns>LevelsTC trigger name for QuickSim, or null.</returns>
+        </member>
+        <member name="T:Prime.SimulatorService.InjectedDataForInstance">
+            <summary>
+            Represents simulated data for an instance.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.InjectedDataForInstance.InstanceName">
+            <summary>
+            Gets or sets the name of the instance.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.InjectedDataForInstance.UserVars">
+            <summary>
+            Gets or sets the user variables associated with the instance.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.InjectedDataForInstance.Dff">
+            <summary>
+            Gets or sets the DFF data associated with the instance.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.InjectedDataForInstance.SharedStorageString">
+            <summary>
+            Gets or sets the shared storage data of type string associated with the instance.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.InjectedDataForInstance.SharedStorageDouble">
+            <summary>
+            Gets or sets the shared storage data of type double associated with the instance.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.InjectedDataForInstance.SharedStorageInt">
+            <summary>
+            Gets or sets the shared storage data of type int associated with the instance.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.InjectedDataForInstance.DcResults">
+            <summary>
+            Gets or sets the DC test results associated with the instance.
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.InjectorHandler">
+            <summary>
+            The InjectorHandler class is responsible for managing the injection of DC results data into the simulator service.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.InjectorHandler.#ctor(System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.InjectorHandler"/> class.
+            </summary>
+            <param name="instanceName">instanceName.</param>
+            <param name="sessionContext">sessionContext.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.InjectorHandler.GetDcInjector">
+            <summary>
+            Gets the DC injector data handler.
+            </summary>
+            <returns>The DC injector data handler.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.InjectorHandler.GetFuncInjector(System.String)">
+            <summary>
+            Gets the DC injector data handler.
+            </summary>
+            <returns>The DC injector data handler.</returns>
+            <param name="plistName">plistName.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.InjectorHandler.GetThermalInjector">
+            <summary>
+            Gets the thermal injector data handler.
+            </summary>
+            <returns>The thermal injector data handler.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.InjectorHandler.GetShmooInjector">
+            <summary>
+            Gets the shmoo injector data handler.
+            </summary>
+            <returns>The shmoo injector data handler.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.InjectorHandler.Apply">
+            <summary>
+            Applies the injected data to the simulator service.
+            </summary>
+        </member>
+        <member name="T:Prime.SimulatorService.ISimulatorService">
+            <summary>
+            This interface is used to manage the initialization of the simulation injections for simulator service.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.Init">
+            <summary>
+            Initializes the simulator service, if the required inputs are missing in the env file, the Init will do nothing.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.IsSimulatorDisabled">
+            <summary>
+            Checks if the simulator is disabled (if either oval mode is disabled or tester is online).
+            </summary>
+            <returns>True if the simulator is disabled; otherwise, false.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.TryGetInstanceSimulatedData(System.String,Prime.SimulatorService.InjectedDataForInstance@)">
+            <summary>
+            Gets the instance simulated data, containing all the injected data per instance name.
+            </summary>
+            <param name="instanceName">The name or RegEx of the instance.</param>
+            <param name="value">The simulated data for the instance.</param>
+            <returns>True if the instance data is found; otherwise, false.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.InjectDff(System.String,System.String)">
+            <summary>
+            Adds dff key and value to the simulated data DB for specified instance name, which will be used by further executions.
+            </summary>
+            <param name="key">The key of the dff.</param>
+            <param name="value">The value of the dff.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.InjectSharedStorageString(System.String,System.String)">
+            <summary>
+            Adds Shared storage key and value to the simulated data DB for specified instance name, which will be used by further executions.
+            </summary>
+            <param name="key">The key of the Shared storage.</param>
+            <param name="value">The value of the Shared storage.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.InjectSharedStorageDouble(System.String,System.Double)">
+            <summary>
+            Adds Shared storage key and value to the simulated data DB for specified instance name, which will be used by further executions.
+            </summary>
+            <param name="key">The key of the Shared storage.</param>
+            <param name="value">The value of the Shared storage.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.InjectUserVar(System.String,System.String)">
+            <summary>
+            Adds UserVar key and value to the simulated data DB for specified instance name, which will be used by further executions.
+            </summary>
+            <param name="key">The key of the UserVar.</param>
+            <param name="value">The value of the UserVar.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.ISimulatorService.GetInjectorHandler(System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <summary>
+            Gets the injector builder.
+            </summary>
+            <param name="instanceName">The instance name.</param>
+            <param name="sessionContext">The session context provider container.</param>
+            <returns>Injector builder object.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.DcResults.AddAlarmData(System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds alarm data to the current occurrence.
+            </summary>
+            <param name="type">Alarm type (mandatory).</param>
+            <param name="message">Alarm message (mandatory).</param>
+            <param name="severity">Optional alarm severity.</param>
+            <param name="id">Optional alarm id.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="T:Prime.SimulatorService.QuickSim.FuncResults">
+            <summary>
+            Provides methods to build functional test result XML for QuickSim injection.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.#ctor(Prime.SimulatorService.QuickSim.QuickSimWriter,System.Text.StringBuilder)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.QuickSim.FuncResults"/> class.
+            </summary>
+            <param name="parent">The parent QuickSimWriter.</param>
+            <param name="quickSimInstance">The StringBuilder for building the XML.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.StartPlistResult">
+            <summary>
+            Starts a plistResult element.
+            </summary>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.StartOccurrence(System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,System.Boolean)">
+            <summary>
+            Starts an occurrence element.
+            </summary>
+            <param name="start">Optional start occurrence number.</param>
+            <param name="stop">Optional stop occurrence number.</param>
+            <param name="status">Optional pass/fail status.</param>
+            <param name="isDefault">Whether this is the default occurrence.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddSimpleOccurrence(System.Int32,System.String)">
+            <summary>
+            Adds a simple self-closing occurrence (for shmoo-style injection: one occurrence per plist execution index).
+            </summary>
+            <param name="index">The occurrence index (plist execution index).</param>
+            <param name="status">Pass or Fail status.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddSimpleOccurrenceWithPatternData(System.Int32,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds a Fail occurrence with full patternData (pattern, domainData, cycleData, pinData).
+            Used for shmoo Fail points when metadata is available.
+            </summary>
+            <param name="index">The occurrence index (plist execution index).</param>
+            <param name="patternName">Pattern name.</param>
+            <param name="domainName">Domain name.</param>
+            <param name="pinName">Pin name (e.g., JTAG TDO).</param>
+            <param name="address">Address within pattern.</param>
+            <param name="cycle">Cycle within pattern.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddDefaultOccurrence(System.String)">
+            <summary>
+            Adds a default occurrence (fallback for unmatched execution indices).
+            </summary>
+            <param name="status">Pass or Fail status.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddCtvData(System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds CTV data for a pin.
+            </summary>
+            <param name="pin">The pin name.</param>
+            <param name="value">The captured value.</param>
+            <param name="captureDirection">Optional capture direction.</param>
+            <param name="burst">Optional burst index.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.StartPatternData(System.String,System.String,System.Nullable{System.Int32},System.String)">
+            <summary>
+            Starts a patternData element.
+            </summary>
+            <param name="pattern">The pattern name.</param>
+            <param name="parentPlist">Optional parent plist name.</param>
+            <param name="patternNum">Optional pattern number.</param>
+            <param name="burst">Optional burst name.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.StartDomainData(System.String)">
+            <summary>
+            Starts a domainData element.
+            </summary>
+            <param name="domainName">The domain name.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddCycleData(System.String,System.String,System.Collections.Generic.List{System.ValueTuple{System.String,System.String}},System.Boolean,System.Boolean)">
+            <summary>
+            Adds cycle data with pin failures.
+            </summary>
+            <param name="address">The address.</param>
+            <param name="cycle">The cycle number.</param>
+            <param name="pinData">List of pin data tuples (pin, value).</param>
+            <param name="isPinState">Whether this is pin state capture mode.</param>
+            <param name="isPerCycleCtv">Optional flag for per-cycle CTV injection.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddSoftwareTriggerData(System.String)">
+            <summary>
+            Adds a Software triggerData element to the current domain.
+            </summary>
+            <param name="payload">Trigger payload (mandatory).</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddLevelsTCTriggerData(System.String)">
+            <summary>
+            Adds a LevelsTC triggerData element to the current domain.
+            </summary>
+            <param name="name">Trigger name (mandatory).</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.EndDomainData">
+            <summary>
+            Ends the current domainData element.
+            </summary>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.EndPatternData">
+            <summary>
+            Ends the current patternData element.
+            </summary>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddEdgeCounter(System.String,System.Int32)">
+            <summary>
+            Adds edge counter data for a pin.
+            </summary>
+            <param name="pin">The pin name (mandatory).</param>
+            <param name="value">The edge count value (mandatory).</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.AddAlarmData(System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds alarm data to the current occurrence.
+            </summary>
+            <param name="type">Alarm type (mandatory).</param>
+            <param name="message">Alarm message (mandatory).</param>
+            <param name="severity">Optional alarm severity.</param>
+            <param name="id">Optional alarm id.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.EndOccurrence">
+            <summary>
+            Ends the current occurrence element.
+            </summary>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.FuncResults.EndPlistResult">
+            <summary>
+            Ends the plistResult and returns the parent QuickSimWriter.
+            </summary>
+            <returns>The parent QuickSimWriter.</returns>
+        </member>
+        <member name="T:Prime.SimulatorService.QuickSim.QuickSimCasing">
+            <summary>
+            Normalizes QuickSim attribute values to the exact casing required by the TOS QuickSim specification.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.StatusMap">
+            <summary>
+            Canonical casing for occurrence.status and portData.status values.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.SeverityMap">
+            <summary>
+            Canonical casing for alarmData.severity values.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.CaptureDirectionMap">
+            <summary>
+            Canonical casing for ctvData.captureDirection values.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.TriggerTypeMap">
+            <summary>
+            Canonical casing for triggerData.type values.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.UserVarTypeMap">
+            <summary>
+            Canonical casing for userVar.type values.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.VirtualDutTypeMap">
+            <summary>
+            Canonical casing for virtualdut.type values.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.InjectTimeMap">
+            <summary>
+            Canonical casing for flowResult.injectTime values.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.QuickSim.QuickSimCasing.ResourceTypeMap">
+            <summary>
+            Canonical casing for alarmData.resourceType values.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeStatus(System.String)">
+            <summary>
+            Normalizes an occurrence.status or portData.status value to the documented casing: Pass, Fail, Error, Bypass.
+            Returns the input unchanged if it is not a recognized keyword.
+            </summary>
+            <param name="status">The status value to normalize.</param>
+            <returns>Correctly cased status value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeSeverity(System.String)">
+            <summary>
+            Normalizes an alarmData.severity value to documented casing.
+            </summary>
+            <param name="severity">The severity value to normalize.</param>
+            <returns>Correctly cased severity value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeCaptureDirection(System.String)">
+            <summary>
+            Normalizes a ctvData.captureDirection value to documented casing: LeftToRight, RightToLeft.
+            </summary>
+            <param name="captureDirection">The capture direction value to normalize.</param>
+            <returns>Correctly cased capture direction value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeTriggerType(System.String)">
+            <summary>
+            Normalizes a triggerData.type value to documented casing: Software, LevelsTC.
+            </summary>
+            <param name="triggerType">The trigger type value to normalize.</param>
+            <returns>Correctly cased trigger type value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeUserVarType(System.String)">
+            <summary>
+            Normalizes a userVar.type value to documented casing.
+            </summary>
+            <param name="userVarType">The user variable type value to normalize.</param>
+            <returns>Correctly cased user variable type value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeVirtualDutType(System.String)">
+            <summary>
+            Normalizes a virtualdut.type value to documented casing: flow, direct.
+            </summary>
+            <param name="vdutType">The virtual DUT type value to normalize.</param>
+            <returns>Correctly cased virtual DUT type value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeInjectTime(System.String)">
+            <summary>
+            Normalizes a flowResult.injectTime value to documented casing: before, after.
+            </summary>
+            <param name="injectTime">The inject time value to normalize.</param>
+            <returns>Correctly cased inject time value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeResourceType(System.String)">
+            <summary>
+            Normalizes an alarmData.resourceType value to documented casing: HV, HC, LC, VLC, DPin.
+            </summary>
+            <param name="resourceType">The resource type value to normalize.</param>
+            <returns>Correctly cased resource type value.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimCasing.NormalizeBoolean(System.String)">
+            <summary>
+            Normalizes a boolean attribute value to lowercase: true, false.
+            </summary>
+            <param name="value">The boolean string value.</param>
+            <returns>Lowercase "true" or "false", or the input unchanged if not a recognized boolean.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimWriter.InjectUsingRuntimeFunctions(System.String)">
+            <summary>
+            Injects the QuickSim response using platform service runtime functions.
+            </summary>
+            <param name="instanceResponseString">The response string to inject.</param>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.QuickSimWriter.InjectUsingTosCMDApi(System.String,System.String)">
+            <summary>
+            Injects the QuickSim response by creating a temp file and running SingleScriptCmd.exe.
+            </summary>
+            <param name="instanceResponseString">The response string to inject.</param>
+            <param name="instanceName">The test program instance name used to identify retained response files.</param>
+            <example>
+            With KEEP_QUICKSIM=true in the test program environment, retain a named response for offline debugging:
+            <code>
+            QuickSimWriter.InjectUsingTosCMDApi(responseXml, "CapturePacketsInstance");
+            </code>
+            </example>
+        </member>
+        <member name="M:Prime.SimulatorService.QuickSim.ThermalResults.AddAlarmData(System.String,System.String,System.String,System.String)">
+            <summary>
+            Adds alarm data to the current occurrence.
+            </summary>
+            <param name="type">Alarm type (mandatory).</param>
+            <param name="message">Alarm message (mandatory).</param>
+            <param name="severity">Optional alarm severity.</param>
+            <param name="id">Optional alarm id.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="T:Prime.SimulatorService.ShmooResultsData">
+            <summary>
+            This class is used to store Shmoo injection data for the simulator service.
+            Uses response map approach: each character (P/F) in the map indicates Pass/Fail per shmoo point.
+            TOS QuickSim uses plistResult with occurrence per shmoo point (not deprecated shmoo element).
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.ShmooResultsData.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.ShmooResultsData"/> class.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ShmooResultsData.ShmooMocks">
+            <summary>
+            Gets the list of shmoo configurations.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.ShmooResultsData.StartShmoo(System.String,System.String)">
+            <summary>
+            Starts a new shmoo configuration.
+            When plistName is provided, pattern data is resolved automatically for Fail occurrences (required for QuickSim).
+            </summary>
+            <param name="plistName">Optional plist name to scope the shmoo. When provided, resolves pattern data for Fail occurrences.</param>
+            <param name="testInstance">Optional test instance pattern to scope the shmoo.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.ShmooResultsData.AddResponseMapLine(System.String)">
+            <summary>
+            Adds a response map line to the current shmoo.
+            Each line represents one row of the response map grid.
+            </summary>
+            <param name="mapLine">The response map line (e.g., "PPPPFFPPPP").</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.ShmooResultsData.AddResponseMapFromAxisPoints(System.Collections.Generic.IReadOnlyList{System.Double},System.Collections.Generic.IReadOnlyList{System.Double},System.Boolean,System.Boolean)">
+            <summary>
+            Adds a realistic response map from axis points (1D or 2D).
+            For voltage: failures at low values. For timing: failures at high frequency.
+            </summary>
+            <param name="xPoints">X axis values as doubles.</param>
+            <param name="yPoints">Y axis values (null for 1D shmoo).</param>
+            <param name="isXTiming">True if X axis is timing (failures at high end).</param>
+            <param name="isYTiming">True if Y axis is timing (failures at high end).</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.ShmooResultsData.SetFailPatternData(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Sets the Fail occurrence pattern metadata for QuickSim XML (patternData, domainData, cycleData, pinData).
+            Call before EndShmoo when using response map with Fail occurrences.
+            </summary>
+            <param name="patternName">Pattern name.</param>
+            <param name="domainName">Domain name.</param>
+            <param name="pinName">Pin name (e.g., JTAG TDO).</param>
+            <param name="address">Address within pattern.</param>
+            <param name="cycle">Cycle within pattern.</param>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.ShmooResultsData.EndShmoo">
+            <summary>
+            Ends the current shmoo configuration.
+            </summary>
+            <returns>This instance for fluent API.</returns>
+        </member>
+        <member name="T:Prime.SimulatorService.SimulatorService">
+            <summary>
+            This class manages the initiallization of the simulation injections for PrimeSim.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.SimulatorService"/> class.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.SimulatorService.SimulatorMode.DISABLED">
+            <summary>
+            Simulator is disabled.
+            </summary>
+        </member>
+        <member name="F:Prime.SimulatorService.SimulatorService.SimulatorMode.ENABLED">
+            <summary>
+            Simulator is enabled.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.TryGetInstanceSimulatedData(System.String,Prime.SimulatorService.InjectedDataForInstance@)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.GetInjectorHandler(System.String,Prime.SessionService.ISessionContextProviderContainer)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.InjectDff(System.String,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.InjectSharedStorageString(System.String,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.InjectSharedStorageDouble(System.String,System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.InjectUserVar(System.String,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.Init">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.IsSimulatorDisabled">
+            <inheritdoc/>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.ResolveFilePath">
+            <summary>
+            Resolves the file path by retrieving the environment variable value.
+            </summary>
+            <returns>The resolved file path or null if not found.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.ResolveSimulatorMode">
+            <summary>
+            Resolves the simulator mode by retrieving the environment variable value.
+            </summary>
+            <returns>Simulator Mode.</returns>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.LoadInjectionFile">
+            <summary>
+            Load the injection file and populate the instances data.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.SimulatorService.TryReadFileData(System.String,System.String@)">
+            <summary>
+            Attempts to read the file data from the specified file path.
+            </summary>
+            <param name="filePath">The file path to read from.</param>
+            <param name="fileData">The file data if successfully read; otherwise, null.</param>
+            <returns>True if the file was read successfully; otherwise, false.</returns>
+        </member>
+        <member name="T:Prime.SimulatorService.ThermalResultsData">
+            <summary>
+            This class is used to store the thermal results data for the simulator service.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.ThermalResultsData.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Prime.SimulatorService.ThermalResultsData"/> class.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ThermalResultsData.PinThermalDataMocks">
+            <summary>
+            Gets the list of pin thermal data.
+            </summary>
+        </member>
+        <member name="M:Prime.SimulatorService.ThermalResultsData.AddPin(System.String,System.String)">
+            <summary>
+            Adds a pin thermal result to the list.
+            </summary>
+            <param name="pinName">The pin name.</param>
+            <param name="value">The thermal value.</param>
+            <returns>Returns the ThermalResultsData object for further operations.</returns>
+        </member>
+        <member name="T:Prime.SimulatorService.ThermalResultsData.PinThermalDataMock">
+            <summary>
+            This class holds the pin name and thermal data for pins.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ThermalResultsData.PinThermalDataMock.PinName">
+            <summary>
+            Gets or sets the pin name.
+            </summary>
+        </member>
+        <member name="P:Prime.SimulatorService.ThermalResultsData.PinThermalDataMock.Value">
+            <summary>
+            Gets or sets the thermal value.
+            </summary>
+        </member>
+    </members>
+</doc>
