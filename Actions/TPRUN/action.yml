@@ -1,5 +1,5 @@
-name: 'TP Load'
-description: 'Set up the tester and load the renamed test program'
+name: 'TP Run'
+description: 'Set up the tester, load and run the renamed test program'
 
 inputs:
   tp_renamed_path:
@@ -39,6 +39,7 @@ runs:
         }
       shell: powershell
     - name: Setup tester and load renamed TP
+      id: setup_tp
       env:
         TP_RENAMED_PATH: ${{ inputs.tp_renamed_path }}
       run: |
@@ -68,7 +69,7 @@ runs:
         }
         $log = Join-Path $tpBase 'consolelog\console.log'
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $log) | Out-Null
-        
+
         Write-Host "*************************************"
         Write-Host "Starting consolidated logging: $log"
         Write-Host "*************************************"
@@ -77,21 +78,31 @@ runs:
         if ($LASTEXITCODE -ne 0) {
           throw "Failed to start consolidated logging: exit code $LASTEXITCODE"
         }
-        try {
-          & .\runner\SetupTesterAndLoadTp.ps1 `
-            -TPBase $tpBase `
-            -TplFile "$tpName.tpl" `
-            -StplFile "$tpName.stpl" `
-            -SocFile 'SDX_CRI_X1.soc' `
-            -EnvFile 'EnvironmentFile_!ENG!.env' `
-            -PlistFile 'PLIST_ALL.plist.xml'
-
-          & $exe testUnit
+        [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "logging_started=true`n", [System.Text.UTF8Encoding]::new($false))
+        & .\runner\SetupTesterAndLoadTp.ps1 `
+          -TPBase $tpBase `
+          -TplFile "$tpName.tpl" `
+          -StplFile "$tpName.stpl" `
+          -SocFile 'SDX_CRI_X1.soc' `
+          -EnvFile 'EnvironmentFile_!ENG!.env' `
+          -PlistFile 'PLIST_ALL.plist.xml'
+      shell: powershell
+    - name: TP test Unit
+      run: |
+        $tosRoot = Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\Intel\HdmtTOS' -Name 'TosRootDir' -ErrorAction Stop
+        $exe = Join-Path $tosRoot 'Runtime\Release\SingleScriptCmd.exe'
+        & $exe testUnit
+        if ($LASTEXITCODE -ne 0) {
+          throw "testUnit failed: exit code $LASTEXITCODE"
         }
-        finally {
-          & $exe stopConsolidatedLogging
-          if ($LASTEXITCODE -ne 0) {
-            Write-Warning "Failed to stop consolidated logging: exit code $LASTEXITCODE"
-          }
+      shell: powershell
+    - name: Stop consolidated logging
+      if: ${{ always() && steps.setup_tp.outputs.logging_started == 'true' }}
+      run: |
+        $tosRoot = Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\Intel\HdmtTOS' -Name 'TosRootDir' -ErrorAction Stop
+        $exe = Join-Path $tosRoot 'Runtime\Release\SingleScriptCmd.exe'
+        & $exe stopConsolidatedLogging
+        if ($LASTEXITCODE -ne 0) {
+          Write-Warning "Failed to stop consolidated logging: exit code $LASTEXITCODE"
         }
       shell: powershell
