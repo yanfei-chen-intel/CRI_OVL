@@ -4,11 +4,11 @@ name: cake_validation
 on:
   push:
     branches:    
-       - '*'         # matches every branch that doesn't contain a '/'
-       - '*/*'       # matches every branch containing a single '/'
-       - '**'        # matches every branch
-    paths-ignore:
-       - 'README.md'
+       - '*'         matches every branch that doesn't contain a '/'
+       - '*/*'       matches every branch containing a single '/'
+       - '**'        matches every branch
+    # paths-ignore:
+    #    - 'README.md'
   workflow_dispatch:
     inputs:
       send_email:
@@ -19,8 +19,8 @@ on:
          - send
          - not_send
         required: true
-  schedule:
-    - cron: '0 21 * * *'
+  # schedule:
+  #   - cron: '0 21 * * *'
 env:
   WORKAREA: C:\Users\chenyanf\Downloads\workarea
   #OutPath: \\LIUT3-ILOR3\SharedTPBuild\tp_build_result.csv
@@ -284,17 +284,19 @@ jobs:
         - name: Get torch,blankie,cake version
           run: |
                 echo "latesttorch=$(((gci I:\tpapps\TORCH\Prod22\CLI | ? { $_.PSIsContainer } | sort CreationTime)[-1]).Name)" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
-                echo "latestblankie=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Blankie*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
-                .\runner\ToolsUpgrade.bat
+                echo "latestblankie=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Blankie*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append          
+                # duplicate tool upgrade
+                # .\runner\ToolsUpgrade.bat
                 echo "cakeproduction=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
-          #.\runner\ToolsUpgrade_beta.bat
-          # echo "cakebeta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+                #.\runner\ToolsUpgrade_beta.bat
+                # echo "cakebeta=$(gci HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.GetValue('DisplayName') -like 'Cake*' } | ForEach-Object { $_.GetValue('DisplayVersion') })" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
         - name: Update README and send email
           if: github.event.inputs.send_email != 'not_send'
-          # py .\runner\ReadmeGenerator.py ${{ env.latesttorch }} ${{ env.latestblankie }} ${{ env.cakeproduction }} ${{ env.cakebeta }} ${{env.OutPath}}
+          
           run: |
+                # py .\runner\ReadmeGenerator.py ${{ env.latesttorch }} ${{ env.latestblankie }} ${{ env.cakeproduction }} ${{ env.cakebeta }} ${{env.OutPath}}
                 py .\runner\ReadmeGenerator.py ${{ env.latesttorch }} ${{ env.latestblankie }} ${{ env.cakeproduction }} 'None' ${{env.OutPath}}
                 git add README.md
                 git commit -m "Update build results"
                 git push
-#                net use I: /delete /y
+                #  net use I: /delete /y
