@@ -14,6 +14,10 @@ inputs:
   msbuild_cmd:
     description: "Path to MSBuild.exe"
     required: true
+  sln7:
+    description: "Path to the solution file"
+    required: true
+    
 runs:
   using: "composite"
   steps:    
@@ -21,9 +25,10 @@ runs:
       continue-on-error: true
       env:
         MSBUILD_CMD: ${{ inputs.msbuild_cmd }}
+        SLN7: ${{ inputs.sln7 }}
       run: |   
             cd "$env:WORKAREA\${{inputs.runid}}\${{inputs.checkout_dir}}"
-            & "$env:MSBUILD_CMD" -t:restore
+            & "$env:MSBUILD_CMD" "$env:SLN7" -t:restore
             $restoreExitCode = $LASTEXITCODE
             if ($restoreExitCode -ne 0) {
                 echo "::error::Failed during NuGet Restore"
